@@ -1,0 +1,43 @@
+{
+  "device": "emulator-5556",
+  "app": "VLC 3.7.1",
+  "screen": "1080x2400 portrait",
+  "scope": "Unmodified normalized public XML from journaled engineering calibration; no model calls.",
+  "captures": {
+    "directory": {
+      "source": "artifacts/resumebench-vlc-wikipedia-round2-20260920/vlc/calibration-02/captures/005-2030folder/ui.xml",
+      "sha256": "4a2f590c53007fcf964af08a948638fd855eee0b6d73cc8ddf3fb72a03a8815d",
+      "activity": [
+        "org.videolan.vlc/org.videolan.vlc.gui.SecondaryActivity"
+      ]
+    },
+    "paused_lesson": {
+      "source": "artifacts/resumebench-vlc-wikipedia-round2-20260920/vlc/calibration-02/captures/012-paused/ui.xml",
+      "sha256": "eb60b73bdc387a81a981f9bb7e37ab61543a1076173e59ac39df0bef5f9205f2",
+      "activity": [
+        "org.videolan.vlc/org.videolan.vlc.gui.video.VideoPlayerActivity"
+      ]
+    },
+    "empty_panel": {
+      "source": "artifacts/resumebench-vlc-wikipedia-round2-20260920/vlc/calibration-02/captures/013-tracks-panel/ui.xml",
+      "sha256": "5ec8cf03bd787aba77afe678e6f2d4fa9dbc6ba33307c09a5d2f8b05dd034c80",
+      "activity": [
+        "org.videolan.vlc/org.videolan.vlc.gui.video.VideoPlayerActivity"
+      ]
+    },
+    "selected_english": {
+      "source": "artifacts/resumebench-vlc-wikipedia-round2-20260920/vlc/calibration-02/captures/018-subtitle-selected-panel/ui.xml",
+      "sha256": "cb57445fd314c384e638142ff0ace9b060906a12a9d425313106eb054c061816",
+      "activity": [
+        "org.videolan.vlc/org.videolan.vlc.gui.video.VideoPlayerActivity"
+      ]
+    },
+    "immersive_hint": {
+      "source": "artifacts/resumebench-vlc-wikipedia-round2-20260920/vlc/calibration-02/captures/007-video-current/ui.xml",
+      "sha256": "d669c6c83366469a82415abb1a7a9ce3d688b132cca8ae2b4c6c0b6ed124bf72",
+      "activity": [
+        "org.videolan.vlc/org.videolan.vlc.gui.video.VideoPlayerActivity"
+      ]
+    }
+  }
+}

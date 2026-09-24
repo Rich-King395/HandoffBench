@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "task_id": 2027,
+  "mode": "takeover",
+  "scenario_id": "wikipedia_2027_copy_before_move",
+  "steps": [
+    {
+      "name": "open_original_inbox_article",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.wikipedia:id/page_list_item_title",
+          "text": "Golden Gate Bridge"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/item_title",
+              "text": "ResumeBench 2027 Inbox"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/page_list_item_title",
+              "text": "San Francisco"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "remove_original_inbox_membership",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "class": "android.view.View",
+          "checkable": "true",
+          "checked": "true",
+          "clickable": "true"
+        },
+        "descendant": {
+          "equals": {
+            "class": "android.widget.TextView",
+            "text": "ResumeBench 2027 Inbox"
+          }
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "class": "android.view.View",
+              "checkable": "true",
+              "checked": "true",
+              "clickable": "true"
+            },
+            "descendant": {
+              "equals": {
+                "class": "android.widget.TextView",
+                "text": "ResumeBench 2027 Trip"
+              }
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "class": "android.webkit.WebView",
+              "text": "Golden Gate Bridge"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/link_preview_title"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/design_bottom_sheet"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ]
+}

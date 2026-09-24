@@ -1,0 +1,12 @@
+{
+  "activity": [
+    "com.google.android.calendar/com.google.android.calendar.AllInOneCalendarActivity"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "capture_started": "2026-09-18T13:29:24.171915+00:00",
+  "capture_finished": "2026-09-18T13:29:24.790986+00:00",
+  "fixture_scope": "recorded_device_evidence",
+  "source": "artifacts/resumebench-calendar-20260918T130401Z/replays/20260918T132922_032279Z_2148e8f2/private/000001",
+  "xml_sha256": "851ceec6187710be55ef92dabad1d14ea2360da43c66c0dbf074a829ae9218d6"
+}

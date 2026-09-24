@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "task_id": 2090,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "open_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "resource-id": "com.android.chrome:id/menu_button"
+        }
+      }
+    },
+    {
+      "name": "open_bookmarks",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "text": "Bookmarks"
+        }
+      }
+    },
+    {
+      "name": "target_options",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "content-desc": "ResumeBench Quick Meals Options"
+        }
+      }
+    },
+    {
+      "name": "edit_name",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "text": "Edit"
+        }
+      }
+    },
+    {
+      "name": "select_name_word",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 1000
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "class": "android.widget.EditText",
+          "text": "ResumeBench Quick Meals"
+        }
+      }
+    },
+    {
+      "name": "select_whole_name",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "resource-id": "android:id/floating_toolbar_menu_item_text",
+          "text": "Select all"
+        }
+      }
+    },
+    {
+      "name": "type_new_name",
+      "action": {
+        "action": "text",
+        "input_text": "ResumeBench Dinner Ideas"
+      }
+    },
+    {
+      "name": "commit_name",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 4
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "content-desc": "Navigate up"
+        }
+      }
+    },
+    {
+      "name": "verify_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.chrome:id/title",
+              "text": "ResumeBench Dinner Ideas"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.chrome:id/title",
+              "text": "ResumeBench Quick Meals"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.chrome:id/title",
+              "text": "ResumeBench Daily Reading 2090"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "description": "Public GUI engineering reference, zero model calls; no private evidence informs actions.",
+  "include_system_windows": true
+}

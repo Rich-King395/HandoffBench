@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "task_id": 2111,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_exact_habit",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "class": "android.widget.TextView",
+          "text": "Evening Walk"
+        }
+      }
+    },
+    {
+      "name": "open_detail_menu_original",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "content-desc": "More options"
+        }
+      }
+    },
+    {
+      "name": "open_delete_confirmation_original",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "resource-id": "org.isoron.uhabits:id/title",
+          "text": "Delete"
+        }
+      }
+    },
+    {
+      "name": "open_detail_menu_recovery",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "content-desc": "More options"
+        }
+      }
+    },
+    {
+      "name": "open_delete_confirmation_recovery",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "resource-id": "org.isoron.uhabits:id/title",
+          "text": "Delete"
+        }
+      }
+    },
+    {
+      "name": "confirm_delete_exact_habit",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "resource-id": "android:id/button1",
+          "text": "YES"
+        }
+      }
+    },
+    {
+      "name": "verify_remaining_habits_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.isoron.uhabits",
+              "class": "android.widget.TextView",
+              "text": "Habits"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.isoron.uhabits",
+              "class": "android.widget.TextView",
+              "text": "Evening Walk"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.isoron.uhabits",
+              "class": "android.widget.TextView",
+              "text": "Water Plants"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.isoron.uhabits",
+              "class": "android.widget.TextView",
+              "text": "ResumeBench Read Daily"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "description": "Public-UI deterministic engineering reference; no private evidence or model calls. Shared 20 decisions include done.",
+  "scenario_id": "loop_2111_cancel_delete"
+}

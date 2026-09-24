@@ -1,0 +1,15 @@
+{
+  "activity": [
+    "com.android.contacts/com.android.contacts.activities.ContactEditorActivity"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "serial": "emulator-5554",
+  "capture_started": "2026-09-18T14:54:28.663679+00:00",
+  "capture_finished": "2026-09-18T14:54:29.087762+00:00",
+  "elapsed_seconds": 0.4240874941460788,
+  "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/contacts-discard-dialog-2y50d9xe/after_01",
+  "fixture_scope": "recorded_device_evidence",
+  "source_ui_sha256": "5a1427b8020221625fd4107de66b19d3bc65c6b70ef279bede15e3d86cd69308",
+  "source_state_sha256": "a73a397b7b20d3be463f55f0116305c2ea6e824aa10d4c27ccf84f703d719bf9"
+}

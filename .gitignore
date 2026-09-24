@@ -1,0 +1,48 @@
+# Credentials: keep only the empty, documented template.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Project-local SDK, Appium, Python, AVDs, model weights and caches.
+.runtime/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.venv/
+venv/
+node_modules/
+
+# Local evidence and experiment outputs. Curated test inputs live in tests/fixtures.
+/artifacts/*
+!/artifacts/README.md
+/results/*
+!/results/README.md
+/LOGFINAL/
+
+# Local research documents and editor settings; maintained task assets remain included.
+/ResumeDroid Proposal.pdf
+/Proceedings of the AAAI Conference on Artificial Intelligence--D-GARA*.pdf
+/.vscode/
+/.idea/
+.DS_Store
+
+# Downloaded application packages and model checkpoints do not belong in the source tree.
+*.apk
+*.apks
+*.xapk
+*.aab
+*.safetensors
+*.pt
+*.pth
+
+# Local build/package output.
+/build/
+/dist/
+*.egg-info/

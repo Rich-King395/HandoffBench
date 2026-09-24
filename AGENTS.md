@@ -1,0 +1,12 @@
+# ResumeBench 维护约定
+
+用户要求根目录的 [CAPABILITIES.md](CAPABILITIES.md) 持续记录项目实际支持的 App、任务、用户接管场景、商业模型与专用 GUI Agent。
+
+- 每次新增、删除或修改上述能力及其验收状态，在同一次工作中同步更新 `CAPABILITIES.md` 的相关条目、统计、证据链接和最后核对日期，并同步 README 中受影响的摘要。
+- 任务与场景以 `resumebench/configs/tasks.json`、`scenarios.yaml`、`flows.yaml`、`checks.yaml` 为事实来源；模型以 `resumebench/cli.py`、`agents/`、`models/` 的当前实现为准。精确核对 task/scenario ID 及归属。
+- 正式注册、设备工程验收和真实 Agent 成绩分别表述；只安装的 App 留在候选区，无模型参考执行不算模型成绩。参数实例、操作模板和接管场景分别计数。
+- 不将 API 密钥写入能力文档；模型表记录代码默认值和配置方式，实际运行配置以相应日志为准。历史报告和失败记录保留原样。
+- 仅改变目录或文档链接时更新受影响路径，不据此提升能力状态。具体维护字段见 `CAPABILITIES.md` 的“持续维护规则”。
+- 后续拓展优先在已有 App 上增加简单、规则明确的任务实例，允许同一模板改变参数；分别统计模板和实例，100+ 任务目标按实例规划。优先单 App、单一主要目标、短流程，不为增加模板数量而组合复杂操作。每个实例仍须同步准备数据、固定接管入口、操作、成功判据与恢复配方；参数变化不自动继承设备验收。最新计划见 `resumebench/docs/guides/EXPANSION_PLAN.md`。
+- 当前用户接管范围为五类：浏览与页面切换、部分完成任务、完全完成任务、补充或修改其他信息、撤销或丢失已有进展。纯暂停不作为正式类型，改变目标或取消委托亦不纳入。既有配置与历史结果中的编号 2–6 及 `3_or_4_progress_assistance` 保留为兼容标识，不因文档列出五类而重编号。分类以 `resumebench/docs/guides/TAKEOVER_TYPES.md` 为准。
+- 源码发布只纳入维护代码、文档及必要的测试/任务素材；`.env`、`.runtime`、原始 `artifacts`/`results`/`LOGFINAL` 和个人研究文档留本地。新增离线测试输入须放在维护的 tests fixtures，不能重新依赖历史实验归档。发布前运行 `scripts/check_release_tree.py`，并在不含本机运行环境的副本验证配置与离线测试；项目许可状态见 `LICENSING.md`。

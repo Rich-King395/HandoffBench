@@ -1,0 +1,42 @@
+{
+  "scope": "supplemental_calendar_provider_inventory_not_task_score",
+  "model_calls": 0,
+  "query_started_at": "2026-09-18T13:14:32.820260+00:00",
+  "query_finished_at": "2026-09-18T13:14:38.729374+00:00",
+  "calendars": [
+    {
+      "_id": 1,
+      "account_name": "resumebench.local",
+      "account_type": "LOCAL",
+      "name": "resumebench.local",
+      "calendar_displayName": "ResumeBench",
+      "calendar_access_level": 700,
+      "calendar_timezone": "Asia/Shanghai",
+      "ownerAccount": "resumebench.local",
+      "visible": 1,
+      "sync_events": 1
+    }
+  ],
+  "events": [
+    {
+      "_id": 1,
+      "calendar_id": 1,
+      "title": "ResumeBench project review",
+      "description": "Bring the draft agenda.",
+      "dtstart": 1789956000000,
+      "dtend": 1789957800000,
+      "eventTimezone": "Asia/Shanghai",
+      "eventEndTimezone": "Asia/Shanghai",
+      "allDay": 0,
+      "rrule": null,
+      "rdate": null,
+      "exrule": null,
+      "exdate": null,
+      "duration": null,
+      "original_id": null,
+      "deleted": 0
+    }
+  ],
+  "calendar_count": 1,
+  "event_count": 1
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "purpose": "Original fixed ReadEra materials for ResumeBench tasks 2098 and 2099; task state is isolated by per-trial baseline and manifest.",
+  "author": "ResumeBench",
+  "content_rights": "Original test wording, freely reusable in ResumeBench; no third-party content.",
+  "deterministic_build": true,
+  "fixed_document_date": "2026-09-23T00:00:00Z",
+  "generator": {
+    "filename": "generate_fixtures.py",
+    "bytes": 12083,
+    "sha256": "bdd500a72a689b42e9e382cff3c77ace271c172383967a26bafb32b3cba553bb"
+  },
+  "files": [
+    {
+      "filename": "ResumeBench Reading Sample.pdf",
+      "bytes": 2401,
+      "sha256": "27b9c9379240a3b2f1bf67ff27fdb669712e4d76be43d6cb8358e32bfec9c827",
+      "title": "ResumeBench Reading Sample",
+      "media_type": "application/pdf",
+      "page_count": 3,
+      "validation": {
+        "pdfinfo": "passed",
+        "pdftotext_per_page": "passed",
+        "pages": [
+          {
+            "page": 1,
+            "heading": "Travel Planning",
+            "text_lines": [
+              "Pack a blue notebook for the weekend trip.",
+              "The train leaves at nine in the morning.",
+              "A short walk begins beside the quiet lake."
+            ],
+            "text_verified": true
+          },
+          {
+            "page": 2,
+            "heading": "Reading Break",
+            "text_lines": [
+              "Read one chapter after lunch.",
+              "Keep a bookmark on this reading page.",
+              "The green library opens on Saturday."
+            ],
+            "text_verified": true
+          },
+          {
+            "page": 3,
+            "heading": "Return Journey",
+            "text_lines": [
+              "Write three notes before returning home.",
+              "Leave the red suitcase beside the door.",
+              "Plan another calm weekend next month."
+            ],
+            "text_verified": true
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ResumeBench Weekend Guide.epub",
+      "bytes": 2212,
+      "sha256": "abb4fb93ff51153e4bb0417b4cf030f7c1ce9bbf40a104329f5d64c2b4bb9a3f",
+      "title": "ResumeBench Weekend Guide",
+      "media_type": "application/epub+zip",
+      "chapter_count": 2,
+      "validation": {
+        "zip_integrity": "passed",
+        "epub3_structure_and_xml": "passed",
+        "chapters": [
+          {
+            "id": "chapter1",
+            "title": "Weekend Reading",
+            "paragraphs": [
+              "Choose a quiet place for a short reading break.",
+              "The blue notebook holds a list of books for Saturday.",
+              "Read one chapter and save a bookmark before lunch."
+            ]
+          },
+          {
+            "id": "chapter2",
+            "title": "Trail Walk",
+            "paragraphs": [
+              "Take a gentle walk beside the lake on Sunday.",
+              "Carry water and a small green map in your bag.",
+              "Return before sunset and write three notes about the walk."
+            ]
+          }
+        ],
+        "scope": "Structural checks only; no epubcheck package or device rendering used."
+      }
+    }
+  ]
+}

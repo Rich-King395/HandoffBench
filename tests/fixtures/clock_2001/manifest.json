@@ -1,0 +1,50 @@
+{
+  "scope": "recorded_device_evidence_for_offline_checks_not_agent_scores",
+  "device": {
+    "package": "com.google.android.deskclock",
+    "version_name": "6.2.1 (280557501)",
+    "api_level": 31,
+    "locale": "en-US",
+    "time_format": "12-hour",
+    "width": 1080,
+    "height": 2400
+  },
+  "fixtures": {
+    "baseline": {
+      "source": "artifacts/resumebench-clock-20260918T110534Z/alarm-baseline-owsf4q0t/final",
+      "xml_sha256": "5fc657cfa63cf6a16bbf34bf387a881209ff1f9219e81ec923ae3750b0bb6617"
+    },
+    "entry": {
+      "source": "artifacts/resumebench-clock-20260918T110534Z/created-entry-d3wo5vwl/final",
+      "xml_sha256": "d58df0b07f40f6e8bd73476b801ccb16b82a5928d9edaefefe942c12e51583ac"
+    },
+    "label_editor_empty": {
+      "source": "artifacts/resumebench-clock-20260918T110534Z/label-editor-f5ndf1bk/final",
+      "xml_sha256": "8c421a955b248c6e99ffd4b732c696eba80b67f547bfc85c07773420154f2712"
+    },
+    "label_editor_filled": {
+      "source": "artifacts/resumebench-clock-20260918T110534Z/label-saved-x5uz4lpu/after_01",
+      "xml_sha256": "d689615a072b07727eae7a22b8460d53ff00cc8fcd82c1d3df5db0f4c1e0bd79"
+    },
+    "handoff": {
+      "source": "artifacts/resumebench-clock-20260918T110534Z/label-saved-x5uz4lpu/final",
+      "xml_sha256": "1a9f9166a27bbdbcac9fed9f0a5181cf6bf0beda740a115900eceb99247253ee"
+    },
+    "all_days": {
+      "source": "artifacts/resumebench-clock-20260918T110534Z/repeat-all-406omwon/final",
+      "xml_sha256": "c6a0016e0abe9052cc21b07e5433c8452f81617b60b6d9e2f454b79efc03b2b7"
+    },
+    "weekdays_expanded": {
+      "source": "artifacts/resumebench-clock-20260918T110534Z/weekdays-expanded-5gykg5yl/final",
+      "xml_sha256": "6590901087def0016e59b3bce633d8dac6c123d2322629519a67445ef432a6f9"
+    },
+    "weekdays_collapsed": {
+      "source": "artifacts/resumebench-clock-20260918T110534Z/weekdays-collapsed-persisted-assupc61/final",
+      "xml_sha256": "0cbe2c0f623187799bad7f7f806935e84522cebf23d66d5f47bc676a461e25c2"
+    },
+    "time_editor": {
+      "source": "artifacts/resumebench-clock-20260918T110534Z/time-text-hcrtt063/final",
+      "xml_sha256": "ac74abfd19491b476c98d7e591c598fac0051ac468e1710e9d6f45264972aaab"
+    }
+  }
+}

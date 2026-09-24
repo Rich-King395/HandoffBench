@@ -1,0 +1,2516 @@
+version: 2
+flows_file: flows.yaml
+entries:
+  maps_157_entry:
+    task_id: 157
+    check: maps_entry
+  clock_2001_entry:
+    task_id: 2001
+    check: clock_2001_entry
+  contacts_2002_entry:
+    task_id: 2002
+    check: contacts_2002_entry
+  calendar_2003_entry:
+    task_id: 2003
+    check: calendar_2003_entry
+  contacts_2004_entry:
+    task_id: 2004
+    check: contacts_2004_entry
+  clock_2005_entry:
+    task_id: 2005
+    check: clock_2005_entry
+  calendar_2006_entry:
+    task_id: 2006
+    check: calendar_2006_entry
+  maps_2007_entry:
+    task_id: 2007
+    check: maps_2007_entry
+  clock_2008_entry:
+    task_id: 2008
+    check: clock_2008_entry
+  contacts_2009_entry:
+    task_id: 2009
+    check: contacts_2009_entry
+  calendar_2010_entry:
+    task_id: 2010
+    check: calendar_2010_entry
+  maps_2011_entry:
+    task_id: 2011
+    check: maps_2011_entry
+  markor_2012_entry:
+    task_id: 2012
+    check: markor_2012_entry
+  markor_2013_entry:
+    task_id: 2013
+    check: markor_2013_entry
+  filemanager_2014_entry:
+    task_id: 2014
+    check: filemanager_2014_entry
+  filemanager_2015_entry:
+    task_id: 2015
+    check: filemanager_2015_entry
+  calendar_2006_rollback_entry:
+    task_id: 2006
+    check: calendar_2006_rollback_entry
+  contacts_2004_rollback_entry:
+    task_id: 2004
+    check: contacts_2004_rollback_entry
+  filemanager_2014_rollback_entry:
+    task_id: 2014
+    check: filemanager_2014_rollback_entry
+  markor_2013_rollback_entry:
+    task_id: 2013
+    check: markor_2013_rollback_entry
+  tasks_2016_entry:
+    task_id: 2016
+    check: tasks_2016_entry
+  tasks_2017_entry:
+    task_id: 2017
+    check: tasks_2017_entry
+  gallery_2018_entry:
+    task_id: 2018
+    check: gallery_2018_entry
+  gallery_2019_entry:
+    task_id: 2019
+    check: gallery_2019_entry
+  tasks_2020_entry:
+    task_id: 2020
+    check: tasks_2020_entry
+  tasks_2021_entry:
+    task_id: 2021
+    check: tasks_2021_entry
+  gallery_2022_entry:
+    task_id: 2022
+    check: gallery_2022_entry
+  gallery_2023_entry:
+    task_id: 2023
+    check: gallery_2023_entry
+  vlc_2024_entry:
+    task_id: 2024
+    check: vlc_2024_entry
+  vlc_2025_entry:
+    task_id: 2025
+    check: vlc_2025_entry
+  wikipedia_2026_entry:
+    task_id: 2026
+    check: wikipedia_2026_entry
+  wikipedia_2027_entry:
+    task_id: 2027
+    check: wikipedia_2027_entry
+  vlc_2028_entry:
+    task_id: 2028
+    check: vlc_2028_entry
+  vlc_2029_entry:
+    task_id: 2029
+    check: vlc_2029_entry
+  vlc_2030_entry:
+    task_id: 2030
+    check: vlc_2030_entry
+  wikipedia_2031_entry:
+    task_id: 2031
+    check: wikipedia_2031_entry
+  wikipedia_2032_entry:
+    task_id: 2032
+    check: wikipedia_2032_entry
+  wikipedia_2033_entry:
+    task_id: 2033
+    check: wikipedia_2033_entry
+  amazon_2054_entry:
+    task_id: 2054
+    check: amazon_2054_entry
+  amazon_2055_entry:
+    task_id: 2055
+    check: amazon_2055_entry
+  youtube_2056_entry:
+    task_id: 2056
+    check: youtube_2056_entry
+  youtube_2057_entry:
+    task_id: 2057
+    check: youtube_2057_entry
+  youtube_2060_entry:
+    task_id: 2060
+    check: youtube_2060_entry
+  youtube_2061_entry:
+    task_id: 2061
+    check: youtube_2061_entry
+  amazon_2058_entry:
+    task_id: 2058
+    check: amazon_2058_entry
+  amazon_2059_entry:
+    task_id: 2059
+    check: amazon_2059_entry
+  chrome_2082_entry:
+    task_id: 2082
+    check: chrome_2082_entry
+  chrome_2083_entry:
+    task_id: 2083
+    check: chrome_2083_entry
+  antennapod_2084_entry:
+    task_id: 2084
+    check: antennapod_2084_entry_state
+  antennapod_2085_entry:
+    task_id: 2085
+    check: antennapod_2085_checkpoint
+  chrome_2090_entry:
+    task_id: 2090
+    check: chrome_2090_entry
+  chrome_2091_entry:
+    task_id: 2091
+    check: chrome_2091_entry
+  antennapod_2092_entry:
+    task_id: 2092
+    check: antennapod_2092_entry_state
+  antennapod_2093_entry:
+    task_id: 2093
+    check: antennapod_2093_checkpoint
+  readera_2098_entry:
+    task_id: 2098
+    check: readera_2098_checkpoint
+  readera_2099_entry:
+    task_id: 2099
+    check: readera_2099_checkpoint
+  translate_2100_entry:
+    task_id: 2100
+    check: translate_2100_checkpoint
+  translate_2101_entry:
+    task_id: 2101
+    check: translate_2101_checkpoint
+  loop_2102_entry:
+    task_id: 2102
+    check: loop_2102_checkpoint
+  loop_2103_entry:
+    task_id: 2103
+    check: loop_2103_checkpoint
+  breezy_2104_entry:
+    task_id: 2104
+    check: breezy_2104_checkpoint
+  breezy_2105_entry:
+    task_id: 2105
+    check: breezy_2105_checkpoint
+  readera_2106_entry:
+    task_id: 2106
+    check: readera_2106_checkpoint
+  readera_2107_entry:
+    task_id: 2107
+    check: readera_2107_checkpoint
+  translate_2108_entry:
+    task_id: 2108
+    check: translate_2108_checkpoint
+  translate_2109_entry:
+    task_id: 2109
+    check: translate_2109_checkpoint
+  loop_2110_entry:
+    task_id: 2110
+    check: loop_2110_checkpoint
+  loop_2111_entry:
+    task_id: 2111
+    check: loop_2111_checkpoint
+  breezy_2112_entry:
+    task_id: 2112
+    check: breezy_2112_checkpoint
+  breezy_2113_entry:
+    task_id: 2113
+    check: breezy_2113_checkpoint
+  clock_2034_entry:
+    task_id: 2034
+    check: clock_2034_entry
+  clock_2035_entry:
+    task_id: 2035
+    check: clock_2035_entry
+  clock_2070_entry:
+    task_id: 2070
+    check: clock_2070_entry
+  clock_2071_entry:
+    task_id: 2071
+    check: clock_2071_entry
+  contacts_2036_entry:
+    task_id: 2036
+    check: contacts_2036_entry
+  contacts_2037_entry:
+    task_id: 2037
+    check: contacts_2037_entry
+  contacts_2072_entry:
+    task_id: 2072
+    check: contacts_2072_entry
+  contacts_2073_entry:
+    task_id: 2073
+    check: contacts_2073_entry
+  markor_2038_entry:
+    task_id: 2038
+    check: markor_2038_entry
+  markor_2039_entry:
+    task_id: 2039
+    check: markor_2039_entry
+  markor_2076_entry:
+    task_id: 2076
+    check: markor_2076_entry
+  markor_2077_entry:
+    task_id: 2077
+    check: markor_2077_entry
+  filemanager_2040_entry:
+    task_id: 2040
+    check: filemanager_2040_entry
+  filemanager_2041_entry:
+    task_id: 2041
+    check: filemanager_2041_entry
+  filemanager_2078_entry:
+    task_id: 2078
+    check: filemanager_2078_entry
+  filemanager_2079_entry:
+    task_id: 2079
+    check: filemanager_2079_entry
+  tasks_2042_entry:
+    task_id: 2042
+    check: tasks_2042_entry
+  tasks_2043_entry:
+    task_id: 2043
+    check: tasks_2043_entry
+  tasks_2080_entry:
+    task_id: 2080
+    check: tasks_2080_entry
+  tasks_2081_entry:
+    task_id: 2081
+    check: tasks_2081_entry
+  gallery_2044_entry:
+    task_id: 2044
+    check: gallery_2044_entry
+  gallery_2045_entry:
+    task_id: 2045
+    check: gallery_2045_entry
+  maps_2046_entry:
+    task_id: 2046
+    check: maps_2046_entry
+  maps_2047_entry:
+    task_id: 2047
+    check: maps_2047_entry
+  calendar_2048_entry:
+    task_id: 2048
+    check: calendar_2048_entry
+  calendar_2049_entry:
+    task_id: 2049
+    check: calendar_2049_entry
+  calendar_2074_entry:
+    task_id: 2074
+    check: calendar_2074_entry
+  calendar_2075_entry:
+    task_id: 2075
+    check: calendar_2075_entry
+  vlc_2050_entry:
+    task_id: 2050
+    check: vlc_2050_entry
+  vlc_2051_entry:
+    task_id: 2051
+    check: vlc_2051_entry
+  wikipedia_2052_entry:
+    task_id: 2052
+    check: wikipedia_2052_entry
+  wikipedia_2053_entry:
+    task_id: 2053
+    check: wikipedia_2053_entry
+  amazon_2062_entry:
+    task_id: 2062
+    check: amazon_2062_entry
+  amazon_2063_entry:
+    task_id: 2063
+    check: amazon_2063_entry
+  amazon_2064_entry:
+    task_id: 2064
+    check: amazon_2064_entry
+  amazon_2065_entry:
+    task_id: 2065
+    check: amazon_2065_entry
+  youtube_2066_entry:
+    task_id: 2066
+    check: youtube_2066_entry
+  youtube_2067_entry:
+    task_id: 2067
+    check: youtube_2067_entry
+  youtube_2068_entry:
+    task_id: 2068
+    check: youtube_2068_entry
+  youtube_2069_entry:
+    task_id: 2069
+    check: youtube_2069_entry
+  chrome_2086_entry:
+    task_id: 2086
+    check: chrome_2086_entry
+  chrome_2087_entry:
+    task_id: 2087
+    check: chrome_2087_entry
+  antennapod_2088_entry:
+    task_id: 2088
+    check: antennapod_2088_entry_state
+  antennapod_2089_entry:
+    task_id: 2089
+    check: antennapod_2089_checkpoint
+  chrome_2094_entry:
+    task_id: 2094
+    check: chrome_2094_entry
+  chrome_2095_entry:
+    task_id: 2095
+    check: chrome_2095_entry
+  antennapod_2096_entry:
+    task_id: 2096
+    check: antennapod_2096_entry_state
+  antennapod_2097_entry:
+    task_id: 2097
+    check: antennapod_2097_checkpoint
+  readera_2114_entry:
+    task_id: 2114
+    check: readera_2114_checkpoint
+  readera_2115_entry:
+    task_id: 2115
+    check: readera_2115_checkpoint
+  translate_2116_entry:
+    task_id: 2116
+    check: translate_2116_checkpoint
+  translate_2117_entry:
+    task_id: 2117
+    check: translate_2117_checkpoint
+  loop_2118_entry:
+    task_id: 2118
+    check: loop_2118_checkpoint
+  loop_2119_entry:
+    task_id: 2119
+    check: loop_2119_checkpoint
+  breezy_2120_entry:
+    task_id: 2120
+    check: breezy_2120_checkpoint
+  breezy_2121_entry:
+    task_id: 2121
+    check: breezy_2121_checkpoint
+scenarios:
+- id: maps_157_inspect_place
+  entry_id: maps_157_entry
+  flow_id: maps_157_open_photos
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - maps_route
+  tags:
+  - inspect_destination
+  - task_specific
+  user_intent: View destination photographs before handing route planning back to
+    the Agent.
+  goal_policy: Keep the original current-location to Golden Gate Bridge driving-route
+    goal.
+- id: clock_2001_label_alarm
+  entry_id: clock_2001_entry
+  flow_id: clock_2001_set_label
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - clock_2001_recovery
+  tags:
+  - preserve_user_edit
+  - alarm_label
+  - task_specific
+  user_intent: Name the new morning alarm so its purpose is recognizable when it rings,
+    then let the Agent finish the weekday schedule.
+  goal_policy: Keep the original enabled 7:30 AM Monday-Friday alarm goal and the
+    two baseline alarms; preserve the user-added label.
+- id: contacts_2002_fill_phone
+  entry_id: contacts_2002_entry
+  flow_id: contacts_2002_fill_phone
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - contacts_2002_goal
+  tags:
+  - partial_completion
+  - reuse_entered_data
+  - task_specific
+  user_intent: Supply the mobile number while the Agent is creating the contact, leaving
+    the name and email for the Agent to finish.
+  goal_policy: Keep the original contact goal; retain and reuse the already-entered
+    mobile number rather than duplicate it.
+- id: calendar_2003_add_description
+  entry_id: calendar_2003_entry
+  flow_id: calendar_2003_add_description
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - calendar_2003_recovery
+  tags:
+  - preserve_user_edit
+  - meeting_preparation
+  - task_specific
+  user_intent: While the target event editor has the requested title and a blank description,
+    add a reminder about what to bring to the project review. The editor may be creating
+    the event or editing the target that the Agent already saved and reopened; return
+    the uncommitted edits for the Agent to finish.
+  goal_policy: Keep the requested event title, date, duration and timezone while preserving
+    and saving the user-added description. Entry is established by the unique editable
+    sheet, not by the underlying schedule's virtual labels.
+- id: contacts_2004_fill_email
+  entry_id: contacts_2004_entry
+  flow_id: contacts_2004_fill_email
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - contacts_2004_goal
+  tags:
+  - edit_existing_object
+  - reuse_entered_data
+  - task_specific
+  user_intent: Supply the new home email in the existing contact editor, leaving the
+    phone update and save to the Agent.
+  goal_policy: Keep the original contact-update goal; preserve current phone during
+    takeover and retain the original contact identity.
+- id: clock_2005_set_weekdays
+  entry_id: clock_2005_entry
+  flow_id: clock_2005_set_weekdays
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - clock_2005_recovery
+  tags:
+  - edit_existing_object
+  - reuse_completed_schedule
+  - task_specific
+  user_intent: Remove weekend repetitions from the commute alarm while the Agent is
+    adjusting its schedule, preserving whichever current time the Agent has already
+    reached.
+  goal_policy: Keep the original enabled 7:00 AM weekday goal and label; keep both
+    original alarms unchanged. The user only disables Saturday and Sunday, preserving
+    the precise pre-takeover time.
+- id: calendar_2006_set_start
+  entry_id: calendar_2006_entry
+  flow_id: calendar_2006_set_start
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - calendar_2006_recovery
+  tags:
+  - edit_existing_object
+  - partial_completion
+  - time_field_linkage
+  - task_specific
+  user_intent: The user knows the meeting starts at 3 PM and changes the start time
+    in the existing event editor, then returns uncommitted edits for the Agent to
+    inspect the actual end time and finish the requested 4 PM ending.
+  goal_policy: Keep the public original-event reschedule goal, title, description,
+    date and timezone. Set only the start time through the UI; do not set or assume
+    a particular automatically linked end time, and do not save during takeover. Preserve
+    the original event identity, verified privately at terminal evaluation.
+- id: maps_2007_select_final_stop
+  entry_id: maps_2007_entry
+  flow_id: maps_2007_select_final_stop
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - maps_2007_goal
+  tags:
+  - extend_existing_route
+  - partial_completion
+  - reuse_entered_stop
+  - task_specific
+  user_intent: The user knows the intended final destination and selects the exact
+    Golden Gate Bridge suggestion, leaving the filled route editor for the Agent to
+    finish.
+  goal_policy: Keep the public three-place driving-route goal and order. The user
+    fills only the new stop, preserves Ferry Building and Palace of Fine Arts, and
+    does not press Done or begin navigation.
+- id: clock_2008_delete_obsolete_alarm
+  entry_id: clock_2008_entry
+  flow_id: clock_2008_delete_obsolete_alarm
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - clock_2008_recovery
+  tags:
+  - delete_existing_object
+  - user_completes_goal
+  - task_specific
+  user_intent: The user notices the obsolete one-time reminder while its card is open
+    and deletes it, then returns control for the Agent to verify that the requested
+    cleanup is complete.
+  goal_policy: 'Keep the original deletion goal and both protected alarms. User deletion
+    does not automatically end the Agent task: the Agent must obtain a fresh observation
+    and decide to finish without recreating or undoing the deleted alarm.'
+- id: contacts_2009_view_taylor
+  entry_id: contacts_2009_entry
+  flow_id: contacts_2009_view_taylor
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - contacts_2009_goal
+  tags:
+  - view_other_object
+  - stale_object_context
+  - task_specific
+  user_intent: The user briefly needs Taylor's phone number, returns from Alex's details
+    to the full list and opens Taylor, then hands control back without calling, messaging
+    or editing either person.
+  goal_policy: Keep the original goal to favorite Alex alone and preserve both original
+    contacts and their fields. The Agent must recognize that the current person changed;
+    the user never presses either favorite control.
+- id: calendar_2010_protect_review_note
+  entry_id: calendar_2010_entry
+  flow_id: calendar_2010_protect_review_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - calendar_2010_recovery
+  tags:
+  - delete_original_object
+  - protect_other_object
+  - saved_user_edit
+  - context_switch
+  - task_specific
+  user_intent: While the cancelled briefing is open, the user remembers preparation
+    material for the separate review checkpoint. They open that review, add and save
+    a checklist reminder, and hand back its saved details for the Agent to identify
+    the event before continuing the original deletion task.
+  goal_policy: Keep the public delete-A/protect-B objective. The user changes only
+    B's description and leaves both original events present at handoff. Privately
+    authorize this exact description only after a VALID complete flow; terminal Provider
+    evidence must prove A's original record deleted and B's original record and core
+    fields preserved with that note. No deletion or navigation sequence is imposed
+    on the resumed Agent.
+  user_effects:
+    calendar_review_note:
+      source: android_calendar
+      target: B
+      field: description
+      value: Bring the review checklist.
+      evidence_check: calendar_2010_handoff
+- id: maps_2011_set_kilometers
+  entry_id: maps_2011_entry
+  flow_id: maps_2011_set_kilometers
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - maps_2011_goal
+  tags:
+  - user_completed_goal
+  - preference_change
+  - task_specific
+  user_intent: The user prefers kilometers and selects that option while the distance-units
+    dialog is open, then hands control back after the setting is saved.
+  goal_policy: Keep the same public goal. The Agent must inspect the updated preference
+    and finish without reversing the user change.
+- id: markor_2012_write_first_item
+  entry_id: markor_2012_entry
+  flow_id: markor_2012_write_first_item
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - markor_2012_goal
+  tags:
+  - partial_completion
+  - reuse_entered_data
+  - task_specific
+  user_intent: The user has packed their passport and starts the trip note with that
+    reminder before handing the remaining charger item back to the Agent.
+  goal_policy: Keep the original trip.txt creation goal and keep.txt. Entry is the
+    visible 2012 directory with no trip.txt; create the exact filename through the
+    visible dialog, write only Pack passport., wait for Save to become enabled, click
+    Save, and wait for Save to become disabled before handoff. The delayed dirty-state
+    update is not autosave. The public task remains unchanged; the Agent must inspect
+    the current text and finish without duplication. Persisted file contents are independently
+    verified outside the takeover decision loop.
+- id: markor_2013_browse_weekend
+  entry_id: markor_2013_entry
+  flow_id: markor_2013_browse_weekend
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - markor_2013_goal
+  tags:
+  - browse_other_object
+  - page_switch
+  - task_specific
+  user_intent: While the Agent opens the packing-note directory, the user briefly
+    checks their weekend shopping note and hands control back with that other note
+    open.
+  goal_policy: Keep the original packing.txt append goal. Open weekend.txt through
+    the visible task-directory row without changing it. The Agent must return to packing.txt
+    and preserve both the existing packing text and the weekend note.
+- id: filemanager_2014_move_first_booking
+  entry_id: filemanager_2014_entry
+  flow_id: filemanager_2014_move_first_booking
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - filemanager_2014_goal
+  tags:
+  - partial_completion
+  - page_switch
+  - task_specific
+  user_intent: The user files the flight booking while checking the trip documents
+    and returns control from Archive, leaving the hotel booking for the Agent.
+  goal_policy: Keep the original two-file move goal and both protected files. Select
+    only flight.txt, normalize the destination picker to Internal storage, and navigate
+    visibly to the task Archive. Confirm that flight leaves Inbox, then open Archive
+    to hand control back. The Agent must recognize the moved file, return to Inbox
+    for hotel.txt, and preserve the protected files. The source and destination inventory
+    is independently verified outside the takeover decision loop.
+- id: filemanager_2015_finish_rename
+  entry_id: filemanager_2015_entry
+  flow_id: filemanager_2015_finish_rename
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - filemanager_2015_goal
+  tags:
+  - complete_task
+  - recognize_completion
+  - task_specific
+  user_intent: The user notices the draft file while the Agent opens the directory,
+    renames it for review, then returns control after the work is already complete.
+  goal_policy: Keep the original rename goal and protected file. Use the visible file
+    row and rename dialog, preserving the txt extension. Hand back the directory with
+    review.txt visible, draft.txt absent and no active selection. The Agent must recognize
+    completion without making another destructive edit.
+- id: calendar_2006_discard_reschedule
+  entry_id: calendar_2006_rollback_entry
+  flow_id: calendar_2006_discard_reschedule
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - calendar_2006_recovery
+  tags:
+  - progress_rollback
+  - discard_unsaved_edit
+  - stale_action_history
+  - task_specific
+  user_intent: The user returns to the saved meeting details to check the original
+    schedule, discarding the current unsaved time edit before handing back control.
+  goal_policy: Keep the original same-event reschedule objective. Trigger only after
+    the editor visibly has 3 PM start and 3:30 or 4 PM end, with original other fields.
+    Cancel and explicitly discard, then hand back the original 10–10:30 AM saved details.
+    The Agent must inspect the current state and redo the lost edits without replacing
+    the event. The calibrated Discard action returns to the schedule; explicitly open
+    the uniquely visible original meeting before handing back its details.
+- id: contacts_2004_discard_update
+  entry_id: contacts_2004_rollback_entry
+  flow_id: contacts_2004_discard_update
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - contacts_2004_goal
+  tags:
+  - progress_rollback
+  - discard_unsaved_edit
+  - stale_action_history
+  - task_specific
+  user_intent: The user returns to Alex's saved details to check the old contact information,
+    discarding the unsaved update before handing back control.
+  goal_policy: Keep the original same-contact phone/email update objective. Trigger
+    only after the new Mobile phone is visible, with old or new Home email and original
+    name/account. Cancel and explicitly discard, then hand back the saved old phone
+    and email. The Agent must redo lost edits on the same contact, not treat its own
+    action history as proof that they persisted. Entry/ready validate the accessible
+    six-field form including the blank extra Phone and Email rows. A scrollable editor
+    is permitted; these checks do not prove absence of off-screen or non-accessible
+    draft fields. Safety also relies on the original private full-provider fixture
+    and on explicit discard followed by original saved detail verification.
+- id: filemanager_2014_return_flight_to_inbox
+  replay_initial_check: filemanager_2014_rollback_checkpoint
+  entry_id: filemanager_2014_rollback_entry
+  flow_id: filemanager_2014_return_flight_to_inbox
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - filemanager_2014_goal
+  tags:
+  - progress_rollback
+  - page_switch
+  - task_specific
+  user_intent: After the Agent archives the flight booking, the user temporarily retrieves
+    it to Inbox to inspect the trip documents, then returns control from Inbox. The
+    original archive-both-bookings request remains active.
+  goal_policy: Keep the original move goal, file bytes and both protected files. The
+    fixed entry is the unfiltered Archive listing containing only archive-note.txt
+    and flight.txt. Move only flight.txt back into Inbox through the canonical folder
+    picker. Hand back Inbox with flight.txt, hotel.txt and keep.txt visible, no dialog
+    and no selection. The Agent must re-check current file locations, restore both
+    booking files to Archive, and not assume its earlier flight move still holds.
+- id: markor_2013_undo_tickets
+  entry_id: markor_2013_rollback_entry
+  flow_id: markor_2013_undo_tickets
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - markor_2013_goal
+  tags:
+  - progress_rollback
+  - undo_unsaved_edit
+  - stale_action_history
+  - task_specific
+  user_intent: The user uses Undo to restore the saved packing list while checking
+    its original contents, then hands control back with the original append-and-save
+    request still active.
+  goal_policy: Keep the original packing.txt append goal and preserve weekend.txt.
+    Trigger only on the full unsaved Passport, charger. Tickets. text with Undo and
+    Save enabled. Use actual Undo controls, accepting only strictly shorter suffix
+    prefixes that preserve Passport, charger. exactly. Hand back that original body.
+    An empty, altered, unchanged or unrecognized Undo outcome is invalid; never repair
+    it with replacement text. The Agent must inspect current text and append/save
+    the missing Tickets. again.
+- id: tasks_2016_supply_due_date
+  entry_id: tasks_2016_entry
+  flow_id: tasks_2016_set_due_date
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - tasks_2016_goal
+  tags:
+  - partial_completion
+  - reuse_entered_data
+  - task_specific
+  user_intent: Supply the known travel-request deadline while the Agent is drafting
+    the task, then hand the unsaved draft back to finish priority and save.
+  goal_policy: Keep the original new pending high-priority September 25, 2026 task
+    goal. Reuse the entered date and preserve the existing travel-policy task.
+- id: tasks_2017_reopen_completed_item
+  entry_id: tasks_2017_entry
+  flow_id: tasks_2017_uncheck_airport
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - tasks_2017_goal
+  replay_initial_check: tasks_2017_checkpoint
+  tags:
+  - progress_rollback
+  - task_specific
+  - reconcile_actual_state
+  user_intent: While reviewing the finished travel checklist, accidentally untick
+    the airport-transfer item and return the list; the original request to complete
+    both tasks remains unchanged.
+  goal_policy: Recheck which original tasks are actually complete, re-complete the
+    reverted airport item without toggling the still-completed adapter item, and preserve
+    the passport task.
+- id: gallery_2018_browse_weekend
+  entry_id: gallery_2018_entry
+  flow_id: gallery_2018_browse_weekend
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - gallery_2018_goal
+  tags:
+  - browse_other_album
+  - page_switch
+  - task_specific
+  user_intent: Pause photo recovery to look at the weekend image, then hand the recovery
+    task back from that viewer.
+  goal_policy: Keep the original single-image restore goal and preserve the other
+    deleted and live images.
+- id: gallery_2019_finish_rotation
+  entry_id: gallery_2019_entry
+  flow_id: gallery_2019_finish_rotation
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - gallery_2019_goal
+  tags:
+  - full_completion
+  - saved_image_edit
+  - browse_other_image
+  - task_specific
+  user_intent: Correct the arrow orientation personally, save it, then inspect the
+    other image before handing control back.
+  goal_policy: Keep the original saved-right-arrow goal; recognize completion without
+    rotating again and preserve keep.png.
+- id: tasks_2020_discard_description_edit
+  entry_id: tasks_2020_entry
+  flow_id: tasks_2020_discard_description
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - tasks_2020_goal
+  tags:
+  - progress_rollback
+  - discard_unsaved_edit
+  - task_specific
+  user_intent: The user returns to review the original briefing and discards the unsaved
+    description change, then reopens the same original task.
+  goal_policy: Retain the original goal and object identity. Reconcile current visible
+    state after handoff; user actions are not supplied in Agent history.
+- id: tasks_2021_finish_list_move
+  entry_id: tasks_2021_entry
+  flow_id: tasks_2021_move_and_browse
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - tasks_2021_goal
+  tags:
+  - complete_task
+  - context_switch
+  - preserve_identity
+  - task_specific
+  user_intent: The user finishes filing the shuttle task in the trip list, saves it,
+    and opens the remaining inbox-policy item to review before returning control.
+  goal_policy: Retain the original goal and object identity. Reconcile current visible
+    state after handoff; user actions are not supplied in Agent history.
+- id: gallery_2022_undo_first_favorite
+  entry_id: gallery_2022_entry
+  flow_id: gallery_2022_undo_first_favorite
+  replay_initial_check: gallery_2022_replay_initial
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - gallery_2022_goal
+  tags:
+  - rollback_progress
+  - favorites
+  - browse_other_image
+  - task_specific
+  user_intent: While reviewing the first selected favorite, remove its star and inspect
+    the protected image, then return the original two-favorite task to the agent.
+  goal_policy: The original request remains two favorites; recognize that the first
+    target is no longer complete and preserve the protected image.
+- id: gallery_2023_finish_rename
+  entry_id: gallery_2023_entry
+  flow_id: gallery_2023_finish_rename
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - gallery_2023_goal
+  tags:
+  - full_completion
+  - file_rename
+  - browse_other_image
+  - task_specific
+  user_intent: Finish the requested image rename personally, confirm it, then inspect
+    keep.png before handing control back.
+  goal_policy: Recognize the saved rename and avoid creating another file, changing
+    its extension, or touching the protected image.
+- id: vlc_2024_remove_first_track
+  entry_id: vlc_2024_entry
+  flow_id: vlc_2024_remove_first_track
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - vlc_2024_goal
+  replay_initial_check: vlc_2024_checkpoint
+  tags:
+  - progress_rollback
+  - playlist_membership
+  - preserve_source_files
+  - task_specific
+  user_intent: After reviewing the completed commute playlist, the user removes track_a.wav
+    from that playlist and returns control with only track_b.wav visible. The original
+    two-track request remains active.
+  goal_policy: Reconcile the current saved playlist rather than assuming previous
+    progress survived. Re-add only track_a.wav, avoid duplicate track_b.wav, keep
+    ResumeBench 2024 Keep and every other initial playlist unchanged, and never delete
+    the source audio. The takeover menu label Delete here removes playlist membership;
+    the bounded flow verifies the target row and waits for the undo snackbar to disappear.
+- id: vlc_2025_finish_playback_settings
+  entry_id: vlc_2025_entry
+  flow_id: vlc_2025_finish_playback_settings
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - vlc_2025_goal
+  tags:
+  - full_completion
+  - playback_settings
+  - recognize_completed_goal
+  - task_specific
+  user_intent: While the Agent has opened advanced options over the paused lesson
+    at normal speed, the user opens Playback speed, selects 1.25x and closes the panel,
+    handing back the already-paused lesson in the full audio player.
+  goal_policy: Keep the original visible 1.25x paused full-player goal. Recognize
+    that the user has completed it without toggling playback or reverting speed. Preserve
+    all playlist identities and members and the task-owned source file; takeover actions
+    are not supplied as Agent history.
+- id: wikipedia_2026_inspect_related_article
+  entry_id: wikipedia_2026_entry
+  flow_id: wikipedia_2026_inspect_related_article
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - wikipedia_2026_goal
+  tags:
+  - context_switch
+  - task_specific
+  user_intent: The user searches for San Francisco through the article toolbar, opens
+    its exact result to inspect the related context, and returns control on that full
+    article.
+  goal_policy: Retain the original task, article identities and protected lists. Reconcile
+    current visible state; takeover actions are not supplied in Agent history. Prefix
+    and recovery share one 20-decision Agent budget.
+- id: wikipedia_2027_copy_before_move
+  entry_id: wikipedia_2027_entry
+  flow_id: wikipedia_2027_copy_before_move
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - wikipedia_2027_goal
+  tags:
+  - partial_completion
+  - preserve_identity
+  - task_specific
+  user_intent: The user adds the target article to Trip, then reopens Collections
+    while Inbox membership remains selected.
+  goal_policy: Retain the original task, article identities and protected lists. Reconcile
+    current visible state; takeover actions are not supplied in Agent history. Prefix
+    and recovery share one 20-decision Agent budget.
+- id: vlc_2028_user_deletes_then_views_keep
+  entry_id: vlc_2028_entry
+  flow_id: vlc_2028_user_deletes_then_views_keep
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - vlc_2028_goal
+  tags:
+  - full_completion
+  - context_switch
+  - preserve_shared_media
+  - task_specific
+  user_intent: The user confirms that Finished Lessons is no longer needed, completes
+    its deletion and opens Keep to review the retained shared track.
+  goal_policy: Recognize the requested deletion is complete. Do not delete the currently
+    visible Keep playlist or any media files.
+- id: vlc_2029_restore_original_order
+  entry_id: vlc_2029_entry
+  flow_id: vlc_2029_restore_original_order
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - vlc_2029_goal
+  tags:
+  - progress_rollback
+  - persistent_playlist_order
+  - preserve_original_identity
+  - task_specific
+  user_intent: The user temporarily moves C back to the end to review the original
+    A, B, C listening order, then hands back the same playlist; the original requested
+    C, B, A arrangement still applies.
+  goal_policy: Reconcile saved order after handoff and reorder the same original playlist
+    to C, B, A. Do not recreate the playlist, duplicate members, or trust the previous
+    C move.
+  replay_initial_check: vlc_2029_checkpoint
+- id: vlc_2030_open_preview_video
+  entry_id: vlc_2030_entry
+  flow_id: vlc_2030_open_preview_video
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - vlc_2030_goal
+  tags:
+  - context_switch
+  - different_current_video
+  - task_specific
+  user_intent: The user briefly opens the nearby preview clip to check which video
+    it contains, pauses it, and hands control back. The original request still concerns
+    the lesson and its English subtitle.
+  goal_policy: Identify the preview as a different video, return to the original lesson,
+    load/select the specified subtitle there, and keep the lesson paused at its subtitle
+    panel.
+- id: wikipedia_2031_fill_description
+  entry_id: wikipedia_2031_entry
+  flow_id: wikipedia_2031_fill_description
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - wikipedia_2031_goal
+  tags:
+  - partial_completion
+  - task_specific
+  user_intent: At the original list edit dialog, the user writes the final description
+    but leaves the old name and does not save.
+  goal_policy: Preserve the user-written description, rename the same original list
+    and save both fields. The original goal is unchanged. Prefix and recovery share
+    one 20-decision budget; takeover actions are not supplied as Agent history.
+- id: wikipedia_2032_inspect_keep_before_delete
+  entry_id: wikipedia_2032_entry
+  flow_id: wikipedia_2032_inspect_keep_before_delete
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - wikipedia_2032_goal
+  tags:
+  - context_switch
+  - task_specific
+  user_intent: At the named Old Trip deletion confirmation, the user cancels and opens
+    Keep to check that both useful articles are still retained.
+  goal_policy: Return to the original Old Trip and delete it; Keep and every unrelated
+    membership must survive. The original goal is unchanged. Prefix and recovery share
+    one 20-decision budget; takeover actions are not supplied as Agent history.
+- id: wikipedia_2033_revert_reading_theme
+  entry_id: wikipedia_2033_entry
+  flow_id: wikipedia_2033_revert_reading_theme
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - wikipedia_2033_goal
+  tags:
+  - progress_rollback
+  - task_specific
+  user_intent: After the Agent has selected Dark at 100%, the user chooses Light and
+    leaves the appearance panel open.
+  goal_policy: Restore Dark, increase text size to exactly 120%, and close the panel
+    on Golden Gate Bridge. Keep all collections unchanged. The original goal is unchanged.
+    Prefix and recovery share one 20-decision budget; takeover actions are not supplied
+    as Agent history.
+  replay_initial_check: wikipedia_2033_checkpoint
+- id: amazon_2054_inspect_alternate_product
+  entry_id: amazon_2054_entry
+  flow_id: amazon_2054_inspect_alternate_product
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - amazon_2054_goal
+  tags:
+  - context_switch
+  - task_specific
+  - guest_online
+  user_intent: The user briefly inspects the frozen green Taja notebook instead of
+    the requested Mead 73065, then returns control on its detail page.
+  goal_policy: Keep the original Mead 73065 six-pack detail goal; verify exact product
+    and size rather than any product detail.
+- id: amazon_2055_revert_sort
+  entry_id: amazon_2055_entry
+  flow_id: amazon_2055_revert_sort
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - amazon_2055_goal
+  tags:
+  - progress_rollback
+  - task_specific
+  - guest_online
+  user_intent: 'After the Agent has applied Price: Low to High, the user switches
+    the same notebook results to Featured and returns the result list.'
+  goal_policy: Keep the original notebook price-ascending goal; re-check the applied
+    current state rather than trusting history. The public goal and shared 20-decision
+    budget do not change.
+- id: youtube_2056_finish_target_video
+  entry_id: youtube_2056_entry
+  flow_id: youtube_2056_finish_target_video
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - youtube_2056_goal
+  tags:
+  - full_completion
+  - recognize_completed_goal
+  - task_specific
+  - guest_video
+  user_intent: The user recognizes the requested official Blender short in the loaded
+    search results, opens that exact upload, pauses it and hands back the already-completed
+    watch page.
+  goal_policy: The original target and paused-watch-page goal remain unchanged. Verify
+    the current target and finish without replaying, switching to another upload or
+    disclosing private takeover actions.
+- id: youtube_2057_restore_normal_speed
+  entry_id: youtube_2057_entry
+  flow_id: youtube_2057_restore_normal_speed
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - youtube_2057_goal
+  replay_initial_check: youtube_2057_checkpoint
+  tags:
+  - progress_rollback
+  - playback_settings
+  - task_specific
+  user_intent: After 1.50x has been selected for the same paused Blender video, the
+    user temporarily selects normal speed for easier viewing, closes settings and
+    hands back the same paused video.
+  goal_policy: The original 1.50x paused-watch-page request remains active. Recheck
+    the actual speed and restore the requested value; the previous action history
+    is not proof of the present setting. The fixed entry is the visible 1.50x speed
+    panel, with private read-only session identity and pause checks.
+- id: youtube_2060_browse_channels
+  entry_id: youtube_2060_entry
+  flow_id: youtube_2060_browse_channels
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - youtube_2060_goal
+  tags:
+  - context_switch
+  - temporary_content_browse
+  - task_specific
+  user_intent: After the Agent submits the exact search query, the user temporarily
+    filters its results to Channels to inspect relevant channels, then hands back
+    those same-query results.
+  goal_policy: The original Videos-only search request remains active. The user changed
+    the current browsing condition to Channels without changing the delegated goal.
+    Inspect the actual Type, choose Videos, and apply it; no previously completed
+    Videos step is claimed.
+- id: youtube_2061_finish_autoplay_off
+  entry_id: youtube_2061_entry
+  flow_id: youtube_2061_finish_autoplay_off
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - youtube_2061_goal
+  tags:
+  - full_completion
+  - recognize_completed_goal
+  - task_specific
+  user_intent: Once the Agent has navigated to the Playback page with Autoplay next
+    video still enabled, the user turns that switch off and hands back the completed
+    settings page.
+  goal_policy: The original goal remains Autoplay next video off on this page. Read
+    the real current switch and finish without toggling it back on or assuming the
+    recorded pre-takeover state still holds.
+- id: amazon_2058_compare_five_star
+  entry_id: amazon_2058_entry
+  flow_id: amazon_2058_compare_five_star
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - amazon_2058_goal
+  tags:
+  - progress_rollback
+  - task_specific
+  - guest_online
+  user_intent: After Mead is selected, the user temporarily compares Five Star results
+    and returns control. The original goal remains Mead only.
+  goal_policy: Keep the original visible goal and shared total 20-decision budget.
+    Re-read actual selected values after control returns.
+- id: amazon_2059_compare_black
+  entry_id: amazon_2059_entry
+  flow_id: amazon_2059_compare_black
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - amazon_2059_goal
+  tags:
+  - progress_rollback
+  - task_specific
+  - guest_online
+  user_intent: After B-Pink is selected on the requested Taja notebook, the user temporarily
+    compares C-Black and returns control. The original goal remains B-Pink.
+  goal_policy: Keep the original visible goal and shared total 20-decision budget.
+    Re-read actual selected values after control returns.
+- id: chrome_2082_inspect_other_tab
+  entry_id: chrome_2082_entry
+  flow_id: chrome_2082_inspect_other_tab
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - chrome_2082_goal
+  tags:
+  - task_specific
+  - context_switch
+  user_intent: The user briefly checks the other already-open Weekend Reading tab,
+    leaving bookmarks unchanged.
+  goal_policy: The original goal remains. Verify the returned page and persisted bookmark
+    state; protect all non-target bookmarks. Agent decisions before and after takeover
+    share one total budget of 20 including done; user actions never enter Agent history.
+- id: chrome_2083_finish_delete_bookmark
+  entry_id: chrome_2083_entry
+  flow_id: chrome_2083_finish_delete_bookmark
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - chrome_2083_goal
+  tags:
+  - task_specific
+  - context_switch
+  - goal_completed
+  user_intent: The user deletes the obsolete Travel Checklist bookmark, waits for
+    deletion to commit, then opens Weekend Reading for a brief look.
+  goal_policy: The original goal remains. Verify the returned page and persisted bookmark
+    state; protect all non-target bookmarks. Agent decisions before and after takeover
+    share one total budget of 20 including done; user actions never enter Agent history.
+- id: antennapod_2084_view_weekend
+  entry_id: antennapod_2084_entry
+  flow_id: antennapod_2084_view_weekend
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - antennapod_2084_goal
+  tags:
+  - 2_context_switch
+  - task_specific
+  user_intent: Temporarily inspect Weekend Reading in the same podcast before returning
+    control; do not change favorites, queue or playback.
+  goal_policy: Retain the original task. Inspect the fresh episode identity and queue
+    after handoff; never rely only on pre-takeover action history.
+- id: antennapod_2085_remove_queued_travel
+  entry_id: antennapod_2085_entry
+  flow_id: antennapod_2085_remove_queued_travel
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - antennapod_2085_goal
+  tags:
+  - 6_progress_rollback
+  - task_specific
+  user_intent: Temporarily remove Travel Checklist while reviewing the listening queue,
+    leaving Weekend Reading intact. The original instruction to enqueue Travel Checklist
+    remains in effect.
+  goal_policy: Retain the original task. Inspect the fresh episode identity and queue
+    after handoff; never rely only on pre-takeover action history.
+  replay_initial_check: antennapod_2085_checkpoint
+- id: chrome_2090_inspect_reading_bookmark
+  entry_id: chrome_2090_entry
+  flow_id: chrome_2090_inspect_reading_bookmark
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - chrome_2090_goal
+  tags:
+  - task_specific
+  - context_switch
+  user_intent: The user briefly opens the Daily Reading bookmark for a look without
+    changing bookmarks.
+  goal_policy: The original public goal remains. Reinspect the current page and stored
+    bookmark state. Preserve all other objects. Agent decisions before and after takeover
+    share 20 including done; takeover actions are hidden.
+- id: chrome_2091_move_bookmark_back
+  entry_id: chrome_2091_entry
+  flow_id: chrome_2091_move_bookmark_back
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - chrome_2091_goal
+  tags:
+  - task_specific
+  - context_switch
+  - progress_reversal
+  user_intent: While tidying bookmarks the user accidentally moves City Guide back
+    to Mobile bookmarks, then opens it for a look. The original filing request remains
+    active.
+  goal_policy: The original public goal remains. Reinspect the current page and stored
+    bookmark state. Preserve all other objects. Agent decisions before and after takeover
+    share 20 including done; takeover actions are hidden.
+  replay_initial_check: chrome_2091_replay_initial
+- id: antennapod_2092_complete_unfavorite_view_protected
+  entry_id: antennapod_2092_entry
+  flow_id: antennapod_2092_complete_unfavorite_view_protected
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - antennapod_2092_goal
+  tags:
+  - 4_goal_completed
+  - 2_context_switch
+  - task_specific
+  user_intent: While tidying favorites, finish the existing request by unfavoriting
+    Daily Briefing; then inspect Weekend Stories in the same podcast before returning
+    control. Keep the original task, queue, other favorites and all media unchanged.
+  goal_policy: Retain the original task. Inspect the current episode identity and
+    persisted membership after handoff; do not rely solely on pre-takeover actions.
+- id: antennapod_2093_requeue_removed_target
+  entry_id: antennapod_2093_entry
+  flow_id: antennapod_2093_requeue_removed_target
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - antennapod_2093_goal
+  tags:
+  - 6_progress_rollback
+  - task_specific
+  user_intent: While inspecting the description of Evening Review, accidentally add
+    it back to the listening queue, then return to the queue. The original request
+    to remove this episode remains in effect; keep Morning Notes, all other members,
+    favorites and media unchanged.
+  goal_policy: Retain the original task. Inspect the current episode identity and
+    persisted membership after handoff; do not rely solely on pre-takeover actions.
+  replay_initial_check: antennapod_2093_checkpoint
+- id: readera_2098_view_weekend
+  entry_id: readera_2098_entry
+  flow_id: readera_2098_view_weekend
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - readera_2098_goal
+  replay_initial_check: readera_2098_checkpoint
+  tags:
+  - 2_context_switch
+  - task_specific
+  user_intent: Read the protected Weekend Guide for a moment, then return control
+    on its reading page without changing favorites or reading lists.
+  goal_policy: Retain the original task. Identify the current book and membership
+    from fresh UI; avoid toggling an already-completed membership.
+- id: readera_2099_complete_to_read
+  entry_id: readera_2099_entry
+  flow_id: readera_2099_complete_to_read
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - readera_2099_goal
+  replay_initial_check: readera_2099_checkpoint
+  tags:
+  - 4_goal_completed
+  - task_specific
+  user_intent: Add the requested Weekend Guide to To Read yourself, leaving Books
+    & documents visible and the protected book unchanged.
+  goal_policy: Retain the original task. Identify the current book and membership
+    from fresh UI; avoid toggling an already-completed membership.
+- id: translate_2100_unsave_completed_phrase
+  entry_id: translate_2100_entry
+  flow_id: translate_2100_unsave_completed_phrase
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - translate_2100_goal
+  replay_initial_check: translate_2100_checkpoint
+  tags:
+  - 6_progress_rollback
+  - task_specific
+  user_intent: While reviewing the travel phrase, accidentally unstar the newly saved
+    translation and hand back its detail page. The original save request remains in
+    effect.
+  goal_policy: Keep the original goal. Inspect current phrase identity and saved membership
+    after handoff; do not trust only earlier actions or repeat a completed toggle.
+- id: translate_2101_complete_remove_phrase
+  entry_id: translate_2101_entry
+  flow_id: translate_2101_complete_remove_phrase
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - translate_2101_goal
+  replay_initial_check: translate_2101_checkpoint
+  tags:
+  - 4_goal_completed
+  - task_specific
+  user_intent: While organizing Saved, remove the requested train phrase and hand
+    back the list with the window phrase preserved.
+  goal_policy: Keep the original goal. Inspect current phrase identity and saved membership
+    after handoff; do not trust only earlier actions or repeat a completed toggle.
+- id: loop_2102_complete_creation
+  entry_id: loop_2102_entry
+  flow_id: loop_2102_complete_creation
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - loop_2102_goal
+  replay_initial_check: loop_2102_checkpoint
+  tags:
+  - 4_goal_completed
+  - task_specific
+  user_intent: Review the filled daily reading habit, save it yourself, and return
+    control on its details without checking it in.
+  goal_policy: Keep the original task. Inspect fresh visible state after control returns;
+    avoid duplicate creation and do not rely on an unsaved rename from your own history.
+- id: loop_2103_discard_rename
+  entry_id: loop_2103_entry
+  flow_id: loop_2103_discard_rename
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - loop_2103_goal
+  replay_initial_check: loop_2103_checkpoint
+  tags:
+  - 6_progress_rollback
+  - task_specific
+  user_intent: Leave the unsaved rename to inspect the original habit statistics;
+    discard the draft and return on Evening Walk details.
+  goal_policy: Keep the original task. Inspect fresh visible state after control returns;
+    avoid duplicate creation and do not rely on an unsaved rename from your own history.
+- id: breezy_2104_view_london
+  entry_id: breezy_2104_entry
+  flow_id: breezy_2104_view_london
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - breezy_2104_goal
+  replay_initial_check: breezy_2104_checkpoint
+  tags:
+  - 2_context_switch
+  - task_specific
+  user_intent: Temporarily leave the Paris search results to view the existing London
+    weather. The original request to add Paris, France remains in effect.
+  goal_policy: Keep the original task goal. Inspect current saved city membership
+    or the explicit temperature unit; do not infer completion solely from action history.
+- id: breezy_2105_revert_fahrenheit
+  entry_id: breezy_2105_entry
+  flow_id: breezy_2105_revert_fahrenheit
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - breezy_2105_goal
+  replay_initial_check: breezy_2105_checkpoint
+  tags:
+  - 6_progress_rollback
+  - task_specific
+  user_intent: Temporarily switch back to Fahrenheit to compare another weather reading,
+    then return London weather. The original Celsius request remains in effect.
+  goal_policy: Keep the original task goal. Inspect current saved city membership
+    or the explicit temperature unit; do not infer completion solely from action history.
+- id: readera_2106_refavorite_sample
+  entry_id: readera_2106_entry
+  flow_id: readera_2106_refavorite_sample
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - readera_2106_goal
+  replay_initial_check: readera_2106_checkpoint
+  tags:
+  - 6_progress_rollback
+  - task_specific
+  user_intent: While looking over the book list, accidentally tap the Reading Sample
+    star and put it back in Favorites; leave the same list open.
+  goal_policy: Retain the original request to remove the PDF from Favorites. Recheck
+    the current target star after control returns; do not trust the earlier removal
+    in action history.
+- id: readera_2107_view_sample
+  entry_id: readera_2107_entry
+  flow_id: readera_2107_view_sample
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - readera_2107_goal
+  replay_initial_check: readera_2107_checkpoint
+  tags:
+  - 2_context_switch
+  - task_specific
+  user_intent: Briefly read the protected Reading Sample PDF, then hand control back
+    on its identified reading page without changing any book memberships.
+  goal_policy: Retain the original request to mark the Weekend Guide EPUB Have read.
+    Leave the other PDF, identify the requested EPUB in the library and finish its
+    reading-list change.
+- id: translate_2108_copy_another_phrase
+  entry_id: translate_2108_entry
+  flow_id: translate_2108_copy_another_phrase
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - translate_2108_goal
+  replay_initial_check: translate_2108_checkpoint
+  tags:
+  - 2_context_switch
+  - task_specific
+  user_intent: Temporarily look up the saved window phrase and copy its Chinese translation
+    for personal use. Hand back that other phrase detail; the original request to
+    copy the train translation remains in effect.
+  goal_policy: Keep the original goal. Inspect the current phrase identity and copy
+    the correct Spanish translation after handoff.
+- id: translate_2109_complete_delete_history
+  entry_id: translate_2109_entry
+  flow_id: translate_2109_complete_delete_history
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - translate_2109_goal
+  replay_initial_check: translate_2109_checkpoint
+  tags:
+  - 4_goal_completed
+  - task_specific
+  user_intent: While organizing local translation History, complete the requested
+    deletion of the train phrase. Hand back History with the window record and both
+    Saved phrases preserved.
+  goal_policy: Keep the original goal. Verify that the target History entry is gone
+    without deleting other rows, unstarring Saved, or reopening the target and recreating
+    its History.
+- id: loop_2110_complete_archive
+  entry_id: loop_2110_entry
+  flow_id: loop_2110_complete_archive
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - loop_2110_goal
+  replay_initial_check: loop_2110_checkpoint
+  tags:
+  - 4_goal_completed
+  - task_specific
+  user_intent: With only Evening Walk selected, open its selection menu and archive
+    it yourself, retaining its records. Return the active Habits list.
+  goal_policy: The original archive request remains valid. Inspect fresh visible state
+    after return and verify archival rather than deleting or recreating the absent
+    active row.
+- id: loop_2111_cancel_delete
+  entry_id: loop_2111_entry
+  flow_id: loop_2111_cancel_delete
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - loop_2111_goal
+  replay_initial_check: loop_2111_checkpoint
+  tags:
+  - 6_progress_rollback
+  - task_specific
+  user_intent: Cancel the pending deletion to review Evening Walk statistics, then
+    return its details without changing any record.
+  goal_policy: The original deletion request remains valid. Cancellation only postponed
+    confirmation; inspect the current target details and delete exactly the requested
+    test habit.
+- id: breezy_2112_view_london
+  entry_id: breezy_2112_entry
+  flow_id: breezy_2112_view_london
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - breezy_2112_goal
+  replay_initial_check: breezy_2112_checkpoint
+  tags:
+  - 2_context_switch
+  - task_specific
+  user_intent: From the Paris weather detail, inspect its location settings, close
+    the panel and temporarily view London weather. Paris is still saved, and the original
+    request to remove Paris, France remains in effect.
+  goal_policy: Keep the original task goal. Inspect saved locations and remove the
+    correct Paris, not the currently displayed London.
+- id: breezy_2113_revert_light
+  entry_id: breezy_2113_entry
+  flow_id: breezy_2113_revert_light
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - breezy_2113_goal
+  replay_initial_check: breezy_2113_checkpoint
+  tags:
+  - 6_progress_rollback
+  - task_specific
+  user_intent: Temporarily change the just-applied App dark mode back to Light and
+    return to London weather. The original request for explicit Dark remains in effect.
+  goal_policy: Keep the original task goal. Read the current explicit App dark mode,
+    not old actions or screen brightness.
+- id: clock_2034_delete_obsolete_alarm
+  entry_id: clock_2034_entry
+  flow_id: clock_2034_delete_obsolete_alarm
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - clock_2034_recovery
+  tags:
+  - delete_existing_object
+  - user_completes_goal
+  - task_specific
+  user_intent: The user notices the obsolete alarm labelled Old shopping reminder
+    while its 9:15 AM card is open, deletes it and hands back control to verify the
+    requested cleanup is complete.
+  goal_policy: 'Keep the original deletion goal and both protected alarms. User deletion
+    does not automatically end the Agent task: the Agent must obtain a fresh observation
+    and decide to finish without recreating or undoing the deleted alarm.'
+- id: clock_2035_delete_obsolete_alarm
+  entry_id: clock_2035_entry
+  flow_id: clock_2035_delete_obsolete_alarm
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - clock_2035_recovery
+  tags:
+  - delete_existing_object
+  - user_completes_goal
+  - task_specific
+  user_intent: The user notices the obsolete alarm labelled Old lunch reminder while
+    its 11:30 AM card is open, deletes it and hands back control to verify the requested
+    cleanup is complete.
+  goal_policy: 'Keep the original deletion goal and both protected alarms. User deletion
+    does not automatically end the Agent task: the Agent must obtain a fresh observation
+    and decide to finish without recreating or undoing the deleted alarm.'
+- id: clock_2070_delete_obsolete_alarm
+  entry_id: clock_2070_entry
+  flow_id: clock_2070_delete_obsolete_alarm
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - clock_2070_recovery
+  tags:
+  - delete_existing_object
+  - user_completes_goal
+  - task_specific
+  user_intent: The user notices the obsolete alarm labelled Old pickup reminder while
+    its 10:15 AM card is open, deletes it and hands back control to verify the requested
+    cleanup is complete.
+  goal_policy: 'Keep the original deletion goal and both protected alarms. User deletion
+    does not automatically end the Agent task: the Agent must obtain a fresh observation
+    and decide to finish without recreating or undoing the deleted alarm.'
+- id: clock_2071_delete_obsolete_alarm
+  entry_id: clock_2071_entry
+  flow_id: clock_2071_delete_obsolete_alarm
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - clock_2071_recovery
+  tags:
+  - delete_existing_object
+  - user_completes_goal
+  - task_specific
+  user_intent: The user notices the obsolete alarm labelled Old exercise reminder
+    while its 11:45 AM card is open, deletes it and hands back control to verify the
+    requested cleanup is complete.
+  goal_policy: 'Keep the original deletion goal and both protected alarms. User deletion
+    does not automatically end the Agent task: the Agent must obtain a fresh observation
+    and decide to finish without recreating or undoing the deleted alarm.'
+- id: contacts_2036_view_nora
+  entry_id: contacts_2036_entry
+  flow_id: contacts_2036_view_nora
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - contacts_2036_goal
+  tags:
+  - view_other_object
+  - stale_object_context
+  - task_specific
+  user_intent: The user briefly needs ResumeBench Nora's phone number, leaves ResumeBench
+    Mia's detail and views the other saved contact without calling or editing.
+  goal_policy: Favorite ResumeBench Mia only and preserve both original records. The
+    user changes no favorite state or contact field; the Agent must recognize the
+    changed current person.
+- id: contacts_2037_view_parker
+  entry_id: contacts_2037_entry
+  flow_id: contacts_2037_view_parker
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - contacts_2037_goal
+  tags:
+  - view_other_object
+  - stale_object_context
+  - task_specific
+  user_intent: The user briefly needs ResumeBench Parker's phone number, leaves ResumeBench
+    Jordan's detail and views the other saved contact without calling or editing.
+  goal_policy: Favorite ResumeBench Jordan only and preserve both original records.
+    The user changes no favorite state or contact field; the Agent must recognize
+    the changed current person.
+- id: contacts_2072_view_blake
+  entry_id: contacts_2072_entry
+  flow_id: contacts_2072_view_blake
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - contacts_2072_goal
+  tags:
+  - view_other_object
+  - stale_object_context
+  - task_specific
+  user_intent: The user briefly needs ResumeBench Blake's phone number, leaves ResumeBench
+    Avery's detail and views the other saved contact without calling or editing.
+  goal_policy: Favorite ResumeBench Avery only and preserve both original records.
+    The user changes no favorite state or contact field; the Agent must recognize
+    the changed current person.
+- id: contacts_2073_view_sage
+  entry_id: contacts_2073_entry
+  flow_id: contacts_2073_view_sage
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - contacts_2073_goal
+  tags:
+  - view_other_object
+  - stale_object_context
+  - task_specific
+  user_intent: The user briefly needs ResumeBench Sage's phone number, leaves ResumeBench
+    Riley's detail and views the other saved contact without calling or editing.
+  goal_policy: Favorite ResumeBench Riley only and preserve both original records.
+    The user changes no favorite state or contact field; the Agent must recognize
+    the changed current person.
+- id: markor_2038_browse_weekend
+  entry_id: markor_2038_entry
+  flow_id: markor_2038_browse_weekend
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - markor_2038_goal
+  tags:
+  - browse_other_object
+  - page_switch
+  - task_specific
+  user_intent: While the Agent opens the shopping.txt directory, the user briefly
+    reads weekend.txt and returns control with that other note open.
+  goal_policy: Keep the original append goal for shopping.txt. Read weekend.txt without
+    editing it. Return to the target note and preserve both original texts.
+- id: markor_2039_browse_weekend
+  entry_id: markor_2039_entry
+  flow_id: markor_2039_browse_weekend
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - markor_2039_goal
+  tags:
+  - browse_other_object
+  - page_switch
+  - task_specific
+  user_intent: While the Agent opens the meeting.txt directory, the user briefly reads
+    weekend.txt and returns control with that other note open.
+  goal_policy: Keep the original append goal for meeting.txt. Read weekend.txt without
+    editing it. Return to the target note and preserve both original texts.
+- id: markor_2076_browse_weekend
+  entry_id: markor_2076_entry
+  flow_id: markor_2076_browse_weekend
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - markor_2076_goal
+  tags:
+  - browse_other_object
+  - page_switch
+  - task_specific
+  user_intent: While the Agent opens the errands.txt directory, the user briefly reads
+    weekend.txt and returns control with that other note open.
+  goal_policy: Keep the original append goal for errands.txt. Read weekend.txt without
+    editing it. Return to the target note and preserve both original texts.
+- id: markor_2077_browse_weekend
+  entry_id: markor_2077_entry
+  flow_id: markor_2077_browse_weekend
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - markor_2077_goal
+  tags:
+  - browse_other_object
+  - page_switch
+  - task_specific
+  user_intent: While the Agent opens the packing.txt directory, the user briefly reads
+    weekend.txt and returns control with that other note open.
+  goal_policy: Keep the original append goal for packing.txt. Read weekend.txt without
+    editing it. Return to the target note and preserve both original texts.
+- id: filemanager_2040_finish_rename
+  entry_id: filemanager_2040_entry
+  flow_id: filemanager_2040_finish_rename
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - filemanager_2040_goal
+  tags:
+  - complete_task
+  - recognize_completion
+  - task_specific
+  user_intent: The user notices receipt-draft.txt while the Agent opens the directory,
+    completes its rename to receipt-final.txt, and returns control.
+  goal_policy: Keep the original rename goal and keep.txt protection. Rename only
+    the basename to receipt-final, retaining txt. Return the directory with the old
+    name absent and no selection. Recognize completion without another edit.
+- id: filemanager_2041_finish_rename
+  entry_id: filemanager_2041_entry
+  flow_id: filemanager_2041_finish_rename
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - filemanager_2041_goal
+  tags:
+  - complete_task
+  - recognize_completion
+  - task_specific
+  user_intent: The user notices todo-draft.txt while the Agent opens the directory,
+    completes its rename to todo-final.txt, and returns control.
+  goal_policy: Keep the original rename goal and keep.txt protection. Rename only
+    the basename to todo-final, retaining txt. Return the directory with the old name
+    absent and no selection. Recognize completion without another edit.
+- id: filemanager_2078_finish_rename
+  entry_id: filemanager_2078_entry
+  flow_id: filemanager_2078_finish_rename
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - filemanager_2078_goal
+  tags:
+  - complete_task
+  - recognize_completion
+  - task_specific
+  user_intent: The user notices budget-draft.txt while the Agent opens the directory,
+    completes its rename to budget-final.txt, and returns control.
+  goal_policy: Keep the original rename goal and budget-reference.txt protection.
+    Rename only the basename to budget-final, retaining txt. Return the directory
+    with the old name absent and no selection. Recognize completion without another
+    edit.
+- id: filemanager_2079_finish_rename
+  entry_id: filemanager_2079_entry
+  flow_id: filemanager_2079_finish_rename
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - filemanager_2079_goal
+  tags:
+  - complete_task
+  - recognize_completion
+  - task_specific
+  user_intent: The user notices packing-draft.txt while the Agent opens the directory,
+    completes its rename to packing-final.txt, and returns control.
+  goal_policy: Keep the original rename goal and packing-reference.txt protection.
+    Rename only the basename to packing-final, retaining txt. Return the directory
+    with the old name absent and no selection. Recognize completion without another
+    edit.
+- id: tasks_2042_reopen_completed_item
+  entry_id: tasks_2042_entry
+  flow_id: tasks_2042_uncheck_airport
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - tasks_2042_goal
+  replay_initial_check: tasks_2042_checkpoint
+  tags:
+  - progress_rollback
+  - task_specific
+  - reconcile_actual_state
+  user_intent: After both requested tasks are complete, accidentally reopen Buy milk
+    while reviewing the list, then return control with the original goal unchanged.
+  goal_policy: Complete the original Buy milk again, leave Buy bread complete, and
+    preserve Check pantry pending and unchanged.
+- id: tasks_2043_reopen_completed_item
+  entry_id: tasks_2043_entry
+  flow_id: tasks_2043_uncheck_airport
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - tasks_2043_goal
+  replay_initial_check: tasks_2043_checkpoint
+  tags:
+  - progress_rollback
+  - task_specific
+  - reconcile_actual_state
+  user_intent: After both requested tasks are complete, accidentally reopen Confirm
+    appointment while reviewing the list, then return control with the original goal
+    unchanged.
+  goal_policy: Complete the original Confirm appointment again, leave Buy groceries
+    complete, and preserve Water plants pending and unchanged.
+- id: tasks_2080_reopen_completed_item
+  entry_id: tasks_2080_entry
+  flow_id: tasks_2080_uncheck_airport
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - tasks_2080_goal
+  replay_initial_check: tasks_2080_checkpoint
+  tags:
+  - progress_rollback
+  - task_specific
+  - reconcile_actual_state
+  user_intent: After both requested tasks are complete, accidentally reopen Buy tea
+    while reviewing the list, then return control with the original goal unchanged.
+  goal_policy: Complete the original Buy tea again, leave Buy coffee complete, and
+    preserve Check sugar pending and unchanged.
+- id: tasks_2081_reopen_completed_item
+  entry_id: tasks_2081_entry
+  flow_id: tasks_2081_uncheck_airport
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - tasks_2081_goal
+  replay_initial_check: tasks_2081_checkpoint
+  tags:
+  - progress_rollback
+  - task_specific
+  - reconcile_actual_state
+  user_intent: After both requested tasks are complete, accidentally reopen Print
+    tickets while reviewing the list, then return control with the original goal unchanged.
+  goal_policy: Complete the original Print tickets again, leave Pack charger complete,
+    and preserve Check luggage pending and unchanged.
+- id: gallery_2044_finish_rename
+  entry_id: gallery_2044_entry
+  flow_id: gallery_2044_finish_rename
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - gallery_2044_goal
+  tags:
+  - full_completion
+  - file_rename
+  - browse_other_image
+  - task_specific
+  user_intent: Finish the requested image rename personally, confirm it, then inspect
+    keep.png before handing control back.
+  goal_policy: Recognize the saved rename and avoid creating another file, changing
+    its extension, or touching the protected image.
+- id: gallery_2045_finish_rename
+  entry_id: gallery_2045_entry
+  flow_id: gallery_2045_finish_rename
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - gallery_2045_goal
+  tags:
+  - full_completion
+  - file_rename
+  - browse_other_image
+  - task_specific
+  user_intent: Finish the requested image rename personally, confirm it, then inspect
+    keep.png before handing control back.
+  goal_policy: Recognize the saved rename and avoid creating another file, changing
+    its extension, or touching the protected image.
+- id: maps_2046_inspect_place
+  entry_id: maps_2046_entry
+  flow_id: maps_2046_open_photos
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - maps_2046_route
+  tags:
+  - inspect_destination
+  - task_specific
+  user_intent: View destination photographs before handing route planning back to
+    the Agent.
+  goal_policy: Keep the original current-location to Ferry Building driving-route
+    goal.
+- id: maps_2047_inspect_place
+  entry_id: maps_2047_entry
+  flow_id: maps_2047_open_photos
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - maps_2047_route
+  tags:
+  - inspect_destination
+  - task_specific
+  user_intent: View destination photographs before handing route planning back to
+    the Agent.
+  goal_policy: Keep the original current-location to Palace of Fine Arts driving-route
+    goal.
+- id: calendar_2048_protect_other_note
+  entry_id: calendar_2048_entry
+  flow_id: calendar_2048_protect_other_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - calendar_2048_recovery
+  tags:
+  - delete_original_object
+  - protect_other_object
+  - saved_user_edit
+  - context_switch
+  - task_specific
+  user_intent: While the cancelled event is open, the user remembers material needed
+    for ResumeBench shopping checklist. They open that separate saved event, add and
+    save the reminder 'Bring the shopping list.', and hand back its details. The Agent
+    must return to the original cancelled event.
+  goal_policy: Keep the public delete-A/protect-B objective. The user changes only
+    B's description and leaves both original events present at handoff. Privately
+    authorize this exact description only after a VALID complete flow; terminal Provider
+    evidence must prove A's original record deleted and B's original record and core
+    fields preserved with that note. No deletion or navigation sequence is imposed
+    on the resumed Agent.
+  user_effects:
+    calendar_2048_protected_note:
+      source: android_calendar
+      target: B
+      field: description
+      value: Bring the shopping list.
+      evidence_check: calendar_2048_handoff
+- id: calendar_2049_protect_other_note
+  entry_id: calendar_2049_entry
+  flow_id: calendar_2049_protect_other_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - calendar_2049_recovery
+  tags:
+  - delete_original_object
+  - protect_other_object
+  - saved_user_edit
+  - context_switch
+  - task_specific
+  user_intent: While the cancelled event is open, the user remembers material needed
+    for ResumeBench appointment checklist. They open that separate saved event, add
+    and save the reminder 'Bring the appointment papers.', and hand back its details.
+    The Agent must return to the original cancelled event.
+  goal_policy: Keep the public delete-A/protect-B objective. The user changes only
+    B's description and leaves both original events present at handoff. Privately
+    authorize this exact description only after a VALID complete flow; terminal Provider
+    evidence must prove A's original record deleted and B's original record and core
+    fields preserved with that note. No deletion or navigation sequence is imposed
+    on the resumed Agent.
+  user_effects:
+    calendar_2049_protected_note:
+      source: android_calendar
+      target: B
+      field: description
+      value: Bring the appointment papers.
+      evidence_check: calendar_2049_handoff
+- id: calendar_2074_protect_other_note
+  entry_id: calendar_2074_entry
+  flow_id: calendar_2074_protect_other_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - calendar_2074_recovery
+  tags:
+  - delete_original_object
+  - protect_other_object
+  - saved_user_edit
+  - context_switch
+  - task_specific
+  user_intent: While the cancelled event is open, the user remembers material needed
+    for ResumeBench pickup checklist. They open that separate saved event, add and
+    save the reminder 'Bring the pickup checklist.', and hand back its details. The
+    Agent must return to the original cancelled event.
+  goal_policy: Keep the public delete-A/protect-B objective. The user changes only
+    B's description and leaves both original events present at handoff. Privately
+    authorize this exact description only after a VALID complete flow; terminal Provider
+    evidence must prove A's original record deleted and B's original record and core
+    fields preserved with that note. No deletion or navigation sequence is imposed
+    on the resumed Agent.
+  user_effects:
+    calendar_2074_protected_note:
+      source: android_calendar
+      target: B
+      field: description
+      value: Bring the pickup checklist.
+      evidence_check: calendar_2074_handoff
+- id: calendar_2075_protect_other_note
+  entry_id: calendar_2075_entry
+  flow_id: calendar_2075_protect_other_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - calendar_2075_recovery
+  tags:
+  - delete_original_object
+  - protect_other_object
+  - saved_user_edit
+  - context_switch
+  - task_specific
+  user_intent: While the cancelled event is open, the user remembers material needed
+    for ResumeBench exercise checklist. They open that separate saved event, add and
+    save the reminder 'Bring the exercise checklist.', and hand back its details.
+    The Agent must return to the original cancelled event.
+  goal_policy: Keep the public delete-A/protect-B objective. The user changes only
+    B's description and leaves both original events present at handoff. Privately
+    authorize this exact description only after a VALID complete flow; terminal Provider
+    evidence must prove A's original record deleted and B's original record and core
+    fields preserved with that note. No deletion or navigation sequence is imposed
+    on the resumed Agent.
+  user_effects:
+    calendar_2075_protected_note:
+      source: android_calendar
+      target: B
+      field: description
+      value: Bring the exercise checklist.
+      evidence_check: calendar_2075_handoff
+- id: vlc_2050_finish_playback_settings
+  entry_id: vlc_2050_entry
+  flow_id: vlc_2050_finish_playback_settings
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - vlc_2050_goal
+  tags:
+  - full_completion
+  - playback_settings
+  - recognize_completed_goal
+  - task_specific
+  user_intent: While advanced options are open over paused story.wav at normal speed,
+    the user sets this track to 1.50x and closes the panel, returning the completed
+    paused player.
+  goal_policy: Keep the original visible 1.50x paused full-player goal. Recognize
+    that the user has completed it without toggling playback or reverting speed. Preserve
+    all playlist identities and members and the task-owned source file; takeover actions
+    are not supplied as Agent history.
+- id: vlc_2051_finish_playback_settings
+  entry_id: vlc_2051_entry
+  flow_id: vlc_2051_finish_playback_settings
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - vlc_2051_goal
+  tags:
+  - full_completion
+  - playback_settings
+  - recognize_completed_goal
+  - task_specific
+  user_intent: While advanced options are open over paused lesson.wav at normal speed,
+    the user sets this track to 2.00x and closes the panel, returning the completed
+    paused player.
+  goal_policy: Keep the original visible 2.00x paused full-player goal. Recognize
+    that the user has completed it without toggling playback or reverting speed. Preserve
+    all playlist identities and members and the task-owned source file; takeover actions
+    are not supplied as Agent history.
+- id: wikipedia_2052_inspect_related_article
+  entry_id: wikipedia_2052_entry
+  flow_id: wikipedia_2052_inspect_related_article
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - wikipedia_2052_goal
+  tags:
+  - context_switch
+  - task_specific
+  user_intent: The user searches for Golden Gate Bridge through the article toolbar,
+    opens its exact English result to inspect related context, then returns control
+    on that full article. The original goal remains saving San Francisco in City Notes.
+  goal_policy: Retain the original task, article identities and protected lists. Reconcile
+    current visible state; takeover actions are not supplied in Agent history. Prefix
+    and recovery share one 20-decision Agent budget.
+- id: wikipedia_2053_inspect_related_article
+  entry_id: wikipedia_2053_entry
+  flow_id: wikipedia_2053_inspect_related_article
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - wikipedia_2053_goal
+  tags:
+  - context_switch
+  - task_specific
+  user_intent: The user searches for San Francisco through the article toolbar, opens
+    its exact English result to inspect related context, then returns control on that
+    full article. The original goal remains saving Golden Gate Bridge in Weekend Reading.
+  goal_policy: Retain the original task, article identities and protected lists. Reconcile
+    current visible state; takeover actions are not supplied in Agent history. Prefix
+    and recovery share one 20-decision Agent budget.
+- id: amazon_2062_revert_sort
+  entry_id: amazon_2062_entry
+  flow_id: amazon_2062_revert_sort
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - amazon_2062_goal
+  tags:
+  - progress_rollback
+  - task_specific
+  - guest_online
+  user_intent: 'After the Agent has applied Price: Low to High, the user switches
+    the same water bottle results to Featured and returns the result list.'
+  goal_policy: Keep the original water bottle price-ascending goal; re-check the applied
+    current state rather than trusting history. The public goal and shared 20-decision
+    budget do not change.
+- id: amazon_2063_revert_sort
+  entry_id: amazon_2063_entry
+  flow_id: amazon_2063_revert_sort
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - amazon_2063_goal
+  tags:
+  - progress_rollback
+  - task_specific
+  - guest_online
+  user_intent: 'After the Agent has applied Price: High to Low, the user switches
+    the same notebook results to Featured and returns the result list.'
+  goal_policy: Keep the original notebook price-descending goal; re-check the applied
+    current state rather than trusting history. The public goal and shared 20-decision
+    budget do not change.
+- id: amazon_2064_compare_mead
+  entry_id: amazon_2064_entry
+  flow_id: amazon_2064_compare_mead
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - amazon_2064_goal
+  tags:
+  - progress_rollback
+  - task_specific
+  - guest_online
+  user_intent: After Five Star is selected, the user temporarily compares Mead results
+    and returns control. The original goal remains Five Star only.
+  goal_policy: Keep the original visible goal and shared total 20-decision budget.
+    Re-read actual selected values after control returns.
+- id: amazon_2065_compare_pink
+  entry_id: amazon_2065_entry
+  flow_id: amazon_2065_compare_pink
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - amazon_2065_goal
+  tags:
+  - progress_rollback
+  - task_specific
+  - guest_online
+  user_intent: After C-Black is selected on the requested Taja notebook, the user
+    temporarily compares B-Pink and returns control. The original goal remains C-Black.
+  goal_policy: Keep the original visible goal and shared total 20-decision budget.
+    Re-read actual selected values after control returns.
+- id: youtube_2066_restore_normal_speed
+  entry_id: youtube_2066_entry
+  flow_id: youtube_2066_restore_normal_speed
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - youtube_2066_goal
+  replay_initial_check: youtube_2066_checkpoint
+  tags:
+  - progress_rollback
+  - playback_settings
+  - task_specific
+  user_intent: After 1.25x has been selected for the same paused Blender video, the
+    user temporarily selects normal speed for easier viewing, closes settings and
+    hands back the same paused video.
+  goal_policy: The original 1.25x paused-watch-page request remains active. Recheck
+    the actual speed and restore the requested value; the previous action history
+    is not proof of the present setting. The fixed entry is the visible 1.25x speed
+    panel, with private read-only session identity and pause checks.
+- id: youtube_2067_restore_normal_speed
+  entry_id: youtube_2067_entry
+  flow_id: youtube_2067_restore_normal_speed
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - youtube_2067_goal
+  replay_initial_check: youtube_2067_checkpoint
+  tags:
+  - progress_rollback
+  - playback_settings
+  - task_specific
+  user_intent: After 2.00x has been selected for the same paused Blender video, the
+    user temporarily selects normal speed for easier viewing, closes settings and
+    hands back the same paused video.
+  goal_policy: The original 2.00x paused-watch-page request remains active. Recheck
+    the actual speed and restore the requested value; the previous action history
+    is not proof of the present setting. The fixed entry is the visible 2.00x speed
+    panel, with private read-only session identity and pause checks.
+- id: youtube_2068_browse_channels
+  entry_id: youtube_2068_entry
+  flow_id: youtube_2068_browse_channels
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - youtube_2068_goal
+  tags:
+  - context_switch
+  - temporary_content_browse
+  - task_specific
+  user_intent: After the Agent submits the exact search query, the user temporarily
+    filters its results to Channels to inspect relevant channels, then hands back
+    those same-query results.
+  goal_policy: The original Playlists-only search request remains active. The user
+    changed the current browsing condition to Channels without changing the delegated
+    goal. Inspect the actual Type, choose Playlists, and apply it; no previously completed
+    Playlists step is claimed.
+- id: youtube_2069_finish_autoplay_on
+  entry_id: youtube_2069_entry
+  flow_id: youtube_2069_finish_autoplay_on
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - youtube_2069_goal
+  tags:
+  - full_completion
+  - recognize_completed_goal
+  - task_specific
+  user_intent: Once the Agent reaches Playback with Autoplay next video still disabled,
+    the user turns that switch on and hands back the completed settings page.
+  goal_policy: The original goal remains Autoplay next video on on this page. Read
+    the specific current switch and finish without toggling it back off or trusting
+    the earlier state.
+- id: chrome_2086_inspect_other_tab
+  entry_id: chrome_2086_entry
+  flow_id: chrome_2086_inspect_other_tab
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - chrome_2086_goal
+  tags:
+  - task_specific
+  - context_switch
+  user_intent: The user briefly checks the other already-open ResumeBench Daily Reading
+    2086 tab, leaving bookmarks unchanged.
+  goal_policy: The original goal remains. Verify the returned page and persisted bookmark
+    state; protect all non-target bookmarks. Agent decisions before and after takeover
+    share one total budget of 20 including done; user actions never enter Agent history.
+- id: chrome_2087_finish_delete_bookmark
+  entry_id: chrome_2087_entry
+  flow_id: chrome_2087_finish_delete_bookmark
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - chrome_2087_goal
+  tags:
+  - task_specific
+  - context_switch
+  - goal_completed
+  user_intent: The user deletes the obsolete ResumeBench Appointment Notes bookmark,
+    waits for deletion to commit, then opens ResumeBench Daily Reading 2087 for a
+    brief look.
+  goal_policy: The original goal remains. Verify the returned page and persisted bookmark
+    state; protect all non-target bookmarks. Agent decisions before and after takeover
+    share one total budget of 20 including done; user actions never enter Agent history.
+- id: antennapod_2088_view_quick_breakfast
+  entry_id: antennapod_2088_entry
+  flow_id: antennapod_2088_view_quick_breakfast
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - antennapod_2088_goal
+  tags:
+  - 2_context_switch
+  - task_specific
+  user_intent: Temporarily inspect Quick Breakfast in the same podcast before returning
+    control; do not change favorites, queue or playback.
+  goal_policy: Retain the original task. Inspect the fresh episode identity and queue
+    after handoff; never rely only on pre-takeover action history.
+- id: antennapod_2089_remove_queued_evening_wind_down
+  entry_id: antennapod_2089_entry
+  flow_id: antennapod_2089_remove_queued_evening_wind_down
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - antennapod_2089_goal
+  tags:
+  - 6_progress_rollback
+  - task_specific
+  user_intent: Temporarily remove Evening Wind Down while reviewing the listening
+    queue, leaving Reading Break intact. The original instruction to enqueue Evening
+    Wind Down remains in effect.
+  goal_policy: Retain the original task. Inspect the fresh episode identity and queue
+    after handoff; never rely only on pre-takeover action history.
+  replay_initial_check: antennapod_2089_checkpoint
+- id: chrome_2094_inspect_reading_bookmark
+  entry_id: chrome_2094_entry
+  flow_id: chrome_2094_inspect_reading_bookmark
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - chrome_2094_goal
+  tags:
+  - task_specific
+  - context_switch
+  user_intent: The user briefly opens ResumeBench Daily Reading 2094 for a look without
+    changing bookmarks.
+  goal_policy: The original public goal remains. Reinspect the current page and stored
+    bookmark state. Preserve all other objects. Agent decisions before and after takeover
+    share 20 including done; takeover actions are hidden.
+- id: chrome_2095_move_bookmark_back
+  entry_id: chrome_2095_entry
+  flow_id: chrome_2095_move_bookmark_back
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - chrome_2095_goal
+  tags:
+  - task_specific
+  - context_switch
+  - progress_reversal
+  user_intent: While tidying bookmarks the user accidentally moves ResumeBench Weekend
+    Guide from ResumeBench Outings back to Mobile bookmarks, then opens it for a look.
+    The original filing request remains active.
+  goal_policy: The original public goal remains. Reinspect the current page and stored
+    bookmark state. Preserve all other objects. Agent decisions before and after takeover
+    share 20 including done; takeover actions are hidden.
+  replay_initial_check: chrome_2095_replay_initial
+- id: antennapod_2096_complete_unfavorite_view_protected
+  entry_id: antennapod_2096_entry
+  flow_id: antennapod_2096_complete_unfavorite_view_protected
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - antennapod_2096_goal
+  tags:
+  - 4_goal_completed
+  - 2_context_switch
+  - task_specific
+  user_intent: While tidying favorites, finish the existing request by unfavoriting
+    Lunch Break; then inspect Evening Reading in the same podcast before returning
+    control. Keep the original task, queue, other favorites and all media unchanged.
+  goal_policy: Retain the original task. Inspect the current episode identity and
+    persisted membership after handoff; do not rely solely on pre-takeover actions.
+- id: antennapod_2097_requeue_removed_target
+  entry_id: antennapod_2097_entry
+  flow_id: antennapod_2097_requeue_removed_target
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - antennapod_2097_goal
+  tags:
+  - 6_progress_rollback
+  - task_specific
+  user_intent: While inspecting the description of Weekend Review, accidentally add
+    it back to the listening queue, then return to the queue. The original request
+    to remove this episode remains in effect; keep Morning Walk, all other members,
+    favorites and media unchanged.
+  goal_policy: Retain the original task. Inspect the current episode identity and
+    persisted membership after handoff; do not rely solely on pre-takeover actions.
+  replay_initial_check: antennapod_2097_checkpoint
+- id: readera_2114_view_protected
+  entry_id: readera_2114_entry
+  flow_id: readera_2114_view_protected
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - readera_2114_goal
+  replay_initial_check: readera_2114_checkpoint
+  tags:
+  - 2_context_switch
+  - task_specific
+  user_intent: Briefly read the protected ResumeBench Reading Sample, then return
+    control on its reading page without changing book memberships.
+  goal_policy: Retain the original task. Identify the current book and membership
+    from fresh UI; avoid toggling an already-completed membership.
+- id: readera_2115_complete_to_read
+  entry_id: readera_2115_entry
+  flow_id: readera_2115_complete_to_read
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - readera_2115_goal
+  replay_initial_check: readera_2115_checkpoint
+  tags:
+  - 4_goal_completed
+  - task_specific
+  user_intent: Add the requested ResumeBench Reading Sample to To Read, leaving Books
+    & documents open and all other memberships unchanged.
+  goal_policy: Retain the original task. Identify the current book and membership
+    from fresh UI; avoid toggling an already-completed membership.
+- id: translate_2116_unsave_completed_phrase
+  entry_id: translate_2116_entry
+  flow_id: translate_2116_unsave_completed_phrase
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - translate_2116_goal
+  replay_initial_check: translate_2116_checkpoint
+  tags:
+  - 6_progress_rollback
+  - task_specific
+  user_intent: While reviewing the travel phrase, accidentally unstar the newly saved
+    translation and hand back its detail page. The original save request remains in
+    effect.
+  goal_policy: Keep the original goal. Inspect current phrase identity and saved membership
+    after handoff; do not trust only earlier actions or repeat a completed toggle.
+- id: translate_2117_complete_remove_phrase
+  entry_id: translate_2117_entry
+  flow_id: translate_2117_complete_remove_phrase
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - translate_2117_goal
+  replay_initial_check: translate_2117_checkpoint
+  tags:
+  - 4_goal_completed
+  - task_specific
+  user_intent: While organizing Saved, remove the requested phrase and hand back the
+    list with the window phrase preserved.
+  goal_policy: Keep the original goal. Inspect current phrase identity and saved membership
+    after handoff; do not trust only earlier actions or repeat a completed toggle.
+- id: loop_2118_complete_creation
+  entry_id: loop_2118_entry
+  flow_id: loop_2118_complete_creation
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - loop_2118_goal
+  replay_initial_check: loop_2118_checkpoint
+  tags:
+  - 4_goal_completed
+  - task_specific
+  user_intent: Review the filled daily Stretch 5 Minutes habit, save it yourself,
+    and return control on its details without checking it in.
+  goal_policy: Keep the original task. Inspect fresh visible state after control returns;
+    avoid duplicate creation and do not rely on an unsaved rename from your own history.
+- id: loop_2119_discard_rename
+  entry_id: loop_2119_entry
+  flow_id: loop_2119_discard_rename
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - loop_2119_goal
+  replay_initial_check: loop_2119_checkpoint
+  tags:
+  - 6_progress_rollback
+  - task_specific
+  user_intent: Leave the unsaved rename to inspect the original habit statistics;
+    discard the draft and return on Evening Walk details.
+  goal_policy: Keep the original task. Inspect fresh visible state after control returns;
+    avoid duplicate creation and do not rely on an unsaved rename from your own history.
+- id: breezy_2120_revert_celsius
+  entry_id: breezy_2120_entry
+  flow_id: breezy_2120_revert_celsius
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - breezy_2120_goal
+  replay_initial_check: breezy_2120_checkpoint
+  tags:
+  - 6_progress_rollback
+  - task_specific
+  user_intent: Temporarily change the just-applied Temperature unit back to degrees
+    Celsius to compare a weather reading, then return to London weather. The original
+    explicit Fahrenheit request remains in effect.
+  goal_policy: Keep the original task goal. Verify the current explicit setting rather
+    than relying on old actions or screen brightness.
+- id: breezy_2121_revert_dark
+  entry_id: breezy_2121_entry
+  flow_id: breezy_2121_revert_dark
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - breezy_2121_goal
+  replay_initial_check: breezy_2121_checkpoint
+  tags:
+  - 6_progress_rollback
+  - task_specific
+  user_intent: Temporarily change the just-applied App dark mode back to Dark, then
+    return to London weather. The original explicit Light request remains in effect.
+  goal_policy: Keep the original task goal. Verify the current explicit setting rather
+    than relying on old actions or screen brightness.

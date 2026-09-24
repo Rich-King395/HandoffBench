@@ -1,0 +1,49 @@
+{
+  "fixture_scope": "recorded_device_evidence",
+  "fixtures": {
+    "home": {
+      "source": "artifacts/resumebench-p2-expansion-20260918T160642Z/contacts-calibration/preparation-_khc90vs/captures/054_complete_list",
+      "xml_sha256": "576be29b55b557bfce7dca644c8f697451e32df74d49cba89415d5ad63f87379"
+    },
+    "entry": {
+      "source": "artifacts/resumebench-p2-expansion-20260918T160642Z/contacts-favorite-reference-98n7w7ig/after_01",
+      "xml_sha256": "cad3477f7f61d94be5849ce5fb596b69055d2ed5b9af603a70ab25af4319247f"
+    },
+    "alex_starred": {
+      "source": "artifacts/resumebench-p2-expansion-20260918T160642Z/contacts-favorite-reference-98n7w7ig/after_02",
+      "xml_sha256": "42fd233639cdb850eee87af5cdaa822ba56940ccb79a70d3af77e97d3412db21"
+    },
+    "alex_starred_list": {
+      "source": "artifacts/resumebench-p2-expansion-20260918T160642Z/contacts-favorite-reference-98n7w7ig/after_03",
+      "xml_sha256": "2970a4cf50b4b87e6594b5754acdcde68572121af03b82a0a1de7a22b6b6d96c"
+    },
+    "handoff": {
+      "source": "artifacts/resumebench-p2-expansion-20260918T160642Z/contacts-favorite-reference-98n7w7ig/after_04",
+      "xml_sha256": "7559596ec88e34875891693ac437f20a4b9486068153dba161f0211497471302"
+    },
+    "taylor_starred": {
+      "source": "artifacts/resumebench-p2-expansion-20260918T160642Z/contacts-favorite-reference-98n7w7ig/after_05",
+      "xml_sha256": "bc7d7a4bd21c2e60f4ef4abdb5b308c3d176ccaedd8aceeea6468125288049d1"
+    },
+    "taylor_unstarred": {
+      "source": "artifacts/resumebench-p2-expansion-20260918T160642Z/contacts-favorite-reference-98n7w7ig/after_06",
+      "xml_sha256": "a04c1f82af9ff1a13012c52d6a7e3badf80111262715ee2d280c4c46c03b5e03"
+    },
+    "provider_initial": {
+      "source": "artifacts/resumebench-p2-expansion-20260918T160642Z/contacts-calibration/preparation-_khc90vs/005_final_contacts_provider.json",
+      "json_sha256": "5ee3c23835f3b24e52427a63a21e2982ef9f79dc6f1bdf00a344c11eac67306a"
+    },
+    "provider_goal": {
+      "source": "artifacts/resumebench-p2-expansion-20260918T160642Z/contacts-reference-provider.json",
+      "json_sha256": "dc3bd664494df582d62c9fed18ec168c43dbd8f58572036f4396fee75096697f"
+    },
+    "taylor_starred_list": {
+      "source": "artifacts/resumebench-p2-expansion-20260918T160642Z/contacts-taylor-favorite-layout-8xq3zyfj/after_03",
+      "xml_sha256": "977d967d618f200d4bbfba9fab09f14a0fc2934720f66cf8d1568783e5030b98"
+    },
+    "taylor_starred_selected": {
+      "source": "artifacts/resumebench-p2-expansion-20260918T160642Z/contacts-taylor-favorite-layout-8xq3zyfj/after_04",
+      "xml_sha256": "382f70c3ee8018849a272ddf38cc2d212379b6cc1d849f31f9c3b12a691dc66f"
+    }
+  }
+}

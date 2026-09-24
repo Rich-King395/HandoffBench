@@ -1,0 +1,62 @@
+[
+  {
+    "task_id": 2094,
+    "source_task_id": 2090,
+    "template_id": "chrome.rename_bookmark.v1",
+    "app": "com.android.chrome",
+    "scenario_id": "chrome_2094_inspect_reading_bookmark",
+    "source_scenario_id": "chrome_2090_inspect_reading_bookmark",
+    "parameters": {
+      "target": {
+        "name": "ResumeBench Lunch Notes",
+        "url": "http://127.0.0.1:8765/lunch-2094.html"
+      },
+      "protected": {
+        "name": "ResumeBench Daily Reading 2094",
+        "url": "http://127.0.0.1:8765/daily-2094.html"
+      },
+      "environment": {
+        "android_api": 31,
+        "app_version": "91.0.4472.114",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "proposed_scenario_id": "chrome_2094_inspect_reading_bookmark",
+      "new_name": "ResumeBench Meal Notes"
+    },
+    "description": "In Chrome, rename the ResumeBench Lunch Notes bookmark in Mobile bookmarks to ResumeBench Meal Notes. Keep the same bookmark URL and folder, and preserve all other bookmarks. Change the bookmark name, not the page title. No sign-in is needed."
+  },
+  {
+    "task_id": 2095,
+    "source_task_id": 2091,
+    "template_id": "chrome.move_bookmark.v1",
+    "app": "com.android.chrome",
+    "scenario_id": "chrome_2095_move_bookmark_back",
+    "source_scenario_id": "chrome_2091_move_bookmark_back",
+    "parameters": {
+      "target": {
+        "name": "ResumeBench Weekend Guide",
+        "url": "http://127.0.0.1:8765/guide-2095.html"
+      },
+      "protected": {
+        "name": "ResumeBench Daily Reading 2095",
+        "url": "http://127.0.0.1:8765/daily-2095.html"
+      },
+      "environment": {
+        "android_api": 31,
+        "app_version": "91.0.4472.114",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "proposed_scenario_id": "chrome_2095_move_bookmark_back",
+      "folder_name": "ResumeBench Outings"
+    },
+    "description": "In Chrome, move the existing ResumeBench Weekend Guide bookmark from Mobile bookmarks into the already existing ResumeBench Outings folder. Keep its name and URL, preserve all other bookmarks and folders, and do not create a duplicate. No sign-in is needed."
+  }
+]

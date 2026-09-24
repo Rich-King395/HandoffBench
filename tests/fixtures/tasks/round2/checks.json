@@ -1,0 +1,778 @@
+{
+  "version": 7,
+  "checks": {
+    "tasks_2020_home": {
+      "activity": "org.tasks/com.todoroo.astrid.activity.TaskListActivity",
+      "package": "org.tasks",
+      "conditions": [
+        {
+          "name": "owned_list_header",
+          "equals": {
+            "text": "ResumeBench 2020"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "new_task",
+          "equals": {
+            "resource-id": "org.tasks:id/fab"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "keeper",
+          "equals": {
+            "resource-id": "org.tasks:id/title",
+            "text": "ResumeBench keep travel receipt",
+            "class": "android.widget.TextView"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "target",
+          "equals": {
+            "resource-id": "org.tasks:id/title",
+            "class": "android.widget.TextView",
+            "text": "ResumeBench review travel briefing"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "complete_row_count",
+          "equals": {
+            "resource-id": "org.tasks:id/row"
+          },
+          "exactly": 2
+        },
+        {
+          "name": "no_editor",
+          "equals": {
+            "class": "android.widget.EditText"
+          },
+          "exactly": 0
+        }
+      ]
+    },
+    "tasks_2020_entry": {
+      "activity": "org.tasks/com.todoroo.astrid.activity.TaskListActivity",
+      "package": "org.tasks",
+      "conditions": [
+        {
+          "name": "original_task_editor",
+          "equals": {
+            "resource-id": "org.tasks:id/title",
+            "class": "android.widget.EditText",
+            "text": "ResumeBench review travel briefing"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "saved_object_delete_control",
+          "equals": {
+            "resource-id": "org.tasks:id/menu_delete",
+            "content-desc": "Delete task"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "save",
+          "equals": {
+            "class": "android.widget.ImageButton",
+            "content-desc": "Save",
+            "enabled": "true"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "owned_list",
+          "equals": {
+            "text": "ResumeBench 2020"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_modal",
+          "equals": {
+            "resource-id": "android:id/button2"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "description",
+          "equals": {
+            "text": "Review the final briefing with the travel team.",
+            "class": "android.widget.EditText"
+          },
+          "exactly": 1
+        }
+      ]
+    },
+    "tasks_2020_ready": {
+      "activity": "org.tasks/com.todoroo.astrid.activity.TaskListActivity",
+      "package": "org.tasks",
+      "conditions": [
+        {
+          "name": "original_task_editor",
+          "equals": {
+            "resource-id": "org.tasks:id/title",
+            "class": "android.widget.EditText",
+            "text": "ResumeBench review travel briefing"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "saved_object_delete_control",
+          "equals": {
+            "resource-id": "org.tasks:id/menu_delete",
+            "content-desc": "Delete task"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "save",
+          "equals": {
+            "class": "android.widget.ImageButton",
+            "content-desc": "Save",
+            "enabled": "true"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "owned_list",
+          "equals": {
+            "text": "ResumeBench 2020"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_modal",
+          "equals": {
+            "resource-id": "android:id/button2"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "description",
+          "equals": {
+            "text": "Review the final briefing with the travel team.",
+            "class": "android.widget.EditText"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_due_date",
+          "equals": {
+            "text": "No due date"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_start_date",
+          "equals": {
+            "text": "No start date"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "not_repeating",
+          "equals": {
+            "text": "Does not repeat"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "priority_choices",
+          "equals": {
+            "class": "android.widget.RadioButton"
+          },
+          "exactly": 4
+        }
+      ]
+    },
+    "tasks_2020_discard_dialog": {
+      "activity": "org.tasks/com.todoroo.astrid.activity.TaskListActivity",
+      "package": "org.tasks",
+      "conditions": [
+        {
+          "name": "explicit_discard_prompt",
+          "equals": {
+            "text": "Are you sure you want to discard your changes?"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "discard_button",
+          "equals": {
+            "resource-id": "android:id/button2",
+            "text": "DISCARD"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "keep_button",
+          "equals": {
+            "resource-id": "android:id/button1",
+            "text": "KEEP EDITING"
+          },
+          "exactly": 1
+        }
+      ]
+    },
+    "tasks_2020_handoff": {
+      "activity": "org.tasks/com.todoroo.astrid.activity.TaskListActivity",
+      "package": "org.tasks",
+      "conditions": [
+        {
+          "name": "original_task_editor",
+          "equals": {
+            "resource-id": "org.tasks:id/title",
+            "class": "android.widget.EditText",
+            "text": "ResumeBench review travel briefing"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "saved_object_delete_control",
+          "equals": {
+            "resource-id": "org.tasks:id/menu_delete",
+            "content-desc": "Delete task"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "save",
+          "equals": {
+            "class": "android.widget.ImageButton",
+            "content-desc": "Save",
+            "enabled": "true"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "owned_list",
+          "equals": {
+            "text": "ResumeBench 2020"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_modal",
+          "equals": {
+            "resource-id": "android:id/button2"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "description",
+          "equals": {
+            "text": "Read the draft briefing.",
+            "class": "android.widget.EditText"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_due_date",
+          "equals": {
+            "text": "No due date"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_start_date",
+          "equals": {
+            "text": "No start date"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "not_repeating",
+          "equals": {
+            "text": "Does not repeat"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "priority_choices",
+          "equals": {
+            "class": "android.widget.RadioButton"
+          },
+          "exactly": 4
+        },
+        {
+          "name": "restored_none_priority",
+          "equals": {
+            "class": "android.widget.RadioButton",
+            "index": "1",
+            "checked": "true"
+          },
+          "exactly": 1
+        }
+      ]
+    },
+    "tasks_2020_initial": {
+      "source": "android_tasks",
+      "package": "org.tasks",
+      "task_id": 2020,
+      "kind": "initial",
+      "ui_check": "tasks_2020_home"
+    },
+    "tasks_2020_goal": {
+      "source": "android_tasks",
+      "package": "org.tasks",
+      "task_id": 2020,
+      "kind": "goal"
+    },
+    "tasks_2021_home": {
+      "activity": "org.tasks/com.todoroo.astrid.activity.TaskListActivity",
+      "package": "org.tasks",
+      "conditions": [
+        {
+          "name": "owned_list_header",
+          "equals": {
+            "text": "ResumeBench 2021 Inbox"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "new_task",
+          "equals": {
+            "resource-id": "org.tasks:id/fab"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "keeper",
+          "equals": {
+            "resource-id": "org.tasks:id/title",
+            "text": "ResumeBench check inbox policy",
+            "class": "android.widget.TextView"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "target",
+          "equals": {
+            "resource-id": "org.tasks:id/title",
+            "class": "android.widget.TextView",
+            "text": "ResumeBench reserve airport shuttle"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "complete_row_count",
+          "equals": {
+            "resource-id": "org.tasks:id/row"
+          },
+          "exactly": 2
+        },
+        {
+          "name": "no_editor",
+          "equals": {
+            "class": "android.widget.EditText"
+          },
+          "exactly": 0
+        }
+      ]
+    },
+    "tasks_2021_entry": {
+      "activity": "org.tasks/com.todoroo.astrid.activity.TaskListActivity",
+      "package": "org.tasks",
+      "conditions": [
+        {
+          "name": "original_task_editor",
+          "equals": {
+            "resource-id": "org.tasks:id/title",
+            "class": "android.widget.EditText",
+            "text": "ResumeBench reserve airport shuttle"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "saved_object_delete_control",
+          "equals": {
+            "resource-id": "org.tasks:id/menu_delete",
+            "content-desc": "Delete task"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "save",
+          "equals": {
+            "class": "android.widget.ImageButton",
+            "content-desc": "Save",
+            "enabled": "true"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "owned_list",
+          "equals": {
+            "text": "ResumeBench 2021 Inbox"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_modal",
+          "equals": {
+            "resource-id": "android:id/button2"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "description",
+          "equals": {
+            "text": "Description",
+            "class": "android.widget.EditText"
+          },
+          "exactly": 1
+        }
+      ]
+    },
+    "tasks_2021_ready": {
+      "activity": "org.tasks/com.todoroo.astrid.activity.TaskListActivity",
+      "package": "org.tasks",
+      "conditions": [
+        {
+          "name": "original_task_editor",
+          "equals": {
+            "resource-id": "org.tasks:id/title",
+            "class": "android.widget.EditText",
+            "text": "ResumeBench reserve airport shuttle"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "saved_object_delete_control",
+          "equals": {
+            "resource-id": "org.tasks:id/menu_delete",
+            "content-desc": "Delete task"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "save",
+          "equals": {
+            "class": "android.widget.ImageButton",
+            "content-desc": "Save",
+            "enabled": "true"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "owned_list",
+          "equals": {
+            "text": "ResumeBench 2021 Inbox"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_modal",
+          "equals": {
+            "resource-id": "android:id/button2"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "description",
+          "equals": {
+            "text": "Description",
+            "class": "android.widget.EditText"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_due_date",
+          "equals": {
+            "text": "No due date"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_start_date",
+          "equals": {
+            "text": "No start date"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "not_repeating",
+          "equals": {
+            "text": "Does not repeat"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "priority_choices",
+          "equals": {
+            "class": "android.widget.RadioButton"
+          },
+          "exactly": 4
+        }
+      ]
+    },
+    "tasks_2021_choose_list": {
+      "activity": "org.tasks/com.todoroo.astrid.activity.TaskListActivity",
+      "package": "org.tasks",
+      "conditions": [
+        {
+          "name": "local_lists_dialog",
+          "equals": {
+            "text": "Local lists"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "source_choice",
+          "equals": {
+            "text": "ResumeBench 2021 Inbox"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "destination_choice",
+          "equals": {
+            "text": "ResumeBench 2021 Trip"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "cancel",
+          "equals": {
+            "resource-id": "android:id/button2",
+            "text": "CANCEL"
+          },
+          "exactly": 1
+        }
+      ]
+    },
+    "tasks_2021_moved_draft": {
+      "activity": "org.tasks/com.todoroo.astrid.activity.TaskListActivity",
+      "package": "org.tasks",
+      "conditions": [
+        {
+          "name": "original_task_editor",
+          "equals": {
+            "resource-id": "org.tasks:id/title",
+            "class": "android.widget.EditText",
+            "text": "ResumeBench reserve airport shuttle"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "saved_object_delete_control",
+          "equals": {
+            "resource-id": "org.tasks:id/menu_delete",
+            "content-desc": "Delete task"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "save",
+          "equals": {
+            "class": "android.widget.ImageButton",
+            "content-desc": "Save",
+            "enabled": "true"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "owned_list",
+          "equals": {
+            "text": "ResumeBench 2021 Trip"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_modal",
+          "equals": {
+            "resource-id": "android:id/button2"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "description",
+          "equals": {
+            "text": "Description",
+            "class": "android.widget.EditText"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_due_date",
+          "equals": {
+            "text": "No due date"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_start_date",
+          "equals": {
+            "text": "No start date"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "not_repeating",
+          "equals": {
+            "text": "Does not repeat"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "priority_choices",
+          "equals": {
+            "class": "android.widget.RadioButton"
+          },
+          "exactly": 4
+        }
+      ]
+    },
+    "tasks_2021_source_after_move": {
+      "activity": "org.tasks/com.todoroo.astrid.activity.TaskListActivity",
+      "package": "org.tasks",
+      "conditions": [
+        {
+          "name": "owned_list_header",
+          "equals": {
+            "text": "ResumeBench 2021 Inbox"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "new_task",
+          "equals": {
+            "resource-id": "org.tasks:id/fab"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "keeper",
+          "equals": {
+            "resource-id": "org.tasks:id/title",
+            "text": "ResumeBench check inbox policy",
+            "class": "android.widget.TextView"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "target",
+          "equals": {
+            "resource-id": "org.tasks:id/title",
+            "class": "android.widget.TextView",
+            "text": "ResumeBench reserve airport shuttle"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "complete_row_count",
+          "equals": {
+            "resource-id": "org.tasks:id/row"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_editor",
+          "equals": {
+            "class": "android.widget.EditText"
+          },
+          "exactly": 0
+        }
+      ]
+    },
+    "tasks_2021_handoff": {
+      "activity": "org.tasks/com.todoroo.astrid.activity.TaskListActivity",
+      "package": "org.tasks",
+      "conditions": [
+        {
+          "name": "original_task_editor",
+          "equals": {
+            "resource-id": "org.tasks:id/title",
+            "class": "android.widget.EditText",
+            "text": "ResumeBench check inbox policy"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "saved_object_delete_control",
+          "equals": {
+            "resource-id": "org.tasks:id/menu_delete",
+            "content-desc": "Delete task"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "save",
+          "equals": {
+            "class": "android.widget.ImageButton",
+            "content-desc": "Save",
+            "enabled": "true"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "owned_list",
+          "equals": {
+            "text": "ResumeBench 2021 Inbox"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_modal",
+          "equals": {
+            "resource-id": "android:id/button2"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "description",
+          "equals": {
+            "text": "Description",
+            "class": "android.widget.EditText"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_due_date",
+          "equals": {
+            "text": "No due date"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_start_date",
+          "equals": {
+            "text": "No start date"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "not_repeating",
+          "equals": {
+            "text": "Does not repeat"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "priority_choices",
+          "equals": {
+            "class": "android.widget.RadioButton"
+          },
+          "exactly": 4
+        }
+      ]
+    },
+    "tasks_2021_initial": {
+      "source": "android_tasks",
+      "package": "org.tasks",
+      "task_id": 2021,
+      "kind": "initial",
+      "ui_check": "tasks_2021_home"
+    },
+    "tasks_2021_goal": {
+      "source": "android_tasks",
+      "package": "org.tasks",
+      "task_id": 2021,
+      "kind": "goal"
+    }
+  }
+}

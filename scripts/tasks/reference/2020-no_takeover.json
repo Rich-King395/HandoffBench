@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "task_id": 2020,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "open_original_task",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/title",
+          "text": "ResumeBench review travel briefing",
+          "class": "android.widget.TextView"
+        }
+      }
+    },
+    {
+      "name": "draft_select_text",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 900
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.EditText",
+          "text": "Read the draft briefing."
+        }
+      }
+    },
+    {
+      "name": "draft_select_all",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "text": "Select all",
+          "resource-id": "android:id/floating_toolbar_menu_item_text",
+          "class": "android.widget.TextView"
+        }
+      }
+    },
+    {
+      "name": "draft_replace",
+      "action": {
+        "action": "text",
+        "input_text": "Review the final briefing with the travel team."
+      }
+    },
+    {
+      "name": "dismiss_keyboard",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "set_high_priority",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.RadioButton",
+          "index": "4"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.view.View"
+          },
+          "descendant": {
+            "equals": {
+              "text": "Priority"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "save_original",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "Save",
+          "class": "android.widget.ImageButton"
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ],
+  "include_system_windows": true
+}

@@ -1,0 +1,85 @@
+{
+  "scope": "recorded_device_evidence_for_offline_checks_not_agent_scores",
+  "device": {
+    "package": "com.google.android.calendar",
+    "version_name": "2021.23.2-379299120-release",
+    "api_level": 31,
+    "locale": "en-US",
+    "timezone": "Asia/Shanghai",
+    "width": 1080,
+    "height": 2400
+  },
+  "fixtures": {
+    "baseline": {
+      "source": "artifacts/resumebench-calendar-20260918T130401Z/local-calendar-home-yxgav8xp/final",
+      "xml_sha256": "fefe4b51d96070762b964f7792df8a99ec40477e61c6692ad5883a9b233401b0"
+    },
+    "untitled_draft": {
+      "source": "artifacts/resumebench-calendar-20260918T130401Z/create-event-menu-w2b7_4sd/final",
+      "xml_sha256": "dbfaf79030f0ff4007073843c461dc86d4c1a788ad2d1436f62ee929e5da2dff"
+    },
+    "entry_keyboard_visible": {
+      "source": "artifacts/resumebench-calendar-20260918T130401Z/titled-event-bnyllia8/after_01",
+      "xml_sha256": "72be2cc23914a1cda35ca2d987fa9b6f273265e92d8e9c6a54ddd2f47385dd6c"
+    },
+    "ready": {
+      "source": "artifacts/resumebench-calendar-20260918T130401Z/titled-event-bnyllia8/final",
+      "xml_sha256": "7c1a055fbd086611fc23c375c8aae3e7216a7fad61410189aad7eb885e81f7ce"
+    },
+    "description_filled": {
+      "source": "artifacts/resumebench-calendar-20260918T130401Z/note-handoff-lcd1bvpk/after_01",
+      "xml_sha256": "532f45280d8edb037624330e46286c5f7ec61c23c3c96646231cd0f47f295e02"
+    },
+    "handoff": {
+      "source": "artifacts/resumebench-calendar-20260918T130401Z/note-handoff-lcd1bvpk/final",
+      "xml_sha256": "532f45280d8edb037624330e46286c5f7ec61c23c3c96646231cd0f47f295e02"
+    },
+    "complete_unsaved": {
+      "source": "artifacts/resumebench-calendar-20260918T130401Z/complete-unsaved-x2ksl4s1/final",
+      "xml_sha256": "9d51699a3ed6a57720c054df0265608485835fde10681d19728cc9d50f4578e6"
+    },
+    "date_picker": {
+      "source": "artifacts/resumebench-calendar-20260918T130401Z/start-date-picker-hgkie3z0/final",
+      "xml_sha256": "9b26d94f5cbe28850a2afb0a47c8e543987bd14390bb25d8d39d59cab5b6efd7"
+    },
+    "time_picker": {
+      "source": "artifacts/resumebench-calendar-20260918T130401Z/start-time-text-4gczg1y3/final",
+      "xml_sha256": "772f0c8c9711443f31c97363954d01b8bd3d7d59ba33668c6eefb28e9ada5b31"
+    },
+    "saved_schedule": {
+      "source": "artifacts/resumebench-calendar-20260918T130401Z/saved-schedule-h1d_dzev/final",
+      "xml_sha256": "6732ef6ae8902289a2599a0142297cdd7e5b953a6d3dd4c203601a993a3f048d"
+    },
+    "saved_detail": {
+      "source": "artifacts/resumebench-calendar-20260918T130401Z/saved-detail-exkjq5zu/final",
+      "xml_sha256": "19f6f4db0cd69aa195d09e54004abb95a9a75296b901862792aafc42243629f9"
+    },
+    "before_session_switch": {
+      "source": "artifacts/resumebench-calendar-20260918T130401Z/prepare-replay-1/preparation-8w7d8w12/captures/009_calendar_2003_ready",
+      "xml_sha256": "d06a5afe39c7da7650a136e8b6d8caaa18f308c3dd5cb83b2ea8b11151224f95"
+    },
+    "preparation_cross_session": {
+      "source": "artifacts/resumebench-calendar-20260918T130401Z/replays/20260918T132922_032279Z_2148e8f2/private/000001",
+      "xml_sha256": "851ceec6187710be55ef92dabad1d14ea2360da43c66c0dbf074a829ae9218d6"
+    }
+  },
+  "provider_fixtures": {
+    "saved_inventory": {
+      "source": "artifacts/resumebench-calendar-20260918T130401Z/provider-inventory/provider-y_pvtqtp/result.json",
+      "source_field": "inventory",
+      "source_sha256": "088b2295e6260349c6d0b2ca3ba5066ea56a7073220f3fc1d1956b8ede82aff7",
+      "fixture": "provider_saved_inventory.json",
+      "fixture_sha256": "f4f421c217e5b1a8b00d7e064afcd49764b879c13e5b133feea745437f4e4e1f",
+      "scope": "recorded_provider_inventory_rows; tests add explicit status envelope, not a recorded formal scoring run"
+    }
+  },
+  "historical_failures": {
+    "background_marker_lost_between_sessions": {
+      "run": "artifacts/resumebench-calendar-20260918T130401Z/replays/20260918T132922_032279Z_2148e8f2",
+      "result_sha256": "face3a143e18b716fbcb8462aff30445439832a03061d4073f07cf74321a120e",
+      "config_sha256": "32ab2e90fee7e927e9f0f64f9056b03ea4c1f485cd95cf40215ac2bd2ae29165",
+      "original_termination": "preflight_error",
+      "scope": "Preserved pre-revision failure; revised entry explicitly supports target editing sheets independent of background virtual nodes."
+    }
+  }
+}

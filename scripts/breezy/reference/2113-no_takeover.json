@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "task_id": 2113,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "initial_locations",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "content-desc": "Location list"
+        }
+      }
+    },
+    {
+      "name": "initial_settings",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "content-desc": "Settings"
+        }
+      }
+    },
+    {
+      "name": "initial_appearance",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "text": "Appearance"
+        }
+      }
+    },
+    {
+      "name": "initial_app_dark_mode",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "text": "App dark mode"
+        }
+      }
+    },
+    {
+      "name": "initial_dark",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "text": "Dark"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Light"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Cancel"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "verify_explicit_dark_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Appearance"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "class": "android.view.View",
+              "clickable": "true"
+            },
+            "descendant": {
+              "equals": {
+                "package": "org.breezyweather",
+                "text": "App dark mode"
+              }
+            },
+            "any_of": [
+              {
+                "equals": {
+                  "package": "org.breezyweather",
+                  "class": "android.view.View"
+                },
+                "descendant": {
+                  "equals": {
+                    "package": "org.breezyweather",
+                    "text": "Dark"
+                  }
+                }
+              }
+            ]
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "description": "Public UI engineering reference, no model or private evaluator access."
+}

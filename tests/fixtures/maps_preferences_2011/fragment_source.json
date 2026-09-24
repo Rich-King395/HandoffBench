@@ -1,0 +1,5 @@
+{
+  "source": "artifacts/resumebench-p2-expansion-20260918T160642Z/maps_2011_fragment.json",
+  "sha256": "332a971be8d2ef6266da280a76b3707b6a53a3e90f060db93c00b27622b21edf",
+  "scope": "candidate_configuration_validated_against_recorded_UI_not_an_Agent_trial"
+}

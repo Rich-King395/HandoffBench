@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "task_id": 2050,
+  "mode": "no_takeover",
+  "description": "Deterministic public-XML engineering trajectory; no model calls or private evidence access.",
+  "steps": [
+    {
+      "name": "open_story_player_options",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.3
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/audio_player"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/audio_media_switcher",
+              "content-desc": "Audio player. Currently playing: Audio track: story.wav, Duration: 10 minutes , Album: , Artist: "
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/play_pause",
+              "content-desc": "Play"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/playback_speed_value"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/options_list"
+            }
+          },
+          "count": 0
+        }
+      ],
+      "selector": {
+        "equals": {
+          "package": "org.videolan.vlc",
+          "resource-id": "org.videolan.vlc:id/adv_function",
+          "content-desc": "advanced options"
+        },
+        "ancestor": {
+          "equals": {
+            "package": "org.videolan.vlc",
+            "resource-id": "org.videolan.vlc:id/audio_player"
+          }
+        }
+      }
+    },
+    {
+      "name": "open_story_playback_speed",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.3
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/options_list"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/play_pause",
+              "content-desc": "Play"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "selector": {
+        "equals": {
+          "package": "org.videolan.vlc",
+          "resource-id": "org.videolan.vlc:id/option_title",
+          "text": "Playback speed"
+        },
+        "ancestor": {
+          "equals": {
+            "package": "org.videolan.vlc",
+            "resource-id": "org.videolan.vlc:id/options_list"
+          }
+        }
+      }
+    },
+    {
+      "name": "set_story_to_150",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.3
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/playback_speed_value",
+              "text": "1.00x"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/this_media",
+              "text": "THIS TRACK",
+              "checked": "true"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/all_media",
+              "text": "ALL TRACKS",
+              "checked": "false"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "selector": {
+        "equals": {
+          "package": "org.videolan.vlc",
+          "resource-id": "org.videolan.vlc:id/button_speed_15",
+          "text": "1.5"
+        }
+      }
+    },
+    {
+      "name": "return_to_paused_full_player",
+      "action": {
+        "action": "back",
+        "wait_seconds": 0.3
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/playback_speed_value",
+              "text": "1.50x"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/this_media",
+              "text": "THIS TRACK",
+              "checked": "true"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/all_media",
+              "text": "ALL TRACKS",
+              "checked": "false"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "finish_visible_paused_150_story",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/audio_player"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/audio_media_switcher",
+              "content-desc": "Audio player. Currently playing: Audio track: story.wav, Duration: 10 minutes , Album: , Artist: "
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/play_pause",
+              "content-desc": "Play"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/playback_speed_value"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/options_list"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/playback_speed_quick_action",
+              "text": "1.50x"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

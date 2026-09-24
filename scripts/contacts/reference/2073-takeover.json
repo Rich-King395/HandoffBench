@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "task_id": 2073,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.android.contacts:id/cliv_name_textview",
+          "text": "ResumeBench Riley"
+        }
+      }
+    },
+    {
+      "name": "leave_protected_detail",
+      "action": {
+        "action": "back"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.contacts:id/large_title",
+              "text": "ResumeBench Sage"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "reopen_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.android.contacts:id/cliv_name_textview",
+          "text": "ResumeBench Riley"
+        }
+      }
+    },
+    {
+      "name": "favorite_original_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.android.contacts:id/menu_star",
+          "content-desc": "Add to favorites"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.contacts:id/large_title",
+              "text": "ResumeBench Riley"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.contacts:id/large_title",
+              "text": "ResumeBench Riley"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.contacts:id/menu_star",
+              "content-desc": "Remove from favorites"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "scenario_id": "contacts_2073_view_sage"
+}

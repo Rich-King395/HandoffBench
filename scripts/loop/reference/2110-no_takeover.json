@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "task_id": 2110,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "select_exact_habit",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 700
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "class": "android.widget.TextView",
+          "text": "Evening Walk"
+        }
+      }
+    },
+    {
+      "name": "open_selection_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "content-desc": "More options"
+        },
+        "ancestor": {
+          "equals": {
+            "package": "org.isoron.uhabits",
+            "resource-id": "org.isoron.uhabits:id/action_mode_bar"
+          }
+        }
+      }
+    },
+    {
+      "name": "archive_exact_selected_habit",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "resource-id": "org.isoron.uhabits:id/title",
+          "text": "Archive"
+        }
+      }
+    },
+    {
+      "name": "open_filter",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "resource-id": "org.isoron.uhabits:id/action_filter"
+        }
+      }
+    },
+    {
+      "name": "show_archived_habits",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "resource-id": "org.isoron.uhabits:id/title",
+          "text": "Hide archived"
+        }
+      }
+    },
+    {
+      "name": "select_existing_archived_habit",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 700
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "class": "android.widget.TextView",
+          "text": "Evening Walk"
+        }
+      }
+    },
+    {
+      "name": "inspect_archived_habit_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "content-desc": "More options"
+        },
+        "ancestor": {
+          "equals": {
+            "package": "org.isoron.uhabits",
+            "resource-id": "org.isoron.uhabits:id/action_mode_bar"
+          }
+        }
+      }
+    },
+    {
+      "name": "verify_unarchive_available_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.isoron.uhabits",
+              "resource-id": "org.isoron.uhabits:id/title",
+              "text": "Unarchive"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.isoron.uhabits",
+              "resource-id": "org.isoron.uhabits:id/title",
+              "text": "Archive"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "description": "Public-UI deterministic engineering reference; no private evidence or model calls. Shared 20 decisions include done."
+}

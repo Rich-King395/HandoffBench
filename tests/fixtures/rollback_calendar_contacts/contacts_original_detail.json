@@ -1,0 +1,15 @@
+{
+  "activity": [
+    "com.android.contacts/com.android.contacts.quickcontact.QuickContactActivity"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "serial": "emulator-5554",
+  "capture_started": "2026-09-19T09:41:17.691224+00:00",
+  "capture_finished": "2026-09-19T09:41:18.113410+00:00",
+  "elapsed_seconds": 0.42218875093385577,
+  "source": "artifacts/resumebench-rollback-20260919/calibration/contacts-discard/final",
+  "fixture_scope": "recorded_device_evidence",
+  "source_ui_sha256": "de72b70ed1cba9edaadcda3774f02cadc4bfb791e8f77e2929c25c69d6fa5b57",
+  "source_state_sha256": "91f0a0cf9a65df3cf89da38fbe27bd88ecf385eb5cb4de9ad35ec50af6a09d17"
+}

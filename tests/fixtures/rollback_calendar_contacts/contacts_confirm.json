@@ -1,0 +1,15 @@
+{
+  "activity": [
+    "com.android.contacts/com.android.contacts.activities.ContactEditorActivity"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "serial": "emulator-5554",
+  "capture_started": "2026-09-19T09:41:17.141659+00:00",
+  "capture_finished": "2026-09-19T09:41:17.575325+00:00",
+  "elapsed_seconds": 0.4336678839754313,
+  "source": "artifacts/resumebench-rollback-20260919/calibration/contacts-discard/01_before",
+  "fixture_scope": "recorded_device_evidence",
+  "source_ui_sha256": "7321dd328421c53b811fd10576e1b99d8696c98cf939578e7395732864c5bb9e",
+  "source_state_sha256": "7fa9393cdba3c47a88d0bb774e1417a6002e44342c4be1371f2eae0e288e3128"
+}

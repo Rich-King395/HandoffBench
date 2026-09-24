@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "task_id": 2044,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "open_rename_album",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/dir_name",
+          "text": "RB2044Rename"
+        }
+      }
+    },
+    {
+      "name": "open_original",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/medium_name",
+          "text": "picnic.png"
+        }
+      }
+    },
+    {
+      "name": "open_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "More options"
+        }
+      }
+    },
+    {
+      "name": "open_rename",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/title",
+          "text": "Rename"
+        }
+      }
+    },
+    {
+      "name": "select_old_basename",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 1000
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/rename_item_name",
+          "text": "picnic"
+        }
+      }
+    },
+    {
+      "name": "select_all_basename",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.TextView",
+          "package": "org.fossify.gallery",
+          "enabled": "true",
+          "resource-id": "android:id/floating_toolbar_menu_item_text",
+          "text": "Select all"
+        }
+      }
+    },
+    {
+      "name": "replace_selected_basename",
+      "action": {
+        "action": "text",
+        "input_text": "weekend"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "android:id/floating_toolbar_menu_item_text",
+              "text": "Cut",
+              "class": "android.widget.TextView",
+              "package": "org.fossify.gallery"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.gallery:id/rename_item_name",
+              "text": "picnic"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "confirm_rename",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/button1",
+          "text": "OK"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.gallery:id/rename_item_name",
+              "text": "weekend"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.gallery:id/rename_item_extension",
+              "text": "png"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ],
+  "description": "Deterministic public-UI engineering reference for a parameter instance; not model evaluation.",
+  "include_system_windows": true
+}

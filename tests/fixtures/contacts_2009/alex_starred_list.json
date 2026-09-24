@@ -1,0 +1,9 @@
+{
+  "activity": [
+    "com.android.contacts/com.android.contacts.activities.PeopleActivity"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "serial": "emulator-5554",
+  "fixture_scope": "recorded_device_evidence"
+}

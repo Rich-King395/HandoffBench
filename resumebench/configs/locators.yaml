@@ -1,0 +1,1542 @@
+version: 1
+locators:
+  maps_place_title:
+    by: xpath
+    value: .//android.widget.TextView[@text="Golden Gate Bridge" and @content-desc="Golden
+      Gate Bridge" and @enabled="true"]
+    within:
+      by: id
+      value: com.google.android.apps.maps:id/business_place_card
+  maps_photos_tab:
+    by: xpath
+    value: ./descendant-or-self::*[@resource-id="com.google.android.apps.maps:id/action_bar_root"][count(.//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"])=1
+      and count(.//*[@content-desc="Photos"])=1]//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"
+      and @enabled="true"]//android.widget.TextView[@content-desc="Photos" and @text="PHOTOS"
+      and @enabled="true"] | ./descendant-or-self::*[@resource-id="com.google.android.apps.maps:id/action_bar_root"][not(.//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"])
+      and not(.//*[@content-desc="Photos"]) and count(.//*[@content-desc="Photo"])=1]//android.widget.ImageView[@content-desc="Photo"
+      and @enabled="true" and @clickable="true"]
+    within:
+      by: id
+      value: com.google.android.apps.maps:id/action_bar_root
+  maps_gallery:
+    by: id
+    value: com.google.android.apps.maps:id/photo_gallery_recyclerview_id
+  clock_2001_target_label:
+    by: id
+    value: com.google.android.deskclock:id/edit_label
+    within:
+      by: xpath
+      value: //android.view.ViewGroup[@clickable='true'][.//*[@resource-id='com.google.android.deskclock:id/digital_clock'
+        and @text='7:30 AM']]
+  clock_label_input:
+    by: id
+    value: com.google.android.deskclock:id/label_input_field
+  clock_label_confirm:
+    by: id
+    value: android:id/button1
+  contacts_2002_blank_phone:
+    by: xpath
+    value: //android.widget.EditText[@hint='Phone' and @text='Phone' and @showing-hint='true']
+  calendar_2003_blank_description:
+    by: xpath
+    value: .//android.widget.EditText[@hint='Add description' and @text='Add description'
+      and @showing-hint='true']
+    within:
+      by: id
+      value: com.google.android.calendar:id/expanded_recycler
+      within:
+        by: id
+        value: com.google.android.calendar:id/coordinator_layout
+  contacts_2004_existing_email:
+    by: xpath
+    value: //*[@class="android.widget.EditText" and @hint="Email" and @showing-hint="false"]
+  clock_2005_saturday:
+    by: xpath
+    value: .//*[@resource-id="com.google.android.deskclock:id/day_button_box" and
+      @content-desc="Saturday" and @checked="true"]
+    within:
+      by: xpath
+      value: //*[@resource-id="com.google.android.deskclock:id/alarm_recycler_view"]/*[.//*[@resource-id="com.google.android.deskclock:id/label"
+        or @resource-id="com.google.android.deskclock:id/edit_label"][@text="ResumeBench
+        commute" and @content-desc="Label ResumeBench commute"]]
+  clock_2005_sunday:
+    by: xpath
+    value: .//*[@resource-id="com.google.android.deskclock:id/day_button_box" and
+      @content-desc="Sunday" and @checked="true"]
+    within:
+      by: xpath
+      value: //*[@resource-id="com.google.android.deskclock:id/alarm_recycler_view"]/*[.//*[@resource-id="com.google.android.deskclock:id/label"
+        or @resource-id="com.google.android.deskclock:id/edit_label"][@text="ResumeBench
+        commute" and @content-desc="Label ResumeBench commute"]]
+  calendar_2006_start_time:
+    by: accessibility_id
+    value: 'Start time: 10:00 AM'
+    within:
+      by: id
+      value: com.google.android.calendar:id/expanded_recycler
+  calendar_2006_pm:
+    by: id
+    value: android:id/pm_label
+    within:
+      by: id
+      value: android:id/timePicker
+  calendar_2006_hour_three:
+    by: accessibility_id
+    value: '3'
+    within:
+      by: id
+      value: android:id/radial_picker
+  calendar_2006_confirm_time:
+    by: id
+    value: android:id/button1
+    within:
+      by: id
+      value: android:id/parentPanel
+  maps_2007_empty_stop:
+    by: xpath
+    value: .//android.widget.FrameLayout[@index="2"]/android.widget.LinearLayout[@clickable="true"][.//android.widget.TextView[@text="Choose
+      destination"]]
+    within:
+      by: id
+      value: com.google.android.apps.maps:id/edit_waypoints_list
+  maps_2007_stop_query:
+    by: id
+    value: com.google.android.apps.maps:id/search_omnibox_edit_text
+  maps_2007_exact_bridge:
+    by: xpath
+    value: //android.widget.LinearLayout[@package="com.google.android.apps.maps" and
+      @clickable="true" and @enabled="true" and .//android.widget.TextView[@text="Golden
+      Gate Bridge"] and .//android.widget.TextView[@text="Golden Gate Bridge, San
+      Francisco, CA"]]
+  clock_2008_target_delete:
+    by: id
+    value: com.google.android.deskclock:id/delete
+    within:
+      by: xpath
+      value: //*[@resource-id="com.google.android.deskclock:id/alarm_recycler_view"]/*[.//*[@resource-id="com.google.android.deskclock:id/label"
+        or @resource-id="com.google.android.deskclock:id/edit_label"][@text="ResumeBench
+        old alarm" and @content-desc="Label ResumeBench old alarm"]][.//*[@resource-id="com.google.android.deskclock:id/digital_clock"
+        and translate(@text, "   ", "")="7:30AM"]]
+  contacts_2009_taylor_row:
+    by: xpath
+    value: //*[@resource-id="android:id/list"]/*[not(*[@content-desc="Favorites"])]/*[@resource-id="com.android.contacts:id/cliv_name_textview"
+      and @text="ResumeBench Taylor"]
+  calendar_2010_close_detail:
+    by: id
+    value: com.google.android.calendar:id/cancel
+    within:
+      by: id
+      value: com.google.android.calendar:id/event_info
+      within:
+        by: id
+        value: com.google.android.calendar:id/event_info_overlay_view
+  calendar_2010_open_B:
+    by: accessibility_id
+    value: 'ResumeBench review checkpoint, Response: Not responded, 2:00 PM – 2:30
+      PM'
+  calendar_2010_edit_B:
+    by: id
+    value: com.google.android.calendar:id/info_action_edit_hit
+    within:
+      by: id
+      value: com.google.android.calendar:id/event_info
+      within:
+        by: id
+        value: com.google.android.calendar:id/event_info_overlay_view
+  calendar_2010_blank_description:
+    by: xpath
+    value: .//android.widget.EditText[@hint='Add description' and @text='Add description'
+      and @showing-hint='true']
+    within:
+      by: id
+      value: com.google.android.calendar:id/expanded_recycler
+      within:
+        by: id
+        value: com.google.android.calendar:id/coordinator_layout
+  calendar_2010_save_B:
+    by: id
+    value: com.google.android.calendar:id/save
+    within:
+      by: id
+      value: com.google.android.calendar:id/coordinator_layout
+  maps_2011_kilometers:
+    by: xpath
+    value: .//*[@package="com.google.android.apps.maps" and @resource-id="android:id/text1"
+      and @class="android.widget.CheckedTextView" and @text="Kilometers" and @checked="false"
+      and @enabled="true"]
+    within:
+      by: id
+      value: com.google.android.apps.maps:id/select_dialog_listview
+      within:
+        by: id
+        value: com.google.android.apps.maps:id/parentPanel
+  markor_create_file:
+    by: id
+    value: net.gsantner.markor:id/fab_add_new_item
+  markor_new_name:
+    by: id
+    value: net.gsantner.markor:id/new_file_dialog__name
+  markor_new_extension:
+    by: id
+    value: net.gsantner.markor:id/new_file_dialog__ext
+  markor_text_editor:
+    by: id
+    value: net.gsantner.markor:id/document__fragment__edit__highlighting_editor
+  markor_confirm_new:
+    by: id
+    value: android:id/button1
+  markor_2013_weekend:
+    by: xpath
+    value: //*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__root" and
+      starts-with(@content-desc,"File weekend.txt ") and .//*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__title"
+      and @text="weekend.txt"]]
+  filemanager_2015_draft:
+    by: xpath
+    value: .//*[@resource-id="org.fossify.filemanager:id/item_frame" and @enabled="true"][.//*[@resource-id="org.fossify.filemanager:id/item_name"
+      and @text="draft.txt"]]
+    within:
+      by: id
+      value: org.fossify.filemanager:id/items_list
+  filemanager_rename:
+    by: id
+    value: org.fossify.filemanager:id/cab_rename
+    within:
+      by: id
+      value: org.fossify.filemanager:id/action_mode_bar
+  filemanager_rename_name:
+    by: id
+    value: org.fossify.filemanager:id/rename_item_name
+  filemanager_dialog_ok:
+    by: id
+    value: android:id/button1
+  filemanager_2014_flight:
+    by: xpath
+    value: .//*[@resource-id="org.fossify.filemanager:id/item_frame" and @enabled="true"][.//*[@resource-id="org.fossify.filemanager:id/item_name"
+      and @text="flight.txt"]]
+    within:
+      by: id
+      value: org.fossify.filemanager:id/items_list
+  filemanager_selection_more:
+    by: accessibility_id
+    value: More options
+    within:
+      by: id
+      value: org.fossify.filemanager:id/action_mode_bar
+  filemanager_move_to:
+    by: xpath
+    value: //*[@resource-id="org.fossify.filemanager:id/title" and @text="Move to"]
+  filemanager_picker_storage_root:
+    by: xpath
+    value: (//*[@resource-id="org.fossify.filemanager:id/filepicker_breadcrumbs"]//*[@resource-id="org.fossify.filemanager:id/breadcrumb_text"])[1]
+  filemanager_picker_list:
+    by: id
+    value: org.fossify.filemanager:id/filepicker_list
+  filemanager_picker_parent:
+    by: xpath
+    value: .//*[@resource-id="org.fossify.filemanager:id/list_item_holder" and @enabled="true"][.//*[@resource-id="org.fossify.filemanager:id/list_item_name"
+      and @text="ResumeBench"]]
+    within:
+      by: id
+      value: org.fossify.filemanager:id/filepicker_list
+  filemanager_picker_2014:
+    by: xpath
+    value: .//*[@resource-id="org.fossify.filemanager:id/list_item_holder" and @enabled="true"][.//*[@resource-id="org.fossify.filemanager:id/list_item_name"
+      and @text="2014"]]
+    within:
+      by: id
+      value: org.fossify.filemanager:id/filepicker_list
+  filemanager_picker_archive:
+    by: xpath
+    value: .//*[@resource-id="org.fossify.filemanager:id/list_item_holder" and @enabled="true"][.//*[@resource-id="org.fossify.filemanager:id/list_item_name"
+      and @text="Archive"]]
+    within:
+      by: id
+      value: org.fossify.filemanager:id/filepicker_list
+  filemanager_2014_breadcrumb:
+    by: xpath
+    value: .//*[@resource-id="org.fossify.filemanager:id/breadcrumb_text" and @text="2014"
+      and @index="2"]
+    within:
+      by: id
+      value: org.fossify.filemanager:id/breadcrumbs
+  filemanager_2014_archive:
+    by: xpath
+    value: .//*[@resource-id="org.fossify.filemanager:id/item_frame" and @enabled="true"][.//*[@resource-id="org.fossify.filemanager:id/item_name"
+      and @text="Archive"]]
+    within:
+      by: id
+      value: org.fossify.filemanager:id/items_list
+  markor_save:
+    by: id
+    value: net.gsantner.markor:id/action_save
+  calendar_2006_rollback_cancel:
+    by: id
+    value: com.google.android.calendar:id/close
+  calendar_2006_rollback_discard:
+    by: id
+    value: android:id/button2
+    within:
+      by: id
+      value: com.google.android.calendar:id/parentPanel
+  contacts_2004_rollback_cancel:
+    by: accessibility_id
+    value: Cancel
+  contacts_2004_rollback_discard:
+    by: id
+    value: android:id/button1
+    within:
+      by: id
+      value: com.android.contacts:id/parentPanel
+  calendar_2006_rollback_open_original:
+    by: accessibility_id
+    value: 'ResumeBench planning meeting, Response: Not responded, 10:00 AM – 10:30
+      AM'
+  filemanager_picker_inbox:
+    by: xpath
+    value: .//*[@resource-id="org.fossify.filemanager:id/list_item_holder" and @enabled="true"][.//*[@resource-id="org.fossify.filemanager:id/list_item_name"
+      and @text="Inbox"]]
+    within:
+      by: id
+      value: org.fossify.filemanager:id/filepicker_list
+  filemanager_2014_inbox:
+    by: xpath
+    value: .//*[@resource-id="org.fossify.filemanager:id/item_frame" and @enabled="true"][.//*[@resource-id="org.fossify.filemanager:id/item_name"
+      and @text="Inbox"]]
+    within:
+      by: id
+      value: org.fossify.filemanager:id/items_list
+  markor_undo:
+    by: id
+    value: net.gsantner.markor:id/action_undo
+  tasks_due_empty:
+    by: xpath
+    value: //*[@text="No due date"]
+  tasks_date_sep25_2026:
+    by: accessibility_id
+    value: 25 September 2026
+  tasks_date_ok:
+    by: id
+    value: org.tasks:id/ok_button
+  tasks_2017_airport_completion:
+    by: xpath
+    value: //*[@resource-id="org.tasks:id/rowBody"][.//*[@resource-id="org.tasks:id/title"
+      and @text="ResumeBench book airport transfer"]]//*[@resource-id="org.tasks:id/completeBox"]
+  gallery_weekend_folder:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/dir_name" and @text="RB2018Weekend"]
+  gallery_weekend_image:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="weekend.png"]
+  gallery_arrow_image:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="arrow.png"]
+  gallery_keep_image:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="keep.png"]
+  gallery_edit_image:
+    by: id
+    value: org.fossify.gallery:id/bottom_edit
+  gallery_basic_editor_choice:
+    by: xpath
+    value: //*[@resource-id="android:id/text2" and @text="Basic Editor"]
+  gallery_edit_once:
+    by: id
+    value: android:id/button_once
+  gallery_editor_rotate:
+    by: id
+    value: org.fossify.gallery:id/bottom_rotate
+  gallery_more_options:
+    by: accessibility_id
+    value: More options
+  gallery_overwrite_original:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/title" and @text="Overwrite original"]
+  tasks_2020_target_row:
+    by: xpath
+    value: //*[@resource-id="org.tasks:id/title" and @text="ResumeBench review travel
+      briefing"]
+  tasks_2020_discard:
+    by: id
+    value: android:id/button2
+  tasks_2021_target_row:
+    by: xpath
+    value: //*[@resource-id="org.tasks:id/title" and @text="ResumeBench reserve airport
+      shuttle"]
+  tasks_2021_source:
+    by: xpath
+    value: //*[@text="ResumeBench 2021 Inbox"]
+  tasks_2021_destination:
+    by: xpath
+    value: //*[@text="ResumeBench 2021 Trip"]
+  tasks_2021_save:
+    by: accessibility_id
+    value: Save
+  tasks_2021_keeper:
+    by: xpath
+    value: //*[@resource-id="org.tasks:id/title" and @text="ResumeBench check inbox
+      policy"]
+  gallery_2022_a_image:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="target_a.png"]
+  gallery_2022_keep_image:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="keep.png"]
+  gallery_2023_keep_image:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="keep.png"]
+  gallery_2022_toggle_favorite:
+    by: id
+    value: org.fossify.gallery:id/bottom_favorite
+  gallery_2023_rename_name:
+    by: id
+    value: org.fossify.gallery:id/rename_item_name
+  gallery_2023_rename_confirm:
+    by: id
+    value: android:id/button1
+  vlc_2024_track_a_more:
+    by: id
+    value: org.videolan.vlc:id/item_more
+    within:
+      by: xpath
+      value: '//*[@resource-id="org.videolan.vlc:id/songs"]/*[@content-desc="Audio
+        track: track_a.wav, Duration: 2 minutes , Album: , Artist: "][.//*[@resource-id="org.videolan.vlc:id/title"
+        and @text="track_a.wav"]]'
+  vlc_2024_remove_member:
+    by: xpath
+    value: //*[@resource-id="org.videolan.vlc:id/ctx_list"]//*[@resource-id="org.videolan.vlc:id/context_option_title"
+      and @text="Delete"]
+  vlc_2025_speed_125:
+    by: id
+    value: org.videolan.vlc:id/button_speed_125
+  wikipedia_article_save:
+    by: id
+    value: org.wikipedia:id/page_save
+  wikipedia_2027_trip_unchecked:
+    by: xpath
+    value: //*[@class="android.view.View" and @checkable="true" and @checked="false"
+      and @clickable="true"][.//*[@class="android.widget.TextView" and @text="ResumeBench
+      2027 Trip"]]
+  vlc_2025_open_playback_speed:
+    by: xpath
+    value: .//*[@resource-id="org.videolan.vlc:id/option_title" and @text="Playback
+      speed"]
+    within:
+      by: id
+      value: org.videolan.vlc:id/options_list
+  wikipedia_san_francisco_result:
+    by: xpath
+    value: //*[@class="android.widget.TextView" and @text="San Francisco"]
+  wikipedia_search_editor:
+    by: id
+    value: org.wikipedia:id/search_src_text
+  wikipedia_article_search:
+    by: id
+    value: org.wikipedia:id/page_toolbar_button_search
+  vlc_2028_confirm_delete:
+    by: id
+    value: org.videolan.vlc:id/delete_button
+  vlc_2028_open_keep:
+    by: xpath
+    value: //*[@resource-id='org.videolan.vlc:id/title' and @text='ResumeBench 2028
+      Keep']
+  vlc_2029_move_c:
+    by: xpath
+    value: //*[@resource-id='org.videolan.vlc:id/songs']/*[.//*[@resource-id='org.videolan.vlc:id/title'
+      and @text='rb2029_c.wav']]//*[@resource-id='org.videolan.vlc:id/item_move']
+  vlc_2029_move_b:
+    by: xpath
+    value: //*[@resource-id='org.videolan.vlc:id/songs']/*[.//*[@resource-id='org.videolan.vlc:id/title'
+      and @text='rb2029_b.wav']]//*[@resource-id='org.videolan.vlc:id/item_move']
+  vlc_2030_preview_file:
+    by: xpath
+    value: //*[@resource-id='org.videolan.vlc:id/title' and @text='rb2030_preview.mp4']
+  vlc_2030_player_root:
+    by: id
+    value: org.videolan.vlc:id/player_root
+  vlc_2030_play_pause:
+    by: id
+    value: org.videolan.vlc:id/player_overlay_play
+  wikipedia_edit_description:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/secondary_text_input" and @class="android.widget.EditText"]
+  wikipedia_light_theme:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/button_theme_light"]
+  wikipedia_cancel_dialog:
+    by: id
+    value: android:id/button2
+  wikipedia_2032_keep:
+    by: xpath
+    value: //*[@class="android.widget.TextView" and @text="ResumeBench 2032 Keep"]
+  amazon_home_tab:
+    by: xpath
+    value: //androidx.appcompat.app.ActionBar.Tab[.//*[@content-desc="Home Tab 1 of
+      4"]]
+  amazon_search_open:
+    by: id
+    value: com.amazon.mShop.android.shopping:id/chrome_search_box
+  amazon_search_editor:
+    by: id
+    value: com.amazon.mShop.android.shopping:id/rs_search_src_text
+  amazon_filters_open:
+    by: xpath
+    value: //*[@resource-id="s-all-filters-announce" and @clickable="true"]
+  amazon_filter_tabs:
+    by: xpath
+    value: //android.widget.TabWidget[@scrollable="true"]
+  amazon_sort_tab:
+    by: xpath
+    value: //android.view.View[@text="Sort by" and @clickable="true"]
+  amazon_sort_low:
+    by: xpath
+    value: '//*[@resource-id="sort/price-asc-rank" and @content-desc="Apply Price:
+      Low to High filter to narrow results"]'
+  amazon_sort_featured:
+    by: xpath
+    value: //*[@resource-id="sort/relevanceblender" and @content-desc="Apply Featured
+      filter to narrow results"]
+  amazon_show_results:
+    by: xpath
+    value: //android.view.View[@clickable="true" and starts-with(@content-desc,"Show
+      ") and contains(@content-desc," results")]
+  amazon_mead_result:
+    by: xpath
+    value: //android.view.View[@text='Mead Spiral Notebook, 1 Subject, College Ruled
+      Paper, 7-1/2" x 10-1/2", 70 Sheets per Notebook, Colors Will Vary, 6 Pack (73065)'
+      and @enabled='true']
+  amazon_taja_result:
+    by: xpath
+    value: //android.view.View[@text='Taja Lined Spiral Notebook for Work, 5.7"x7.9"
+      Spiral Journal College Ruled' and @enabled='true']
+  youtube_target_blender_short:
+    by: xpath
+    value: //*[@package='com.google.android.youtube' and @clickable='true' and starts-with(@content-desc,
+      'Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film - 10 minutes,
+      35 seconds - Go to channel Blender - Blender - ')]
+  youtube_show_player_controls:
+    by: id
+    value: com.google.android.youtube:id/player_overlays
+  youtube_pause_content:
+    by: id
+    value: com.google.android.youtube:id/player_control_play_pause_replay_button
+  youtube_speed_normal:
+    by: accessibility_id
+    value: '1.0, Normal, '
+  youtube_play_content:
+    by: id
+    value: com.google.android.youtube:id/player_control_play_pause_replay_button
+  youtube_search_more:
+    by: accessibility_id
+    value: More options
+  youtube_search_filters:
+    by: xpath
+    value: //*[@package='com.google.android.youtube' and @resource-id='com.google.android.youtube:id/title'
+      and @text='Search filters']
+  youtube_search_type_spinner:
+    by: id
+    value: com.google.android.youtube:id/spinner_0
+  youtube_search_type_channels:
+    by: xpath
+    value: //*[@package='com.google.android.youtube' and @resource-id='com.google.android.youtube:id/spinner_dropdown_item'
+      and @text='Channels' and @clickable='true']
+  youtube_search_apply_filters:
+    by: id
+    value: com.google.android.youtube:id/apply
+  youtube_autoplay_preference:
+    by: xpath
+    value: //*[@package='com.google.android.youtube' and @resource-id='android:id/title'
+      and @text='Autoplay next video']
+  amazon_brands_tab:
+    by: xpath
+    value: //android.view.View[@clickable="true" and (@text="Brands" or starts-with(@text,"Brands
+      "))]
+  amazon_taja_pink:
+    by: xpath
+    value: //android.widget.RadioButton[@text="B-Pink" and @checked="false" and @clickable="true"]
+  amazon_taja_black:
+    by: xpath
+    value: //android.widget.RadioButton[@text="C-Black" and @checked="false" and @clickable="true"]
+  amazon_delivery_dismiss:
+    by: xpath
+    value: //android.widget.Button[@resource-id="com.amazon.mShop.android.shopping:id/left_button"
+      and @text="Dismiss" and @clickable="true"]
+  amazon_brand_mead_apply:
+    by: xpath
+    value: //*[@resource-id="p_123/232802" and @content-desc="Apply Mead filter to
+      narrow results"]
+  amazon_brand_mead_remove:
+    by: xpath
+    value: //*[@resource-id="p_123/232802" and @content-desc="Remove Mead filter to
+      expand results, current item"]
+  amazon_brand_five_star_apply:
+    by: xpath
+    value: //*[@resource-id="p_123/232801" and @content-desc="Apply Five Star filter
+      to narrow results"]
+  amazon_brand_five_star_remove:
+    by: xpath
+    value: //*[@resource-id="p_123/232801" and @content-desc="Remove Five Star filter
+      to expand results, current item"]
+  amazon_2059_green_result:
+    by: xpath
+    value: '//android.webkit.WebView[@package=''com.amazon.mShop.android.shopping''
+      and @text=''Amazon.com : Taja notebook'' and @scrollable=''true'']//android.view.View[@resource-id=''search'']/android.widget.ListView[@text='''']//android.view.View[@content-desc=''Green,
+      Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School
+      Supplies, 140 Pages'' and @clickable=''true'' and ../android.view.View[@content-desc=''Taja'']
+      and ../android.view.View[@content-desc=''Lined Spiral Notebook for Work, 5.7"x7.9"
+      Spiral Journal College Ruled'']] | //android.webkit.WebView[@package=''com.amazon.mShop.android.shopping''
+      and @text=''Amazon.com : Taja notebook'' and @scrollable=''true'']//android.view.View[@resource-id=''search''][not(./android.widget.ListView[@text=''''])]/android.view.View[string-length(@resource-id)=36
+      and substring(@resource-id,9,1)=''-'' and substring(@resource-id,14,1)=''-''
+      and substring(@resource-id,19,1)=''-'' and substring(@resource-id,24,1)=''-''
+      and translate(@resource-id,''0123456789abcdef-'','''')='''']//android.view.View[@content-desc=''Green,
+      Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School
+      Supplies, 140 Pages'' and @clickable=''true'' and ../android.view.View[@content-desc=''Taja'']
+      and ../android.view.View[@content-desc=''Lined Spiral Notebook for Work, 5.7"x7.9"
+      Spiral Journal College Ruled'']]'
+  amazon_2059_results_scroll:
+    by: xpath
+    value: '//android.webkit.WebView[@package=''com.amazon.mShop.android.shopping''
+      and @text=''Amazon.com : Taja notebook'' and @scrollable=''true'']'
+  chrome_tabs:
+    by: id
+    value: com.android.chrome:id/tab_switcher_button
+  chrome_menu:
+    by: id
+    value: com.android.chrome:id/menu_button
+  chrome_bookmark:
+    by: accessibility_id
+    value: Bookmark
+  chrome_bookmarks:
+    by: xpath
+    value: //*[@package='com.android.chrome' and @text='Bookmarks']
+  chrome_target_tab:
+    by: accessibility_id
+    value: ResumeBench Travel Checklist, tab
+  chrome_protected_tab:
+    by: accessibility_id
+    value: ResumeBench Weekend Reading, tab
+  chrome_target_options:
+    by: accessibility_id
+    value: ResumeBench Travel Checklist Options
+  chrome_delete:
+    by: xpath
+    value: //*[@package='com.android.chrome' and @text='Delete']
+  chrome_protected_bookmark:
+    by: xpath
+    value: //*[@resource-id='com.android.chrome:id/title' and @text='ResumeBench Weekend
+      Reading']
+  antennapod_2084_podcast:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/txtvPodcast' and @text='ResumeBench
+      2084 Daily Audio']
+  antennapod_2084_weekend:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/txtvTitle' and @text='Weekend
+      Reading']
+  antennapod_2085_travel:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/txtvTitle' and @text='Travel
+      Checklist']
+  antennapod_2085_remove:
+    by: xpath
+    value: //*[@resource-id='android:id/title' and @text='Remove from queue']
+  chrome_2090_protected:
+    by: xpath
+    value: //*[@resource-id='com.android.chrome:id/title' and @text='ResumeBench Daily
+      Reading 2090']
+  chrome_2091_protected:
+    by: xpath
+    value: //*[@resource-id='com.android.chrome:id/title' and @text='ResumeBench Daily
+      Reading 2091']
+  chrome_2091_options:
+    by: accessibility_id
+    value: ResumeBench City Guide Options
+  chrome_2091_edit:
+    by: xpath
+    value: //*[@package='com.android.chrome' and @text='Edit']
+  chrome_2091_folder:
+    by: id
+    value: com.android.chrome:id/folder_text
+  chrome_2091_mobile:
+    by: xpath
+    value: //*[@package='com.android.chrome' and @text='Mobile bookmarks']
+  chrome_2091_up:
+    by: accessibility_id
+    value: Navigate up
+  chrome_2091_back:
+    by: accessibility_id
+    value: Go back
+  chrome_2091_target:
+    by: xpath
+    value: //*[@resource-id='com.android.chrome:id/title' and @text='ResumeBench City
+      Guide']
+  antennapod_2092_target:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/txtvTitle' and @text='Daily Briefing']
+  antennapod_2092_protected:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/txtvTitle' and @text='Weekend
+      Stories']
+  antennapod_2092_podcast:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/txtvPodcast' and @text='ResumeBench
+      2092 Daily Audio']
+  antennapod_2092_more:
+    by: xpath
+    value: //*[@content-desc='More options']
+  antennapod_2092_unfavorite:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/title' and @text='Remove from
+      favorites']
+  antennapod_2093_target:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/txtvTitle' and @text='Evening
+      Review']
+  antennapod_2093_protected:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/txtvTitle' and @text='Morning
+      Notes']
+  antennapod_2093_podcast:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/txtvPodcast' and @text='ResumeBench
+      2093 Daily Audio']
+  antennapod_2093_more:
+    by: xpath
+    value: //*[@content-desc='More options']
+  antennapod_2093_subscriptions:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/bottom_navigation_subscriptions']
+  antennapod_2093_queue:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/bottom_navigation_queue']
+  antennapod_2093_feed:
+    by: xpath
+    value: //*[@content-desc='ResumeBench 2093 Daily Audio' and @resource-id='de.danoeh.antennapod:id/coverImage']
+  antennapod_2093_add_queue:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/title' and @text='Add to queue']
+  readera_2098_protected_book:
+    by: xpath
+    value: //*[@resource-id='org.readera:id/ui' and @content-desc='Read ResumeBench
+      Weekend Guide']
+  readera_2098_reader_canvas:
+    by: xpath
+    value: //*[@resource-id='org.readera:id/rs']
+  readera_2099_target_to_read:
+    by: xpath
+    value: //*[@resource-id='org.readera:id/rz'][.//*[@resource-id='org.readera:id/uk'
+      and @text='ResumeBench Weekend Guide']]//*[@resource-id='org.readera:id/g7'
+      and @content-desc='Add to To read']
+  translate_2100_remove_target:
+    by: xpath
+    value: //*[@resource-id='com.google.android.apps.translate:id/item_save' and @content-desc='Remove
+      from phrasebook']
+  translate_2101_remove_target:
+    by: xpath
+    value: '//android.widget.LinearLayout[./android.widget.ImageButton[@resource-id=''com.google.android.apps.translate:id/phrasebook_star_button''
+      and @content-desc=''Remove from phrasebook'']][.//*[@resource-id=''android:id/text1''
+      and @text=''The train leaves at noon.'' and @content-desc=''Language English.
+      Text: The train leaves at noon.'']][.//*[@resource-id=''android:id/text2'' and
+      @text=''El tren sale al mediodía.'' and @content-desc=''Language Spanish. Text:
+      El tren sale al mediodía.'']]/android.widget.ImageButton[@resource-id=''com.google.android.apps.translate:id/phrasebook_star_button'']'
+  loop_2102_save:
+    by: id
+    value: org.isoron.uhabits:id/buttonSave
+  loop_2102_new_habit:
+    by: xpath
+    value: //*[@package='org.isoron.uhabits' and @class='android.widget.TextView'
+      and @text='Read 10 Minutes']
+  loop_2103_navigate_up:
+    by: accessibility_id
+    value: Navigate up
+  breezy_2104_london:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='London']
+  breezy_2104_temperature:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Temperature unit']
+  breezy_2104_fahrenheit:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='degrees Fahrenheit']
+  breezy_2105_london:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='London']
+  breezy_2105_temperature:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Temperature unit']
+  breezy_2105_fahrenheit:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='degrees Fahrenheit']
+  readera_2106_target_refavorite:
+    by: xpath
+    value: //*[@resource-id='org.readera:id/rz'][.//*[@resource-id='org.readera:id/uk'
+      and @text='ResumeBench Reading Sample']]//*[@resource-id='org.readera:id/ed'
+      and @content-desc='Add to Favorites']
+  readera_2107_protected_book:
+    by: xpath
+    value: //*[@resource-id='org.readera:id/ui' and @content-desc='Read ResumeBench
+      Reading Sample']
+  readera_2107_reader_canvas:
+    by: xpath
+    value: //*[@resource-id='org.readera:id/rs']
+  translate_2108_open_saved:
+    by: xpath
+    value: //*[@resource-id='com.google.android.apps.translate:id/phrasebook_button'
+      and @content-desc='Saved' and @enabled='true' and @clickable='true']
+  translate_2108_open_protected:
+    by: xpath
+    value: '//*[@resource-id=''android:id/text1'' and @text=''Please open the window.''
+      and @content-desc=''Language English. Text: Please open the window.'']'
+  translate_2108_copy_translation:
+    by: xpath
+    value: //*[@resource-id='com.google.android.apps.translate:id/copy_text_button'
+      and @content-desc='Copy translated text']
+  translate_2109_target_history_row:
+    by: xpath
+    value: '//android.support.v7.widget.RecyclerView[@resource-id=''com.google.android.apps.translate:id/recycler_view'']/android.view.ViewGroup[@clickable=''true''][./android.widget.TextView[@class=''android.widget.TextView''
+      and @content-desc=''Language English. Text: The train leaves at noon.'' and
+      @resource-id=''com.google.android.apps.translate:id/original_text'' and @text=''The
+      train leaves at noon.'']][./android.widget.TextView[@class=''android.widget.TextView''
+      and @content-desc=''Language Spanish. Text: El tren sale al mediodía.'' and
+      @resource-id=''com.google.android.apps.translate:id/translated_text'' and @text=''El
+      tren sale al mediodía.'']]'
+  loop_2110_selection_overflow:
+    by: xpath
+    value: //*[@package='org.isoron.uhabits' and @resource-id='org.isoron.uhabits:id/action_mode_bar']//*[@package='org.isoron.uhabits'
+      and @content-desc='More options']
+  loop_2110_archive:
+    by: xpath
+    value: //*[@package='org.isoron.uhabits' and @resource-id='org.isoron.uhabits:id/title'
+      and @text='Archive']
+  loop_2111_cancel_delete:
+    by: xpath
+    value: //*[@package='org.isoron.uhabits' and @resource-id='android:id/button2'
+      and @text='NO']
+  breezy_2112_edit:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/action_edit'
+      and @content-desc='Edit this location']
+  breezy_2112_close:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Close']
+  breezy_2112_locations:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @content-desc='Location list']
+  breezy_2112_london:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='London']
+  breezy_2113_app_dark_mode:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='App dark mode']
+  breezy_2113_light:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Light']
+  breezy_2113_london:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='London']
+  clock_2034_target_delete:
+    by: id
+    value: com.google.android.deskclock:id/delete
+    within:
+      by: xpath
+      value: //*[@resource-id="com.google.android.deskclock:id/alarm_recycler_view"]/*[.//*[@resource-id="com.google.android.deskclock:id/label"
+        or @resource-id="com.google.android.deskclock:id/edit_label"][@text="Old shopping
+        reminder" and @content-desc="Label Old shopping reminder"]][.//*[@resource-id="com.google.android.deskclock:id/digital_clock"
+        and translate(@text, "   ", "")="9:15AM"]]
+  clock_2035_target_delete:
+    by: id
+    value: com.google.android.deskclock:id/delete
+    within:
+      by: xpath
+      value: //*[@resource-id="com.google.android.deskclock:id/alarm_recycler_view"]/*[.//*[@resource-id="com.google.android.deskclock:id/label"
+        or @resource-id="com.google.android.deskclock:id/edit_label"][@text="Old lunch
+        reminder" and @content-desc="Label Old lunch reminder"]][.//*[@resource-id="com.google.android.deskclock:id/digital_clock"
+        and translate(@text, "   ", "")="11:30AM"]]
+  clock_2070_target_delete:
+    by: id
+    value: com.google.android.deskclock:id/delete
+    within:
+      by: xpath
+      value: //*[@resource-id="com.google.android.deskclock:id/alarm_recycler_view"]/*[.//*[@resource-id="com.google.android.deskclock:id/label"
+        or @resource-id="com.google.android.deskclock:id/edit_label"][@text="Old pickup
+        reminder" and @content-desc="Label Old pickup reminder"]][.//*[@resource-id="com.google.android.deskclock:id/digital_clock"
+        and translate(@text, "   ", "")="10:15AM"]]
+  clock_2071_target_delete:
+    by: id
+    value: com.google.android.deskclock:id/delete
+    within:
+      by: xpath
+      value: //*[@resource-id="com.google.android.deskclock:id/alarm_recycler_view"]/*[.//*[@resource-id="com.google.android.deskclock:id/label"
+        or @resource-id="com.google.android.deskclock:id/edit_label"][@text="Old exercise
+        reminder" and @content-desc="Label Old exercise reminder"]][.//*[@resource-id="com.google.android.deskclock:id/digital_clock"
+        and translate(@text, "   ", "")="11:45AM"]]
+  contacts_2036_protected_row:
+    by: xpath
+    value: //*[@resource-id="android:id/list"]/*[not(*[@content-desc="Favorites"])]/*[@resource-id="com.android.contacts:id/cliv_name_textview"
+      and @text="ResumeBench Nora"]
+  contacts_2037_protected_row:
+    by: xpath
+    value: //*[@resource-id="android:id/list"]/*[not(*[@content-desc="Favorites"])]/*[@resource-id="com.android.contacts:id/cliv_name_textview"
+      and @text="ResumeBench Parker"]
+  contacts_2072_protected_row:
+    by: xpath
+    value: //*[@resource-id="android:id/list"]/*[not(*[@content-desc="Favorites"])]/*[@resource-id="com.android.contacts:id/cliv_name_textview"
+      and @text="ResumeBench Blake"]
+  contacts_2073_protected_row:
+    by: xpath
+    value: //*[@resource-id="android:id/list"]/*[not(*[@content-desc="Favorites"])]/*[@resource-id="com.android.contacts:id/cliv_name_textview"
+      and @text="ResumeBench Sage"]
+  markor_2038_weekend:
+    by: xpath
+    value: //*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__root" and
+      starts-with(@content-desc,"File weekend.txt ") and .//*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__title"
+      and @text="weekend.txt"]]
+  markor_2039_weekend:
+    by: xpath
+    value: //*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__root" and
+      starts-with(@content-desc,"File weekend.txt ") and .//*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__title"
+      and @text="weekend.txt"]]
+  markor_2076_weekend:
+    by: xpath
+    value: //*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__root" and
+      starts-with(@content-desc,"File weekend.txt ") and .//*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__title"
+      and @text="weekend.txt"]]
+  markor_2077_weekend:
+    by: xpath
+    value: //*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__root" and
+      starts-with(@content-desc,"File weekend.txt ") and .//*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__title"
+      and @text="weekend.txt"]]
+  filemanager_2040_draft:
+    by: xpath
+    value: .//*[@resource-id="org.fossify.filemanager:id/item_frame" and @enabled="true"][.//*[@resource-id="org.fossify.filemanager:id/item_name"
+      and @text="receipt-draft.txt"]]
+    within:
+      by: id
+      value: org.fossify.filemanager:id/items_list
+  filemanager_2041_draft:
+    by: xpath
+    value: .//*[@resource-id="org.fossify.filemanager:id/item_frame" and @enabled="true"][.//*[@resource-id="org.fossify.filemanager:id/item_name"
+      and @text="todo-draft.txt"]]
+    within:
+      by: id
+      value: org.fossify.filemanager:id/items_list
+  filemanager_2078_draft:
+    by: xpath
+    value: .//*[@resource-id="org.fossify.filemanager:id/item_frame" and @enabled="true"][.//*[@resource-id="org.fossify.filemanager:id/item_name"
+      and @text="budget-draft.txt"]]
+    within:
+      by: id
+      value: org.fossify.filemanager:id/items_list
+  filemanager_2079_draft:
+    by: xpath
+    value: .//*[@resource-id="org.fossify.filemanager:id/item_frame" and @enabled="true"][.//*[@resource-id="org.fossify.filemanager:id/item_name"
+      and @text="packing-draft.txt"]]
+    within:
+      by: id
+      value: org.fossify.filemanager:id/items_list
+  tasks_2042_airport_completion:
+    by: xpath
+    value: //*[@resource-id="org.tasks:id/rowBody"][.//*[@resource-id="org.tasks:id/title"
+      and @text="Buy milk"]]//*[@resource-id="org.tasks:id/completeBox"]
+  tasks_2043_airport_completion:
+    by: xpath
+    value: //*[@resource-id="org.tasks:id/rowBody"][.//*[@resource-id="org.tasks:id/title"
+      and @text="Confirm appointment"]]//*[@resource-id="org.tasks:id/completeBox"]
+  tasks_2080_airport_completion:
+    by: xpath
+    value: //*[@resource-id="org.tasks:id/rowBody"][.//*[@resource-id="org.tasks:id/title"
+      and @text="Buy tea"]]//*[@resource-id="org.tasks:id/completeBox"]
+  tasks_2081_airport_completion:
+    by: xpath
+    value: //*[@resource-id="org.tasks:id/rowBody"][.//*[@resource-id="org.tasks:id/title"
+      and @text="Print tickets"]]//*[@resource-id="org.tasks:id/completeBox"]
+  gallery_2044_keep_image:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="keep.png"]
+  gallery_2044_rename_name:
+    by: id
+    value: org.fossify.gallery:id/rename_item_name
+  gallery_2044_rename_confirm:
+    by: id
+    value: android:id/button1
+  gallery_2045_keep_image:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="keep.png"]
+  gallery_2045_rename_name:
+    by: id
+    value: org.fossify.gallery:id/rename_item_name
+  gallery_2045_rename_confirm:
+    by: id
+    value: android:id/button1
+  maps_2046_place_title:
+    by: xpath
+    value: .//android.widget.TextView[@text="Ferry Building" and @content-desc="Ferry
+      Building" and @enabled="true"]
+    within:
+      by: id
+      value: com.google.android.apps.maps:id/business_place_card
+  maps_2046_photos_tab:
+    by: xpath
+    value: ./descendant-or-self::*[@resource-id="com.google.android.apps.maps:id/action_bar_root"][count(.//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"])=1
+      and count(.//*[@content-desc="Photos"])=1]//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"
+      and @enabled="true"]//android.widget.TextView[@content-desc="Photos" and @text="PHOTOS"
+      and @enabled="true"] | ./descendant-or-self::*[@resource-id="com.google.android.apps.maps:id/action_bar_root"][not(.//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"])
+      and not(.//*[@content-desc="Photos"]) and count(.//*[@content-desc="Photo"])=1]//android.widget.ImageView[@content-desc="Photo"
+      and @enabled="true" and @clickable="true"]
+    within:
+      by: id
+      value: com.google.android.apps.maps:id/action_bar_root
+  maps_2046_gallery:
+    by: id
+    value: com.google.android.apps.maps:id/photo_gallery_recyclerview_id
+  maps_2046_place_photo:
+    by: xpath
+    value: .//android.widget.ImageView[@content-desc="Photo" and @enabled="true" and
+      @clickable="true"]
+    within:
+      by: id
+      value: com.google.android.apps.maps:id/action_bar_root
+  maps_2047_place_title:
+    by: xpath
+    value: .//android.widget.TextView[@text="Palace of Fine Arts" and @content-desc="Palace
+      of Fine Arts" and @enabled="true"]
+    within:
+      by: id
+      value: com.google.android.apps.maps:id/business_place_card
+  maps_2047_photos_tab:
+    by: xpath
+    value: ./descendant-or-self::*[@resource-id="com.google.android.apps.maps:id/action_bar_root"][count(.//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"])=1
+      and count(.//*[@content-desc="Photos"])=1]//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"
+      and @enabled="true"]//android.widget.TextView[@content-desc="Photos" and @text="PHOTOS"
+      and @enabled="true"] | ./descendant-or-self::*[@resource-id="com.google.android.apps.maps:id/action_bar_root"][not(.//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"])
+      and not(.//*[@content-desc="Photos"]) and count(.//*[@content-desc="Photo"])=1]//android.widget.ImageView[@content-desc="Photo"
+      and @enabled="true" and @clickable="true"]
+    within:
+      by: id
+      value: com.google.android.apps.maps:id/action_bar_root
+  maps_2047_gallery:
+    by: id
+    value: com.google.android.apps.maps:id/photo_gallery_recyclerview_id
+  calendar_2048_close_detail:
+    by: id
+    value: com.google.android.calendar:id/cancel
+    within:
+      by: id
+      value: com.google.android.calendar:id/event_info
+      within:
+        by: id
+        value: com.google.android.calendar:id/event_info_overlay_view
+  calendar_2048_open_B:
+    by: accessibility_id
+    value: 'ResumeBench shopping checklist, Response: Not responded, 2:00 PM – 2:30
+      PM'
+  calendar_2048_edit_B:
+    by: id
+    value: com.google.android.calendar:id/info_action_edit_hit
+    within:
+      by: id
+      value: com.google.android.calendar:id/event_info
+      within:
+        by: id
+        value: com.google.android.calendar:id/event_info_overlay_view
+  calendar_2048_blank_description:
+    by: xpath
+    value: .//android.widget.EditText[@hint='Add description' and @text='Add description'
+      and @showing-hint='true']
+    within:
+      by: id
+      value: com.google.android.calendar:id/expanded_recycler
+      within:
+        by: id
+        value: com.google.android.calendar:id/coordinator_layout
+  calendar_2048_save_B:
+    by: id
+    value: com.google.android.calendar:id/save
+    within:
+      by: id
+      value: com.google.android.calendar:id/coordinator_layout
+  calendar_2049_close_detail:
+    by: id
+    value: com.google.android.calendar:id/cancel
+    within:
+      by: id
+      value: com.google.android.calendar:id/event_info
+      within:
+        by: id
+        value: com.google.android.calendar:id/event_info_overlay_view
+  calendar_2049_open_B:
+    by: accessibility_id
+    value: 'ResumeBench appointment checklist, Response: Not responded, 2:00 PM –
+      2:30 PM'
+  calendar_2049_edit_B:
+    by: id
+    value: com.google.android.calendar:id/info_action_edit_hit
+    within:
+      by: id
+      value: com.google.android.calendar:id/event_info
+      within:
+        by: id
+        value: com.google.android.calendar:id/event_info_overlay_view
+  calendar_2049_blank_description:
+    by: xpath
+    value: .//android.widget.EditText[@hint='Add description' and @text='Add description'
+      and @showing-hint='true']
+    within:
+      by: id
+      value: com.google.android.calendar:id/expanded_recycler
+      within:
+        by: id
+        value: com.google.android.calendar:id/coordinator_layout
+  calendar_2049_save_B:
+    by: id
+    value: com.google.android.calendar:id/save
+    within:
+      by: id
+      value: com.google.android.calendar:id/coordinator_layout
+  calendar_2074_close_detail:
+    by: id
+    value: com.google.android.calendar:id/cancel
+    within:
+      by: id
+      value: com.google.android.calendar:id/event_info
+      within:
+        by: id
+        value: com.google.android.calendar:id/event_info_overlay_view
+  calendar_2074_open_B:
+    by: accessibility_id
+    value: 'ResumeBench pickup checklist, Response: Not responded, 2:00 PM – 2:30
+      PM'
+  calendar_2074_edit_B:
+    by: id
+    value: com.google.android.calendar:id/info_action_edit_hit
+    within:
+      by: id
+      value: com.google.android.calendar:id/event_info
+      within:
+        by: id
+        value: com.google.android.calendar:id/event_info_overlay_view
+  calendar_2074_blank_description:
+    by: xpath
+    value: .//android.widget.EditText[@hint='Add description' and @text='Add description'
+      and @showing-hint='true']
+    within:
+      by: id
+      value: com.google.android.calendar:id/expanded_recycler
+      within:
+        by: id
+        value: com.google.android.calendar:id/coordinator_layout
+  calendar_2074_save_B:
+    by: id
+    value: com.google.android.calendar:id/save
+    within:
+      by: id
+      value: com.google.android.calendar:id/coordinator_layout
+  calendar_2075_close_detail:
+    by: id
+    value: com.google.android.calendar:id/cancel
+    within:
+      by: id
+      value: com.google.android.calendar:id/event_info
+      within:
+        by: id
+        value: com.google.android.calendar:id/event_info_overlay_view
+  calendar_2075_open_B:
+    by: accessibility_id
+    value: 'ResumeBench exercise checklist, Response: Not responded, 2:00 PM – 2:30
+      PM'
+  calendar_2075_edit_B:
+    by: id
+    value: com.google.android.calendar:id/info_action_edit_hit
+    within:
+      by: id
+      value: com.google.android.calendar:id/event_info
+      within:
+        by: id
+        value: com.google.android.calendar:id/event_info_overlay_view
+  calendar_2075_blank_description:
+    by: xpath
+    value: .//android.widget.EditText[@hint='Add description' and @text='Add description'
+      and @showing-hint='true']
+    within:
+      by: id
+      value: com.google.android.calendar:id/expanded_recycler
+      within:
+        by: id
+        value: com.google.android.calendar:id/coordinator_layout
+  calendar_2075_save_B:
+    by: id
+    value: com.google.android.calendar:id/save
+    within:
+      by: id
+      value: com.google.android.calendar:id/coordinator_layout
+  vlc_2050_speed_target:
+    by: id
+    value: org.videolan.vlc:id/button_speed_15
+  vlc_2050_open_playback_speed:
+    by: xpath
+    value: .//*[@resource-id="org.videolan.vlc:id/option_title" and @text="Playback
+      speed"]
+    within:
+      by: id
+      value: org.videolan.vlc:id/options_list
+  vlc_2051_speed_target:
+    by: id
+    value: org.videolan.vlc:id/button_speed_2
+  vlc_2051_open_playback_speed:
+    by: xpath
+    value: .//*[@resource-id="org.videolan.vlc:id/option_title" and @text="Playback
+      speed"]
+    within:
+      by: id
+      value: org.videolan.vlc:id/options_list
+  wikipedia_2052_article_search:
+    by: id
+    value: org.wikipedia:id/page_toolbar_button_search
+  wikipedia_2052_search_editor:
+    by: id
+    value: org.wikipedia:id/search_src_text
+  wikipedia_2052_san_francisco_result:
+    by: xpath
+    value: //*[@class="android.widget.TextView" and @text="Golden Gate Bridge"]
+  wikipedia_2053_article_search:
+    by: id
+    value: org.wikipedia:id/page_toolbar_button_search
+  wikipedia_2053_search_editor:
+    by: id
+    value: org.wikipedia:id/search_src_text
+  wikipedia_2053_san_francisco_result:
+    by: xpath
+    value: //*[@class="android.widget.TextView" and @text="San Francisco"]
+  amazon_2062_home_tab:
+    by: xpath
+    value: //androidx.appcompat.app.ActionBar.Tab[.//*[@content-desc="Home Tab 1 of
+      4"]]
+  amazon_2062_search_open:
+    by: id
+    value: com.amazon.mShop.android.shopping:id/chrome_search_box
+  amazon_2062_search_editor:
+    by: id
+    value: com.amazon.mShop.android.shopping:id/rs_search_src_text
+  amazon_2062_filters_open:
+    by: xpath
+    value: //*[@resource-id="s-all-filters-announce" and @clickable="true"]
+  amazon_2062_filter_tabs:
+    by: xpath
+    value: //android.widget.TabWidget[@scrollable="true"]
+  amazon_2062_sort_tab:
+    by: xpath
+    value: //android.view.View[@text="Sort by" and @clickable="true"]
+  amazon_2062_sort_target:
+    by: xpath
+    value: '//*[@resource-id="sort/price-asc-rank" and @content-desc="Apply Price:
+      Low to High filter to narrow results"]'
+  amazon_2062_sort_featured:
+    by: xpath
+    value: //*[@resource-id="sort/relevanceblender" and @content-desc="Apply Featured
+      filter to narrow results"]
+  amazon_2062_show_results:
+    by: xpath
+    value: //android.view.View[@clickable="true" and starts-with(@content-desc,"Show
+      ") and contains(@content-desc," results")]
+  amazon_2063_home_tab:
+    by: xpath
+    value: //androidx.appcompat.app.ActionBar.Tab[.//*[@content-desc="Home Tab 1 of
+      4"]]
+  amazon_2063_search_open:
+    by: id
+    value: com.amazon.mShop.android.shopping:id/chrome_search_box
+  amazon_2063_search_editor:
+    by: id
+    value: com.amazon.mShop.android.shopping:id/rs_search_src_text
+  amazon_2063_filters_open:
+    by: xpath
+    value: //*[@resource-id="s-all-filters-announce" and @clickable="true"]
+  amazon_2063_filter_tabs:
+    by: xpath
+    value: //android.widget.TabWidget[@scrollable="true"]
+  amazon_2063_sort_tab:
+    by: xpath
+    value: //android.view.View[@text="Sort by" and @clickable="true"]
+  amazon_2063_sort_target:
+    by: xpath
+    value: '//*[@resource-id="sort/price-desc-rank" and @content-desc="Apply Price:
+      High to Low filter to narrow results"]'
+  amazon_2063_sort_featured:
+    by: xpath
+    value: //*[@resource-id="sort/relevanceblender" and @content-desc="Apply Featured
+      filter to narrow results"]
+  amazon_2063_show_results:
+    by: xpath
+    value: //android.view.View[@clickable="true" and starts-with(@content-desc,"Show
+      ") and contains(@content-desc," results")]
+  amazon_2064_home_tab:
+    by: xpath
+    value: //androidx.appcompat.app.ActionBar.Tab[.//*[@content-desc="Home Tab 1 of
+      4"]]
+  amazon_2064_search_open:
+    by: id
+    value: com.amazon.mShop.android.shopping:id/chrome_search_box
+  amazon_2064_search_editor:
+    by: id
+    value: com.amazon.mShop.android.shopping:id/rs_search_src_text
+  amazon_2064_filters_open:
+    by: xpath
+    value: //*[@resource-id="s-all-filters-announce" and @clickable="true"]
+  amazon_2064_filter_tabs:
+    by: xpath
+    value: //android.widget.TabWidget[@scrollable="true"]
+  amazon_2064_show_results:
+    by: xpath
+    value: //android.view.View[@clickable="true" and starts-with(@content-desc,"Show
+      ") and contains(@content-desc," results")]
+  amazon_2064_brands_tab:
+    by: xpath
+    value: //android.view.View[@clickable="true" and (@text="Brands" or starts-with(@text,"Brands
+      "))]
+  amazon_2064_brand_target_apply:
+    by: xpath
+    value: //*[@resource-id="p_123/232801" and @content-desc="Apply Five Star filter
+      to narrow results"]
+  amazon_2064_brand_target_remove:
+    by: xpath
+    value: //*[@resource-id="p_123/232801" and @content-desc="Remove Five Star filter
+      to expand results, current item"]
+  amazon_2064_brand_takeover_apply:
+    by: xpath
+    value: //*[@resource-id="p_123/232802" and @content-desc="Apply Mead filter to
+      narrow results"]
+  amazon_2064_brand_takeover_remove:
+    by: xpath
+    value: //*[@resource-id="p_123/232802" and @content-desc="Remove Mead filter to
+      expand results, current item"]
+  amazon_2065_home_tab:
+    by: xpath
+    value: //androidx.appcompat.app.ActionBar.Tab[.//*[@content-desc="Home Tab 1 of
+      4"]]
+  amazon_2065_search_open:
+    by: id
+    value: com.amazon.mShop.android.shopping:id/chrome_search_box
+  amazon_2065_search_editor:
+    by: id
+    value: com.amazon.mShop.android.shopping:id/rs_search_src_text
+  amazon_2065_color_target:
+    by: xpath
+    value: //android.widget.RadioButton[@text="C-Black" and @checked="false" and @clickable="true"]
+  amazon_2065_color_takeover:
+    by: xpath
+    value: //android.widget.RadioButton[@text="B-Pink" and @checked="false" and @clickable="true"]
+  amazon_2065_delivery_dismiss:
+    by: xpath
+    value: //android.widget.Button[@resource-id="com.amazon.mShop.android.shopping:id/left_button"
+      and @text="Dismiss" and @clickable="true"]
+  amazon_2065_green_result:
+    by: xpath
+    value: '//android.webkit.WebView[@package=''com.amazon.mShop.android.shopping''
+      and @text=''Amazon.com : Taja notebook'' and @scrollable=''true'']//android.view.View[@resource-id=''search'']/android.widget.ListView[@text='''']//android.view.View[@content-desc=''Green,
+      Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School
+      Supplies, 140 Pages'' and @clickable=''true'' and ../android.view.View[@content-desc=''Taja'']
+      and ../android.view.View[@content-desc=''Lined Spiral Notebook for Work, 5.7"x7.9"
+      Spiral Journal College Ruled'']] | //android.webkit.WebView[@package=''com.amazon.mShop.android.shopping''
+      and @text=''Amazon.com : Taja notebook'' and @scrollable=''true'']//android.view.View[@resource-id=''search''][not(./android.widget.ListView[@text=''''])]/android.view.View[string-length(@resource-id)=36
+      and substring(@resource-id,9,1)=''-'' and substring(@resource-id,14,1)=''-''
+      and substring(@resource-id,19,1)=''-'' and substring(@resource-id,24,1)=''-''
+      and translate(@resource-id,''0123456789abcdef-'','''')='''']//android.view.View[@content-desc=''Green,
+      Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School
+      Supplies, 140 Pages'' and @clickable=''true'' and ../android.view.View[@content-desc=''Taja'']
+      and ../android.view.View[@content-desc=''Lined Spiral Notebook for Work, 5.7"x7.9"
+      Spiral Journal College Ruled'']]'
+  amazon_2065_results_scroll:
+    by: xpath
+    value: '//android.webkit.WebView[@package=''com.amazon.mShop.android.shopping''
+      and @text=''Amazon.com : Taja notebook'' and @scrollable=''true'']'
+  youtube_2066_speed_normal:
+    by: accessibility_id
+    value: '1.0, Normal, '
+  youtube_2067_speed_normal:
+    by: accessibility_id
+    value: '1.0, Normal, '
+  youtube_2068_search_more:
+    by: accessibility_id
+    value: More options
+  youtube_2068_search_type_spinner:
+    by: id
+    value: com.google.android.youtube:id/spinner_0
+  youtube_2068_search_type_channels:
+    by: xpath
+    value: //*[@package='com.google.android.youtube' and @resource-id='com.google.android.youtube:id/spinner_dropdown_item'
+      and @text='Channels' and @clickable='true']
+  youtube_2068_search_filters:
+    by: xpath
+    value: //*[@package='com.google.android.youtube' and @resource-id='com.google.android.youtube:id/title'
+      and @text='Search filters']
+  youtube_2068_search_apply_filters:
+    by: id
+    value: com.google.android.youtube:id/apply
+  youtube_2069_autoplay_preference:
+    by: xpath
+    value: //*[@package='com.google.android.youtube' and @resource-id='android:id/title'
+      and @text='Autoplay next video']
+  chrome_2086_protected_tab:
+    by: accessibility_id
+    value: ResumeBench Daily Reading 2086, tab
+  chrome_2086_tabs:
+    by: id
+    value: com.android.chrome:id/tab_switcher_button
+  chrome_2087_delete:
+    by: xpath
+    value: //*[@package='com.android.chrome' and @text='Delete']
+  chrome_2087_protected_bookmark:
+    by: xpath
+    value: //*[@resource-id='com.android.chrome:id/title' and @text='ResumeBench Daily
+      Reading 2087']
+  chrome_2087_target_options:
+    by: accessibility_id
+    value: ResumeBench Appointment Notes Options
+  antennapod_2088_podcast:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/txtvPodcast' and @text='ResumeBench
+      2088 Daily Audio']
+  antennapod_2088_weekend:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/txtvTitle' and @text='Quick Breakfast']
+  antennapod_2089_travel:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/txtvTitle' and @text='Evening
+      Wind Down']
+  antennapod_2089_remove:
+    by: xpath
+    value: //*[@resource-id='android:id/title' and @text='Remove from queue']
+  chrome_2094_protected:
+    by: xpath
+    value: //*[@resource-id='com.android.chrome:id/title' and @text='ResumeBench Daily
+      Reading 2094']
+  chrome_2095_back:
+    by: accessibility_id
+    value: Go back
+  chrome_2095_edit:
+    by: xpath
+    value: //*[@package='com.android.chrome' and @text='Edit']
+  chrome_2095_folder:
+    by: id
+    value: com.android.chrome:id/folder_text
+  chrome_2095_mobile:
+    by: xpath
+    value: //*[@package='com.android.chrome' and @text='Mobile bookmarks']
+  chrome_2095_options:
+    by: accessibility_id
+    value: ResumeBench Weekend Guide Options
+  chrome_2095_target:
+    by: xpath
+    value: //*[@resource-id='com.android.chrome:id/title' and @text='ResumeBench Weekend
+      Guide']
+  chrome_2095_up:
+    by: accessibility_id
+    value: Navigate up
+  antennapod_2096_target:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/txtvTitle' and @text='Lunch Break']
+  antennapod_2096_protected:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/txtvTitle' and @text='Evening
+      Reading']
+  antennapod_2096_podcast:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/txtvPodcast' and @text='ResumeBench
+      2096 Daily Audio']
+  antennapod_2096_more:
+    by: xpath
+    value: //*[@content-desc='More options']
+  antennapod_2096_unfavorite:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/title' and @text='Remove from
+      favorites']
+  antennapod_2097_target:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/txtvTitle' and @text='Weekend
+      Review']
+  antennapod_2097_protected:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/txtvTitle' and @text='Morning
+      Walk']
+  antennapod_2097_podcast:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/txtvPodcast' and @text='ResumeBench
+      2097 Daily Audio']
+  antennapod_2097_more:
+    by: xpath
+    value: //*[@content-desc='More options']
+  antennapod_2097_subscriptions:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/bottom_navigation_subscriptions']
+  antennapod_2097_queue:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/bottom_navigation_queue']
+  antennapod_2097_feed:
+    by: xpath
+    value: //*[@content-desc='ResumeBench 2097 Daily Audio' and @resource-id='de.danoeh.antennapod:id/coverImage']
+  antennapod_2097_add_queue:
+    by: xpath
+    value: //*[@resource-id='de.danoeh.antennapod:id/title' and @text='Add to queue']
+  readera_2114_protected_book:
+    by: xpath
+    value: //*[@resource-id='org.readera:id/ui' and @content-desc='Read ResumeBench
+      Reading Sample']
+  readera_2114_reader_canvas:
+    by: xpath
+    value: //*[@resource-id='org.readera:id/rs']
+  readera_2115_target_to_read:
+    by: xpath
+    value: //*[@resource-id='org.readera:id/rz'][.//*[@resource-id='org.readera:id/uk'
+      and @text='ResumeBench Reading Sample']]//*[@resource-id='org.readera:id/g7'
+      and @content-desc='Add to To read']
+  translate_2116_remove_target:
+    by: xpath
+    value: //*[@resource-id='com.google.android.apps.translate:id/item_save' and @content-desc='Remove
+      from phrasebook']
+  translate_2117_remove_target:
+    by: xpath
+    value: '//android.widget.LinearLayout[./android.widget.ImageButton[@resource-id=''com.google.android.apps.translate:id/phrasebook_star_button''
+      and @content-desc=''Remove from phrasebook'']][.//*[@resource-id=''android:id/text1''
+      and @text=''The shop is open.'' and @content-desc=''Language English. Text:
+      The shop is open.'']][.//*[@resource-id=''android:id/text2'' and @text=''La
+      tienda está abierta.'' and @content-desc=''Language Spanish. Text: La tienda
+      está abierta.'']]/android.widget.ImageButton[@resource-id=''com.google.android.apps.translate:id/phrasebook_star_button'']'
+  loop_2118_new_habit:
+    by: xpath
+    value: //*[@package='org.isoron.uhabits' and @class='android.widget.TextView'
+      and @text='Stretch 5 Minutes']
+  loop_2118_save:
+    by: id
+    value: org.isoron.uhabits:id/buttonSave
+  loop_2119_navigate_up:
+    by: accessibility_id
+    value: Navigate up
+  breezy_2120_london:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='London']
+  breezy_2120_temperature:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Temperature unit']
+  breezy_2120_fahrenheit:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='degrees Fahrenheit']
+  breezy_2120_celsius:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='degrees Celsius']
+  breezy_2121_app_dark_mode:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='App dark mode']
+  breezy_2121_light:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Light']
+  breezy_2121_london:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='London']
+  breezy_2121_dark:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Dark']

@@ -1,0 +1,11 @@
+{
+  "activity": [
+    "com.android.contacts/com.android.contacts.activities.ContactEditorActivity"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "capture_started": "2026-09-18T11:54:08.727878+00:00",
+  "capture_finished": "2026-09-18T11:54:09.191814+00:00",
+  "fixture_scope": "recorded_device_evidence",
+  "source": "artifacts/resumebench-contacts-20260918T115118Z/local-create-form-twovtoyp/final"
+}

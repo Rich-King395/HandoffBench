@@ -1,0 +1,29 @@
+{
+  "scope": "recorded Calendar 2048 schedule viewport calibration, not full task acceptance",
+  "device": "emulator-5556",
+  "device_local_date": "2026-09-20",
+  "app": "com.google.android.calendar",
+  "task_id": 2048,
+  "files": [
+    {
+      "file": "before.xml",
+      "sha256": "a65e5b60703204a8ff769a48b1cc83975d8d29b711b4d2799049686699ff5c0d",
+      "source_capture": "before"
+    },
+    {
+      "file": "jump-today.xml",
+      "sha256": "a5f9bb938c731a198b1c704863b5e521e5f7c5eacabbbd695c0ba9a8ecc72f97",
+      "source_capture": "jump-today"
+    },
+    {
+      "file": "open-B.xml",
+      "sha256": "73abb6264e589dbb7a44f1299c86589a8beec9a6c2617a4e5f4d36d3880dd2ef",
+      "source_capture": "open-B"
+    },
+    {
+      "file": "close-B.xml",
+      "sha256": "a5f9bb938c731a198b1c704863b5e521e5f7c5eacabbbd695c0ba9a8ecc72f97",
+      "source_capture": "close-B"
+    }
+  ]
+}

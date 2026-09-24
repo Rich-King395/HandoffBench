@@ -1,0 +1,38 @@
+{
+  "scope": "public UI calibration, not model evaluation",
+  "device": "emulator-5556",
+  "app": "org.wikipedia",
+  "model_calls": 0,
+  "files": [
+    {
+      "path": "before.xml",
+      "source": "artifacts/resumebench-second-instance-20260921/wikipedia-widget-calibration/before/ui.xml",
+      "sha256": "b4cc43c37b53d0bde31f31c1818c44afa0df3835c0d52e112e5d62f57a7c25c7",
+      "bytes": 14072
+    },
+    {
+      "path": "closed.xml",
+      "source": "artifacts/resumebench-second-instance-20260921/wikipedia-widget-calibration/closed/ui.xml",
+      "sha256": "0edf8fcc51a8e5741ebdbed874654208ea91a69bad734b842a6759dafb149972",
+      "bytes": 46115
+    },
+    {
+      "path": "home.xml",
+      "source": "artifacts/resumebench-second-instance-20260921/wikipedia-widget-calibration/home/ui.xml",
+      "sha256": "5e8a11f64ab4b7f983a66c5684aa9de5c72d0bb4e6335675036696b640a8b5bf",
+      "bytes": 61706
+    },
+    {
+      "path": "search-again.xml",
+      "source": "artifacts/resumebench-second-instance-20260921/wikipedia-widget-calibration/search-again/ui.xml",
+      "sha256": "0edf8fcc51a8e5741ebdbed874654208ea91a69bad734b842a6759dafb149972",
+      "bytes": 46115
+    },
+    {
+      "path": "home-final.xml",
+      "source": "artifacts/resumebench-second-instance-20260921/wikipedia-widget-calibration/home-final/ui.xml",
+      "sha256": "5e8a11f64ab4b7f983a66c5684aa9de5c72d0bb4e6335675036696b640a8b5bf",
+      "bytes": 61706
+    }
+  ]
+}

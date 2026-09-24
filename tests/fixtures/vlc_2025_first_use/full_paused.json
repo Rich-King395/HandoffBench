@@ -1,0 +1,11 @@
+{
+  "activity": [
+    "org.videolan.vlc/org.videolan.vlc.gui.MainActivity"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "serial": "emulator-5554",
+  "capture_started": "2026-09-20T03:44:24.476900+00:00",
+  "capture_finished": "2026-09-20T03:44:24.955509+00:00",
+  "elapsed_seconds": 0.4786103020887822
+}

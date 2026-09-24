@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "package": "com.google.android.apps.translate",
+  "files": [
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/datadownloadmanifest/shared/gtr-opmv4/gtr-translate-manifest",
+      "sha256": "da611be8d15aee95b4577a03057530b8b43aabfdb3ca8b2154a90855cb0d1c76"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/opm_vfour_manifest/shared/opm_vfour_local_manifest.pb",
+      "sha256": "12c5a6f69d2b62f6be7d93c980dfb3be02a8b97941e79994fa5fff4171c03cb9"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/opm_vfour_package_group/shared/opm_vfour_package_group.pb",
+      "sha256": "448aad1cd05cf3250ca55c78efc9dfa87f6ba632ad4c2fa891c4cefbc6ce0869"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405845",
+      "sha256": "bc7616483183dbc573e3dd3fd2a4fc296bc2269920addb041b01355d34563116"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405846",
+      "sha256": "2c7e9d2d769214b320c940fe4ee3d9226aad89732ee73a328975b4afae46757d"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405847",
+      "sha256": "f8772c9aa80ad6b7784e7962c94a409ecc7d22ee117f0b0ae06d47b5344ed519"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405848",
+      "sha256": "a337dfd9240db41cccb3030e2bc0e1c4cc1f0ae01be04fa271407d966b205cd4"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405849",
+      "sha256": "37d44a4d2bc1a325c807bc3c7190e63230033a80b0e477e9c519eff704496d4a"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405850",
+      "sha256": "1e26c0479e2ce6206d03954ae99ff78512134cb7086bafdc4ec96e11ac0adcc0"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405851",
+      "sha256": "5ef5681a43af01bb806435212adfc735ff9fe15c52a1fb9a0ac9afe00a5c2777"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405852",
+      "sha256": "023d11a377f9e4ac393fc6839ed2ea6cf27b52be3b95a791f9d85faf73e9a226"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405853",
+      "sha256": "afc7fe178ab543de152af40ca42f9b42d550bdd8fa61e2f6a933494a310bfc19"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405854",
+      "sha256": "2d28b89324873f8b7aa84c00aff7f788c6620dedb6534167e4562e6af061b763"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405855",
+      "sha256": "ee21f4445b52942db06a2da31fdc981e6a0445370ad1f631490b747b7085766f"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405856",
+      "sha256": "8a54f1645f02b03622714a4ce1503398ee3a85b99c62b41f85b8353dfa275cfe"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405857",
+      "sha256": "a88bd3a35213e6f56508ca048e94b00627dbe8c8e969130f2984909c4f7f2bce"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405858",
+      "sha256": "92dcdfc157d7553db0ce927a74bcdff7212c5f4089340d4fe01654640b81d866"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405859",
+      "sha256": "ffbd808353a7147741909983ff1c92181411f9573567b37283be3dc1a93be077"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405860",
+      "sha256": "eb73385e9314c54fd13864f0825b53bc164f9dd6964bd171195eff5c8b8bc025"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405861",
+      "sha256": "e568fde9f6efb19787b32ffb744362c1e5640912cbb1cfa0d2adb05398dbe684"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405862",
+      "sha256": "34d5c79c279364506bbaf5425814bd97f8943bd44db322e05904cd01ac57a830"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405863",
+      "sha256": "0ad0bab547f63a78057dd837420ad42411c4caf4ece5baaf3184b37ce137bd15"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405864",
+      "sha256": "80620d128fbd98fc71414e72727b9e6c8b5b0a2c19e628f4d1cf44477751e7e3"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405865",
+      "sha256": "c927df1cc7ceaaa923ad2964a28207212d7ce2fb2cec6bda3149e1f1984580ba"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405866",
+      "sha256": "edaa3f7b02e86290080e2ea55f9a937eae14fd522d76f709738136805ee2f12d"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405867",
+      "sha256": "eab51e886a79c47ee675454dd6069c10d30452fa95922e5e9289952891a244cd"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405868",
+      "sha256": "d3c549b89774b98f87144e7709dfa334b04a5360e944cbd542a5a815250757c2"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405869",
+      "sha256": "daaae934a2ef9650b60a0397634fe9970ea790cf0cffd25d74e95e7c04649def"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405870",
+      "sha256": "c597c60593966032da1ed8292347156825f06fbc79873aa8f7cdc9fff8356443"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405871",
+      "sha256": "346f580f336f09adb6055092423294f1c0d12a99057f1251f99c474c41b519d9"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405872",
+      "sha256": "e83dab8069be7c3f04a001608ecd8bff63888fa87821a5b1600238d9b8fa37b6"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405873",
+      "sha256": "3ae3d61aad25e86b6d6ee0c41220999d00dec5c5b3a821b0d3980bee34558be1"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405874",
+      "sha256": "664ebfd89b225310858c893dc28b1fe3778775a0122c3ffc5783077dc8e8892a"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405875",
+      "sha256": "7f64b619ec0158a8bcfa2d879927c318dd9b546d9de13da04cfcb0e0ae4d47b9"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405876",
+      "sha256": "a41792b66cf6f6e819ac9258a1b16ff1ad49928836fe49fd96fe7f2882e7cde9"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405877",
+      "sha256": "b2081257052877fc5807254b73f5ad6493a67dac92cc9aae9477c8456150a7e5"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405878",
+      "sha256": "d89e98a959f477c986f33088d34ebc3d4ab55a408a6bfb7594d0fdcbd857561c"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405879",
+      "sha256": "7e05706ba39e5635971341fc43c9ede4debaf403acbddc2690a07f25d9562635"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405880",
+      "sha256": "4b1cf3203403d0e0fefe41a69d1895a0cec121c9cc3782bd2208c59945b556bc"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405881",
+      "sha256": "812a8964d63073e89e3ded0e1cd56dc9c1c5656ca5cba0e930384def0a2356ca"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405882",
+      "sha256": "96d79a1e278fa09eaee5439b8ba536752a0810acbad0951381ce428fcb23e64d"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405883",
+      "sha256": "2be5ece64f306162827dd1d431125ca6a56a4fbf455fdd56547c4bc766330014"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405884",
+      "sha256": "7610a3bd7bac3de89d723818298e8f63b64e492356f9804c548460371d4d8ace"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405885",
+      "sha256": "7562f38186d4900f2eaa52240032e77810318d70c2569c1673f6006abb2beab9"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405886",
+      "sha256": "14906e30830d075da85798900d7e142ad0b183c84d79330ae5f721e68b95cdea"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405887",
+      "sha256": "54340f3afc2c649c2f7f9f31aab538ae7fe58fb703ab422eb6051e054da7659b"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405888",
+      "sha256": "23edafc24f668f02795b42a861c005d4969a0363b27b27df9f051147210ecf92"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405889",
+      "sha256": "aa61a4408999346e528dc4389b1ebbbb65d2edf097ea1398a2ef98bade6a6f2a"
+    },
+    {
+      "path": "/data/data/com.google.android.apps.translate/files/translate_android/shared/datadownload/public/datadownloadfile_1790150405890",
+      "sha256": "1dd38d1defc729f15b15653f629bfef22928a7c2133122d3f3695bc76b57f7be"
+    }
+  ]
+}

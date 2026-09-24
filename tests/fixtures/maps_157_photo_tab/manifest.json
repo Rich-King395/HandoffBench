@@ -1,0 +1,27 @@
+{
+  "fixture_scope": "recorded_device_evidence",
+  "device": "emulator-5556",
+  "app_version": "11.129.0103",
+  "fixtures": {
+    "entry": {
+      "source": "artifacts/resumebench-environment-catalog-20260920/maps-157-recalibration/entry/preparation-qkp59sgq/captures/005_task_entry",
+      "xml_sha256": "e9dee3a490db7fe72c2b91c8986f0d4f2a34d4e5c57c81265ac24adec6518067"
+    },
+    "expanded": {
+      "source": "artifacts/resumebench-environment-catalog-20260920/setup/maps-157-title-01/capture",
+      "xml_sha256": "b37b77eed9e1b96eaf7b634bc865f67dfcf89983794962bf8161ca7737581f1e"
+    },
+    "gallery": {
+      "source": "artifacts/resumebench-environment-catalog-20260920/setup/maps-157-photos-stable-03/capture",
+      "xml_sha256": "041871126a32e4b03e1f2eab1ecb0725fbcd650ac15454785acc2eea8157f795"
+    },
+    "scrolled": {
+      "source": "artifacts/resumebench-environment-catalog-20260920/setup/maps-157-scroll-04/capture",
+      "xml_sha256": "c54b3908c69b39cf4500f226ad00a3238d10fb9c0c9d6d784d81b27df2cd5f84"
+    },
+    "immersive": {
+      "source": "artifacts/resumebench-environment-catalog-20260920/qualification-v1/0001_157_replay_1/run/results/20260920T100702_717216Z_b037c14a/private/000013",
+      "xml_sha256": "2315f1aa7a4de7502e0105ba78163da3291e677460469fc9f0a04f4c4fae5ce3"
+    }
+  }
+}

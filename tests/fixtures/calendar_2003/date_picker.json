@@ -1,0 +1,11 @@
+{
+  "activity": [
+    "com.google.android.calendar/com.google.android.calendar.AllInOneCalendarActivity"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "capture_started": "2026-09-18T13:10:18.228421+00:00",
+  "capture_finished": "2026-09-18T13:10:18.699963+00:00",
+  "fixture_scope": "recorded_device_evidence",
+  "source": "artifacts/resumebench-calendar-20260918T130401Z/start-date-picker-hgkie3z0/final"
+}

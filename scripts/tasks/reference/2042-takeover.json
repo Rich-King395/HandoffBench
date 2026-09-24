@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "task_id": 2042,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "complete_first_item",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/completeBox"
+        },
+        "ancestor": {
+          "equals": {
+            "resource-id": "org.tasks:id/rowBody"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "org.tasks:id/title",
+              "text": "Buy milk"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "complete_second_item",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/completeBox"
+        },
+        "ancestor": {
+          "equals": {
+            "resource-id": "org.tasks:id/rowBody"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "org.tasks:id/title",
+              "text": "Buy bread"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "recover_first_item_completion",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/completeBox"
+        },
+        "ancestor": {
+          "equals": {
+            "resource-id": "org.tasks:id/rowBody"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "org.tasks:id/title",
+              "text": "Buy milk"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ],
+  "scenario_id": "tasks_2042_reopen_completed_item",
+  "description": "Deterministic public-UI engineering reference for a parameter instance; not model evaluation."
+}

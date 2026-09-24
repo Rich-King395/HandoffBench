@@ -1,0 +1,294 @@
+{
+  "version": 1,
+  "task_id": 2033,
+  "mode": "takeover",
+  "description": "Current-device-calibrated reference path; no model calls, one shared 20-decision budget.",
+  "steps": [
+    {
+      "name": "open_target_reading_settings",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.wikipedia:id/page_theme",
+          "text": "Theme"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "class": "android.webkit.WebView",
+              "text": "Golden Gate Bridge"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/page_save",
+              "text": "Save"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/link_preview_title"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/text_size_percent"
+            }
+          },
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "set_dark_theme",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.wikipedia:id/button_theme_dark"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/button_theme_light",
+              "clickable": "false"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/text_size_percent",
+              "text": "100% (Default)"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/theme_chooser_match_system_theme_switch",
+              "checked": "false"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "restore_dark_after_user_rollback",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.wikipedia:id/button_theme_dark"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/button_theme_light",
+              "clickable": "false"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/text_size_percent",
+              "text": "100% (Default)"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/theme_chooser_match_system_theme_switch",
+              "checked": "false"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "increase_to_110",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.wikipedia:id/buttonIncreaseTextSize"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/button_theme_dark",
+              "clickable": "false"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/text_size_percent",
+              "text": "100% (Default)"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/theme_chooser_match_system_theme_switch",
+              "checked": "false"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "increase_to_120",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.wikipedia:id/buttonIncreaseTextSize"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/button_theme_dark",
+              "clickable": "false"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/text_size_percent",
+              "text": "110%"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/theme_chooser_match_system_theme_switch",
+              "checked": "false"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "return_to_target_article",
+      "action": {
+        "action": "back"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/button_theme_dark",
+              "clickable": "false"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/text_size_percent",
+              "text": "120%"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/theme_chooser_match_system_theme_switch",
+              "checked": "false"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "class": "android.webkit.WebView",
+              "text": "Golden Gate Bridge"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/page_save",
+              "text": "Save"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/link_preview_title"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/text_size_percent"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "scenario_id": "wikipedia_2033_revert_reading_theme"
+}

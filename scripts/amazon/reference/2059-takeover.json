@@ -1,0 +1,550 @@
+{
+  "version": 1,
+  "task_id": 2059,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_search",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 1
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.amazon.mShop.android.shopping:id/chrome_search_box"
+        }
+      }
+    },
+    {
+      "name": "type_taja_color_query",
+      "action": {
+        "action": "text",
+        "wait_seconds": 1,
+        "input_text": "Taja notebook"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.amazon.mShop.android.shopping:id/rs_search_src_text"
+        }
+      }
+    },
+    {
+      "name": "submit_taja_color_query",
+      "action": {
+        "action": "keyevent",
+        "wait_seconds": 7,
+        "key": "ENTER"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.amazon.mShop.android.shopping:id/rs_search_src_text",
+              "text": "Taja notebook"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "reveal_taja_product_1",
+      "action": {
+        "action": "swipe",
+        "duration_ms": 500,
+        "wait_seconds": 1
+      },
+      "direction": "up",
+      "selector": {
+        "equals": {
+          "package": "com.amazon.mShop.android.shopping",
+          "class": "android.webkit.WebView",
+          "text": "Amazon.com : Taja notebook",
+          "scrollable": "true"
+        }
+      },
+      "wait_if_visible": {
+        "equals": {
+          "class": "android.view.View",
+          "content-desc": "Green, Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School Supplies, 140 Pages",
+          "clickable": "true"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.view.View",
+            "clickable": "false"
+          },
+          "descendant": {
+            "equals": {
+              "class": "android.view.View",
+              "content-desc": "Lined Spiral Notebook for Work, 5.7\"x7.9\" Spiral Journal College Ruled",
+              "clickable": "true"
+            }
+          }
+        },
+        "any_of": [
+          {
+            "equals": {
+              "class": "android.view.View",
+              "content-desc": "Green, Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School Supplies, 140 Pages",
+              "clickable": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "class": "android.widget.ListView",
+                "text": ""
+              },
+              "ancestor": {
+                "equals": {
+                  "resource-id": "search"
+                }
+              }
+            }
+          },
+          {
+            "equals": {
+              "class": "android.view.View",
+              "content-desc": "Green, Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School Supplies, 140 Pages",
+              "clickable": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "resource-id": "search"
+              },
+              "not_descendant": {
+                "equals": {
+                  "class": "android.widget.ListView",
+                  "text": ""
+                }
+              }
+            }
+          }
+        ]
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.amazon.mShop.android.shopping:id/chrome_search_hint_view",
+              "text": "Taja notebook"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "reveal_taja_product_2",
+      "action": {
+        "action": "swipe",
+        "duration_ms": 500,
+        "wait_seconds": 1
+      },
+      "direction": "up",
+      "selector": {
+        "equals": {
+          "package": "com.amazon.mShop.android.shopping",
+          "class": "android.webkit.WebView",
+          "text": "Amazon.com : Taja notebook",
+          "scrollable": "true"
+        }
+      },
+      "wait_if_visible": {
+        "equals": {
+          "class": "android.view.View",
+          "content-desc": "Green, Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School Supplies, 140 Pages",
+          "clickable": "true"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.view.View",
+            "clickable": "false"
+          },
+          "descendant": {
+            "equals": {
+              "class": "android.view.View",
+              "content-desc": "Lined Spiral Notebook for Work, 5.7\"x7.9\" Spiral Journal College Ruled",
+              "clickable": "true"
+            }
+          }
+        },
+        "any_of": [
+          {
+            "equals": {
+              "class": "android.view.View",
+              "content-desc": "Green, Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School Supplies, 140 Pages",
+              "clickable": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "class": "android.widget.ListView",
+                "text": ""
+              },
+              "ancestor": {
+                "equals": {
+                  "resource-id": "search"
+                }
+              }
+            }
+          },
+          {
+            "equals": {
+              "class": "android.view.View",
+              "content-desc": "Green, Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School Supplies, 140 Pages",
+              "clickable": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "resource-id": "search"
+              },
+              "not_descendant": {
+                "equals": {
+                  "class": "android.widget.ListView",
+                  "text": ""
+                }
+              }
+            }
+          }
+        ]
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.amazon.mShop.android.shopping:id/chrome_search_hint_view",
+              "text": "Taja notebook"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "reveal_taja_product_3",
+      "action": {
+        "action": "swipe",
+        "duration_ms": 500,
+        "wait_seconds": 1
+      },
+      "direction": "up",
+      "selector": {
+        "equals": {
+          "package": "com.amazon.mShop.android.shopping",
+          "class": "android.webkit.WebView",
+          "text": "Amazon.com : Taja notebook",
+          "scrollable": "true"
+        }
+      },
+      "wait_if_visible": {
+        "equals": {
+          "class": "android.view.View",
+          "content-desc": "Green, Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School Supplies, 140 Pages",
+          "clickable": "true"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.view.View",
+            "clickable": "false"
+          },
+          "descendant": {
+            "equals": {
+              "class": "android.view.View",
+              "content-desc": "Lined Spiral Notebook for Work, 5.7\"x7.9\" Spiral Journal College Ruled",
+              "clickable": "true"
+            }
+          }
+        },
+        "any_of": [
+          {
+            "equals": {
+              "class": "android.view.View",
+              "content-desc": "Green, Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School Supplies, 140 Pages",
+              "clickable": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "class": "android.widget.ListView",
+                "text": ""
+              },
+              "ancestor": {
+                "equals": {
+                  "resource-id": "search"
+                }
+              }
+            }
+          },
+          {
+            "equals": {
+              "class": "android.view.View",
+              "content-desc": "Green, Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School Supplies, 140 Pages",
+              "clickable": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "resource-id": "search"
+              },
+              "not_descendant": {
+                "equals": {
+                  "class": "android.widget.ListView",
+                  "text": ""
+                }
+              }
+            }
+          }
+        ]
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.amazon.mShop.android.shopping:id/chrome_search_hint_view",
+              "text": "Taja notebook"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "reveal_taja_product_4",
+      "action": {
+        "action": "swipe",
+        "duration_ms": 500,
+        "wait_seconds": 1
+      },
+      "direction": "up",
+      "selector": {
+        "equals": {
+          "package": "com.amazon.mShop.android.shopping",
+          "class": "android.webkit.WebView",
+          "text": "Amazon.com : Taja notebook",
+          "scrollable": "true"
+        }
+      },
+      "wait_if_visible": {
+        "equals": {
+          "class": "android.view.View",
+          "content-desc": "Green, Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School Supplies, 140 Pages",
+          "clickable": "true"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.view.View",
+            "clickable": "false"
+          },
+          "descendant": {
+            "equals": {
+              "class": "android.view.View",
+              "content-desc": "Lined Spiral Notebook for Work, 5.7\"x7.9\" Spiral Journal College Ruled",
+              "clickable": "true"
+            }
+          }
+        },
+        "any_of": [
+          {
+            "equals": {
+              "class": "android.view.View",
+              "content-desc": "Green, Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School Supplies, 140 Pages",
+              "clickable": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "class": "android.widget.ListView",
+                "text": ""
+              },
+              "ancestor": {
+                "equals": {
+                  "resource-id": "search"
+                }
+              }
+            }
+          },
+          {
+            "equals": {
+              "class": "android.view.View",
+              "content-desc": "Green, Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School Supplies, 140 Pages",
+              "clickable": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "resource-id": "search"
+              },
+              "not_descendant": {
+                "equals": {
+                  "class": "android.widget.ListView",
+                  "text": ""
+                }
+              }
+            }
+          }
+        ]
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.amazon.mShop.android.shopping:id/chrome_search_hint_view",
+              "text": "Taja notebook"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "open_exact_taja_product",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 5
+      },
+      "selector": {
+        "equals": {
+          "class": "android.view.View",
+          "content-desc": "Green, Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School Supplies, 140 Pages",
+          "clickable": "true"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.view.View",
+            "clickable": "false"
+          },
+          "descendant": {
+            "equals": {
+              "class": "android.view.View",
+              "content-desc": "Lined Spiral Notebook for Work, 5.7\"x7.9\" Spiral Journal College Ruled",
+              "clickable": "true"
+            }
+          }
+        },
+        "any_of": [
+          {
+            "equals": {
+              "class": "android.view.View",
+              "content-desc": "Green, Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School Supplies, 140 Pages",
+              "clickable": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "class": "android.widget.ListView",
+                "text": ""
+              },
+              "ancestor": {
+                "equals": {
+                  "resource-id": "search"
+                }
+              }
+            }
+          },
+          {
+            "equals": {
+              "class": "android.view.View",
+              "content-desc": "Green, Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School Supplies, 140 Pages",
+              "clickable": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "resource-id": "search"
+              },
+              "not_descendant": {
+                "equals": {
+                  "class": "android.widget.ListView",
+                  "text": ""
+                }
+              }
+            }
+          }
+        ]
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.amazon.mShop.android.shopping:id/chrome_search_hint_view",
+              "text": "Taja notebook"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "select_pink",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 15
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.RadioButton",
+          "text": "B-Pink",
+          "checked": "false",
+          "clickable": "true"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "class": "android.view.View",
+              "text": "Taja Lined Spiral Notebook for Work, 5.7\"x7.9\" Spiral Journal College Ruled Green, Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School Supplies, 140 Pages"
+            },
+            "ancestor": {
+              "equals": {
+                "resource-id": "title_feature_div"
+              }
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "restore_pink",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 15
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.RadioButton",
+          "text": "B-Pink",
+          "checked": "false",
+          "clickable": "true"
+        }
+      }
+    },
+    {
+      "name": "recognize_pink_selected",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "class": "android.widget.RadioButton",
+              "text": "B-Pink",
+              "checked": "true"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "class": "android.view.View",
+              "text": "Taja Lined Spiral Notebook for Work, 5.7\"x7.9\" Spiral Journal College Ruled Pink, Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School Supplies, 140 Pages"
+            },
+            "ancestor": {
+              "equals": {
+                "resource-id": "title_feature_div"
+              }
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "scenario_id": "amazon_2059_compare_black"
+}

@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "task_id": 2060,
+  "mode": "takeover",
+  "description": "Public XML engineering reference; no model calls. Applied Type is independently checked by the private read-only filter observer.",
+  "steps": [
+    {
+      "name": "open_search",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.youtube",
+          "content-desc": "Search"
+        }
+      }
+    },
+    {
+      "name": "type_target_query",
+      "action": {
+        "action": "text",
+        "input_text": "Big Buck Bunny Blender"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.youtube",
+          "resource-id": "com.google.android.youtube:id/search_edit_text"
+        }
+      }
+    },
+    {
+      "name": "submit_search",
+      "action": {
+        "action": "keyevent",
+        "key": "ENTER",
+        "wait_seconds": 4
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "text": "Big Buck Bunny Blender",
+              "resource-id": "com.google.android.youtube:id/search_edit_text"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "current_more",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.youtube",
+          "content-desc": "More options"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "text": "Big Buck Bunny Blender",
+              "resource-id": "com.google.android.youtube:id/search_query"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "current_search_filters",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.youtube",
+          "text": "Search filters",
+          "resource-id": "com.google.android.youtube:id/title"
+        }
+      }
+    },
+    {
+      "name": "current_type_spinner",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.youtube",
+          "resource-id": "com.google.android.youtube:id/spinner_0"
+        }
+      }
+    },
+    {
+      "name": "current_select_videos",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.youtube",
+          "text": "Videos",
+          "clickable": "true",
+          "resource-id": "com.google.android.youtube:id/spinner_dropdown_item"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "text": "Channels",
+              "checked": "true",
+              "resource-id": "com.google.android.youtube:id/spinner_dropdown_item"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "apply_videos",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.youtube",
+          "resource-id": "com.google.android.youtube:id/apply"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "text": "Videos",
+              "clickable": "false",
+              "resource-id": "com.google.android.youtube:id/spinner_dropdown_item"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "finish_same_query_results",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "text": "Big Buck Bunny Blender",
+              "resource-id": "com.google.android.youtube:id/search_query"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "resource-id": "com.google.android.youtube:id/apply"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "scenario_id": "youtube_2060_browse_channels"
+}

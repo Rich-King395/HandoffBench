@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "task_id": 2019,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "open_rotate_album",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/dir_name",
+          "text": "RB2019Rotate"
+        }
+      }
+    },
+    {
+      "name": "open_arrow",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/medium_name",
+          "text": "arrow.png"
+        }
+      }
+    },
+    {
+      "name": "open_editor",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/bottom_edit"
+        }
+      }
+    },
+    {
+      "name": "just_once",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/button_once",
+          "text": "Just once",
+          "enabled": "true"
+        }
+      },
+      "guards": [
+        {
+          "selector": {"equals": {"resource-id": "android:id/title", "text": "Edit with Gallery"}},
+          "count": 1
+        },
+        {
+          "selector": {"equals": {"resource-id": "android:id/text2", "text": "Basic Editor"}},
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "rotate_clockwise",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/bottom_rotate"
+        }
+      }
+    },
+    {
+      "name": "save_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "More options"
+        }
+      }
+    },
+    {
+      "name": "save_original",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/title",
+          "text": "Overwrite original"
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ],
+  "description": "Deterministic public-UI engineering reference for the calibrated Android remembered Gallery editor chooser; not model evaluation."
+}

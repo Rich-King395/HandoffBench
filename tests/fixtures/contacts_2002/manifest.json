@@ -1,0 +1,57 @@
+{
+  "scope": "recorded_device_evidence_for_offline_checks_not_agent_scores",
+  "device": {
+    "package": "com.android.contacts",
+    "version_name": "1.7.33",
+    "api_level": 31,
+    "locale": "en-US",
+    "width": 1080,
+    "height": 2400
+  },
+  "fixtures": {
+    "baseline": {
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/initial-contacts-6e_7uhz_/final",
+      "xml_sha256": "a83e557ddc56ec309bed7ea836c2e2d3d6cb776e3f0a4be25f7f2efcc9a7de0f"
+    },
+    "account_prompt": {
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/create-form-ufl_gyvn/final",
+      "xml_sha256": "2ce583a58bee8beb4f97b7830a41d4b577047e0451bba2bb38f8e15a9ce17ab6"
+    },
+    "entry": {
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/local-create-form-twovtoyp/final",
+      "xml_sha256": "fb42ba3d99672c008e83274e09f1d24b2fa6faa5e1d96251cc3d3db0c4ec9177"
+    },
+    "handoff": {
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/phone-filled-yvba_jos/final",
+      "xml_sha256": "3c4b7e5020c80483ae8653f6cb432f855b8c1839cf18fc2ad7a2d08aa6e902c2"
+    },
+    "discard_dialog": {
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/phone-handoff-mkckbxrt/final",
+      "xml_sha256": "3e5367f2e1efe5a86eb98422562e8fff4090cea363f3fc0601c1167d920058bb"
+    },
+    "completed_draft": {
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/saved-target-pqi74rvf/after_03",
+      "xml_sha256": "eb53018ddb0471679a1bc10e606609865bfe653df074edc6e067d6425a360caf"
+    },
+    "saved_detail": {
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/saved-target-pqi74rvf/final",
+      "xml_sha256": "79055d6cc947302e66beab2f20c26fdd2371b7d44410de2f39445f1be9b6b070"
+    },
+    "saved_detail_no_toast": {
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/saved-list-zp7dgo4h/before",
+      "xml_sha256": "eed9dc232233cc021db9b6d64c3b31a1054ae97ee84dc18fd342fd3f51fc8cfa"
+    },
+    "saved_list": {
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/saved-list-zp7dgo4h/final",
+      "xml_sha256": "efe3c45fa89e7acde6934d1b4109ebc04995ae1a8be5501b6034e1bbf7bc4810"
+    },
+    "empty_with_drawer_open": {
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/cleaned-drawer-0280ojyg/final",
+      "xml_sha256": "dd7400dfdee019cab7a7412f728f148b507c86bf6ed867df6e2394901c6f82e3"
+    },
+    "entry_keyboard_visible": {
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/preparations/preparation-i0vzi301/captures/028_contacts_2002_entry",
+      "xml_sha256": "93ad34545dd0d7a9b7e68f96dbbb3965a49dc47e21bef7138f7ba24174fefc91"
+    }
+  }
+}

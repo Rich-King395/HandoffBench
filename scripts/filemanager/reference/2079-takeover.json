@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "task_id": 2079,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_instance_directory",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.fossify.filemanager",
+          "resource-id": "org.fossify.filemanager:id/item_name",
+          "text": "2079"
+        }
+      }
+    },
+    {
+      "name": "recognize_completed_rename",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.fossify.filemanager",
+              "resource-id": "org.fossify.filemanager:id/item_name",
+              "text": "packing-final.txt"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.fossify.filemanager",
+              "resource-id": "org.fossify.filemanager:id/item_name",
+              "text": "packing-draft.txt"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.fossify.filemanager",
+              "resource-id": "org.fossify.filemanager:id/item_name",
+              "text": "packing-reference.txt"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.fossify.filemanager",
+              "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+              "text": "2079"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.fossify.filemanager",
+              "resource-id": "org.fossify.filemanager:id/action_mode_bar"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "include_system_windows": true,
+  "description": "Deterministic public-UI engineering reference; not model evaluation.",
+  "scenario_id": "filemanager_2079_finish_rename"
+}

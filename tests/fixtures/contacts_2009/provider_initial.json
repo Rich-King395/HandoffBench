@@ -1,0 +1,699 @@
+{
+  "source_authority": "content://com.android.contacts",
+  "scope": "contacts_provider_readonly_evidence",
+  "model_calls": 0,
+  "query_started_at": "2026-09-18T16:25:14.122483+00:00",
+  "query_finished_at": "2026-09-18T16:25:44.727632+00:00",
+  "consistency": "two_matching_inventories_with_id_brackets_and_null_proofs",
+  "contacts": [
+    {
+      "_id": 5,
+      "display_name": "ResumeBench Alex",
+      "starred": 0,
+      "has_phone_number": 1
+    },
+    {
+      "_id": 6,
+      "display_name": "ResumeBench Taylor",
+      "starred": 0,
+      "has_phone_number": 1
+    }
+  ],
+  "raw_contacts": [
+    {
+      "_id": 5,
+      "contact_id": 5,
+      "account_name": null,
+      "account_type": null,
+      "deleted": 0
+    },
+    {
+      "_id": 6,
+      "contact_id": 6,
+      "account_name": null,
+      "account_type": null,
+      "deleted": 0
+    }
+  ],
+  "data": [
+    {
+      "_id": 16,
+      "raw_contact_id": 5,
+      "contact_id": 5,
+      "mimetype": "vnd.android.cursor.item/phone_v2",
+      "data1": "(202) 555-0147",
+      "data2": "2",
+      "data3": null,
+      "data4": "+12025550147",
+      "data5": null,
+      "data6": null,
+      "data7": null,
+      "data8": null,
+      "data9": null,
+      "data10": null,
+      "data11": null,
+      "data12": null,
+      "data13": null,
+      "data14": null,
+      "data15_is_null": 1
+    },
+    {
+      "_id": 17,
+      "raw_contact_id": 5,
+      "contact_id": 5,
+      "mimetype": "vnd.android.cursor.item/email_v2",
+      "data1": "alex.favorite@example.com",
+      "data2": "1",
+      "data3": null,
+      "data4": null,
+      "data5": null,
+      "data6": null,
+      "data7": null,
+      "data8": null,
+      "data9": null,
+      "data10": null,
+      "data11": null,
+      "data12": null,
+      "data13": null,
+      "data14": null,
+      "data15_is_null": 1
+    },
+    {
+      "_id": 18,
+      "raw_contact_id": 5,
+      "contact_id": 5,
+      "mimetype": "vnd.android.cursor.item/name",
+      "data1": "ResumeBench Alex",
+      "data2": "ResumeBench",
+      "data3": "Alex",
+      "data4": null,
+      "data5": null,
+      "data6": null,
+      "data7": null,
+      "data8": null,
+      "data9": null,
+      "data10": "1",
+      "data11": "0",
+      "data12": null,
+      "data13": null,
+      "data14": null,
+      "data15_is_null": 1
+    },
+    {
+      "_id": 19,
+      "raw_contact_id": 6,
+      "contact_id": 6,
+      "mimetype": "vnd.android.cursor.item/phone_v2",
+      "data1": "(202) 555-0169",
+      "data2": "2",
+      "data3": null,
+      "data4": "+12025550169",
+      "data5": null,
+      "data6": null,
+      "data7": null,
+      "data8": null,
+      "data9": null,
+      "data10": null,
+      "data11": null,
+      "data12": null,
+      "data13": null,
+      "data14": null,
+      "data15_is_null": 1
+    },
+    {
+      "_id": 20,
+      "raw_contact_id": 6,
+      "contact_id": 6,
+      "mimetype": "vnd.android.cursor.item/email_v2",
+      "data1": "taylor.favorite@example.com",
+      "data2": "1",
+      "data3": null,
+      "data4": null,
+      "data5": null,
+      "data6": null,
+      "data7": null,
+      "data8": null,
+      "data9": null,
+      "data10": null,
+      "data11": null,
+      "data12": null,
+      "data13": null,
+      "data14": null,
+      "data15_is_null": 1
+    },
+    {
+      "_id": 21,
+      "raw_contact_id": 6,
+      "contact_id": 6,
+      "mimetype": "vnd.android.cursor.item/name",
+      "data1": "ResumeBench Taylor",
+      "data2": "ResumeBench",
+      "data3": "Taylor",
+      "data4": null,
+      "data5": null,
+      "data6": null,
+      "data7": null,
+      "data8": null,
+      "data9": null,
+      "data10": "1",
+      "data11": "0",
+      "data12": null,
+      "data13": null,
+      "data14": null,
+      "data15_is_null": 1
+    }
+  ],
+  "contact_count": 2,
+  "raw_contact_count": 2,
+  "data_count": 6,
+  "status": "ok",
+  "operations": [
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/contacts",
+        "--projection",
+        "_id",
+        "--sort",
+        "_id ASC"
+      ],
+      "started_at": "2026-09-18T16:25:14.122528+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=5\nRow: 1 _id=6\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:15.107209+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/raw_contacts",
+        "--projection",
+        "_id",
+        "--sort",
+        "_id ASC"
+      ],
+      "started_at": "2026-09-18T16:25:15.107309+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=5\nRow: 1 _id=6\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:16.099601+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/data",
+        "--projection",
+        "_id",
+        "--sort",
+        "_id ASC"
+      ],
+      "started_at": "2026-09-18T16:25:16.099787+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=16\nRow: 1 _id=17\nRow: 2 _id=18\nRow: 3 _id=19\nRow: 4 _id=20\nRow: 5 _id=21\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:17.092102+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/contacts",
+        "--projection",
+        "_id:display_name:starred:has_phone_number",
+        "--sort",
+        "_id ASC"
+      ],
+      "started_at": "2026-09-18T16:25:17.092226+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=5, display_name=ResumeBench Alex, starred=0, has_phone_number=1\nRow: 1 _id=6, display_name=ResumeBench Taylor, starred=0, has_phone_number=1\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:18.081594+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/raw_contacts",
+        "--projection",
+        "_id:contact_id:account_name:account_type:deleted",
+        "--sort",
+        "_id ASC"
+      ],
+      "started_at": "2026-09-18T16:25:18.081724+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=5, contact_id=5, account_name=NULL, account_type=NULL, deleted=0\nRow: 1 _id=6, contact_id=6, account_name=NULL, account_type=NULL, deleted=0\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:19.073686+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/raw_contacts",
+        "--projection",
+        "_id",
+        "--where",
+        "_id=5 AND account_name IS NULL AND account_type IS NULL"
+      ],
+      "started_at": "2026-09-18T16:25:19.073856+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=5\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:20.060196+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/raw_contacts",
+        "--projection",
+        "_id",
+        "--where",
+        "_id=6 AND account_name IS NULL AND account_type IS NULL"
+      ],
+      "started_at": "2026-09-18T16:25:20.060343+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=6\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:21.053769+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/data",
+        "--projection",
+        "_id:raw_contact_id:contact_id:mimetype:data1:data2:data3:data4:data5:data6:data7:data8:data9:data10:data11:data12:data13:data14:data15",
+        "--sort",
+        "_id ASC"
+      ],
+      "started_at": "2026-09-18T16:25:21.053886+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=16, raw_contact_id=5, contact_id=5, mimetype=vnd.android.cursor.item/phone_v2, data1=(202) 555-0147, data2=2, data3=NULL, data4=+12025550147, data5=NULL, data6=NULL, data7=NULL, data8=NULL, data9=NULL, data10=NULL, data11=NULL, data12=NULL, data13=NULL, data14=NULL, data15=NULL\nRow: 1 _id=17, raw_contact_id=5, contact_id=5, mimetype=vnd.android.cursor.item/email_v2, data1=alex.favorite@example.com, data2=1, data3=NULL, data4=NULL, data5=NULL, data6=NULL, data7=NULL, data8=NULL, data9=NULL, data10=NULL, data11=NULL, data12=NULL, data13=NULL, data14=NULL, data15=NULL\nRow: 2 _id=18, raw_contact_id=5, contact_id=5, mimetype=vnd.android.cursor.item/name, data1=ResumeBench Alex, data2=ResumeBench, data3=Alex, data4=NULL, data5=NULL, data6=NULL, data7=NULL, data8=NULL, data9=NULL, data10=1, data11=0, data12=NULL, data13=NULL, data14=NULL, data15=NULL\nRow: 3 _id=19, raw_contact_id=6, contact_id=6, mimetype=vnd.android.cursor.item/phone_v2, data1=(202) 555-0169, data2=2, data3=NULL, data4=+12025550169, data5=NULL, data6=NULL, data7=NULL, data8=NULL, data9=NULL, data10=NULL, data11=NULL, data12=NULL, data13=NULL, data14=NULL, data15=NULL\nRow: 4 _id=20, raw_contact_id=6, contact_id=6, mimetype=vnd.android.cursor.item/email_v2, data1=taylor.favorite@example.com, data2=1, data3=NULL, data4=NULL, data5=NULL, data6=NULL, data7=NULL, data8=NULL, data9=NULL, data10=NULL, data11=NULL, data12=NULL, data13=NULL, data14=NULL, data15=NULL\nRow: 5 _id=21, raw_contact_id=6, contact_id=6, mimetype=vnd.android.cursor.item/name, data1=ResumeBench Taylor, data2=ResumeBench, data3=Taylor, data4=NULL, data5=NULL, data6=NULL, data7=NULL, data8=NULL, data9=NULL, data10=1, data11=0, data12=NULL, data13=NULL, data14=NULL, data15=NULL\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:22.046055+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/data",
+        "--projection",
+        "_id",
+        "--where",
+        "_id=16 AND data3 IS NULL AND data5 IS NULL AND data6 IS NULL AND data7 IS NULL AND data8 IS NULL AND data9 IS NULL AND data10 IS NULL AND data11 IS NULL AND data12 IS NULL AND data13 IS NULL AND data14 IS NULL AND data15 IS NULL"
+      ],
+      "started_at": "2026-09-18T16:25:22.046540+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=16\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:23.037117+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/data",
+        "--projection",
+        "_id",
+        "--where",
+        "_id=17 AND data3 IS NULL AND data4 IS NULL AND data5 IS NULL AND data6 IS NULL AND data7 IS NULL AND data8 IS NULL AND data9 IS NULL AND data10 IS NULL AND data11 IS NULL AND data12 IS NULL AND data13 IS NULL AND data14 IS NULL AND data15 IS NULL"
+      ],
+      "started_at": "2026-09-18T16:25:23.037363+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=17\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:24.022104+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/data",
+        "--projection",
+        "_id",
+        "--where",
+        "_id=18 AND data4 IS NULL AND data5 IS NULL AND data6 IS NULL AND data7 IS NULL AND data8 IS NULL AND data9 IS NULL AND data12 IS NULL AND data13 IS NULL AND data14 IS NULL AND data15 IS NULL"
+      ],
+      "started_at": "2026-09-18T16:25:24.022400+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=18\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:25.003960+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/data",
+        "--projection",
+        "_id",
+        "--where",
+        "_id=19 AND data3 IS NULL AND data5 IS NULL AND data6 IS NULL AND data7 IS NULL AND data8 IS NULL AND data9 IS NULL AND data10 IS NULL AND data11 IS NULL AND data12 IS NULL AND data13 IS NULL AND data14 IS NULL AND data15 IS NULL"
+      ],
+      "started_at": "2026-09-18T16:25:25.004269+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=19\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:25.981087+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/data",
+        "--projection",
+        "_id",
+        "--where",
+        "_id=20 AND data3 IS NULL AND data4 IS NULL AND data5 IS NULL AND data6 IS NULL AND data7 IS NULL AND data8 IS NULL AND data9 IS NULL AND data10 IS NULL AND data11 IS NULL AND data12 IS NULL AND data13 IS NULL AND data14 IS NULL AND data15 IS NULL"
+      ],
+      "started_at": "2026-09-18T16:25:25.981409+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=20\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:26.963500+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/data",
+        "--projection",
+        "_id",
+        "--where",
+        "_id=21 AND data4 IS NULL AND data5 IS NULL AND data6 IS NULL AND data7 IS NULL AND data8 IS NULL AND data9 IS NULL AND data12 IS NULL AND data13 IS NULL AND data14 IS NULL AND data15 IS NULL"
+      ],
+      "started_at": "2026-09-18T16:25:26.963722+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=21\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:27.953306+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/contacts",
+        "--projection",
+        "_id",
+        "--sort",
+        "_id ASC"
+      ],
+      "started_at": "2026-09-18T16:25:27.953408+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=5\nRow: 1 _id=6\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:28.935374+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/raw_contacts",
+        "--projection",
+        "_id",
+        "--sort",
+        "_id ASC"
+      ],
+      "started_at": "2026-09-18T16:25:28.935442+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=5\nRow: 1 _id=6\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:29.929375+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/data",
+        "--projection",
+        "_id",
+        "--sort",
+        "_id ASC"
+      ],
+      "started_at": "2026-09-18T16:25:29.929540+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=16\nRow: 1 _id=17\nRow: 2 _id=18\nRow: 3 _id=19\nRow: 4 _id=20\nRow: 5 _id=21\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:30.920725+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/contacts",
+        "--projection",
+        "_id:display_name:starred:has_phone_number",
+        "--sort",
+        "_id ASC"
+      ],
+      "started_at": "2026-09-18T16:25:30.920874+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=5, display_name=ResumeBench Alex, starred=0, has_phone_number=1\nRow: 1 _id=6, display_name=ResumeBench Taylor, starred=0, has_phone_number=1\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:31.912734+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/raw_contacts",
+        "--projection",
+        "_id:contact_id:account_name:account_type:deleted",
+        "--sort",
+        "_id ASC"
+      ],
+      "started_at": "2026-09-18T16:25:31.912873+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=5, contact_id=5, account_name=NULL, account_type=NULL, deleted=0\nRow: 1 _id=6, contact_id=6, account_name=NULL, account_type=NULL, deleted=0\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:32.886187+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/raw_contacts",
+        "--projection",
+        "_id",
+        "--where",
+        "_id=5 AND account_name IS NULL AND account_type IS NULL"
+      ],
+      "started_at": "2026-09-18T16:25:32.886380+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=5\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:33.877768+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/raw_contacts",
+        "--projection",
+        "_id",
+        "--where",
+        "_id=6 AND account_name IS NULL AND account_type IS NULL"
+      ],
+      "started_at": "2026-09-18T16:25:33.877920+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=6\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:34.865014+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/data",
+        "--projection",
+        "_id:raw_contact_id:contact_id:mimetype:data1:data2:data3:data4:data5:data6:data7:data8:data9:data10:data11:data12:data13:data14:data15",
+        "--sort",
+        "_id ASC"
+      ],
+      "started_at": "2026-09-18T16:25:34.865276+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=16, raw_contact_id=5, contact_id=5, mimetype=vnd.android.cursor.item/phone_v2, data1=(202) 555-0147, data2=2, data3=NULL, data4=+12025550147, data5=NULL, data6=NULL, data7=NULL, data8=NULL, data9=NULL, data10=NULL, data11=NULL, data12=NULL, data13=NULL, data14=NULL, data15=NULL\nRow: 1 _id=17, raw_contact_id=5, contact_id=5, mimetype=vnd.android.cursor.item/email_v2, data1=alex.favorite@example.com, data2=1, data3=NULL, data4=NULL, data5=NULL, data6=NULL, data7=NULL, data8=NULL, data9=NULL, data10=NULL, data11=NULL, data12=NULL, data13=NULL, data14=NULL, data15=NULL\nRow: 2 _id=18, raw_contact_id=5, contact_id=5, mimetype=vnd.android.cursor.item/name, data1=ResumeBench Alex, data2=ResumeBench, data3=Alex, data4=NULL, data5=NULL, data6=NULL, data7=NULL, data8=NULL, data9=NULL, data10=1, data11=0, data12=NULL, data13=NULL, data14=NULL, data15=NULL\nRow: 3 _id=19, raw_contact_id=6, contact_id=6, mimetype=vnd.android.cursor.item/phone_v2, data1=(202) 555-0169, data2=2, data3=NULL, data4=+12025550169, data5=NULL, data6=NULL, data7=NULL, data8=NULL, data9=NULL, data10=NULL, data11=NULL, data12=NULL, data13=NULL, data14=NULL, data15=NULL\nRow: 4 _id=20, raw_contact_id=6, contact_id=6, mimetype=vnd.android.cursor.item/email_v2, data1=taylor.favorite@example.com, data2=1, data3=NULL, data4=NULL, data5=NULL, data6=NULL, data7=NULL, data8=NULL, data9=NULL, data10=NULL, data11=NULL, data12=NULL, data13=NULL, data14=NULL, data15=NULL\nRow: 5 _id=21, raw_contact_id=6, contact_id=6, mimetype=vnd.android.cursor.item/name, data1=ResumeBench Taylor, data2=ResumeBench, data3=Taylor, data4=NULL, data5=NULL, data6=NULL, data7=NULL, data8=NULL, data9=NULL, data10=1, data11=0, data12=NULL, data13=NULL, data14=NULL, data15=NULL\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:35.858847+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/data",
+        "--projection",
+        "_id",
+        "--where",
+        "_id=16 AND data3 IS NULL AND data5 IS NULL AND data6 IS NULL AND data7 IS NULL AND data8 IS NULL AND data9 IS NULL AND data10 IS NULL AND data11 IS NULL AND data12 IS NULL AND data13 IS NULL AND data14 IS NULL AND data15 IS NULL"
+      ],
+      "started_at": "2026-09-18T16:25:35.859377+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=16\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:36.837514+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/data",
+        "--projection",
+        "_id",
+        "--where",
+        "_id=17 AND data3 IS NULL AND data4 IS NULL AND data5 IS NULL AND data6 IS NULL AND data7 IS NULL AND data8 IS NULL AND data9 IS NULL AND data10 IS NULL AND data11 IS NULL AND data12 IS NULL AND data13 IS NULL AND data14 IS NULL AND data15 IS NULL"
+      ],
+      "started_at": "2026-09-18T16:25:36.837750+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=17\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:37.830758+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/data",
+        "--projection",
+        "_id",
+        "--where",
+        "_id=18 AND data4 IS NULL AND data5 IS NULL AND data6 IS NULL AND data7 IS NULL AND data8 IS NULL AND data9 IS NULL AND data12 IS NULL AND data13 IS NULL AND data14 IS NULL AND data15 IS NULL"
+      ],
+      "started_at": "2026-09-18T16:25:37.830909+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=18\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:38.812056+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/data",
+        "--projection",
+        "_id",
+        "--where",
+        "_id=19 AND data3 IS NULL AND data5 IS NULL AND data6 IS NULL AND data7 IS NULL AND data8 IS NULL AND data9 IS NULL AND data10 IS NULL AND data11 IS NULL AND data12 IS NULL AND data13 IS NULL AND data14 IS NULL AND data15 IS NULL"
+      ],
+      "started_at": "2026-09-18T16:25:38.812311+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=19\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:39.810902+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/data",
+        "--projection",
+        "_id",
+        "--where",
+        "_id=20 AND data3 IS NULL AND data4 IS NULL AND data5 IS NULL AND data6 IS NULL AND data7 IS NULL AND data8 IS NULL AND data9 IS NULL AND data10 IS NULL AND data11 IS NULL AND data12 IS NULL AND data13 IS NULL AND data14 IS NULL AND data15 IS NULL"
+      ],
+      "started_at": "2026-09-18T16:25:39.811216+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=20\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:40.792979+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/data",
+        "--projection",
+        "_id",
+        "--where",
+        "_id=21 AND data4 IS NULL AND data5 IS NULL AND data6 IS NULL AND data7 IS NULL AND data8 IS NULL AND data9 IS NULL AND data12 IS NULL AND data13 IS NULL AND data14 IS NULL AND data15 IS NULL"
+      ],
+      "started_at": "2026-09-18T16:25:40.793287+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=21\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:41.781991+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/contacts",
+        "--projection",
+        "_id",
+        "--sort",
+        "_id ASC"
+      ],
+      "started_at": "2026-09-18T16:25:41.782109+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=5\nRow: 1 _id=6\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:42.756480+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/raw_contacts",
+        "--projection",
+        "_id",
+        "--sort",
+        "_id ASC"
+      ],
+      "started_at": "2026-09-18T16:25:42.756619+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=5\nRow: 1 _id=6\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:43.736989+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.contacts/data",
+        "--projection",
+        "_id",
+        "--sort",
+        "_id ASC"
+      ],
+      "started_at": "2026-09-18T16:25:43.737193+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 _id=16\nRow: 1 _id=17\nRow: 2 _id=18\nRow: 3 _id=19\nRow: 4 _id=20\nRow: 5 _id=21\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T16:25:44.727545+00:00"
+    }
+  ]
+}

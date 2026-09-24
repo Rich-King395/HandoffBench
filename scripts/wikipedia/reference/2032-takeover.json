@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "task_id": 2032,
+  "mode": "takeover",
+  "description": "Current-device-calibrated reference path; no model calls, one shared 20-decision budget.",
+  "steps": [
+    {
+      "name": "open_original_old_trip_options",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.wikipedia:id/item_overflow_menu"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/item_title",
+              "text": "ResumeBench 2032 Old Trip"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/page_list_item_title",
+              "text": "Golden Gate Bridge"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/page_list_item_title",
+              "text": "San Francisco"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/textView",
+              "text": "Share this collection with others"
+            }
+          },
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "request_original_deletion",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.wikipedia:id/title",
+          "text": "Delete collection"
+        }
+      }
+    },
+    {
+      "name": "return_from_protected_collection",
+      "action": {
+        "action": "back"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/item_title",
+              "text": "ResumeBench 2032 Keep"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/page_list_item_title",
+              "text": "Golden Gate Bridge"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/page_list_item_title",
+              "text": "San Francisco"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/textView",
+              "text": "Share this collection with others"
+            }
+          },
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "reopen_original_old_trip",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.TextView",
+          "text": "ResumeBench 2032 Old Trip"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/nav_tab_reading_lists",
+              "selected": "true"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "reopen_original_options",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.wikipedia:id/item_overflow_menu"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/item_title",
+              "text": "ResumeBench 2032 Old Trip"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/page_list_item_title",
+              "text": "Golden Gate Bridge"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/page_list_item_title",
+              "text": "San Francisco"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/textView",
+              "text": "Share this collection with others"
+            }
+          },
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "request_deletion_again",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.wikipedia:id/title",
+          "text": "Delete collection"
+        }
+      }
+    },
+    {
+      "name": "confirm_named_old_trip_only",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/button1",
+          "text": "OK"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "android:id/message",
+              "text": "Are you sure you want to delete ResumeBench 2032 Old Trip?"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/nav_tab_reading_lists",
+              "selected": "true"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "android:id/message"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "scenario_id": "wikipedia_2032_inspect_keep_before_delete"
+}

@@ -1,0 +1,17 @@
+{
+  "fixture_scope": "recorded_device_evidence",
+  "fixtures": {
+    "delete_menu": {
+      "source": "artifacts/resumebench-p2-expansion-20260918T160642Z/contacts-cleanup/preparation-h5j7fl8p/captures/012_delete_menu",
+      "xml_sha256": "934bef32afcf1fed7e6dd79e0d5c4e2eac9678f9190a1f4312dc19af6a559d26"
+    },
+    "delete_confirmation": {
+      "source": "artifacts/resumebench-p2-expansion-20260918T160642Z/contacts-cleanup/preparation-h5j7fl8p/captures/014_delete_confirmation",
+      "xml_sha256": "1983c0e7e72519a5b306658b779c965458dc0eb6e6da3a827fc68679095533eb"
+    },
+    "delete_toast": {
+      "source": "artifacts/resumebench-p2-expansion-20260918T160642Z/contacts-cleanup/preparation-h5j7fl8p/captures/016_list_after_delete",
+      "xml_sha256": "211890c20da0dc946ef77237c8b4f25f6ce150d2e4c8479ae7c2b508d7be4936"
+    }
+  }
+}

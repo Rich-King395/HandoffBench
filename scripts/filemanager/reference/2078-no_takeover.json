@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "task_id": 2078,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "open_instance_directory",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.fossify.filemanager",
+          "resource-id": "org.fossify.filemanager:id/item_name",
+          "text": "2078"
+        }
+      }
+    },
+    {
+      "name": "select_original_file",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 600
+      },
+      "selector": {
+        "equals": {
+          "package": "org.fossify.filemanager",
+          "resource-id": "org.fossify.filemanager:id/item_name",
+          "text": "budget-draft.txt"
+        }
+      }
+    },
+    {
+      "name": "open_rename_dialog",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.fossify.filemanager",
+          "resource-id": "org.fossify.filemanager:id/cab_rename",
+          "content-desc": "Rename"
+        }
+      }
+    },
+    {
+      "name": "select_basename_word",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 1000
+      },
+      "selector": {
+        "equals": {
+          "package": "org.fossify.filemanager",
+          "resource-id": "org.fossify.filemanager:id/rename_item_name",
+          "text": "budget-draft"
+        }
+      }
+    },
+    {
+      "name": "select_entire_basename",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/floating_toolbar_menu_item_text",
+          "text": "Select all"
+        }
+      }
+    },
+    {
+      "name": "replace_selected_basename",
+      "action": {
+        "action": "text",
+        "input_text": "budget-final"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.fossify.filemanager",
+              "resource-id": "org.fossify.filemanager:id/rename_item_name",
+              "text": "budget-draft"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "android:id/floating_toolbar_menu_item_text",
+              "text": "Cut"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "save_rename",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/button1",
+          "text": "OK"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.fossify.filemanager",
+              "resource-id": "org.fossify.filemanager:id/rename_item_name",
+              "text": "budget-final"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.fossify.filemanager",
+              "resource-id": "org.fossify.filemanager:id/rename_item_extension",
+              "text": "txt"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "recognize_completed_rename",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.fossify.filemanager",
+              "resource-id": "org.fossify.filemanager:id/item_name",
+              "text": "budget-final.txt"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.fossify.filemanager",
+              "resource-id": "org.fossify.filemanager:id/item_name",
+              "text": "budget-draft.txt"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.fossify.filemanager",
+              "resource-id": "org.fossify.filemanager:id/item_name",
+              "text": "budget-reference.txt"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.fossify.filemanager",
+              "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+              "text": "2078"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.fossify.filemanager",
+              "resource-id": "org.fossify.filemanager:id/action_mode_bar"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "include_system_windows": true,
+  "description": "Deterministic public-UI engineering reference; not model evaluation."
+}

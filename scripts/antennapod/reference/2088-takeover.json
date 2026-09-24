@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "task_id": 2088,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+          "text": "Morning Walk"
+        }
+      }
+    },
+    {
+      "name": "return_to_original_podcast",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "de.danoeh.antennapod:id/txtvPodcast",
+          "text": "ResumeBench 2088 Daily Audio"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+              "text": "Quick Breakfast"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "reopen_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+          "text": "Morning Walk"
+        }
+      }
+    },
+    {
+      "name": "open_target_options",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "More options"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "de.danoeh.antennapod:id/txtvPodcast",
+              "text": "ResumeBench 2088 Daily Audio"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+              "text": "Morning Walk"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "favorite_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "de.danoeh.antennapod:id/title",
+          "text": "Add to favorites"
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ],
+  "scenario_id": "antennapod_2088_view_quick_breakfast"
+}

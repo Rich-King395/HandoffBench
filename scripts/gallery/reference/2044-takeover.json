@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "task_id": 2044,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_rename_album",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/dir_name",
+          "text": "RB2044Rename"
+        }
+      }
+    },
+    {
+      "name": "open_original",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/medium_name",
+          "text": "picnic.png"
+        }
+      }
+    },
+    {
+      "name": "open_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "More options"
+        }
+      }
+    },
+    {
+      "name": "open_rename",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/title",
+          "text": "Rename"
+        }
+      }
+    },
+    {
+      "name": "leave_protected_viewer",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "inspect_completed_rename",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/medium_name",
+          "text": "weekend.png"
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ],
+  "description": "Deterministic public-UI engineering reference for a parameter instance; not model evaluation.",
+  "include_system_windows": true,
+  "scenario_id": "gallery_2044_finish_rename"
+}

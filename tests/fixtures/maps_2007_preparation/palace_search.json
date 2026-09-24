@@ -1,0 +1,12 @@
+{
+  "activity": [
+    "com.google.android.apps.maps/com.google.android.maps.MapsActivity"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "serial": "emulator-5554",
+  "fixture_scope": "recorded_device_evidence",
+  "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/maps-search-palace-bvzw2sh_/final/state.json",
+  "xml_sha256": "4e1987fb5d3dbe8e4bcee7fbda28bb0f4dc72dd0979354563a4d1b821c13b746",
+  "source_state_sha256": "874c779405a83dbb850537f8ad97c45e74b77a8fac6fdacc5f72a18cf18107d1"
+}

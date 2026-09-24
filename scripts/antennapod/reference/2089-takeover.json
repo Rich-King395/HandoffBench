@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "task_id": 2089,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+          "text": "Evening Wind Down"
+        }
+      }
+    },
+    {
+      "name": "open_target_options",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "More options"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "de.danoeh.antennapod:id/txtvPodcast",
+              "text": "ResumeBench 2089 Daily Audio"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+              "text": "Evening Wind Down"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "enqueue_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "de.danoeh.antennapod:id/title",
+          "text": "Add to queue"
+        }
+      }
+    },
+    {
+      "name": "inspect_queue",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "de.danoeh.antennapod:id/bottom_navigation_queue"
+        }
+      }
+    },
+    {
+      "name": "return_subscriptions",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "de.danoeh.antennapod:id/bottom_navigation_subscriptions"
+        }
+      }
+    },
+    {
+      "name": "open_original_feed",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "ResumeBench 2089 Daily Audio",
+          "resource-id": "de.danoeh.antennapod:id/coverImage"
+        }
+      }
+    },
+    {
+      "name": "reopen_removed_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+          "text": "Evening Wind Down"
+        }
+      }
+    },
+    {
+      "name": "open_removed_target_options",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "More options"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "de.danoeh.antennapod:id/txtvPodcast",
+              "text": "ResumeBench 2089 Daily Audio"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+              "text": "Evening Wind Down"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "reenqueue_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "de.danoeh.antennapod:id/title",
+          "text": "Add to queue"
+        }
+      }
+    },
+    {
+      "name": "inspect_restored_queue",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "de.danoeh.antennapod:id/bottom_navigation_queue"
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ],
+  "scenario_id": "antennapod_2089_remove_queued_evening_wind_down"
+}

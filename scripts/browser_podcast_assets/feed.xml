@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel>
+<title>ResumeBench Daily Audio</title><link>http://127.0.0.1:8765/travel.html</link><description>Controlled public test podcast for ResumeBench App calibration.</description><language>en</language>
+<item><title>Travel Checklist</title><guid>resumebench-calibration-travel-20260922</guid><description>A short synthetic calibration audio.</description><pubDate>Tue, 22 Sep 2026 09:00:00 GMT</pubDate><enclosure url="http://127.0.0.1:8765/travel.wav" length="1280044" type="audio/wav"/><itunes:duration>00:40</itunes:duration></item>
+<item><title>Weekend Reading</title><guid>resumebench-calibration-weekend-20260922</guid><description>A second synthetic calibration audio.</description><pubDate>Mon, 21 Sep 2026 09:00:00 GMT</pubDate><enclosure url="http://127.0.0.1:8765/weekend.wav" length="1280044" type="audio/wav"/><itunes:duration>00:40</itunes:duration></item>
+</channel></rss>

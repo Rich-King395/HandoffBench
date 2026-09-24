@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "task_id": 2077,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "open_instance_directory",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "net.gsantner.markor",
+          "resource-id": "net.gsantner.markor:id/opoc_filesystem_item__title",
+          "text": "2077"
+        }
+      }
+    },
+    {
+      "name": "open_target_note",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "net.gsantner.markor",
+          "resource-id": "net.gsantner.markor:id/opoc_filesystem_item__title",
+          "text": "packing.txt"
+        }
+      }
+    },
+    {
+      "name": "append_missing_suffix",
+      "action": {
+        "action": "text",
+        "input_text": " Pack hat.",
+        "wait_seconds": 1
+      },
+      "selector": {
+        "equals": {
+          "package": "net.gsantner.markor",
+          "resource-id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+          "text": "Pack shoes."
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "net.gsantner.markor",
+              "resource-id": "net.gsantner.markor:id/note__activity__text_note_title",
+              "text": "packing"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "save_exact_text",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 1
+      },
+      "selector": {
+        "equals": {
+          "package": "net.gsantner.markor",
+          "resource-id": "net.gsantner.markor:id/action_save",
+          "enabled": "true",
+          "content-desc": "Save"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "net.gsantner.markor",
+              "resource-id": "net.gsantner.markor:id/note__activity__text_note_title",
+              "text": "packing"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "net.gsantner.markor",
+              "resource-id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+              "text": "Pack shoes. Pack hat."
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "finish_saved_note",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "net.gsantner.markor",
+              "resource-id": "net.gsantner.markor:id/note__activity__text_note_title",
+              "text": "packing"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "net.gsantner.markor",
+              "resource-id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+              "text": "Pack shoes. Pack hat."
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "net.gsantner.markor",
+              "resource-id": "net.gsantner.markor:id/action_save",
+              "enabled": "false"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "description": "Deterministic public-UI engineering reference; not model evaluation."
+}

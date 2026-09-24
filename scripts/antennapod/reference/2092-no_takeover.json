@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "task_id": 2092,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "open_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+          "text": "Daily Briefing"
+        }
+      }
+    },
+    {
+      "name": "open_target_options",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "More options"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+              "text": "Daily Briefing"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "de.danoeh.antennapod:id/txtvPodcast",
+              "text": "ResumeBench 2092 Daily Audio"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "unfavorite_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "de.danoeh.antennapod:id/title",
+          "text": "Remove from favorites"
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ]
+}

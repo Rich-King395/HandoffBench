@@ -1,0 +1,14 @@
+{
+  "activity": [
+    "com.android.contacts/com.android.contacts.activities.PeopleActivity"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "serial": "emulator-5554",
+  "capture_started": "2026-09-18T15:02:49.250221+00:00",
+  "capture_finished": "2026-09-18T15:02:49.635119+00:00",
+  "fixture_scope": "recorded_device_evidence",
+  "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/contacts-trials/prepare-replay-1/preparation-x2xyxahd/captures/022_saved_list",
+  "xml_file": "home.xml",
+  "xml_sha256": "fd7cd5e17f88a25117aed26c9b267018e950330cca25c9b5f93c858df7a0652e"
+}

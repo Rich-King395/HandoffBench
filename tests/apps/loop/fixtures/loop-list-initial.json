@@ -1,0 +1,8 @@
+{
+  "activity": [
+    "org.isoron.uhabits/org.isoron.uhabits.MainActivity"
+  ],
+  "capture_started": "2026-09-23T13:25:30.391287+00:00",
+  "source": "artifacts/resumebench-loop-breezy-implementation-20260923/acceptance-v1/0000_2102_no_takeover_1/prepare/results/child-00/ui/031_initial_ui/appium-source.xml",
+  "source_sha256": "2b5cb579bd9dbab21e476e5448b3bab32e630e47a0c337696ffee8bf20c74dcc"
+}

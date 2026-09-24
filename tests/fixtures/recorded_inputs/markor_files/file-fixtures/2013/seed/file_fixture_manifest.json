@@ -1,0 +1,51 @@
+{
+  "schema": "resumebench_owned_files_v1",
+  "ownership": "created_by_fixture",
+  "created_at": "2026-09-19T06:22:57.059237+00:00",
+  "spec": {
+    "device_serial": "emulator-5554",
+    "task_id": 2013,
+    "root": "/sdcard/ResumeBench/2013",
+    "initial_files": {
+      "packing.txt": "Passport, charger.",
+      "weekend.txt": "Buy fruit."
+    },
+    "directories": [
+      "."
+    ],
+    "allowed_paths": [
+      "packing.txt",
+      "weekend.txt"
+    ]
+  },
+  "before": {
+    "status": "absent",
+    "root": "/sdcard/ResumeBench/2013",
+    "model_calls": 0,
+    "parent_exists": true,
+    "presence_evidence": {
+      "root_exists": false,
+      "parent_exists": true,
+      "base_metadata": [
+        17912,
+        4096,
+        1789798971,
+        1789798971,
+        303107,
+        40,
+        17
+      ],
+      "parent_metadata": [
+        17912,
+        4096,
+        1789798971,
+        1789798971,
+        303218,
+        40,
+        3
+      ],
+      "root_metadata": null
+    },
+    "observed_at": "2026-09-19T06:22:57.058902+00:00"
+  }
+}

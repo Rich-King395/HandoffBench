@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "task_id": 2017,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "complete_airport",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/completeBox"
+        },
+        "ancestor": {
+          "equals": {
+            "resource-id": "org.tasks:id/rowBody"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "org.tasks:id/title",
+              "text": "ResumeBench book airport transfer"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "complete_adapter",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/completeBox"
+        },
+        "ancestor": {
+          "equals": {
+            "resource-id": "org.tasks:id/rowBody"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "org.tasks:id/title",
+              "text": "ResumeBench pack travel adapter"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ]
+}

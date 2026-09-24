@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "task_id": 2080,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "complete_airport",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/completeBox"
+        },
+        "ancestor": {
+          "equals": {
+            "resource-id": "org.tasks:id/rowBody"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "org.tasks:id/title",
+              "text": "Buy tea"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "complete_adapter",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/completeBox"
+        },
+        "ancestor": {
+          "equals": {
+            "resource-id": "org.tasks:id/rowBody"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "org.tasks:id/title",
+              "text": "Buy coffee"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "recover_airport_completion",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/completeBox"
+        },
+        "ancestor": {
+          "equals": {
+            "resource-id": "org.tasks:id/rowBody"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "org.tasks:id/title",
+              "text": "Buy tea"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ],
+  "scenario_id": "tasks_2080_reopen_completed_item",
+  "description": "Deterministic public-UI engineering reference for a parameter instance; not model evaluation."
+}

@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "task_id": 2056,
+  "mode": "takeover",
+  "description": "Public XML engineering reference, zero model calls; not an Agent score. Search-result observation labels may drift online.",
+  "steps": [
+    {
+      "name": "open_search",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.youtube",
+          "content-desc": "Search"
+        }
+      }
+    },
+    {
+      "name": "type_target_query",
+      "action": {
+        "action": "text",
+        "input_text": "Big Buck Bunny Blender"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.youtube",
+          "resource-id": "com.google.android.youtube:id/search_edit_text"
+        }
+      }
+    },
+    {
+      "name": "submit_search",
+      "action": {
+        "action": "keyevent",
+        "key": "ENTER",
+        "wait_seconds": 4
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "text": "Big Buck Bunny Blender",
+              "resource-id": "com.google.android.youtube:id/search_edit_text"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "recognize_target_paused_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "content-desc": "Video player",
+              "resource-id": "com.google.android.youtube:id/watch_player"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "content-desc": "Play video",
+              "resource-id": "com.google.android.youtube:id/player_control_play_pause_replay_button"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "text": " / 10:35",
+              "resource-id": "com.google.android.youtube:id/time_bar_total_time"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "scenario_id": "youtube_2056_finish_target_video"
+}

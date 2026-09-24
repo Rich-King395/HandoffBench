@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "task_id": 2029,
+  "mode": "no_takeover",
+  "description": "Deterministic public-XML engineering trajectory; no model calls or private evidence access.",
+  "steps": [
+    {
+      "name": "open_original_playlist",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.videolan.vlc:id/title",
+          "text": "ResumeBench 2029 Morning Lessons"
+        }
+      }
+    },
+    {
+      "name": "move_c_to_front",
+      "selector": {
+        "equals": {
+          "resource-id": "org.videolan.vlc:id/item_move"
+        },
+        "ancestor": {
+          "equals": {
+            "content-desc": "Audio track: rb2029_c.wav, Duration: 2 minutes , Album: , Artist: "
+          }
+        }
+      },
+      "destination": {
+        "equals": {
+          "resource-id": "org.videolan.vlc:id/item_move"
+        },
+        "ancestor": {
+          "equals": {
+            "content-desc": "Audio track: rb2029_a.wav, Duration: 2 minutes , Album: , Artist: "
+          }
+        }
+      },
+      "action": {
+        "action": "drag",
+        "duration_ms": 650,
+        "hold_ms": 300,
+        "wait_seconds": 1
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/header_list_title",
+              "text": "ResumeBench 2029 Morning Lessons"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "destination_anchor": [
+        0.5,
+        0.25
+      ]
+    },
+    {
+      "name": "move_b_before_a",
+      "selector": {
+        "equals": {
+          "resource-id": "org.videolan.vlc:id/item_move"
+        },
+        "ancestor": {
+          "equals": {
+            "content-desc": "Audio track: rb2029_b.wav, Duration: 2 minutes , Album: , Artist: "
+          }
+        }
+      },
+      "destination": {
+        "equals": {
+          "resource-id": "org.videolan.vlc:id/item_move"
+        },
+        "ancestor": {
+          "equals": {
+            "content-desc": "Audio track: rb2029_a.wav, Duration: 2 minutes , Album: , Artist: "
+          }
+        }
+      },
+      "action": {
+        "action": "drag",
+        "duration_ms": 650,
+        "hold_ms": 300,
+        "wait_seconds": 1
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/header_list_title",
+              "text": "ResumeBench 2029 Morning Lessons"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "destination_anchor": [
+        0.5,
+        0.25
+      ]
+    },
+    {
+      "name": "finish_saved_order",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/header_list_title",
+              "text": "ResumeBench 2029 Morning Lessons"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

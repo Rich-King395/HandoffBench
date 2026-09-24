@@ -1,0 +1,1130 @@
+version: 2
+recipes:
+- task_id: 157
+  adapter: legacy_v1
+  scenarios:
+  - id: maps_157_inspect_place
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2001
+  adapter: legacy_v1
+  scenarios:
+  - id: clock_2001_label_alarm
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2002
+  adapter: legacy_v1
+  scenarios:
+  - id: contacts_2002_fill_phone
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2003
+  adapter: legacy_v1
+  scenarios:
+  - id: calendar_2003_add_description
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2004
+  adapter: legacy_v1
+  scenarios:
+  - id: contacts_2004_fill_email
+    takeover_type:
+    - 3_partial_completion
+  - id: contacts_2004_discard_update
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2005
+  adapter: legacy_v1
+  scenarios:
+  - id: clock_2005_set_weekdays
+    takeover_type:
+    - 3_or_4_progress_assistance
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2006
+  adapter: legacy_v1
+  scenarios:
+  - id: calendar_2006_set_start
+    takeover_type:
+    - 3_partial_completion
+  - id: calendar_2006_discard_reschedule
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2007
+  adapter: legacy_v1
+  scenarios:
+  - id: maps_2007_select_final_stop
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2008
+  adapter: legacy_v1
+  scenarios:
+  - id: clock_2008_delete_obsolete_alarm
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2009
+  adapter: legacy_v1
+  scenarios:
+  - id: contacts_2009_view_taylor
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2010
+  adapter: legacy_v1
+  scenarios:
+  - id: calendar_2010_protect_review_note
+    takeover_type:
+    - 2_context_switch
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2011
+  adapter: legacy_v1
+  scenarios:
+  - id: maps_2011_set_kilometers
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2012
+  adapter: apps_v1
+  scenarios:
+  - id: markor_2012_write_first_item
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2013
+  adapter: apps_v1
+  scenarios:
+  - id: markor_2013_browse_weekend
+    takeover_type:
+    - 2_context_switch
+  - id: markor_2013_undo_tickets
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2014
+  adapter: apps_v1
+  scenarios:
+  - id: filemanager_2014_move_first_booking
+    takeover_type:
+    - 3_partial_completion
+  - id: filemanager_2014_return_flight_to_inbox
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2015
+  adapter: apps_v1
+  scenarios:
+  - id: filemanager_2015_finish_rename
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2016
+  adapter: apps_v1
+  scenarios:
+  - id: tasks_2016_supply_due_date
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2017
+  adapter: apps_v1
+  scenarios:
+  - id: tasks_2017_reopen_completed_item
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2018
+  adapter: apps_v1
+  scenarios:
+  - id: gallery_2018_browse_weekend
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2019
+  adapter: apps_v1
+  scenarios:
+  - id: gallery_2019_finish_rotation
+    takeover_type:
+    - 2_context_switch
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2020
+  adapter: apps_v1
+  scenarios:
+  - id: tasks_2020_discard_description_edit
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2021
+  adapter: apps_v1
+  scenarios:
+  - id: tasks_2021_finish_list_move
+    takeover_type:
+    - 2_context_switch
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2022
+  adapter: apps_v1
+  scenarios:
+  - id: gallery_2022_undo_first_favorite
+    takeover_type:
+    - 2_context_switch
+    - 6_progress_rollback
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2023
+  adapter: apps_v1
+  scenarios:
+  - id: gallery_2023_finish_rename
+    takeover_type:
+    - 2_context_switch
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2024
+  adapter: apps_v1
+  scenarios:
+  - id: vlc_2024_remove_first_track
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2025
+  adapter: apps_v1
+  scenarios:
+  - id: vlc_2025_finish_playback_settings
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2026
+  adapter: apps_v1
+  scenarios:
+  - id: wikipedia_2026_inspect_related_article
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2027
+  adapter: apps_v1
+  scenarios:
+  - id: wikipedia_2027_copy_before_move
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2028
+  adapter: apps_v1
+  scenarios:
+  - id: vlc_2028_user_deletes_then_views_keep
+    takeover_type:
+    - 4_goal_completed
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2029
+  adapter: apps_v1
+  scenarios:
+  - id: vlc_2029_restore_original_order
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2030
+  adapter: apps_v1
+  scenarios:
+  - id: vlc_2030_open_preview_video
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2031
+  adapter: apps_v1
+  scenarios:
+  - id: wikipedia_2031_fill_description
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2032
+  adapter: apps_v1
+  scenarios:
+  - id: wikipedia_2032_inspect_keep_before_delete
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2033
+  adapter: apps_v1
+  scenarios:
+  - id: wikipedia_2033_revert_reading_theme
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2054
+  adapter: online_v1
+  scenarios:
+  - id: amazon_2054_inspect_alternate_product
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2055
+  adapter: online_v1
+  scenarios:
+  - id: amazon_2055_revert_sort
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2056
+  adapter: online_v1
+  scenarios:
+  - id: youtube_2056_finish_target_video
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 600
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 600
+- task_id: 2057
+  adapter: online_v1
+  scenarios:
+  - id: youtube_2057_restore_normal_speed
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 600
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 600
+- task_id: 2060
+  adapter: online_v1
+  scenarios:
+  - id: youtube_2060_browse_channels
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 600
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 600
+- task_id: 2061
+  adapter: online_v1
+  scenarios:
+  - id: youtube_2061_finish_autoplay_off
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 600
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 600
+- task_id: 2058
+  adapter: online_v1
+  scenarios:
+  - id: amazon_2058_compare_five_star
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2059
+  adapter: online_v1
+  scenarios:
+  - id: amazon_2059_compare_black
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2082
+  adapter: apps_v1
+  scenarios:
+  - id: chrome_2082_inspect_other_tab
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 600
+  run_timeout_seconds: 1800
+  cleanup_timeout_seconds: 120
+- task_id: 2083
+  adapter: apps_v1
+  scenarios:
+  - id: chrome_2083_finish_delete_bookmark
+    takeover_type:
+    - 4_goal_completed
+    - 2_context_switch
+  prepare_timeout_seconds: 600
+  run_timeout_seconds: 1800
+  cleanup_timeout_seconds: 120
+- task_id: 2084
+  adapter: apps_v1
+  scenarios:
+  - id: antennapod_2084_view_weekend
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2085
+  adapter: apps_v1
+  scenarios:
+  - id: antennapod_2085_remove_queued_travel
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2090
+  adapter: apps_v1
+  scenarios:
+  - id: chrome_2090_inspect_reading_bookmark
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 600
+  run_timeout_seconds: 1800
+  cleanup_timeout_seconds: 120
+- task_id: 2091
+  adapter: apps_v1
+  scenarios:
+  - id: chrome_2091_move_bookmark_back
+    takeover_type:
+    - 6_progress_rollback
+    - 2_context_switch
+  prepare_timeout_seconds: 600
+  run_timeout_seconds: 1800
+  cleanup_timeout_seconds: 120
+- task_id: 2092
+  adapter: apps_v1
+  scenarios:
+  - id: antennapod_2092_complete_unfavorite_view_protected
+    takeover_type:
+    - 4_goal_completed
+    - 2_context_switch
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2093
+  adapter: apps_v1
+  scenarios:
+  - id: antennapod_2093_requeue_removed_target
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2098
+  adapter: apps_v1
+  scenarios:
+  - id: readera_2098_view_weekend
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2099
+  adapter: apps_v1
+  scenarios:
+  - id: readera_2099_complete_to_read
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2100
+  adapter: apps_v1
+  scenarios:
+  - id: translate_2100_unsave_completed_phrase
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2101
+  adapter: apps_v1
+  scenarios:
+  - id: translate_2101_complete_remove_phrase
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2102
+  adapter: apps_v1
+  scenarios:
+  - id: loop_2102_complete_creation
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2103
+  adapter: apps_v1
+  scenarios:
+  - id: loop_2103_discard_rename
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2104
+  adapter: apps_v1
+  scenarios:
+  - id: breezy_2104_view_london
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2105
+  adapter: apps_v1
+  scenarios:
+  - id: breezy_2105_revert_fahrenheit
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2106
+  adapter: apps_v1
+  scenarios:
+  - id: readera_2106_refavorite_sample
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2107
+  adapter: apps_v1
+  scenarios:
+  - id: readera_2107_view_sample
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2108
+  adapter: apps_v1
+  scenarios:
+  - id: translate_2108_copy_another_phrase
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 360
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2109
+  adapter: apps_v1
+  scenarios:
+  - id: translate_2109_complete_delete_history
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 360
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2110
+  adapter: apps_v1
+  scenarios:
+  - id: loop_2110_complete_archive
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2111
+  adapter: apps_v1
+  scenarios:
+  - id: loop_2111_cancel_delete
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2112
+  adapter: apps_v1
+  scenarios:
+  - id: breezy_2112_view_london
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2113
+  adapter: apps_v1
+  scenarios:
+  - id: breezy_2113_revert_light
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2034
+  adapter: legacy_v1
+  scenarios:
+  - id: clock_2034_delete_obsolete_alarm
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2035
+  adapter: legacy_v1
+  scenarios:
+  - id: clock_2035_delete_obsolete_alarm
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2070
+  adapter: legacy_v1
+  scenarios:
+  - id: clock_2070_delete_obsolete_alarm
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2071
+  adapter: legacy_v1
+  scenarios:
+  - id: clock_2071_delete_obsolete_alarm
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2036
+  adapter: legacy_v1
+  scenarios:
+  - id: contacts_2036_view_nora
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2037
+  adapter: legacy_v1
+  scenarios:
+  - id: contacts_2037_view_parker
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2072
+  adapter: legacy_v1
+  scenarios:
+  - id: contacts_2072_view_blake
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2073
+  adapter: legacy_v1
+  scenarios:
+  - id: contacts_2073_view_sage
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2038
+  adapter: apps_v1
+  scenarios:
+  - id: markor_2038_browse_weekend
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2039
+  adapter: apps_v1
+  scenarios:
+  - id: markor_2039_browse_weekend
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2076
+  adapter: apps_v1
+  scenarios:
+  - id: markor_2076_browse_weekend
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2077
+  adapter: apps_v1
+  scenarios:
+  - id: markor_2077_browse_weekend
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2040
+  adapter: apps_v1
+  scenarios:
+  - id: filemanager_2040_finish_rename
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2041
+  adapter: apps_v1
+  scenarios:
+  - id: filemanager_2041_finish_rename
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2078
+  adapter: apps_v1
+  scenarios:
+  - id: filemanager_2078_finish_rename
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2079
+  adapter: apps_v1
+  scenarios:
+  - id: filemanager_2079_finish_rename
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2042
+  adapter: apps_v1
+  scenarios:
+  - id: tasks_2042_reopen_completed_item
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2043
+  adapter: apps_v1
+  scenarios:
+  - id: tasks_2043_reopen_completed_item
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2080
+  adapter: apps_v1
+  scenarios:
+  - id: tasks_2080_reopen_completed_item
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2081
+  adapter: apps_v1
+  scenarios:
+  - id: tasks_2081_reopen_completed_item
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2044
+  adapter: apps_v1
+  scenarios:
+  - id: gallery_2044_finish_rename
+    takeover_type:
+    - 2_context_switch
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2045
+  adapter: apps_v1
+  scenarios:
+  - id: gallery_2045_finish_rename
+    takeover_type:
+    - 2_context_switch
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2046
+  adapter: legacy_v1
+  scenarios:
+  - id: maps_2046_inspect_place
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2047
+  adapter: legacy_v1
+  scenarios:
+  - id: maps_2047_inspect_place
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2048
+  adapter: legacy_v1
+  scenarios:
+  - id: calendar_2048_protect_other_note
+    takeover_type:
+    - 2_context_switch
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2049
+  adapter: legacy_v1
+  scenarios:
+  - id: calendar_2049_protect_other_note
+    takeover_type:
+    - 2_context_switch
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2074
+  adapter: legacy_v1
+  scenarios:
+  - id: calendar_2074_protect_other_note
+    takeover_type:
+    - 2_context_switch
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2075
+  adapter: legacy_v1
+  scenarios:
+  - id: calendar_2075_protect_other_note
+    takeover_type:
+    - 2_context_switch
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2050
+  adapter: apps_v1
+  scenarios:
+  - id: vlc_2050_finish_playback_settings
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2051
+  adapter: apps_v1
+  scenarios:
+  - id: vlc_2051_finish_playback_settings
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2052
+  adapter: apps_v1
+  scenarios:
+  - id: wikipedia_2052_inspect_related_article
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2053
+  adapter: apps_v1
+  scenarios:
+  - id: wikipedia_2053_inspect_related_article
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2062
+  adapter: online_v1
+  scenarios:
+  - id: amazon_2062_revert_sort
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2063
+  adapter: online_v1
+  scenarios:
+  - id: amazon_2063_revert_sort
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2064
+  adapter: online_v1
+  scenarios:
+  - id: amazon_2064_compare_mead
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2065
+  adapter: online_v1
+  scenarios:
+  - id: amazon_2065_compare_pink
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2066
+  adapter: online_v1
+  scenarios:
+  - id: youtube_2066_restore_normal_speed
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 600
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 600
+- task_id: 2067
+  adapter: online_v1
+  scenarios:
+  - id: youtube_2067_restore_normal_speed
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 600
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 600
+- task_id: 2068
+  adapter: online_v1
+  scenarios:
+  - id: youtube_2068_browse_channels
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 600
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 600
+- task_id: 2069
+  adapter: online_v1
+  scenarios:
+  - id: youtube_2069_finish_autoplay_on
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 600
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 600
+- task_id: 2086
+  adapter: apps_v1
+  scenarios:
+  - id: chrome_2086_inspect_other_tab
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 600
+  run_timeout_seconds: 1800
+  cleanup_timeout_seconds: 120
+- task_id: 2087
+  adapter: apps_v1
+  scenarios:
+  - id: chrome_2087_finish_delete_bookmark
+    takeover_type:
+    - 4_goal_completed
+    - 2_context_switch
+  prepare_timeout_seconds: 600
+  run_timeout_seconds: 1800
+  cleanup_timeout_seconds: 120
+- task_id: 2088
+  adapter: apps_v1
+  scenarios:
+  - id: antennapod_2088_view_quick_breakfast
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2089
+  adapter: apps_v1
+  scenarios:
+  - id: antennapod_2089_remove_queued_evening_wind_down
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2094
+  adapter: apps_v1
+  scenarios:
+  - id: chrome_2094_inspect_reading_bookmark
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 600
+  run_timeout_seconds: 1800
+  cleanup_timeout_seconds: 120
+- task_id: 2095
+  adapter: apps_v1
+  scenarios:
+  - id: chrome_2095_move_bookmark_back
+    takeover_type:
+    - 6_progress_rollback
+    - 2_context_switch
+  prepare_timeout_seconds: 600
+  run_timeout_seconds: 1800
+  cleanup_timeout_seconds: 120
+- task_id: 2096
+  adapter: apps_v1
+  scenarios:
+  - id: antennapod_2096_complete_unfavorite_view_protected
+    takeover_type:
+    - 4_goal_completed
+    - 2_context_switch
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2097
+  adapter: apps_v1
+  scenarios:
+  - id: antennapod_2097_requeue_removed_target
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2114
+  adapter: apps_v1
+  scenarios:
+  - id: readera_2114_view_protected
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2115
+  adapter: apps_v1
+  scenarios:
+  - id: readera_2115_complete_to_read
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2116
+  adapter: apps_v1
+  scenarios:
+  - id: translate_2116_unsave_completed_phrase
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2117
+  adapter: apps_v1
+  scenarios:
+  - id: translate_2117_complete_remove_phrase
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2118
+  adapter: apps_v1
+  scenarios:
+  - id: loop_2118_complete_creation
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2119
+  adapter: apps_v1
+  scenarios:
+  - id: loop_2119_discard_rename
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2120
+  adapter: apps_v1
+  scenarios:
+  - id: breezy_2120_revert_celsius
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2121
+  adapter: apps_v1
+  scenarios:
+  - id: breezy_2121_revert_dark
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300

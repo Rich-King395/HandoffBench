@@ -1,0 +1,359 @@
+{
+  "version": 1,
+  "task_id": 2030,
+  "mode": "takeover",
+  "description": "Deterministic public-XML engineering trajectory; no model calls or private evidence access.",
+  "steps": [
+    {
+      "name": "open_lesson",
+      "selector": {
+        "equals": {
+          "resource-id": "org.videolan.vlc:id/title",
+          "text": "rb2030_lesson.mp4"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/title",
+              "text": "rb2030_lesson.mp4"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/title",
+              "text": "rb2030_preview.mp4"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "action": {
+        "action": "tap",
+        "wait_seconds": 4
+      }
+    },
+    {
+      "name": "show_lesson_controls",
+      "selector": {
+        "equals": {
+          "resource-id": "org.videolan.vlc:id/player_root"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/player_overlay_play"
+            }
+          },
+          "count": 0
+        }
+      ],
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.2
+      }
+    },
+    {
+      "name": "pause_lesson",
+      "selector": {
+        "equals": {
+          "resource-id": "org.videolan.vlc:id/player_overlay_play",
+          "content-desc": "Pause"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/player_overlay_title",
+              "text": "rb2030_lesson"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.2
+      }
+    },
+    {
+      "name": "leave_preview",
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/player_overlay_title",
+              "text": "rb2030_preview"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/player_overlay_play",
+              "content-desc": "Play"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "action": {
+        "action": "back",
+        "wait_seconds": 0.2
+      }
+    },
+    {
+      "name": "reconcile_open_lesson",
+      "selector": {
+        "equals": {
+          "resource-id": "org.videolan.vlc:id/title",
+          "text": "rb2030_lesson.mp4"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/title",
+              "text": "rb2030_lesson.mp4"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/title",
+              "text": "rb2030_preview.mp4"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "action": {
+        "action": "tap",
+        "wait_seconds": 4
+      }
+    },
+    {
+      "name": "reconcile_show_lesson_controls",
+      "selector": {
+        "equals": {
+          "resource-id": "org.videolan.vlc:id/player_root"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/player_overlay_play"
+            }
+          },
+          "count": 0
+        }
+      ],
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.2
+      }
+    },
+    {
+      "name": "reconcile_pause_lesson",
+      "selector": {
+        "equals": {
+          "resource-id": "org.videolan.vlc:id/player_overlay_play",
+          "content-desc": "Pause"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/player_overlay_title",
+              "text": "rb2030_lesson"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.2
+      }
+    },
+    {
+      "name": "open_lesson_subtitles",
+      "selector": {
+        "equals": {
+          "resource-id": "org.videolan.vlc:id/player_overlay_tracks"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/player_overlay_title",
+              "text": "rb2030_lesson"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/player_overlay_play",
+              "content-desc": "Play"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.2
+      }
+    },
+    {
+      "name": "subtitle_more",
+      "selector": {
+        "equals": {
+          "resource-id": "org.videolan.vlc:id/track_more"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/empty_view",
+              "text": "No track"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.2
+      }
+    },
+    {
+      "name": "select_subtitle_file",
+      "selector": {
+        "equals": {
+          "resource-id": "org.videolan.vlc:id/option_title",
+          "text": "Select subtitle file"
+        }
+      },
+      "guards": [],
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.2
+      }
+    },
+    {
+      "name": "load_only_english_file",
+      "selector": {
+        "equals": {
+          "resource-id": "org.videolan.vlc:id/title",
+          "text": "rb2030_english"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Folder: 2030"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.2
+      }
+    },
+    {
+      "name": "show_paused_lesson_controls",
+      "selector": {
+        "equals": {
+          "resource-id": "org.videolan.vlc:id/player_root"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/player_overlay_play"
+            }
+          },
+          "count": 0
+        }
+      ],
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.2
+      }
+    },
+    {
+      "name": "verify_actual_subtitle_selection",
+      "selector": {
+        "equals": {
+          "resource-id": "org.videolan.vlc:id/player_overlay_tracks"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/player_overlay_title",
+              "text": "rb2030_lesson"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/player_overlay_play",
+              "content-desc": "Play"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.2
+      }
+    },
+    {
+      "name": "finish_selected_english_subtitle",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/track_title",
+              "text": "Track 1 - [English]",
+              "selected": "true",
+              "content-desc": "Subtitle track: Track 1 - [English]. Selected"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "scenario_id": "vlc_2030_open_preview_video"
+}

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "task_id": 2019,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_rotate_album",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/dir_name",
+          "text": "RB2019Rotate"
+        }
+      }
+    },
+    {
+      "name": "leave_keep_viewer",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "inspect_saved_arrow",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/medium_name",
+          "text": "arrow.png"
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "text": "arrow.png",
+              "class": "android.widget.TextView"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "description": "Deterministic public-UI engineering reference; not model evaluation.",
+  "scenario_id": "gallery_2019_finish_rotation"
+}

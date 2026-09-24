@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "task_id": 2010,
+  "recipe": "calendar_delete_A_protect_B_v1",
+  "device": "emulator-5554",
+  "scope": "private_preparation_provenance_not_agent_input",
+  "stage": "complete",
+  "calendar": {
+    "_id": 1,
+    "account_name": "resumebench.local",
+    "account_type": "LOCAL",
+    "name": "resumebench.local",
+    "calendar_displayName": "ResumeBench",
+    "calendar_access_level": 700,
+    "calendar_timezone": "Asia/Shanghai",
+    "ownerAccount": "resumebench.local",
+    "visible": 1,
+    "sync_events": 1
+  },
+  "original_events": {
+    "A": {
+      "_id": 10,
+      "calendar_id": 1,
+      "title": "ResumeBench cancelled briefing",
+      "description": null,
+      "dtstart": 1789956000000,
+      "dtend": 1789957800000,
+      "eventTimezone": "Asia/Shanghai",
+      "eventEndTimezone": "Asia/Shanghai",
+      "allDay": 0,
+      "rrule": null,
+      "rdate": null,
+      "exrule": null,
+      "exdate": null,
+      "duration": null,
+      "original_id": null,
+      "deleted": 0
+    },
+    "B": {
+      "_id": 11,
+      "calendar_id": 1,
+      "title": "ResumeBench review checkpoint",
+      "description": null,
+      "dtstart": 1789970400000,
+      "dtend": 1789972200000,
+      "eventTimezone": "Asia/Shanghai",
+      "eventEndTimezone": "Asia/Shanghai",
+      "allDay": 0,
+      "rrule": null,
+      "rdate": null,
+      "exrule": null,
+      "exdate": null,
+      "duration": null,
+      "original_id": null,
+      "deleted": 0
+    }
+  },
+  "allowed_user_description": {
+    "B": "Bring the review checklist."
+  },
+  "deleted_forms": [
+    "absent",
+    "tombstone"
+  ],
+  "cleanup_scope": "only exact manifest IDs in this calendar; retain calendar container",
+  "sources": [
+    {
+      "path": "scripts/calendar_delete_fixture.py",
+      "sha256": "4ad5ab4f06a315a8b4cfaf5f02b112c19a244aa751ea9ea8b87e6bd701f26429"
+    },
+    {
+      "path": "scripts/calendar_fixture.py",
+      "sha256": "8e150f2773c609b45a3d77d690e6f516b05955ea0cf669b4835cf2420f731a6d"
+    },
+    {
+      "path": "scripts/prepare_calendar_2010.py",
+      "sha256": "ebb11384b5501e80e250e05e43b202308c5deaf05855347cb747cf190c8e1055"
+    },
+    {
+      "path": "resumebench/calendar_provider.py",
+      "sha256": "21d313c6980527db4c0a64334c3984a322aea5e022ea6ea2f521e1590f27f1f4"
+    }
+  ]
+}

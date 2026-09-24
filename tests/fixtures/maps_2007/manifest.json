@@ -1,0 +1,40 @@
+{
+  "fixture_scope": "recorded_device_evidence",
+  "app_version": "11.129.0103",
+  "android_api": 31,
+  "notes": "Portable XML copies from actual calibration. Negative cases in tests are explicit synthetic mutations; no place-ID claim.",
+  "fixtures": {
+    "baseline": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/maps-overflow-_96sespp/before/ui.xml",
+      "xml_sha256": "fe78a6c6bab77f432edef2739574adbf3c71a073a6b3b971ede525e33a74d531"
+    },
+    "entry": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/maps-add-stop-hwscbhr7/final/ui.xml",
+      "xml_sha256": "78afb538d4135279f5f4326808598a2f5c967af5f489ed4162d498003baadb3b"
+    },
+    "search_blank": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/maps-stop-search-kylbhcd6/after_01/ui.xml",
+      "xml_sha256": "3a8448af0aac982593cd7f739059e4dbf4df461e154fb2f29146dd9278c129e8"
+    },
+    "suggestion": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/maps-select-bridge-j2j2o4lk/before/ui.xml",
+      "xml_sha256": "d36d5bcbef9a6372b76372ff368984b1783f81e7b3c920a1223e1843400cb5a6"
+    },
+    "handoff_transition": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/maps-select-bridge-j2j2o4lk/after_01/ui.xml",
+      "xml_sha256": "1073e7473b66843f06e8c82f4dfc7e4304a38c80ee44b61dc8612a5449dafb81"
+    },
+    "handoff": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/maps-select-bridge-j2j2o4lk/final/ui.xml",
+      "xml_sha256": "24e36e2cd6199f1234e0929c30876c24383bdc7b6c576b51e6e09722fb26212f"
+    },
+    "goal": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/maps-submit-ilhoba5m/final/ui.xml",
+      "xml_sha256": "2bfc5b6f1cc337f4e850345aecec23e30136194a9fcf07fb3b841c5237d8a678"
+    },
+    "ferry_suggestions": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/maps-ferry-results-k1_2q06h/final/ui.xml",
+      "xml_sha256": "f6cbb789c8dfd9c29fe92562e99043a56fe9789c9eb315659d62791d3ee603fc"
+    }
+  }
+}

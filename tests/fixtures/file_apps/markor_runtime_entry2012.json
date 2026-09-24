@@ -1,0 +1,7 @@
+{
+  "activity": [
+    "net.gsantner.markor/net.gsantner.markor.activity.MainActivity"
+  ],
+  "source": "artifacts/resumebench-markor-files-20260919/acceptance/2012-agent-pair-v1/02-takeover/run/output/20260919T070624_987195Z_9a9db9cc/private/000003",
+  "xml_sha256": "ee10240d2f95e1e5aad70e5b2c295d56be019fb71a07cce98dbde00f168ab075"
+}

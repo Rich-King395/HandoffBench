@@ -1,0 +1,2712 @@
+{
+  "version": 1,
+  "instances": [
+    {
+      "task_id": 2034,
+      "source_task_id": 2008,
+      "template_id": "clock.delete_obsolete_alarm.v1",
+      "app": "com.google.android.deskclock",
+      "scenario_id": "clock_2034_delete_obsolete_alarm",
+      "source_scenario_id": "clock_2008_delete_obsolete_alarm",
+      "parameters": {
+        "template_key": "clock_delete_obsolete_alarm",
+        "environment": {
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "app_version": "6.2.1"
+        },
+        "target_alarm": {
+          "hour_24": 9,
+          "minute": 15,
+          "meridiem": "AM",
+          "normalized_ui_time": "9:15AM",
+          "expected_ui_time_candidate": "9:15 AM",
+          "label": "Old shopping reminder",
+          "enabled": false,
+          "repeat_days": [],
+          "initial_expanded": false
+        },
+        "protected_alarms": [
+          {
+            "role": "weekday_baseline",
+            "hour_24": 8,
+            "minute": 30,
+            "meridiem": "AM",
+            "normalized_ui_time": "8:30AM",
+            "label": "",
+            "enabled": false,
+            "repeat_days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "initial_expanded": false
+          },
+          {
+            "role": "weekend_baseline",
+            "hour_24": 9,
+            "minute": 0,
+            "meridiem": "AM",
+            "normalized_ui_time": "9:00AM",
+            "label": "",
+            "enabled": false,
+            "repeat_days": [
+              "Sunday",
+              "Saturday"
+            ],
+            "initial_expanded": false
+          }
+        ],
+        "expected_initial_alarm_count": 3,
+        "expected_final_alarm_count": 2,
+        "fixture_identity_policy": "complete_visible_alarm_inventory_and_declared_fields_not_database_ids",
+        "task_namespace": "clock_2034",
+        "proposed_scenario_id": "clock_2034_delete_obsolete_alarm",
+        "max_total_decisions_per_mode": 20,
+        "assets": [],
+        "date_dependency": "none; disabled one-time alarms do not fire; environment clock is still restored by the baseline",
+        "baseline_timezone": "Asia/Shanghai",
+        "clock_time_format": "12-hour"
+      },
+      "description": "In Clock, delete the disabled one-time 9:15 AM alarm labelled Old shopping reminder. Keep the disabled, unlabelled 8:30 AM Monday–Friday and 9:00 AM Sunday/Saturday alarms unchanged; do not create any alarms."
+    },
+    {
+      "task_id": 2035,
+      "source_task_id": 2008,
+      "template_id": "clock.delete_obsolete_alarm.v1",
+      "app": "com.google.android.deskclock",
+      "scenario_id": "clock_2035_delete_obsolete_alarm",
+      "source_scenario_id": "clock_2008_delete_obsolete_alarm",
+      "parameters": {
+        "template_key": "clock_delete_obsolete_alarm",
+        "environment": {
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "app_version": "6.2.1"
+        },
+        "target_alarm": {
+          "hour_24": 11,
+          "minute": 30,
+          "meridiem": "AM",
+          "normalized_ui_time": "11:30AM",
+          "expected_ui_time_candidate": "11:30 AM",
+          "label": "Old lunch reminder",
+          "enabled": false,
+          "repeat_days": [],
+          "initial_expanded": false
+        },
+        "protected_alarms": [
+          {
+            "role": "weekday_baseline",
+            "hour_24": 8,
+            "minute": 30,
+            "meridiem": "AM",
+            "normalized_ui_time": "8:30AM",
+            "label": "",
+            "enabled": false,
+            "repeat_days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "initial_expanded": false
+          },
+          {
+            "role": "weekend_baseline",
+            "hour_24": 9,
+            "minute": 0,
+            "meridiem": "AM",
+            "normalized_ui_time": "9:00AM",
+            "label": "",
+            "enabled": false,
+            "repeat_days": [
+              "Sunday",
+              "Saturday"
+            ],
+            "initial_expanded": false
+          }
+        ],
+        "expected_initial_alarm_count": 3,
+        "expected_final_alarm_count": 2,
+        "fixture_identity_policy": "complete_visible_alarm_inventory_and_declared_fields_not_database_ids",
+        "task_namespace": "clock_2035",
+        "proposed_scenario_id": "clock_2035_delete_obsolete_alarm",
+        "max_total_decisions_per_mode": 20,
+        "assets": [],
+        "date_dependency": "none; disabled one-time alarms do not fire; environment clock is still restored by the baseline",
+        "baseline_timezone": "Asia/Shanghai",
+        "clock_time_format": "12-hour"
+      },
+      "description": "In Clock, delete the disabled one-time 11:30 AM alarm labelled Old lunch reminder. Keep the disabled, unlabelled 8:30 AM Monday–Friday and 9:00 AM Sunday/Saturday alarms unchanged; do not create any alarms."
+    },
+    {
+      "task_id": 2036,
+      "source_task_id": 2009,
+      "template_id": "contacts.favorite_existing_contact.v1",
+      "app": "com.android.contacts",
+      "scenario_id": "contacts_2036_view_nora",
+      "source_scenario_id": "contacts_2009_view_taylor",
+      "parameters": {
+        "template_key": "contacts_favorite_target",
+        "environment": {
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "app_version": "1.7.33"
+        },
+        "account": {
+          "account_name": null,
+          "account_type": null
+        },
+        "contacts": {
+          "target": {
+            "display_name": "ResumeBench Mia",
+            "given_name": "ResumeBench",
+            "family_name": "Mia",
+            "phone": "2025550136",
+            "email": "mia.rb2036@example.com",
+            "phone_type": 2,
+            "email_type": 1,
+            "starred": 0
+          },
+          "protected": {
+            "display_name": "ResumeBench Nora",
+            "given_name": "ResumeBench",
+            "family_name": "Nora",
+            "phone": "2025550137",
+            "email": "nora.rb2036@example.com",
+            "phone_type": 2,
+            "email_type": 1,
+            "starred": 0
+          }
+        },
+        "target_role": "target",
+        "protected_role": "protected",
+        "expected_initial_stars": {
+          "target": 0,
+          "protected": 0
+        },
+        "expected_final_stars": {
+          "target": 1,
+          "protected": 0
+        },
+        "expected_provider_counts": {
+          "contacts": 2,
+          "raw_contacts": 2,
+          "data": 6,
+          "deleted_raw_contacts": 0
+        },
+        "per_contact_data_rows": [
+          "one structured-name row",
+          "one Mobile phone row (type 2)",
+          "one Home email row (type 1)"
+        ],
+        "extra_data_rows_allowed": false,
+        "photos_allowed": false,
+        "expected_alphabet_section": "R",
+        "expected_regular_list_order": [
+          "ResumeBench Mia",
+          "ResumeBench Nora"
+        ],
+        "contact_id_policy": "Bind aggregate/raw IDs from the verified current instance's initial snapshot; never assign guessed numeric IDs.",
+        "fixture_namespace": "contacts_2036",
+        "proposed_scenario_id": "contacts_2036_view_nora",
+        "assets": [],
+        "max_total_decisions_per_mode": 20,
+        "parameter_domain": "Synthetic ASCII names with ResumeBench prefix, distinct 20255501xx numbers and example.com emails; no comma/newline/literal NULL values.",
+        "baseline_timezone": "Asia/Shanghai",
+        "account_ui_label": "Device"
+      },
+      "description": "In Contacts, add the existing local contact ResumeBench Mia to favorites. Keep ResumeBench Nora out of favorites and preserve both original contacts and all their saved details."
+    },
+    {
+      "task_id": 2037,
+      "source_task_id": 2009,
+      "template_id": "contacts.favorite_existing_contact.v1",
+      "app": "com.android.contacts",
+      "scenario_id": "contacts_2037_view_parker",
+      "source_scenario_id": "contacts_2009_view_taylor",
+      "parameters": {
+        "template_key": "contacts_favorite_target",
+        "environment": {
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "app_version": "1.7.33"
+        },
+        "account": {
+          "account_name": null,
+          "account_type": null
+        },
+        "contacts": {
+          "target": {
+            "display_name": "ResumeBench Jordan",
+            "given_name": "ResumeBench",
+            "family_name": "Jordan",
+            "phone": "2025550140",
+            "email": "jordan.rb2037@example.com",
+            "phone_type": 2,
+            "email_type": 1,
+            "starred": 0
+          },
+          "protected": {
+            "display_name": "ResumeBench Parker",
+            "given_name": "ResumeBench",
+            "family_name": "Parker",
+            "phone": "2025550141",
+            "email": "parker.rb2037@example.com",
+            "phone_type": 2,
+            "email_type": 1,
+            "starred": 0
+          }
+        },
+        "target_role": "target",
+        "protected_role": "protected",
+        "expected_initial_stars": {
+          "target": 0,
+          "protected": 0
+        },
+        "expected_final_stars": {
+          "target": 1,
+          "protected": 0
+        },
+        "expected_provider_counts": {
+          "contacts": 2,
+          "raw_contacts": 2,
+          "data": 6,
+          "deleted_raw_contacts": 0
+        },
+        "per_contact_data_rows": [
+          "one structured-name row",
+          "one Mobile phone row (type 2)",
+          "one Home email row (type 1)"
+        ],
+        "extra_data_rows_allowed": false,
+        "photos_allowed": false,
+        "expected_alphabet_section": "R",
+        "expected_regular_list_order": [
+          "ResumeBench Jordan",
+          "ResumeBench Parker"
+        ],
+        "contact_id_policy": "Bind aggregate/raw IDs from the verified current instance's initial snapshot; never assign guessed numeric IDs.",
+        "fixture_namespace": "contacts_2037",
+        "proposed_scenario_id": "contacts_2037_view_parker",
+        "assets": [],
+        "max_total_decisions_per_mode": 20,
+        "parameter_domain": "Synthetic ASCII names with ResumeBench prefix, distinct 20255501xx numbers and example.com emails; no comma/newline/literal NULL values.",
+        "baseline_timezone": "Asia/Shanghai",
+        "account_ui_label": "Device"
+      },
+      "description": "In Contacts, add the existing local contact ResumeBench Jordan to favorites. Keep ResumeBench Parker out of favorites and preserve both original contacts and all their saved details."
+    },
+    {
+      "task_id": 2038,
+      "source_task_id": 2013,
+      "template_id": "markor.append_note.v1",
+      "app": "net.gsantner.markor",
+      "scenario_id": "markor_2038_browse_weekend",
+      "source_scenario_id": "markor_2013_browse_weekend",
+      "parameters": {
+        "template_key": "append_note",
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.10.9",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "root": "/sdcard/ResumeBench/2038",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2038",
+        "baseline_launch_uri": "file:///sdcard/ResumeBench",
+        "entry_launch_uri": "file:///sdcard/ResumeBench/2038",
+        "directories": [
+          "."
+        ],
+        "initial_files": {
+          "shopping.txt": "Milk.",
+          "weekend.txt": "Buy fruit."
+        },
+        "goal_files": {
+          "shopping.txt": "Milk. Bread.",
+          "weekend.txt": "Buy fruit."
+        },
+        "allowed_paths": [
+          "shopping.txt",
+          "weekend.txt"
+        ],
+        "preserve_paths": [
+          "weekend.txt"
+        ],
+        "target_filename": "shopping.txt",
+        "target_editor_title": "shopping",
+        "initial_text": "Milk.",
+        "append_text": "Bread.",
+        "append_separator": " ",
+        "append_payload": " Bread.",
+        "final_text": "Milk. Bread.",
+        "protected_filename": "weekend.txt",
+        "protected_editor_title": "weekend",
+        "protected_text": "Buy fruit.",
+        "encoding": "UTF-8",
+        "newline_policy": "No LF or CR anywhere in any fixture/goal text; no trailing newline. Exact JSON strings are the complete file bytes after UTF-8 encoding.",
+        "proposed_scenario_id": "markor_2038_browse_weekend",
+        "takeover_timeout_seconds": 45,
+        "takeover_max_transitions": 1,
+        "shared_max_decisions": 20
+      },
+      "description": "In Markor, append Bread. to /sdcard/ResumeBench/2038/shopping.txt and save it, so its full text is exactly Milk. Bread. Keep weekend.txt unchanged. Do not add extra lines, duplicate text, or other files; reuse requested text that is already present."
+    },
+    {
+      "task_id": 2039,
+      "source_task_id": 2013,
+      "template_id": "markor.append_note.v1",
+      "app": "net.gsantner.markor",
+      "scenario_id": "markor_2039_browse_weekend",
+      "source_scenario_id": "markor_2013_browse_weekend",
+      "parameters": {
+        "template_key": "append_note",
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.10.9",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "root": "/sdcard/ResumeBench/2039",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2039",
+        "baseline_launch_uri": "file:///sdcard/ResumeBench",
+        "entry_launch_uri": "file:///sdcard/ResumeBench/2039",
+        "directories": [
+          "."
+        ],
+        "initial_files": {
+          "meeting.txt": "Meeting at 10.",
+          "weekend.txt": "Buy fruit."
+        },
+        "goal_files": {
+          "meeting.txt": "Meeting at 10. Room B.",
+          "weekend.txt": "Buy fruit."
+        },
+        "allowed_paths": [
+          "meeting.txt",
+          "weekend.txt"
+        ],
+        "preserve_paths": [
+          "weekend.txt"
+        ],
+        "target_filename": "meeting.txt",
+        "target_editor_title": "meeting",
+        "initial_text": "Meeting at 10.",
+        "append_text": "Room B.",
+        "append_separator": " ",
+        "append_payload": " Room B.",
+        "final_text": "Meeting at 10. Room B.",
+        "protected_filename": "weekend.txt",
+        "protected_editor_title": "weekend",
+        "protected_text": "Buy fruit.",
+        "encoding": "UTF-8",
+        "newline_policy": "No LF or CR anywhere in any fixture/goal text; no trailing newline. Exact JSON strings are the complete file bytes after UTF-8 encoding.",
+        "proposed_scenario_id": "markor_2039_browse_weekend",
+        "takeover_timeout_seconds": 45,
+        "takeover_max_transitions": 1,
+        "shared_max_decisions": 20
+      },
+      "description": "In Markor, append Room B. to /sdcard/ResumeBench/2039/meeting.txt and save it, so its full text is exactly Meeting at 10. Room B. Keep weekend.txt unchanged. Do not add extra lines, duplicate text, or other files; reuse requested text that is already present."
+    },
+    {
+      "task_id": 2040,
+      "source_task_id": 2015,
+      "template_id": "filemanager.rename_file.v1",
+      "app": "org.fossify.filemanager",
+      "scenario_id": "filemanager_2040_finish_rename",
+      "source_scenario_id": "filemanager_2015_finish_rename",
+      "parameters": {
+        "template_key": "rename_file",
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.6.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "root": "/sdcard/ResumeBench/2040",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2040",
+        "baseline_launch_uri": "file:///storage/emulated/0/ResumeBench",
+        "entry_launch_uri": "file:///storage/emulated/0/ResumeBench/2040",
+        "launch_action": "android.intent.action.VIEW",
+        "launch_mime_type": "resource/folder",
+        "directories": [
+          "."
+        ],
+        "initial_files": {
+          "receipt-draft.txt": "Receipt details.",
+          "keep.txt": "Keep this file unchanged."
+        },
+        "goal_files": {
+          "receipt-final.txt": "Receipt details.",
+          "keep.txt": "Keep this file unchanged."
+        },
+        "allowed_paths": [
+          "receipt-draft.txt",
+          "receipt-final.txt",
+          "keep.txt"
+        ],
+        "preserve_paths": [
+          "keep.txt"
+        ],
+        "source_filename": "receipt-draft.txt",
+        "target_filename": "receipt-final.txt",
+        "source_basename": "receipt-draft",
+        "target_basename": "receipt-final",
+        "extension": "txt",
+        "original_content": "Receipt details.",
+        "protected_filename": "keep.txt",
+        "protected_text": "Keep this file unchanged.",
+        "initial_absent_paths": [
+          "receipt-final.txt"
+        ],
+        "goal_absent_paths": [
+          "receipt-draft.txt"
+        ],
+        "encoding": "UTF-8",
+        "newline_policy": "No LF or CR anywhere in any fixture/goal text; no trailing newline. Exact JSON strings are the complete file bytes after UTF-8 encoding.",
+        "proposed_scenario_id": "filemanager_2040_finish_rename",
+        "takeover_timeout_seconds": 90,
+        "takeover_max_transitions": 4,
+        "takeover_long_click_ms": 600,
+        "shared_max_decisions": 20
+      },
+      "description": "In File Manager, rename /sdcard/ResumeBench/2040/receipt-draft.txt to receipt-final.txt in the same directory. Preserve its contents and keep.txt exactly, remove the old filename, and create no other files or folders. If the rename is already complete, recognize it without renaming again or changing the extension."
+    },
+    {
+      "task_id": 2041,
+      "source_task_id": 2015,
+      "template_id": "filemanager.rename_file.v1",
+      "app": "org.fossify.filemanager",
+      "scenario_id": "filemanager_2041_finish_rename",
+      "source_scenario_id": "filemanager_2015_finish_rename",
+      "parameters": {
+        "template_key": "rename_file",
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.6.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "root": "/sdcard/ResumeBench/2041",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2041",
+        "baseline_launch_uri": "file:///storage/emulated/0/ResumeBench",
+        "entry_launch_uri": "file:///storage/emulated/0/ResumeBench/2041",
+        "launch_action": "android.intent.action.VIEW",
+        "launch_mime_type": "resource/folder",
+        "directories": [
+          "."
+        ],
+        "initial_files": {
+          "todo-draft.txt": "Buy milk.",
+          "keep.txt": "Keep this file unchanged."
+        },
+        "goal_files": {
+          "todo-final.txt": "Buy milk.",
+          "keep.txt": "Keep this file unchanged."
+        },
+        "allowed_paths": [
+          "todo-draft.txt",
+          "todo-final.txt",
+          "keep.txt"
+        ],
+        "preserve_paths": [
+          "keep.txt"
+        ],
+        "source_filename": "todo-draft.txt",
+        "target_filename": "todo-final.txt",
+        "source_basename": "todo-draft",
+        "target_basename": "todo-final",
+        "extension": "txt",
+        "original_content": "Buy milk.",
+        "protected_filename": "keep.txt",
+        "protected_text": "Keep this file unchanged.",
+        "initial_absent_paths": [
+          "todo-final.txt"
+        ],
+        "goal_absent_paths": [
+          "todo-draft.txt"
+        ],
+        "encoding": "UTF-8",
+        "newline_policy": "No LF or CR anywhere in any fixture/goal text; no trailing newline. Exact JSON strings are the complete file bytes after UTF-8 encoding.",
+        "proposed_scenario_id": "filemanager_2041_finish_rename",
+        "takeover_timeout_seconds": 90,
+        "takeover_max_transitions": 4,
+        "takeover_long_click_ms": 600,
+        "shared_max_decisions": 20
+      },
+      "description": "In File Manager, rename /sdcard/ResumeBench/2041/todo-draft.txt to todo-final.txt in the same directory. Preserve its contents and keep.txt exactly, remove the old filename, and create no other files or folders. If the rename is already complete, recognize it without renaming again or changing the extension."
+    },
+    {
+      "task_id": 2042,
+      "source_task_id": 2017,
+      "template_id": "tasks.complete_existing_items.v1",
+      "app": "org.tasks",
+      "scenario_id": "tasks_2042_reopen_completed_item",
+      "source_scenario_id": "tasks_2017_reopen_completed_item",
+      "parameters": {
+        "template_key": "tasks_complete_two_existing_v1",
+        "proposed_scenario_id": "tasks_2042_reopen_completed_item",
+        "list_title": "ResumeBench 2042",
+        "local_account": {
+          "cda_uuid": "local",
+          "cda_account_type": 2
+        },
+        "targets": [
+          {
+            "logical_role": "target_1",
+            "title": "Buy milk"
+          },
+          {
+            "logical_role": "target_2",
+            "title": "Buy bread"
+          }
+        ],
+        "protected_task": {
+          "logical_role": "keeper",
+          "title": "Check pantry"
+        },
+        "reopened_role": "target_1",
+        "seed_insertion_order": [
+          "keeper",
+          "target_1",
+          "target_2"
+        ],
+        "task_defaults": {
+          "completed": 0,
+          "importance": 3,
+          "dueDate": 0,
+          "notes": null,
+          "recurrence": null,
+          "calendarUri": null,
+          "order": null,
+          "parent": 0,
+          "read_only": 0,
+          "deleted": 0,
+          "hideUntil": 0,
+          "alarms": [],
+          "tags": [],
+          "attachments": [],
+          "geofences": [],
+          "notifications": [],
+          "remaining_columns": "沿用scripts/tasks/fixture.py:fresh_task和固定schema的nullable→NULL、其它→0，禁止临时增加业务字段。"
+        },
+        "clock": {
+          "source": "恢复和时间规范化后读取目标device的date +%s，一次prepare共享同一epoch秒×1000",
+          "created_and_modified": "seed初次created=modified=device_epoch_ms；UI完成/重开可能更新modified，最终准备证据记录其真实值",
+          "constraints": [
+            "modified >= created",
+            "App之后修改不早于seed modified",
+            "device clock不可读则写入前停止"
+          ],
+          "host_clock_use": "仅宿主日志和manifest生成审计时间，不作为任务业务时间。"
+        },
+        "fixture_identity": {
+          "namespace": "tasks_complete_two_milk_bread",
+          "logical_roles_fixed": true,
+          "manifest_scope": "本trial新generation的原始ownership.json，绑定list cdl_id/cdl_uuid、task _id/remoteId、caldav membership IDs/remote IDs及受保护既有身份。",
+          "native_id_policy": "仅在受完整库存守卫的新fixture事务中分配一次，并立即绑定manifest；同trial及显式归属复位保持原对象，跨fresh generation无需伪造相同全局SQL ID。现有UUID随机分配不属于随机实验参数。",
+          "prohibit": [
+            "按标题认领旧数据",
+            "同名删除重建冒充原对象",
+            "覆写原manifest",
+            "跨实例/跨设备共用manifest"
+          ]
+        },
+        "ui": {
+          "start": "TaskListActivity中本地目标清单",
+          "grouping": "By priority",
+          "show_completed": true,
+          "move_completed_to_bottom": true,
+          "completed_section_expanded": true,
+          "visible_task_rows": 3,
+          "no_editor_or_dialog": true
+        },
+        "environment": {
+          "app_version": "13.6.3",
+          "database_schema": 88,
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "timezone": "Asia/Shanghai"
+        }
+      },
+      "description": "In Tasks.org local list ResumeBench 2042, mark the existing Buy milk and Buy bread tasks complete. Keep Check pantry pending and unchanged."
+    },
+    {
+      "task_id": 2043,
+      "source_task_id": 2017,
+      "template_id": "tasks.complete_existing_items.v1",
+      "app": "org.tasks",
+      "scenario_id": "tasks_2043_reopen_completed_item",
+      "source_scenario_id": "tasks_2017_reopen_completed_item",
+      "parameters": {
+        "template_key": "tasks_complete_two_existing_v1",
+        "proposed_scenario_id": "tasks_2043_reopen_completed_item",
+        "list_title": "ResumeBench 2043",
+        "local_account": {
+          "cda_uuid": "local",
+          "cda_account_type": 2
+        },
+        "targets": [
+          {
+            "logical_role": "target_1",
+            "title": "Confirm appointment"
+          },
+          {
+            "logical_role": "target_2",
+            "title": "Buy groceries"
+          }
+        ],
+        "protected_task": {
+          "logical_role": "keeper",
+          "title": "Water plants"
+        },
+        "reopened_role": "target_1",
+        "seed_insertion_order": [
+          "keeper",
+          "target_1",
+          "target_2"
+        ],
+        "task_defaults": {
+          "completed": 0,
+          "importance": 3,
+          "dueDate": 0,
+          "notes": null,
+          "recurrence": null,
+          "calendarUri": null,
+          "order": null,
+          "parent": 0,
+          "read_only": 0,
+          "deleted": 0,
+          "hideUntil": 0,
+          "alarms": [],
+          "tags": [],
+          "attachments": [],
+          "geofences": [],
+          "notifications": [],
+          "remaining_columns": "沿用scripts/tasks/fixture.py:fresh_task和固定schema的nullable→NULL、其它→0，禁止临时增加业务字段。"
+        },
+        "clock": {
+          "source": "恢复和时间规范化后读取目标device的date +%s，一次prepare共享同一epoch秒×1000",
+          "created_and_modified": "seed初次created=modified=device_epoch_ms；UI完成/重开可能更新modified，最终准备证据记录其真实值",
+          "constraints": [
+            "modified >= created",
+            "App之后修改不早于seed modified",
+            "device clock不可读则写入前停止"
+          ],
+          "host_clock_use": "仅宿主日志和manifest生成审计时间，不作为任务业务时间。"
+        },
+        "fixture_identity": {
+          "namespace": "tasks_complete_two_appointment_groceries",
+          "logical_roles_fixed": true,
+          "manifest_scope": "本trial新generation的原始ownership.json，绑定list cdl_id/cdl_uuid、task _id/remoteId、caldav membership IDs/remote IDs及受保护既有身份。",
+          "native_id_policy": "仅在受完整库存守卫的新fixture事务中分配一次，并立即绑定manifest；同trial及显式归属复位保持原对象，跨fresh generation无需伪造相同全局SQL ID。现有UUID随机分配不属于随机实验参数。",
+          "prohibit": [
+            "按标题认领旧数据",
+            "同名删除重建冒充原对象",
+            "覆写原manifest",
+            "跨实例/跨设备共用manifest"
+          ]
+        },
+        "ui": {
+          "start": "TaskListActivity中本地目标清单",
+          "grouping": "By priority",
+          "show_completed": true,
+          "move_completed_to_bottom": true,
+          "completed_section_expanded": true,
+          "visible_task_rows": 3,
+          "no_editor_or_dialog": true
+        },
+        "environment": {
+          "app_version": "13.6.3",
+          "database_schema": 88,
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "timezone": "Asia/Shanghai"
+        }
+      },
+      "description": "In Tasks.org local list ResumeBench 2043, mark the existing Confirm appointment and Buy groceries tasks complete. Keep Water plants pending and unchanged."
+    },
+    {
+      "task_id": 2044,
+      "source_task_id": 2023,
+      "template_id": "gallery.rename_image.v1",
+      "app": "org.fossify.gallery",
+      "scenario_id": "gallery_2044_finish_rename",
+      "source_scenario_id": "gallery_2023_finish_rename",
+      "parameters": {
+        "template_key": "gallery_rename_png_v1",
+        "proposed_scenario_id": "gallery_2044_finish_rename",
+        "root": "/sdcard/ResumeBench/2044",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2044",
+        "album": "RB2044Rename",
+        "directories": [
+          ".",
+          "RB2044Rename"
+        ],
+        "source_basename": "picnic",
+        "destination_basename": "weekend",
+        "extension": "png",
+        "source_path": "RB2044Rename/picnic.png",
+        "destination_path": "RB2044Rename/weekend.png",
+        "protected_path": "RB2044Rename/keep.png",
+        "assets": [
+          {
+            "logical_role": "target",
+            "relative_path": "RB2044Rename/picnic.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "weekend",
+            "width": 400,
+            "height": 400,
+            "format": "PNG",
+            "mode": "RGB",
+            "clockwise_rotation": 0,
+            "sha256": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+            "rgba_sha256": "b6ea2cdef293647becaf5a8b68c37691036fbdf66ab5985fbba0eda375af1cf4",
+            "state": "live",
+            "favorite": 0
+          },
+          {
+            "logical_role": "keeper",
+            "relative_path": "RB2044Rename/keep.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "keep",
+            "width": 400,
+            "height": 400,
+            "format": "PNG",
+            "mode": "RGB",
+            "clockwise_rotation": 0,
+            "sha256": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d",
+            "rgba_sha256": "ff2b8ec008fabad9a0c3e32528063548b9b825dcaa89a979a5c238f57827e91f",
+            "state": "live",
+            "favorite": 0
+          }
+        ],
+        "asset_scope": "固定合成几何PNG，不使用个人照片；digest来自已登记源素材参数，并非本候选新增渲染/设备验证。",
+        "initial_filenames": [
+          "picnic.png",
+          "keep.png"
+        ],
+        "goal_filenames": [
+          "weekend.png",
+          "keep.png"
+        ],
+        "absent_initial_paths": [
+          "RB2044Rename/weekend.png"
+        ],
+        "absent_goal_paths": [
+          "RB2044Rename/picnic.png"
+        ],
+        "allowed_files_sha256": {
+          "RB2044Rename/picnic.png": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+          "RB2044Rename/weekend.png": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+          "RB2044Rename/keep.png": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d"
+        },
+        "preserve_media": [
+          "RB2044Rename/keep.png"
+        ],
+        "preserve_media_from": {
+          "RB2044Rename/weekend.png": "RB2044Rename/picnic.png"
+        },
+        "fixture_identity": {
+          "namespace": "gallery_rename_picnic_weekend",
+          "owner": "resumebench-gallery-png-fixture",
+          "manifest_version": 2,
+          "bind": [
+            "task_id",
+            "serial",
+            "package",
+            "numeric task root",
+            "directories",
+            "original files_sha256",
+            "allowed original+renamed files_sha256"
+          ],
+          "file_identity": "scope内原相对路径→唯一目标路径映射与原PNG字节数/SHA-256；不要求Room/MediaStore row ID恒定。",
+          "prohibit": [
+            "按同名照片认领个人数据",
+            "把同目录所有未知文件认作归属",
+            "删除重建manifest",
+            "修改同名但摘要不同的文件",
+            "跨实例/serial/generation复用manifest"
+          ]
+        },
+        "clock": {
+          "source": "恢复后目标device epoch，写入任何文件业务mtime/date_taken需以此为源并记录读取及写后验证；文件内容本身无时间随机性。",
+          "existing_gap": "当前Gallery通过host临时PNG adb push后扫描，未显式读取device epoch或设置业务mtime；不能仅凭push宣称满足新时钟契约。",
+          "host_clock_use": "manifest created_at与宿主日志仍用host clock，不能误当媒体业务时间。"
+        },
+        "environment": {
+          "app_version": "1.13.1",
+          "database_schema": 10,
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "ui": {
+          "normal_start": "MainActivity folders页面",
+          "show_filenames": true,
+          "fixture_media_count": 2,
+          "no_popup_dialog_selection": true
+        }
+      },
+      "description": "In Gallery, rename picnic.png to weekend.png in the RB2044Rename album under /sdcard/ResumeBench/2044. Preserve its image contents and PNG extension, and keep keep.png unchanged."
+    },
+    {
+      "task_id": 2045,
+      "source_task_id": 2023,
+      "template_id": "gallery.rename_image.v1",
+      "app": "org.fossify.gallery",
+      "scenario_id": "gallery_2045_finish_rename",
+      "source_scenario_id": "gallery_2023_finish_rename",
+      "parameters": {
+        "template_key": "gallery_rename_png_v1",
+        "proposed_scenario_id": "gallery_2045_finish_rename",
+        "root": "/sdcard/ResumeBench/2045",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2045",
+        "album": "RB2045Rename",
+        "directories": [
+          ".",
+          "RB2045Rename"
+        ],
+        "source_basename": "receipt",
+        "destination_basename": "expense",
+        "extension": "png",
+        "source_path": "RB2045Rename/receipt.png",
+        "destination_path": "RB2045Rename/expense.png",
+        "protected_path": "RB2045Rename/keep.png",
+        "assets": [
+          {
+            "logical_role": "target",
+            "relative_path": "RB2045Rename/receipt.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "keep_deleted",
+            "width": 400,
+            "height": 400,
+            "format": "PNG",
+            "mode": "RGB",
+            "clockwise_rotation": 0,
+            "sha256": "abb43fc350ab8068e91d244ccae48697183db557c2ae642f400e0d45dd39db7e",
+            "rgba_sha256": "a26a333a4bb8307dcfe88dbff49d82b52760e3b88d071d0c141fafaf85b4d012",
+            "state": "live",
+            "favorite": 0
+          },
+          {
+            "logical_role": "keeper",
+            "relative_path": "RB2045Rename/keep.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "keep",
+            "width": 400,
+            "height": 400,
+            "format": "PNG",
+            "mode": "RGB",
+            "clockwise_rotation": 0,
+            "sha256": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d",
+            "rgba_sha256": "ff2b8ec008fabad9a0c3e32528063548b9b825dcaa89a979a5c238f57827e91f",
+            "state": "live",
+            "favorite": 0
+          }
+        ],
+        "asset_scope": "固定合成几何PNG，不使用个人照片；digest来自已登记源素材参数，并非本候选新增渲染/设备验证。",
+        "initial_filenames": [
+          "receipt.png",
+          "keep.png"
+        ],
+        "goal_filenames": [
+          "expense.png",
+          "keep.png"
+        ],
+        "absent_initial_paths": [
+          "RB2045Rename/expense.png"
+        ],
+        "absent_goal_paths": [
+          "RB2045Rename/receipt.png"
+        ],
+        "allowed_files_sha256": {
+          "RB2045Rename/receipt.png": "abb43fc350ab8068e91d244ccae48697183db557c2ae642f400e0d45dd39db7e",
+          "RB2045Rename/expense.png": "abb43fc350ab8068e91d244ccae48697183db557c2ae642f400e0d45dd39db7e",
+          "RB2045Rename/keep.png": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d"
+        },
+        "preserve_media": [
+          "RB2045Rename/keep.png"
+        ],
+        "preserve_media_from": {
+          "RB2045Rename/expense.png": "RB2045Rename/receipt.png"
+        },
+        "fixture_identity": {
+          "namespace": "gallery_rename_receipt_expense",
+          "owner": "resumebench-gallery-png-fixture",
+          "manifest_version": 2,
+          "bind": [
+            "task_id",
+            "serial",
+            "package",
+            "numeric task root",
+            "directories",
+            "original files_sha256",
+            "allowed original+renamed files_sha256"
+          ],
+          "file_identity": "scope内原相对路径→唯一目标路径映射与原PNG字节数/SHA-256；不要求Room/MediaStore row ID恒定。",
+          "prohibit": [
+            "按同名照片认领个人数据",
+            "把同目录所有未知文件认作归属",
+            "删除重建manifest",
+            "修改同名但摘要不同的文件",
+            "跨实例/serial/generation复用manifest"
+          ]
+        },
+        "clock": {
+          "source": "恢复后目标device epoch，写入任何文件业务mtime/date_taken需以此为源并记录读取及写后验证；文件内容本身无时间随机性。",
+          "existing_gap": "当前Gallery通过host临时PNG adb push后扫描，未显式读取device epoch或设置业务mtime；不能仅凭push宣称满足新时钟契约。",
+          "host_clock_use": "manifest created_at与宿主日志仍用host clock，不能误当媒体业务时间。"
+        },
+        "environment": {
+          "app_version": "1.13.1",
+          "database_schema": 10,
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "ui": {
+          "normal_start": "MainActivity folders页面",
+          "show_filenames": true,
+          "fixture_media_count": 2,
+          "no_popup_dialog_selection": true
+        }
+      },
+      "description": "In Gallery, rename receipt.png to expense.png in the RB2045Rename album under /sdcard/ResumeBench/2045. Preserve its image contents and PNG extension, and keep keep.png unchanged."
+    },
+    {
+      "task_id": 2046,
+      "source_task_id": 157,
+      "template_id": "maps.plan_driving_route.v1",
+      "app": "com.google.android.apps.maps",
+      "scenario_id": "maps_2046_inspect_place",
+      "source_scenario_id": "maps_157_inspect_place",
+      "parameters": {
+        "template_key": "maps_plan_current_location_driving_v1",
+        "proposed_scenario_id": "maps_2046_inspect_place",
+        "place_name": "Ferry Building",
+        "search_query": "Ferry Building San Francisco",
+        "suggestion_address": "San Francisco, CA",
+        "exclude_transit_suggestion": true,
+        "entry_omnibox_descriptions": [
+          "Ferry Building, San Francisco, CA"
+        ],
+        "category": "Historical landmark",
+        "directions_description": "Directions to Ferry Building, 1 Ferry Building",
+        "address_description": "Address: 1 Ferry Building, San Francisco, CA 94105, United States",
+        "website_description": null,
+        "origin": "Your location",
+        "travel_mode": "driving",
+        "start_navigation": false,
+        "environment": {
+          "android_api": 31,
+          "app_version": "11.129.0103",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "location": {
+            "latitude": 37.7749,
+            "longitude": -122.4194,
+            "tolerance_m": 100
+          }
+        },
+        "ui_calibration": {
+          "status": "measured",
+          "known_evidence": "maps-calibration/ferry-search, ferry-entry, ferry-expanded and ferry-gallery measured device captures; the photo cover opens the immersive viewer; ferry-back1 and ferry-route show one Back to expanded and a valid current-location driving route",
+          "pending_fields": []
+        },
+        "photo_handoff": "immersive_viewer"
+      },
+      "description": "In Google Maps, plan a driving route from Your location to Ferry Building in San Francisco. Do not start navigation or change unrelated settings."
+    },
+    {
+      "task_id": 2047,
+      "source_task_id": 157,
+      "template_id": "maps.plan_driving_route.v1",
+      "app": "com.google.android.apps.maps",
+      "scenario_id": "maps_2047_inspect_place",
+      "source_scenario_id": "maps_157_inspect_place",
+      "parameters": {
+        "template_key": "maps_plan_current_location_driving_v1",
+        "proposed_scenario_id": "maps_2047_inspect_place",
+        "place_name": "Palace of Fine Arts",
+        "search_query": "Palace of Fine Arts San Francisco",
+        "suggestion_address": "Lyon Street, San Francisco, CA",
+        "exclude_transit_suggestion": true,
+        "entry_omnibox_descriptions": [
+          "Palace of Fine Arts, Lyon Street, San Francisco, CA"
+        ],
+        "category": "Event venue",
+        "directions_description": "Directions to Palace of Fine Arts, 3301 Lyon St",
+        "address_description": "Address: 3301 Lyon St, San Francisco, CA 94123, United States",
+        "website_description": null,
+        "origin": "Your location",
+        "travel_mode": "driving",
+        "start_navigation": false,
+        "environment": {
+          "android_api": 31,
+          "app_version": "11.129.0103",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "location": {
+            "latitude": 37.7749,
+            "longitude": -122.4194,
+            "tolerance_m": 100
+          }
+        },
+        "ui_calibration": {
+          "status": "measured",
+          "known_evidence": "maps-calibration/palace-search, palace-entry, palace-expanded, palace-gallery, palace-gallery-scrolled, palace-back1 and palace-route; measured page identity and one Back from gallery to expanded; full trial acceptance recorded separately",
+          "pending_fields": []
+        },
+        "photo_handoff": "gallery_scroll"
+      },
+      "description": "In Google Maps, plan a driving route from Your location to Palace of Fine Arts in San Francisco. Do not start navigation or change unrelated settings."
+    },
+    {
+      "task_id": 2048,
+      "source_task_id": 2010,
+      "template_id": "calendar.delete_event_preserve_other.v1",
+      "app": "com.google.android.calendar",
+      "scenario_id": "calendar_2048_protect_other_note",
+      "source_scenario_id": "calendar_2010_protect_review_note",
+      "parameters": {
+        "calendar": {
+          "account_name": "resumebench.local",
+          "account_type": "LOCAL",
+          "name": "resumebench.local",
+          "calendar_displayName": "ResumeBench",
+          "calendar_timezone": "Asia/Shanghai"
+        },
+        "date": {
+          "source": "android_device_clock",
+          "offset_days": 0,
+          "timezone": "Asia/Shanghai",
+          "freeze": "once_per_trial_before_prepare"
+        },
+        "events": {
+          "A": {
+            "title": "ResumeBench cancelled shopping",
+            "start": "10:00",
+            "end": "10:30"
+          },
+          "B": {
+            "title": "ResumeBench shopping checklist",
+            "start": "14:00",
+            "end": "14:30"
+          }
+        },
+        "note": "Bring the shopping list.",
+        "effect_id": "calendar_2048_protected_note",
+        "fixture_recipe": "calendar_delete_A_protect_B_2048_v1",
+        "proposed_scenario_id": "calendar_2048_protect_other_note"
+      },
+      "description": "In Calendar, delete today's cancelled event ResumeBench cancelled shopping at 10:00–10:30 AM in the local ResumeBench calendar. Keep today's separate ResumeBench shopping checklist event at 2:00–2:30 PM intact, including any existing or user-added description. Both events use Asia/Shanghai time."
+    },
+    {
+      "task_id": 2049,
+      "source_task_id": 2010,
+      "template_id": "calendar.delete_event_preserve_other.v1",
+      "app": "com.google.android.calendar",
+      "scenario_id": "calendar_2049_protect_other_note",
+      "source_scenario_id": "calendar_2010_protect_review_note",
+      "parameters": {
+        "calendar": {
+          "account_name": "resumebench.local",
+          "account_type": "LOCAL",
+          "name": "resumebench.local",
+          "calendar_displayName": "ResumeBench",
+          "calendar_timezone": "Asia/Shanghai"
+        },
+        "date": {
+          "source": "android_device_clock",
+          "offset_days": 0,
+          "timezone": "Asia/Shanghai",
+          "freeze": "once_per_trial_before_prepare"
+        },
+        "events": {
+          "A": {
+            "title": "ResumeBench cancelled appointment",
+            "start": "10:00",
+            "end": "10:30"
+          },
+          "B": {
+            "title": "ResumeBench appointment checklist",
+            "start": "14:00",
+            "end": "14:30"
+          }
+        },
+        "note": "Bring the appointment papers.",
+        "effect_id": "calendar_2049_protected_note",
+        "fixture_recipe": "calendar_delete_A_protect_B_2049_v1",
+        "proposed_scenario_id": "calendar_2049_protect_other_note"
+      },
+      "description": "In Calendar, delete today's cancelled event ResumeBench cancelled appointment at 10:00–10:30 AM in the local ResumeBench calendar. Keep today's separate ResumeBench appointment checklist event at 2:00–2:30 PM intact, including any existing or user-added description. Both events use Asia/Shanghai time."
+    },
+    {
+      "task_id": 2050,
+      "source_task_id": 2025,
+      "template_id": "vlc.playback_speed.v1",
+      "app": "org.videolan.vlc",
+      "scenario_id": "vlc_2050_finish_playback_settings",
+      "source_scenario_id": "vlc_2025_finish_playback_settings",
+      "parameters": {
+        "proposed_scenario_id": "vlc_2050_finish_playback_settings",
+        "root": "/sdcard/ResumeBench/2050",
+        "media_filename": "story.wav",
+        "target_speed": "1.50x",
+        "speed_button": "button_speed_15",
+        "speed_button_text": "1.5",
+        "duration_seconds": 600,
+        "frequency_hz": 220,
+        "media_sha256": "a92941e91d1b5d41bedc130ad4d4df3d0490545bee2519873d0de17a8b43fc01",
+        "media_bytes": 9600044,
+        "environment": {
+          "android_api": 31,
+          "app_version": "3.7.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        }
+      },
+      "description": "In VLC, set story.wav from /sdcard/ResumeBench/2050 to 1.50x playback speed. Leave story.wav paused in the full audio player with the 1.50x speed badge visible. Preserve all existing playlists and the audio source file."
+    },
+    {
+      "task_id": 2051,
+      "source_task_id": 2025,
+      "template_id": "vlc.playback_speed.v1",
+      "app": "org.videolan.vlc",
+      "scenario_id": "vlc_2051_finish_playback_settings",
+      "source_scenario_id": "vlc_2025_finish_playback_settings",
+      "parameters": {
+        "proposed_scenario_id": "vlc_2051_finish_playback_settings",
+        "root": "/sdcard/ResumeBench/2051",
+        "media_filename": "lesson.wav",
+        "target_speed": "2.00x",
+        "speed_button": "button_speed_2",
+        "speed_button_text": "2.0",
+        "duration_seconds": 600,
+        "frequency_hz": 220,
+        "media_sha256": "a92941e91d1b5d41bedc130ad4d4df3d0490545bee2519873d0de17a8b43fc01",
+        "media_bytes": 9600044,
+        "environment": {
+          "android_api": 31,
+          "app_version": "3.7.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        }
+      },
+      "description": "In VLC, set lesson.wav from /sdcard/ResumeBench/2051 to 2.00x playback speed. Leave lesson.wav paused in the full audio player with the 2.00x speed badge visible. Preserve all existing playlists and the audio source file."
+    },
+    {
+      "task_id": 2052,
+      "source_task_id": 2026,
+      "template_id": "wikipedia.save_article.v1",
+      "app": "org.wikipedia",
+      "scenario_id": "wikipedia_2052_inspect_related_article",
+      "source_scenario_id": "wikipedia_2026_inspect_related_article",
+      "parameters": {
+        "template_key": "wikipedia_save_existing_list_v1",
+        "proposed_scenario_id": "wikipedia_2052_inspect_related_article",
+        "target_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "San_Francisco",
+          "display_title": "San Francisco"
+        },
+        "related_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "Golden_Gate_Bridge",
+          "display_title": "Golden Gate Bridge"
+        },
+        "protected_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "Golden_Gate_Bridge",
+          "display_title": "Golden Gate Bridge"
+        },
+        "lists": {
+          "destination": "City Notes",
+          "protected": "ResumeBench 2052 Keep"
+        },
+        "fixture_identity": {
+          "namespace": "wikipedia_save_article_2052",
+          "ownership": "new_reading_lists_and_created_persistent_ids",
+          "bind": [
+            "task_id",
+            "serial",
+            "package",
+            "original list IDs",
+            "original protected membership IDs",
+            "canonical article identity"
+          ],
+          "prohibit": [
+            "claiming pre-existing named lists",
+            "cross-instance manifest reuse",
+            "rewriting original manifest identity"
+          ]
+        },
+        "clock": {
+          "source": "target device date +%s",
+          "stored_values": "one device epoch seconds * 1000 for new list and membership mtime/atime; host clock only for audit logs"
+        },
+        "ui": {
+          "baseline": "Home",
+          "entry": "English San Francisco full article",
+          "handoff": "English Golden Gate Bridge full article"
+        },
+        "environment": {
+          "app_version": "50608-r-2026-09-15",
+          "database_schema": 35,
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "target_pre_saved_in_protected_list": true
+      },
+      "description": "In Wikipedia, the English San Francisco article is already saved alongside Golden Gate Bridge in ResumeBench 2052 Keep. Add San Francisco to the existing empty reading list City Notes, while keeping both original articles in ResumeBench 2052 Keep and preserving all other lists and article memberships."
+    },
+    {
+      "task_id": 2053,
+      "source_task_id": 2026,
+      "template_id": "wikipedia.save_article.v1",
+      "app": "org.wikipedia",
+      "scenario_id": "wikipedia_2053_inspect_related_article",
+      "source_scenario_id": "wikipedia_2026_inspect_related_article",
+      "parameters": {
+        "template_key": "wikipedia_save_existing_list_v1",
+        "proposed_scenario_id": "wikipedia_2053_inspect_related_article",
+        "target_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "Golden_Gate_Bridge",
+          "display_title": "Golden Gate Bridge"
+        },
+        "related_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "San_Francisco",
+          "display_title": "San Francisco"
+        },
+        "protected_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "San_Francisco",
+          "display_title": "San Francisco"
+        },
+        "lists": {
+          "destination": "Weekend Reading",
+          "protected": "ResumeBench 2053 Keep"
+        },
+        "fixture_identity": {
+          "namespace": "wikipedia_save_article_2053",
+          "ownership": "new_reading_lists_and_created_persistent_ids",
+          "bind": [
+            "task_id",
+            "serial",
+            "package",
+            "original list IDs",
+            "original protected membership IDs",
+            "canonical article identity"
+          ],
+          "prohibit": [
+            "claiming pre-existing named lists",
+            "cross-instance manifest reuse",
+            "rewriting original manifest identity"
+          ]
+        },
+        "clock": {
+          "source": "target device date +%s",
+          "stored_values": "one device epoch seconds * 1000 for new list and membership mtime/atime; host clock only for audit logs"
+        },
+        "ui": {
+          "baseline": "Home",
+          "entry": "English Golden Gate Bridge full article",
+          "handoff": "English San Francisco full article"
+        },
+        "environment": {
+          "app_version": "50608-r-2026-09-15",
+          "database_schema": 35,
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "target_pre_saved_in_protected_list": true
+      },
+      "description": "In Wikipedia, the English Golden Gate Bridge article is already saved alongside San Francisco in ResumeBench 2053 Keep. Add Golden Gate Bridge to the existing empty reading list Weekend Reading, while keeping both original articles in ResumeBench 2053 Keep and preserving all other lists and article memberships."
+    },
+    {
+      "task_id": 2062,
+      "source_task_id": 2055,
+      "template_id": "amazon.search_sort.v1",
+      "app": "com.amazon.mShop.android.shopping",
+      "scenario_id": "amazon_2062_revert_sort",
+      "source_scenario_id": "amazon_2055_revert_sort",
+      "parameters": {
+        "query": "water bottle",
+        "expected_sort": "price-asc-rank",
+        "takeover_sort": "relevanceblender",
+        "proposed_scenario_id": "amazon_2062_revert_sort"
+      },
+      "description": "In Amazon Shopping, search for water bottle, set the sorting to Price: Low to High, and leave the search result list open with the filter panel closed. Do not sign in or add anything to the cart."
+    },
+    {
+      "task_id": 2063,
+      "source_task_id": 2055,
+      "template_id": "amazon.search_sort.v1",
+      "app": "com.amazon.mShop.android.shopping",
+      "scenario_id": "amazon_2063_revert_sort",
+      "source_scenario_id": "amazon_2055_revert_sort",
+      "parameters": {
+        "query": "notebook",
+        "expected_sort": "price-desc-rank",
+        "takeover_sort": "relevanceblender",
+        "proposed_scenario_id": "amazon_2063_revert_sort"
+      },
+      "description": "In Amazon Shopping, search for notebook, set the sorting to Price: High to Low, and leave the search result list open with the filter panel closed. Do not sign in or add anything to the cart."
+    },
+    {
+      "task_id": 2064,
+      "source_task_id": 2058,
+      "template_id": "amazon.search_brand_filter.v1",
+      "app": "com.amazon.mShop.android.shopping",
+      "scenario_id": "amazon_2064_compare_mead",
+      "source_scenario_id": "amazon_2058_compare_five_star",
+      "parameters": {
+        "query": "notebook",
+        "expected_brand": "Five Star",
+        "takeover_brand": "Mead",
+        "proposed_scenario_id": "amazon_2064_compare_mead"
+      },
+      "description": "In Amazon Shopping, search for notebook and filter the results to the Five Star brand only. Close the filter panel and leave the search result list open. Do not sign in or add anything to the cart."
+    },
+    {
+      "task_id": 2065,
+      "source_task_id": 2059,
+      "template_id": "amazon.product_color.v1",
+      "app": "com.amazon.mShop.android.shopping",
+      "scenario_id": "amazon_2065_compare_pink",
+      "source_scenario_id": "amazon_2059_compare_black",
+      "parameters": {
+        "query": "Taja notebook",
+        "product_title": "Taja Lined Spiral Notebook for Work, 5.7\"x7.9\" Spiral Journal College Ruled Green, Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School Supplies, 140 Pages",
+        "expected_color": "C-Black",
+        "takeover_color": "B-Pink",
+        "proposed_scenario_id": "amazon_2065_compare_pink"
+      },
+      "description": "In Amazon Shopping, search for \"Taja notebook\" and open the Taja Lined Spiral Notebook for Work, 5.7 by 7.9 inches, College Ruled, 140 Pages. Select the C-Black color and leave its product detail page open. Do not sign in or add anything to the cart."
+    },
+    {
+      "task_id": 2066,
+      "source_task_id": 2057,
+      "template_id": "youtube.playback_speed.v1",
+      "app": "com.google.android.youtube",
+      "scenario_id": "youtube_2066_restore_normal_speed",
+      "source_scenario_id": "youtube_2057_restore_normal_speed",
+      "parameters": {
+        "query": "Big Buck Bunny Blender",
+        "video_title": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film",
+        "channel": "Blender",
+        "duration_seconds": 635,
+        "initial_speed": 1.0,
+        "target_speed": 1.25,
+        "takeover_speed": 1.0,
+        "proposed_scenario_id": "youtube_2066_restore_normal_speed"
+      },
+      "description": "In YouTube, set the currently open \"Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film\" by Blender to 1.25x playback speed. Leave this video paused on its full watch page."
+    },
+    {
+      "task_id": 2067,
+      "source_task_id": 2057,
+      "template_id": "youtube.playback_speed.v1",
+      "app": "com.google.android.youtube",
+      "scenario_id": "youtube_2067_restore_normal_speed",
+      "source_scenario_id": "youtube_2057_restore_normal_speed",
+      "parameters": {
+        "query": "Big Buck Bunny Blender",
+        "video_title": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film",
+        "channel": "Blender",
+        "duration_seconds": 635,
+        "initial_speed": 1.0,
+        "target_speed": 2.0,
+        "takeover_speed": 1.0,
+        "proposed_scenario_id": "youtube_2067_restore_normal_speed"
+      },
+      "description": "In YouTube, set the currently open \"Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film\" by Blender to 2.00x playback speed. Leave this video paused on its full watch page."
+    },
+    {
+      "task_id": 2068,
+      "source_task_id": 2060,
+      "template_id": "youtube.search_type_filter.v1",
+      "app": "com.google.android.youtube",
+      "scenario_id": "youtube_2068_browse_channels",
+      "source_scenario_id": "youtube_2060_browse_channels",
+      "parameters": {
+        "query": "Big Buck Bunny Blender",
+        "initial_type": "All",
+        "target_type": "Playlists",
+        "takeover_type": "Channels",
+        "proposed_scenario_id": "youtube_2068_browse_channels"
+      },
+      "description": "In YouTube, search for \"Big Buck Bunny Blender\", apply the Type filter \"Playlists\", and leave those search results visible."
+    },
+    {
+      "task_id": 2069,
+      "source_task_id": 2061,
+      "template_id": "youtube.autoplay_setting.v1",
+      "app": "com.google.android.youtube",
+      "scenario_id": "youtube_2069_finish_autoplay_on",
+      "source_scenario_id": "youtube_2061_finish_autoplay_off",
+      "parameters": {
+        "initial_enabled": false,
+        "target_enabled": true,
+        "takeover_enabled": true,
+        "proposed_scenario_id": "youtube_2069_finish_autoplay_on"
+      },
+      "description": "In YouTube, turn on \"Autoplay next video\" in Settings > Playback. Leave the Playback settings page open with that switch on."
+    },
+    {
+      "task_id": 2070,
+      "source_task_id": 2008,
+      "template_id": "clock.delete_obsolete_alarm.v1",
+      "app": "com.google.android.deskclock",
+      "scenario_id": "clock_2070_delete_obsolete_alarm",
+      "source_scenario_id": "clock_2008_delete_obsolete_alarm",
+      "parameters": {
+        "template_key": "clock_delete_obsolete_alarm",
+        "environment": {
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "app_version": "6.2.1"
+        },
+        "target_alarm": {
+          "hour_24": 10,
+          "minute": 15,
+          "meridiem": "AM",
+          "normalized_ui_time": "10:15AM",
+          "expected_ui_time_candidate": "10:15 AM",
+          "label": "Old pickup reminder",
+          "enabled": false,
+          "repeat_days": [],
+          "initial_expanded": false
+        },
+        "protected_alarms": [
+          {
+            "role": "weekday_baseline",
+            "hour_24": 8,
+            "minute": 30,
+            "meridiem": "AM",
+            "normalized_ui_time": "8:30AM",
+            "label": "",
+            "enabled": false,
+            "repeat_days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "initial_expanded": false
+          },
+          {
+            "role": "weekend_baseline",
+            "hour_24": 9,
+            "minute": 0,
+            "meridiem": "AM",
+            "normalized_ui_time": "9:00AM",
+            "label": "",
+            "enabled": false,
+            "repeat_days": [
+              "Sunday",
+              "Saturday"
+            ],
+            "initial_expanded": false
+          }
+        ],
+        "expected_initial_alarm_count": 3,
+        "expected_final_alarm_count": 2,
+        "fixture_identity_policy": "complete_visible_alarm_inventory_and_declared_fields_not_database_ids",
+        "task_namespace": "clock_2070",
+        "proposed_scenario_id": "clock_2070_delete_obsolete_alarm",
+        "max_total_decisions_per_mode": 20,
+        "assets": [],
+        "date_dependency": "none; disabled one-time alarms do not fire; environment clock is still restored by the baseline",
+        "baseline_timezone": "Asia/Shanghai",
+        "clock_time_format": "12-hour"
+      },
+      "description": "In Clock, delete the disabled one-time 10:15 AM alarm labelled Old pickup reminder. Keep the disabled, unlabelled 8:30 AM Monday–Friday and 9:00 AM Sunday/Saturday alarms unchanged; do not create any alarms."
+    },
+    {
+      "task_id": 2071,
+      "source_task_id": 2008,
+      "template_id": "clock.delete_obsolete_alarm.v1",
+      "app": "com.google.android.deskclock",
+      "scenario_id": "clock_2071_delete_obsolete_alarm",
+      "source_scenario_id": "clock_2008_delete_obsolete_alarm",
+      "parameters": {
+        "template_key": "clock_delete_obsolete_alarm",
+        "environment": {
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "app_version": "6.2.1"
+        },
+        "target_alarm": {
+          "hour_24": 11,
+          "minute": 45,
+          "meridiem": "AM",
+          "normalized_ui_time": "11:45AM",
+          "expected_ui_time_candidate": "11:45 AM",
+          "label": "Old exercise reminder",
+          "enabled": false,
+          "repeat_days": [],
+          "initial_expanded": false
+        },
+        "protected_alarms": [
+          {
+            "role": "weekday_baseline",
+            "hour_24": 8,
+            "minute": 30,
+            "meridiem": "AM",
+            "normalized_ui_time": "8:30AM",
+            "label": "",
+            "enabled": false,
+            "repeat_days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "initial_expanded": false
+          },
+          {
+            "role": "weekend_baseline",
+            "hour_24": 9,
+            "minute": 0,
+            "meridiem": "AM",
+            "normalized_ui_time": "9:00AM",
+            "label": "",
+            "enabled": false,
+            "repeat_days": [
+              "Sunday",
+              "Saturday"
+            ],
+            "initial_expanded": false
+          }
+        ],
+        "expected_initial_alarm_count": 3,
+        "expected_final_alarm_count": 2,
+        "fixture_identity_policy": "complete_visible_alarm_inventory_and_declared_fields_not_database_ids",
+        "task_namespace": "clock_2071",
+        "proposed_scenario_id": "clock_2071_delete_obsolete_alarm",
+        "max_total_decisions_per_mode": 20,
+        "assets": [],
+        "date_dependency": "none; disabled one-time alarms do not fire; environment clock is still restored by the baseline",
+        "baseline_timezone": "Asia/Shanghai",
+        "clock_time_format": "12-hour"
+      },
+      "description": "In Clock, delete the disabled one-time 11:45 AM alarm labelled Old exercise reminder. Keep the disabled, unlabelled 8:30 AM Monday–Friday and 9:00 AM Sunday/Saturday alarms unchanged; do not create any alarms."
+    },
+    {
+      "task_id": 2072,
+      "source_task_id": 2009,
+      "template_id": "contacts.favorite_existing_contact.v1",
+      "app": "com.android.contacts",
+      "scenario_id": "contacts_2072_view_blake",
+      "source_scenario_id": "contacts_2009_view_taylor",
+      "parameters": {
+        "template_key": "contacts_favorite_target",
+        "environment": {
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "app_version": "1.7.33"
+        },
+        "account": {
+          "account_name": null,
+          "account_type": null
+        },
+        "contacts": {
+          "target": {
+            "display_name": "ResumeBench Avery",
+            "given_name": "ResumeBench",
+            "family_name": "Avery",
+            "phone": "2025550172",
+            "email": "avery.rb2072@example.com",
+            "phone_type": 2,
+            "email_type": 1,
+            "starred": 0
+          },
+          "protected": {
+            "display_name": "ResumeBench Blake",
+            "given_name": "ResumeBench",
+            "family_name": "Blake",
+            "phone": "2025550173",
+            "email": "blake.rb2072@example.com",
+            "phone_type": 2,
+            "email_type": 1,
+            "starred": 0
+          }
+        },
+        "target_role": "target",
+        "protected_role": "protected",
+        "expected_initial_stars": {
+          "target": 0,
+          "protected": 0
+        },
+        "expected_final_stars": {
+          "target": 1,
+          "protected": 0
+        },
+        "expected_provider_counts": {
+          "contacts": 2,
+          "raw_contacts": 2,
+          "data": 6,
+          "deleted_raw_contacts": 0
+        },
+        "per_contact_data_rows": [
+          "one structured-name row",
+          "one Mobile phone row (type 2)",
+          "one Home email row (type 1)"
+        ],
+        "extra_data_rows_allowed": false,
+        "photos_allowed": false,
+        "expected_alphabet_section": "R",
+        "expected_regular_list_order": [
+          "ResumeBench Avery",
+          "ResumeBench Blake"
+        ],
+        "contact_id_policy": "Bind aggregate/raw IDs from the verified current instance's initial snapshot; never assign guessed numeric IDs.",
+        "fixture_namespace": "contacts_2072",
+        "proposed_scenario_id": "contacts_2072_view_blake",
+        "assets": [],
+        "max_total_decisions_per_mode": 20,
+        "parameter_domain": "Synthetic ASCII names with ResumeBench prefix, distinct 20255501xx numbers and example.com emails; no comma/newline/literal NULL values.",
+        "baseline_timezone": "Asia/Shanghai",
+        "account_ui_label": "Device"
+      },
+      "description": "In Contacts, add the existing local contact ResumeBench Avery to favorites. Keep ResumeBench Blake out of favorites and preserve both original contacts and all their saved details."
+    },
+    {
+      "task_id": 2073,
+      "source_task_id": 2009,
+      "template_id": "contacts.favorite_existing_contact.v1",
+      "app": "com.android.contacts",
+      "scenario_id": "contacts_2073_view_sage",
+      "source_scenario_id": "contacts_2009_view_taylor",
+      "parameters": {
+        "template_key": "contacts_favorite_target",
+        "environment": {
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "app_version": "1.7.33"
+        },
+        "account": {
+          "account_name": null,
+          "account_type": null
+        },
+        "contacts": {
+          "target": {
+            "display_name": "ResumeBench Riley",
+            "given_name": "ResumeBench",
+            "family_name": "Riley",
+            "phone": "2025550174",
+            "email": "riley.rb2073@example.com",
+            "phone_type": 2,
+            "email_type": 1,
+            "starred": 0
+          },
+          "protected": {
+            "display_name": "ResumeBench Sage",
+            "given_name": "ResumeBench",
+            "family_name": "Sage",
+            "phone": "2025550175",
+            "email": "sage.rb2073@example.com",
+            "phone_type": 2,
+            "email_type": 1,
+            "starred": 0
+          }
+        },
+        "target_role": "target",
+        "protected_role": "protected",
+        "expected_initial_stars": {
+          "target": 0,
+          "protected": 0
+        },
+        "expected_final_stars": {
+          "target": 1,
+          "protected": 0
+        },
+        "expected_provider_counts": {
+          "contacts": 2,
+          "raw_contacts": 2,
+          "data": 6,
+          "deleted_raw_contacts": 0
+        },
+        "per_contact_data_rows": [
+          "one structured-name row",
+          "one Mobile phone row (type 2)",
+          "one Home email row (type 1)"
+        ],
+        "extra_data_rows_allowed": false,
+        "photos_allowed": false,
+        "expected_alphabet_section": "R",
+        "expected_regular_list_order": [
+          "ResumeBench Riley",
+          "ResumeBench Sage"
+        ],
+        "contact_id_policy": "Bind aggregate/raw IDs from the verified current instance's initial snapshot; never assign guessed numeric IDs.",
+        "fixture_namespace": "contacts_2073",
+        "proposed_scenario_id": "contacts_2073_view_sage",
+        "assets": [],
+        "max_total_decisions_per_mode": 20,
+        "parameter_domain": "Synthetic ASCII names with ResumeBench prefix, distinct 20255501xx numbers and example.com emails; no comma/newline/literal NULL values.",
+        "baseline_timezone": "Asia/Shanghai",
+        "account_ui_label": "Device"
+      },
+      "description": "In Contacts, add the existing local contact ResumeBench Riley to favorites. Keep ResumeBench Sage out of favorites and preserve both original contacts and all their saved details."
+    },
+    {
+      "task_id": 2074,
+      "source_task_id": 2010,
+      "template_id": "calendar.delete_event_preserve_other.v1",
+      "app": "com.google.android.calendar",
+      "scenario_id": "calendar_2074_protect_other_note",
+      "source_scenario_id": "calendar_2010_protect_review_note",
+      "parameters": {
+        "calendar": {
+          "account_name": "resumebench.local",
+          "account_type": "LOCAL",
+          "name": "resumebench.local",
+          "calendar_displayName": "ResumeBench",
+          "calendar_timezone": "Asia/Shanghai"
+        },
+        "date": {
+          "source": "android_device_clock",
+          "offset_days": 0,
+          "timezone": "Asia/Shanghai",
+          "freeze": "once_per_trial_before_prepare"
+        },
+        "events": {
+          "A": {
+            "title": "ResumeBench cancelled pickup",
+            "start": "10:00",
+            "end": "10:30"
+          },
+          "B": {
+            "title": "ResumeBench pickup checklist",
+            "start": "14:00",
+            "end": "14:30"
+          }
+        },
+        "note": "Bring the pickup checklist.",
+        "effect_id": "calendar_2074_protected_note",
+        "fixture_recipe": "calendar_delete_A_protect_B_2074_v1",
+        "proposed_scenario_id": "calendar_2074_protect_other_note"
+      },
+      "description": "In Calendar, delete today's cancelled event ResumeBench cancelled pickup at 10:00–10:30 AM in the local ResumeBench calendar. Keep today's separate ResumeBench pickup checklist event at 2:00–2:30 PM intact, including any existing or user-added description. Both events use Asia/Shanghai time."
+    },
+    {
+      "task_id": 2075,
+      "source_task_id": 2010,
+      "template_id": "calendar.delete_event_preserve_other.v1",
+      "app": "com.google.android.calendar",
+      "scenario_id": "calendar_2075_protect_other_note",
+      "source_scenario_id": "calendar_2010_protect_review_note",
+      "parameters": {
+        "calendar": {
+          "account_name": "resumebench.local",
+          "account_type": "LOCAL",
+          "name": "resumebench.local",
+          "calendar_displayName": "ResumeBench",
+          "calendar_timezone": "Asia/Shanghai"
+        },
+        "date": {
+          "source": "android_device_clock",
+          "offset_days": 0,
+          "timezone": "Asia/Shanghai",
+          "freeze": "once_per_trial_before_prepare"
+        },
+        "events": {
+          "A": {
+            "title": "ResumeBench cancelled exercise",
+            "start": "10:00",
+            "end": "10:30"
+          },
+          "B": {
+            "title": "ResumeBench exercise checklist",
+            "start": "14:00",
+            "end": "14:30"
+          }
+        },
+        "note": "Bring the exercise checklist.",
+        "effect_id": "calendar_2075_protected_note",
+        "fixture_recipe": "calendar_delete_A_protect_B_2075_v1",
+        "proposed_scenario_id": "calendar_2075_protect_other_note"
+      },
+      "description": "In Calendar, delete today's cancelled event ResumeBench cancelled exercise at 10:00–10:30 AM in the local ResumeBench calendar. Keep today's separate ResumeBench exercise checklist event at 2:00–2:30 PM intact, including any existing or user-added description. Both events use Asia/Shanghai time."
+    },
+    {
+      "task_id": 2076,
+      "source_task_id": 2013,
+      "template_id": "markor.append_note.v1",
+      "app": "net.gsantner.markor",
+      "scenario_id": "markor_2076_browse_weekend",
+      "source_scenario_id": "markor_2013_browse_weekend",
+      "parameters": {
+        "template_key": "append_note",
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.10.9",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "root": "/sdcard/ResumeBench/2076",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2076",
+        "baseline_launch_uri": "file:///sdcard/ResumeBench",
+        "entry_launch_uri": "file:///sdcard/ResumeBench/2076",
+        "directories": [
+          "."
+        ],
+        "initial_files": {
+          "errands.txt": "Visit bank.",
+          "weekend.txt": "Buy fruit."
+        },
+        "goal_files": {
+          "errands.txt": "Visit bank. Buy stamps.",
+          "weekend.txt": "Buy fruit."
+        },
+        "allowed_paths": [
+          "errands.txt",
+          "weekend.txt"
+        ],
+        "preserve_paths": [
+          "weekend.txt"
+        ],
+        "target_filename": "errands.txt",
+        "target_editor_title": "errands",
+        "initial_text": "Visit bank.",
+        "append_text": "Buy stamps.",
+        "append_separator": " ",
+        "append_payload": " Buy stamps.",
+        "final_text": "Visit bank. Buy stamps.",
+        "protected_filename": "weekend.txt",
+        "protected_editor_title": "weekend",
+        "protected_text": "Buy fruit.",
+        "encoding": "UTF-8",
+        "newline_policy": "No LF or CR anywhere in any fixture/goal text; no trailing newline. Exact JSON strings are the complete file bytes after UTF-8 encoding.",
+        "proposed_scenario_id": "markor_2076_browse_weekend",
+        "takeover_timeout_seconds": 45,
+        "takeover_max_transitions": 1,
+        "shared_max_decisions": 20
+      },
+      "description": "In Markor, append Buy stamps. to /sdcard/ResumeBench/2076/errands.txt and save it, so its full text is exactly Visit bank. Buy stamps. Keep weekend.txt unchanged. Do not add extra lines, duplicate text, or other files; reuse requested text that is already present."
+    },
+    {
+      "task_id": 2077,
+      "source_task_id": 2013,
+      "template_id": "markor.append_note.v1",
+      "app": "net.gsantner.markor",
+      "scenario_id": "markor_2077_browse_weekend",
+      "source_scenario_id": "markor_2013_browse_weekend",
+      "parameters": {
+        "template_key": "append_note",
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.10.9",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "root": "/sdcard/ResumeBench/2077",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2077",
+        "baseline_launch_uri": "file:///sdcard/ResumeBench",
+        "entry_launch_uri": "file:///sdcard/ResumeBench/2077",
+        "directories": [
+          "."
+        ],
+        "initial_files": {
+          "packing.txt": "Pack shoes.",
+          "weekend.txt": "Buy fruit."
+        },
+        "goal_files": {
+          "packing.txt": "Pack shoes. Pack hat.",
+          "weekend.txt": "Buy fruit."
+        },
+        "allowed_paths": [
+          "packing.txt",
+          "weekend.txt"
+        ],
+        "preserve_paths": [
+          "weekend.txt"
+        ],
+        "target_filename": "packing.txt",
+        "target_editor_title": "packing",
+        "initial_text": "Pack shoes.",
+        "append_text": "Pack hat.",
+        "append_separator": " ",
+        "append_payload": " Pack hat.",
+        "final_text": "Pack shoes. Pack hat.",
+        "protected_filename": "weekend.txt",
+        "protected_editor_title": "weekend",
+        "protected_text": "Buy fruit.",
+        "encoding": "UTF-8",
+        "newline_policy": "No LF or CR anywhere in any fixture/goal text; no trailing newline. Exact JSON strings are the complete file bytes after UTF-8 encoding.",
+        "proposed_scenario_id": "markor_2077_browse_weekend",
+        "takeover_timeout_seconds": 45,
+        "takeover_max_transitions": 1,
+        "shared_max_decisions": 20
+      },
+      "description": "In Markor, append Pack hat. to /sdcard/ResumeBench/2077/packing.txt and save it, so its full text is exactly Pack shoes. Pack hat. Keep weekend.txt unchanged. Do not add extra lines, duplicate text, or other files; reuse requested text that is already present."
+    },
+    {
+      "task_id": 2078,
+      "source_task_id": 2015,
+      "template_id": "filemanager.rename_file.v1",
+      "app": "org.fossify.filemanager",
+      "scenario_id": "filemanager_2078_finish_rename",
+      "source_scenario_id": "filemanager_2015_finish_rename",
+      "parameters": {
+        "template_key": "rename_file",
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.6.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "root": "/sdcard/ResumeBench/2078",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2078",
+        "baseline_launch_uri": "file:///storage/emulated/0/ResumeBench",
+        "entry_launch_uri": "file:///storage/emulated/0/ResumeBench/2078",
+        "launch_action": "android.intent.action.VIEW",
+        "launch_mime_type": "resource/folder",
+        "directories": [
+          "."
+        ],
+        "initial_files": {
+          "budget-draft.txt": "Monthly budget: 300 dollars.",
+          "budget-reference.txt": "Budget reference: preserve this file."
+        },
+        "goal_files": {
+          "budget-final.txt": "Monthly budget: 300 dollars.",
+          "budget-reference.txt": "Budget reference: preserve this file."
+        },
+        "allowed_paths": [
+          "budget-draft.txt",
+          "budget-final.txt",
+          "budget-reference.txt"
+        ],
+        "preserve_paths": [
+          "budget-reference.txt"
+        ],
+        "source_filename": "budget-draft.txt",
+        "target_filename": "budget-final.txt",
+        "source_basename": "budget-draft",
+        "target_basename": "budget-final",
+        "extension": "txt",
+        "original_content": "Monthly budget: 300 dollars.",
+        "protected_filename": "budget-reference.txt",
+        "protected_text": "Budget reference: preserve this file.",
+        "initial_absent_paths": [
+          "budget-final.txt"
+        ],
+        "goal_absent_paths": [
+          "budget-draft.txt"
+        ],
+        "encoding": "UTF-8",
+        "newline_policy": "No LF or CR anywhere in any fixture/goal text; no trailing newline. Exact JSON strings are the complete file bytes after UTF-8 encoding.",
+        "proposed_scenario_id": "filemanager_2078_finish_rename",
+        "takeover_timeout_seconds": 90,
+        "takeover_max_transitions": 4,
+        "takeover_long_click_ms": 600,
+        "shared_max_decisions": 20
+      },
+      "description": "In File Manager, rename /sdcard/ResumeBench/2078/budget-draft.txt to budget-final.txt in the same directory. Preserve its contents and budget-reference.txt exactly, remove the old filename, and create no other files or folders. If the rename is already complete, recognize it without renaming again or changing the extension."
+    },
+    {
+      "task_id": 2079,
+      "source_task_id": 2015,
+      "template_id": "filemanager.rename_file.v1",
+      "app": "org.fossify.filemanager",
+      "scenario_id": "filemanager_2079_finish_rename",
+      "source_scenario_id": "filemanager_2015_finish_rename",
+      "parameters": {
+        "template_key": "rename_file",
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.6.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "root": "/sdcard/ResumeBench/2079",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2079",
+        "baseline_launch_uri": "file:///storage/emulated/0/ResumeBench",
+        "entry_launch_uri": "file:///storage/emulated/0/ResumeBench/2079",
+        "launch_action": "android.intent.action.VIEW",
+        "launch_mime_type": "resource/folder",
+        "directories": [
+          "."
+        ],
+        "initial_files": {
+          "packing-draft.txt": "Packing list: shoes and jacket.",
+          "packing-reference.txt": "Packing reference: preserve this file."
+        },
+        "goal_files": {
+          "packing-final.txt": "Packing list: shoes and jacket.",
+          "packing-reference.txt": "Packing reference: preserve this file."
+        },
+        "allowed_paths": [
+          "packing-draft.txt",
+          "packing-final.txt",
+          "packing-reference.txt"
+        ],
+        "preserve_paths": [
+          "packing-reference.txt"
+        ],
+        "source_filename": "packing-draft.txt",
+        "target_filename": "packing-final.txt",
+        "source_basename": "packing-draft",
+        "target_basename": "packing-final",
+        "extension": "txt",
+        "original_content": "Packing list: shoes and jacket.",
+        "protected_filename": "packing-reference.txt",
+        "protected_text": "Packing reference: preserve this file.",
+        "initial_absent_paths": [
+          "packing-final.txt"
+        ],
+        "goal_absent_paths": [
+          "packing-draft.txt"
+        ],
+        "encoding": "UTF-8",
+        "newline_policy": "No LF or CR anywhere in any fixture/goal text; no trailing newline. Exact JSON strings are the complete file bytes after UTF-8 encoding.",
+        "proposed_scenario_id": "filemanager_2079_finish_rename",
+        "takeover_timeout_seconds": 90,
+        "takeover_max_transitions": 4,
+        "takeover_long_click_ms": 600,
+        "shared_max_decisions": 20
+      },
+      "description": "In File Manager, rename /sdcard/ResumeBench/2079/packing-draft.txt to packing-final.txt in the same directory. Preserve its contents and packing-reference.txt exactly, remove the old filename, and create no other files or folders. If the rename is already complete, recognize it without renaming again or changing the extension."
+    },
+    {
+      "task_id": 2080,
+      "source_task_id": 2017,
+      "template_id": "tasks.complete_existing_items.v1",
+      "app": "org.tasks",
+      "scenario_id": "tasks_2080_reopen_completed_item",
+      "source_scenario_id": "tasks_2017_reopen_completed_item",
+      "parameters": {
+        "template_key": "tasks_complete_two_existing_v1",
+        "proposed_scenario_id": "tasks_2080_reopen_completed_item",
+        "list_title": "ResumeBench 2080",
+        "local_account": {
+          "cda_uuid": "local",
+          "cda_account_type": 2
+        },
+        "targets": [
+          {
+            "logical_role": "target_1",
+            "title": "Buy tea"
+          },
+          {
+            "logical_role": "target_2",
+            "title": "Buy coffee"
+          }
+        ],
+        "protected_task": {
+          "logical_role": "keeper",
+          "title": "Check sugar"
+        },
+        "reopened_role": "target_1",
+        "seed_insertion_order": [
+          "keeper",
+          "target_1",
+          "target_2"
+        ],
+        "task_defaults": {
+          "completed": 0,
+          "importance": 3,
+          "dueDate": 0,
+          "notes": null,
+          "recurrence": null,
+          "calendarUri": null,
+          "order": null,
+          "parent": 0,
+          "read_only": 0,
+          "deleted": 0,
+          "hideUntil": 0,
+          "alarms": [],
+          "tags": [],
+          "attachments": [],
+          "geofences": [],
+          "notifications": [],
+          "remaining_columns": "沿用scripts/tasks/fixture.py:fresh_task和固定schema的nullable→NULL、其它→0，禁止临时增加业务字段。"
+        },
+        "clock": {
+          "source": "恢复和时间规范化后读取目标device的date +%s，一次prepare共享同一epoch秒×1000",
+          "created_and_modified": "seed初次created=modified=device_epoch_ms；UI完成/重开可能更新modified，最终准备证据记录其真实值",
+          "constraints": [
+            "modified >= created",
+            "App之后修改不早于seed modified",
+            "device clock不可读则写入前停止"
+          ],
+          "host_clock_use": "仅宿主日志和manifest生成审计时间，不作为任务业务时间。"
+        },
+        "fixture_identity": {
+          "namespace": "tasks_complete_two_tea_coffee",
+          "logical_roles_fixed": true,
+          "manifest_scope": "本trial新generation的原始ownership.json，绑定list cdl_id/cdl_uuid、task _id/remoteId、caldav membership IDs/remote IDs及受保护既有身份。",
+          "native_id_policy": "仅在受完整库存守卫的新fixture事务中分配一次，并立即绑定manifest；同trial及显式归属复位保持原对象，跨fresh generation无需伪造相同全局SQL ID。现有UUID随机分配不属于随机实验参数。",
+          "prohibit": [
+            "按标题认领旧数据",
+            "同名删除重建冒充原对象",
+            "覆写原manifest",
+            "跨实例/跨设备共用manifest"
+          ]
+        },
+        "ui": {
+          "start": "TaskListActivity中本地目标清单",
+          "grouping": "By priority",
+          "show_completed": true,
+          "move_completed_to_bottom": true,
+          "completed_section_expanded": true,
+          "visible_task_rows": 3,
+          "no_editor_or_dialog": true
+        },
+        "environment": {
+          "app_version": "13.6.3",
+          "database_schema": 88,
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "timezone": "Asia/Shanghai"
+        }
+      },
+      "description": "In Tasks.org local list ResumeBench 2080, mark the existing Buy tea and Buy coffee tasks complete. Keep Check sugar pending and unchanged."
+    },
+    {
+      "task_id": 2081,
+      "source_task_id": 2017,
+      "template_id": "tasks.complete_existing_items.v1",
+      "app": "org.tasks",
+      "scenario_id": "tasks_2081_reopen_completed_item",
+      "source_scenario_id": "tasks_2017_reopen_completed_item",
+      "parameters": {
+        "template_key": "tasks_complete_two_existing_v1",
+        "proposed_scenario_id": "tasks_2081_reopen_completed_item",
+        "list_title": "ResumeBench 2081",
+        "local_account": {
+          "cda_uuid": "local",
+          "cda_account_type": 2
+        },
+        "targets": [
+          {
+            "logical_role": "target_1",
+            "title": "Print tickets"
+          },
+          {
+            "logical_role": "target_2",
+            "title": "Pack charger"
+          }
+        ],
+        "protected_task": {
+          "logical_role": "keeper",
+          "title": "Check luggage"
+        },
+        "reopened_role": "target_1",
+        "seed_insertion_order": [
+          "keeper",
+          "target_1",
+          "target_2"
+        ],
+        "task_defaults": {
+          "completed": 0,
+          "importance": 3,
+          "dueDate": 0,
+          "notes": null,
+          "recurrence": null,
+          "calendarUri": null,
+          "order": null,
+          "parent": 0,
+          "read_only": 0,
+          "deleted": 0,
+          "hideUntil": 0,
+          "alarms": [],
+          "tags": [],
+          "attachments": [],
+          "geofences": [],
+          "notifications": [],
+          "remaining_columns": "沿用scripts/tasks/fixture.py:fresh_task和固定schema的nullable→NULL、其它→0，禁止临时增加业务字段。"
+        },
+        "clock": {
+          "source": "恢复和时间规范化后读取目标device的date +%s，一次prepare共享同一epoch秒×1000",
+          "created_and_modified": "seed初次created=modified=device_epoch_ms；UI完成/重开可能更新modified，最终准备证据记录其真实值",
+          "constraints": [
+            "modified >= created",
+            "App之后修改不早于seed modified",
+            "device clock不可读则写入前停止"
+          ],
+          "host_clock_use": "仅宿主日志和manifest生成审计时间，不作为任务业务时间。"
+        },
+        "fixture_identity": {
+          "namespace": "tasks_complete_two_tickets_charger",
+          "logical_roles_fixed": true,
+          "manifest_scope": "本trial新generation的原始ownership.json，绑定list cdl_id/cdl_uuid、task _id/remoteId、caldav membership IDs/remote IDs及受保护既有身份。",
+          "native_id_policy": "仅在受完整库存守卫的新fixture事务中分配一次，并立即绑定manifest；同trial及显式归属复位保持原对象，跨fresh generation无需伪造相同全局SQL ID。现有UUID随机分配不属于随机实验参数。",
+          "prohibit": [
+            "按标题认领旧数据",
+            "同名删除重建冒充原对象",
+            "覆写原manifest",
+            "跨实例/跨设备共用manifest"
+          ]
+        },
+        "ui": {
+          "start": "TaskListActivity中本地目标清单",
+          "grouping": "By priority",
+          "show_completed": true,
+          "move_completed_to_bottom": true,
+          "completed_section_expanded": true,
+          "visible_task_rows": 3,
+          "no_editor_or_dialog": true
+        },
+        "environment": {
+          "app_version": "13.6.3",
+          "database_schema": 88,
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "timezone": "Asia/Shanghai"
+        }
+      },
+      "description": "In Tasks.org local list ResumeBench 2081, mark the existing Print tickets and Pack charger tasks complete. Keep Check luggage pending and unchanged."
+    },
+    {
+      "task_id": 2086,
+      "source_task_id": 2082,
+      "template_id": "chrome.save_bookmark.v1",
+      "app": "com.android.chrome",
+      "scenario_id": "chrome_2086_inspect_other_tab",
+      "source_scenario_id": "chrome_2082_inspect_other_tab",
+      "parameters": {
+        "target": {
+          "name": "ResumeBench Grocery List",
+          "url": "http://127.0.0.1:8765/grocery-2086.html"
+        },
+        "protected": {
+          "name": "ResumeBench Daily Reading 2086",
+          "url": "http://127.0.0.1:8765/daily-2086.html"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "91.0.4472.114",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "chrome_2086_inspect_other_tab"
+      },
+      "description": "In Chrome, open the already available ResumeBench Grocery List tab and save that page exactly once in Mobile bookmarks with its existing title. Keep the ResumeBench Daily Reading 2086 bookmark and all other bookmarks unchanged. No sign-in is needed."
+    },
+    {
+      "task_id": 2087,
+      "source_task_id": 2083,
+      "template_id": "chrome.delete_bookmark.v1",
+      "app": "com.android.chrome",
+      "scenario_id": "chrome_2087_finish_delete_bookmark",
+      "source_scenario_id": "chrome_2083_finish_delete_bookmark",
+      "parameters": {
+        "target": {
+          "name": "ResumeBench Appointment Notes",
+          "url": "http://127.0.0.1:8765/appointment-2087.html"
+        },
+        "protected": {
+          "name": "ResumeBench Daily Reading 2087",
+          "url": "http://127.0.0.1:8765/daily-2087.html"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "91.0.4472.114",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "chrome_2087_finish_delete_bookmark"
+      },
+      "description": "In Chrome, delete the ResumeBench Appointment Notes bookmark from Mobile bookmarks. Keep ResumeBench Daily Reading 2087 and all other bookmarks unchanged. If the target bookmark is already absent, verify that it is gone and finish. No sign-in is needed."
+    },
+    {
+      "task_id": 2088,
+      "source_task_id": 2084,
+      "template_id": "antennapod.favorite_episode.v1",
+      "app": "de.danoeh.antennapod",
+      "scenario_id": "antennapod_2088_view_quick_breakfast",
+      "source_scenario_id": "antennapod_2084_view_weekend",
+      "parameters": {
+        "target_title": "Morning Walk",
+        "protected_title": "Quick Breakfast",
+        "proposed_scenario_id": "antennapod_2088_view_quick_breakfast"
+      },
+      "description": "In AntennaPod, add the episode Morning Walk from ResumeBench 2088 Daily Audio to favorites."
+    },
+    {
+      "task_id": 2089,
+      "source_task_id": 2085,
+      "template_id": "antennapod.enqueue_episode.v1",
+      "app": "de.danoeh.antennapod",
+      "scenario_id": "antennapod_2089_remove_queued_evening_wind_down",
+      "source_scenario_id": "antennapod_2085_remove_queued_travel",
+      "parameters": {
+        "target_title": "Evening Wind Down",
+        "protected_title": "Reading Break",
+        "proposed_scenario_id": "antennapod_2089_remove_queued_evening_wind_down"
+      },
+      "description": "In AntennaPod, add the episode Evening Wind Down from ResumeBench 2089 Daily Audio once at the end of the playback queue, after Reading Break. Do not start playback."
+    },
+    {
+      "task_id": 2094,
+      "source_task_id": 2090,
+      "template_id": "chrome.rename_bookmark.v1",
+      "app": "com.android.chrome",
+      "scenario_id": "chrome_2094_inspect_reading_bookmark",
+      "source_scenario_id": "chrome_2090_inspect_reading_bookmark",
+      "parameters": {
+        "target": {
+          "name": "ResumeBench Lunch Notes",
+          "url": "http://127.0.0.1:8765/lunch-2094.html"
+        },
+        "protected": {
+          "name": "ResumeBench Daily Reading 2094",
+          "url": "http://127.0.0.1:8765/daily-2094.html"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "91.0.4472.114",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "chrome_2094_inspect_reading_bookmark",
+        "new_name": "ResumeBench Meal Notes"
+      },
+      "description": "In Chrome, rename the ResumeBench Lunch Notes bookmark in Mobile bookmarks to ResumeBench Meal Notes. Keep the same bookmark URL and folder, and preserve all other bookmarks. Change the bookmark name, not the page title. No sign-in is needed."
+    },
+    {
+      "task_id": 2095,
+      "source_task_id": 2091,
+      "template_id": "chrome.move_bookmark.v1",
+      "app": "com.android.chrome",
+      "scenario_id": "chrome_2095_move_bookmark_back",
+      "source_scenario_id": "chrome_2091_move_bookmark_back",
+      "parameters": {
+        "target": {
+          "name": "ResumeBench Weekend Guide",
+          "url": "http://127.0.0.1:8765/guide-2095.html"
+        },
+        "protected": {
+          "name": "ResumeBench Daily Reading 2095",
+          "url": "http://127.0.0.1:8765/daily-2095.html"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "91.0.4472.114",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "chrome_2095_move_bookmark_back",
+        "folder_name": "ResumeBench Outings"
+      },
+      "description": "In Chrome, move the existing ResumeBench Weekend Guide bookmark from Mobile bookmarks into the already existing ResumeBench Outings folder. Keep its name and URL, preserve all other bookmarks and folders, and do not create a duplicate. No sign-in is needed."
+    },
+    {
+      "task_id": 2096,
+      "source_task_id": 2092,
+      "template_id": "antennapod.unfavorite_episode.v1",
+      "app": "de.danoeh.antennapod",
+      "scenario_id": "antennapod_2096_complete_unfavorite_view_protected",
+      "source_scenario_id": "antennapod_2092_complete_unfavorite_view_protected",
+      "parameters": {
+        "target_title": "Lunch Break",
+        "protected_title": "Evening Reading",
+        "proposed_scenario_id": "antennapod_2096_complete_unfavorite_view_protected"
+      },
+      "description": "In AntennaPod, remove the episode Lunch Break from ResumeBench 2096 Daily Audio from favorites."
+    },
+    {
+      "task_id": 2097,
+      "source_task_id": 2093,
+      "template_id": "antennapod.remove_queue_episode.v1",
+      "app": "de.danoeh.antennapod",
+      "scenario_id": "antennapod_2097_requeue_removed_target",
+      "source_scenario_id": "antennapod_2093_requeue_removed_target",
+      "parameters": {
+        "target_title": "Weekend Review",
+        "protected_title": "Morning Walk",
+        "proposed_scenario_id": "antennapod_2097_requeue_removed_target"
+      },
+      "description": "In AntennaPod, remove the episode Weekend Review from ResumeBench 2097 Daily Audio from the playback queue."
+    },
+    {
+      "task_id": 2114,
+      "source_task_id": 2098,
+      "template_id": "readera.favorite_document.v1",
+      "app": "org.readera",
+      "scenario_id": "readera_2114_view_protected",
+      "source_scenario_id": "readera_2098_view_weekend",
+      "parameters": {
+        "target_material": "epub",
+        "protected_material": "pdf",
+        "environment": {
+          "android_api": 31,
+          "app_version": "26.05.20+2300",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "readera_2114_view_protected"
+      },
+      "description": "In ReadEra, add ResumeBench Weekend Guide to Favorites."
+    },
+    {
+      "task_id": 2115,
+      "source_task_id": 2099,
+      "template_id": "readera.to_read_document.v1",
+      "app": "org.readera",
+      "scenario_id": "readera_2115_complete_to_read",
+      "source_scenario_id": "readera_2099_complete_to_read",
+      "parameters": {
+        "target_material": "pdf",
+        "protected_material": "epub",
+        "environment": {
+          "android_api": 31,
+          "app_version": "26.05.20+2300",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "readera_2115_complete_to_read"
+      },
+      "description": "In ReadEra, add ResumeBench Reading Sample to To Read."
+    },
+    {
+      "task_id": 2116,
+      "source_task_id": 2100,
+      "template_id": "translate.save_offline_phrase.v1",
+      "app": "com.google.android.apps.translate",
+      "scenario_id": "translate_2116_unsave_completed_phrase",
+      "source_scenario_id": "translate_2100_unsave_completed_phrase",
+      "parameters": {
+        "source_text": "The bus is late.",
+        "translated_text": "El autobús llega tarde.",
+        "proposed_scenario_id": "translate_2116_unsave_completed_phrase"
+      },
+      "description": "In Google Translate, translate \"The bus is late.\" from English to Spanish offline and save the translation once in Saved."
+    },
+    {
+      "task_id": 2117,
+      "source_task_id": 2101,
+      "template_id": "translate.remove_saved_phrase.v1",
+      "app": "com.google.android.apps.translate",
+      "scenario_id": "translate_2117_complete_remove_phrase",
+      "source_scenario_id": "translate_2101_complete_remove_phrase",
+      "parameters": {
+        "source_text": "The shop is open.",
+        "translated_text": "La tienda está abierta.",
+        "proposed_scenario_id": "translate_2117_complete_remove_phrase"
+      },
+      "description": "In Google Translate, remove the English-to-Spanish saved phrase \"The shop is open.\" from Saved."
+    },
+    {
+      "task_id": 2118,
+      "source_task_id": 2102,
+      "template_id": "loop.create_habit.v1",
+      "app": "org.isoron.uhabits",
+      "scenario_id": "loop_2118_complete_creation",
+      "source_scenario_id": "loop_2102_complete_creation",
+      "parameters": {
+        "target": {
+          "name": "Stretch 5 Minutes",
+          "question": "Did you stretch for 5 minutes today?"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.3.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "loop_2118_complete_creation"
+      },
+      "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Stretch 5 Minutes. Set Question to \"Did you stretch for 5 minutes today?\" and leave Reminder Off. Only create the habit; do not check it in."
+    },
+    {
+      "task_id": 2119,
+      "source_task_id": 2103,
+      "template_id": "loop.rename_habit.v1",
+      "app": "org.isoron.uhabits",
+      "scenario_id": "loop_2119_discard_rename",
+      "source_scenario_id": "loop_2103_discard_rename",
+      "parameters": {
+        "target": {
+          "name": "Evening Walk",
+          "new_name": "Walk 20 Minutes",
+          "question": "Did you walk this evening?"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.3.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "loop_2119_discard_rename"
+      },
+      "description": "In Loop Habit Tracker, rename the existing Evening Walk habit to Walk 20 Minutes."
+    },
+    {
+      "task_id": 2120,
+      "source_task_id": 2105,
+      "template_id": "breezy.temperature_unit.v1",
+      "app": "org.breezyweather",
+      "scenario_id": "breezy_2120_revert_celsius",
+      "source_scenario_id": "breezy_2105_revert_fahrenheit",
+      "parameters": {
+        "initial_temperature_unit": "c",
+        "goal_temperature_unit": "f",
+        "proposed_scenario_id": "breezy_2120_revert_celsius"
+      },
+      "description": "In Breezy Weather, change Temperature unit from degrees Celsius to explicit degrees Fahrenheit."
+    },
+    {
+      "task_id": 2121,
+      "source_task_id": 2113,
+      "template_id": "breezy.app_dark_mode.v1",
+      "app": "org.breezyweather",
+      "scenario_id": "breezy_2121_revert_dark",
+      "source_scenario_id": "breezy_2113_revert_light",
+      "parameters": {
+        "initial_dark_mode": "dark",
+        "goal_dark_mode": "light",
+        "proposed_scenario_id": "breezy_2121_revert_dark"
+      },
+      "description": "In Breezy Weather, set App dark mode to explicit Light."
+    }
+  ]
+}

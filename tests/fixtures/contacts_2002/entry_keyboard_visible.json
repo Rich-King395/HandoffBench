@@ -1,0 +1,11 @@
+{
+  "activity": [
+    "com.android.contacts/com.android.contacts.activities.ContactEditorActivity"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "capture_started": "2026-09-18T12:49:36.608775+00:00",
+  "capture_finished": "2026-09-18T12:49:37.047689+00:00",
+  "fixture_scope": "recorded_device_evidence",
+  "source": "artifacts/resumebench-contacts-20260918T115118Z/preparations/preparation-i0vzi301/captures/028_contacts_2002_entry"
+}

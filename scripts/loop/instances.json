@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "instances": [
+    {
+      "task_id": 2118,
+      "source_task_id": 2102,
+      "template_id": "loop.create_habit.v1",
+      "app": "org.isoron.uhabits",
+      "scenario_id": "loop_2118_complete_creation",
+      "source_scenario_id": "loop_2102_complete_creation",
+      "parameters": {
+        "target": {
+          "name": "Stretch 5 Minutes",
+          "question": "Did you stretch for 5 minutes today?"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.3.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "loop_2118_complete_creation"
+      },
+      "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Stretch 5 Minutes. Set Question to \"Did you stretch for 5 minutes today?\" and leave Reminder Off. Only create the habit; do not check it in."
+    },
+    {
+      "task_id": 2119,
+      "source_task_id": 2103,
+      "template_id": "loop.rename_habit.v1",
+      "app": "org.isoron.uhabits",
+      "scenario_id": "loop_2119_discard_rename",
+      "source_scenario_id": "loop_2103_discard_rename",
+      "parameters": {
+        "target": {
+          "name": "Evening Walk",
+          "new_name": "Walk 20 Minutes",
+          "question": "Did you walk this evening?"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.3.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "loop_2119_discard_rename"
+      },
+      "description": "In Loop Habit Tracker, rename the existing Evening Walk habit to Walk 20 Minutes."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "task_id": 2083,
+  "mode": "no_takeover",
+  "description": "Public GUI engineering reference; zero model calls, not model performance.",
+  "steps": [
+    {
+      "name": "open_browser_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "resource-id": "com.android.chrome:id/menu_button"
+        }
+      }
+    },
+    {
+      "name": "inspect_bookmark_list",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "text": "Bookmarks"
+        }
+      }
+    },
+    {
+      "name": "open_target_bookmark_options",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "content-desc": "ResumeBench Travel Checklist Options"
+        }
+      }
+    },
+    {
+      "name": "delete_target_bookmark",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 5
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "text": "Delete"
+        }
+      }
+    },
+    {
+      "name": "verify_public_inventory_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.chrome:id/title",
+              "text": "ResumeBench Travel Checklist"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.chrome:id/title",
+              "text": "ResumeBench Weekend Reading"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

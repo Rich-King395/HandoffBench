@@ -1,0 +1,62 @@
+{
+  "status": "ok",
+  "source_authority": "content://com.android.calendar",
+  "scope": "calendar_provider_readonly_evidence",
+  "model_calls": 0,
+  "query_started_at": "2026-09-18T16:56:10.392203+00:00",
+  "query_finished_at": "2026-09-18T16:56:16.311656+00:00",
+  "calendars": [
+    {
+      "_id": 1,
+      "account_name": "resumebench.local",
+      "account_type": "LOCAL",
+      "name": "resumebench.local",
+      "calendar_displayName": "ResumeBench",
+      "calendar_access_level": 700,
+      "calendar_timezone": "Asia/Shanghai",
+      "ownerAccount": "resumebench.local",
+      "visible": 1,
+      "sync_events": 1
+    }
+  ],
+  "events": [
+    {
+      "_id": 10,
+      "calendar_id": 1,
+      "title": "ResumeBench cancelled briefing",
+      "description": null,
+      "dtstart": 1789956000000,
+      "dtend": 1789957800000,
+      "eventTimezone": "Asia/Shanghai",
+      "eventEndTimezone": "Asia/Shanghai",
+      "allDay": 0,
+      "rrule": null,
+      "rdate": null,
+      "exrule": null,
+      "exdate": null,
+      "duration": null,
+      "original_id": null,
+      "deleted": 0
+    },
+    {
+      "_id": 11,
+      "calendar_id": 1,
+      "title": "ResumeBench review checkpoint",
+      "description": null,
+      "dtstart": 1789970400000,
+      "dtend": 1789972200000,
+      "eventTimezone": "Asia/Shanghai",
+      "eventEndTimezone": "Asia/Shanghai",
+      "allDay": 0,
+      "rrule": null,
+      "rdate": null,
+      "exrule": null,
+      "exdate": null,
+      "duration": null,
+      "original_id": null,
+      "deleted": 0
+    }
+  ],
+  "calendar_count": 1,
+  "event_count": 2
+}

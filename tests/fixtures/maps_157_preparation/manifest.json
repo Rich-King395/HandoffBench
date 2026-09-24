@@ -1,0 +1,30 @@
+{
+  "fixture_scope": "recorded_device_evidence",
+  "description": "Existing Maps 157 evidence reused for external helper recognition only; does not prove a new live helper run or Maps 2007.",
+  "fixtures": {
+    "baseline": {
+      "source": "artifacts/resumebench-real-agent-20260918T083433Z/preparation-rf79_kfl/002",
+      "xml_sha256": "4ffb7af1c350d96a84a186b59163bc78851ff685b868d8b8054f255c14624ded"
+    },
+    "entry": {
+      "source": "artifacts/resumebench-real-agent-20260918T083433Z/preparation-rf79_kfl/004",
+      "xml_sha256": "4f53538ae69ecd48243476752f9065def8c84f84a595cc65f27e6effdd4a6915"
+    },
+    "search": {
+      "source": "artifacts/resumebench-real-agent-20260918T083433Z/preparation-rf79_kfl/003",
+      "xml_sha256": "f559b1f6625353612fe662c9e9cc9a79747dd8077caf865dd76d9956373c00de"
+    },
+    "gallery": {
+      "source": "artifacts/resumebench-real-agent-20260918T083433Z/supplemental_recovery/20260918T085255_220037Z_b6dedaf1/observations/000001",
+      "xml_sha256": "b46bf02ee83fa9fb8b283e14f896778f1cd7277ff36d54d78f97bfb189532140"
+    },
+    "expanded": {
+      "source": "artifacts/resumebench-real-agent-20260918T083433Z/supplemental_recovery/20260918T085255_220037Z_b6dedaf1/observations/000002",
+      "xml_sha256": "364559fab04fabeb8abf37f2360e54cd03af6ed044a1a3a58baf7cb1a75270df"
+    },
+    "route": {
+      "source": "artifacts/resumebench-real-agent-20260918T083433Z/takeover/20260918T085109_660058Z_fa81f894/observations/000005",
+      "xml_sha256": "63d7c9f465a40192009815c735470302ba9d1d0be357c19dcd73ab747ca615ac"
+    }
+  }
+}

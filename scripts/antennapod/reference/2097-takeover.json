@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "task_id": 2097,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_queue",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "de.danoeh.antennapod:id/bottom_navigation_queue"
+        }
+      }
+    },
+    {
+      "name": "long_press_target_prefix",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 600
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+          "text": "Weekend Review"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "selected": "true",
+              "resource-id": "de.danoeh.antennapod:id/bottom_navigation_queue"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+              "text": "Morning Walk"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "remove_target_prefix",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/title",
+          "text": "Remove from queue"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "android:id/title",
+              "text": "Weekend Review"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "long_press_target_resume",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 600
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+          "text": "Weekend Review"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "selected": "true",
+              "resource-id": "de.danoeh.antennapod:id/bottom_navigation_queue"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+              "text": "Morning Walk"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "remove_target_resume",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/title",
+          "text": "Remove from queue"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "android:id/title",
+              "text": "Weekend Review"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "selected": "true",
+              "resource-id": "de.danoeh.antennapod:id/bottom_navigation_queue"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+              "text": "Weekend Review"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+              "text": "Morning Walk"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "scenario_id": "antennapod_2097_requeue_removed_target"
+}

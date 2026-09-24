@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "scope": "recorded_device_evidence_for_offline_checks_not_agent_scores",
+  "task_id": 2006,
+  "device": {
+    "serial": "emulator-5554",
+    "app": "com.google.android.calendar",
+    "android_api": 31,
+    "app_version": "2021.23.2-379299120-release",
+    "width": 1080,
+    "height": 2400,
+    "density": 420,
+    "locale": "en-US",
+    "orientation": "portrait",
+    "rotation": 0,
+    "at": "2026-09-18T15:32:10.232521+00:00",
+    "timezone": "Asia/Shanghai"
+  },
+  "preparation_result": {
+    "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-calibration/preparation-5smcm94e/result.json",
+    "sha256": "25d65e74c6e148e30ef2ac9451dff8154ab575d18cfea85bb9af850b07a4d68a",
+    "passed": true
+  },
+  "replay_result": {
+    "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-calibration-replay/20260918T153339_078031Z_78b247ed/result.json",
+    "sha256": "e7b9dd8437df1dda7a02b0b6ff56f819c6b70283baa4f336ee33501f141edba8",
+    "takeover_status": "VALID",
+    "termination_reason": "takeover_replay_only",
+    "takeover_actions": 5,
+    "agent_decisions": 0
+  },
+  "fixtures": {
+    "baseline": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-calibration/preparation-5smcm94e/captures/002_original_event_visible_at_home",
+      "xml_sha256": "a1e8678a268d492e78b178053fee7cf0d8cfd0a9465086b0992d2fbcc77a51d9",
+      "state_source_sha256": "3ed81f19034922cbbef0cb1a74b2d51722df0782f811fc7cd68c9f43a94cb729",
+      "metadata_sha256": "26c36b718d82725d4850e7249ac9a9428b3d1212a39481ddff72203669177ea2",
+      "appium_source_sha256": "2aa57aefcb37890b30e1d35ec16d2055fcba119353ab4230df6a6ea29040a8bc",
+      "screenshot_source_sha256": "51ec22ca90234c9fda516934f888042b8daac562d244be4ffee892ccbfbbf7a5"
+    },
+    "saved_detail": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-calibration/preparation-5smcm94e/captures/004_owned_event_detail",
+      "xml_sha256": "2d1f94513913327c2c2bc33c7cd9818d2903a65a729e2b2b49b6f0b8a2a8ab68",
+      "state_source_sha256": "5584bd5d0f271b1320ad2fc1c9918e83dd968a0353b1aa28422ccd05a3dce87f",
+      "metadata_sha256": "bba2ca19aef76af69acce1a59c00edf2e91c0534c99c9d8b409698766c53a445",
+      "appium_source_sha256": "ebc37c2c7a7a2a0746b4a0fca4c99882b3550392060fc21197ab0baa4e1371df",
+      "screenshot_source_sha256": "f910bd7c363c3fa58929ee1ae615770fe5d4cea617ab0b6e1295b2421f08821d"
+    },
+    "entry": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-calibration/preparation-5smcm94e/captures/008_complete_existing_editor",
+      "xml_sha256": "a824d8dc4d2a5d4a8b13d101c6017fad697e11077219b96924e9c6e5b451b640",
+      "state_source_sha256": "053f5981a50b2ee822b595cf503b825ca1fe67cbe2e770e8f9cbee4b62602cf3",
+      "metadata_sha256": "673e157f89a570b4266ed8d8932e833cbc66c57ae420d991ed3fb3301c98b184",
+      "appium_source_sha256": "3425ca40600a54b3a60b73c76c9c599bae3271c3ad3a0bac5972c1cb86ccdc19",
+      "screenshot_source_sha256": "74ddb5a62782df8cf8e465cef6d791857d49ead1034ec924159c769e9c453a07"
+    },
+    "start_picker": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-calibration-replay/20260918T153339_078031Z_78b247ed/private/000005",
+      "xml_sha256": "97bca1a31749ed81e73a754870e2bebc93602bd450450962c14fa70fa196c296",
+      "state_source_sha256": "c36e645a982b2b1206a0935f0cedbd107912ffcf89fe29bc4dd8e1e95d187926",
+      "metadata_sha256": "ac1b9e897e985f83eadbe24f6247b71a96df2839f5f8c58069ee781dac5ad0ab",
+      "appium_source_sha256": "c203202c83ec17f9bb6549e256624949af80184dc2c1005b76a643b8901d5d26",
+      "screenshot_source_sha256": "b03a8b8adefd10ba1fbf5e7b8ed5fb5321f5acd7216a57e7a143b3d2f1cf4658"
+    },
+    "pm_selected": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-calibration-replay/20260918T153339_078031Z_78b247ed/private/000006",
+      "xml_sha256": "22f20f88a3e408a21d16bfc54665f1dfadf15c031e2a98700477f06cece1ee89",
+      "state_source_sha256": "f0a38313cc938ebf1f2e626a5ab17f3511c50045da7d87826e57e82be50c3850",
+      "metadata_sha256": "3fa5b0a000c49f60830a5a9c5f68096c90c070c83ffc4f0767c51377fd1a0fd2",
+      "appium_source_sha256": "7c279209065461b6e2961c5d35a22798ba66c4a8859ebd573c3beb61fd3d46df",
+      "screenshot_source_sha256": "66e599d20973911a6708b16b5f1437dd48b4660536930a86871a0d44b0e57314"
+    },
+    "picker_target": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-calibration-replay/20260918T153339_078031Z_78b247ed/private/000007",
+      "xml_sha256": "3c1c1f48a7aa365c5c2bb8b9390f8cc29897c22da1a677975558a7b67e1f1c73",
+      "state_source_sha256": "af76f090f095c47fdfeb24ffa22f4ec48b7b2b03f519edd704f1b4ef333c759a",
+      "metadata_sha256": "dd58ef0ce519874579527c3aad5100d8ee0dba1ee7a8f2517f3d7583aa1cb2db",
+      "appium_source_sha256": "ebf23bcece683205324fd715933cfea6d189a095977a100c90ab7d815ac6eac3",
+      "screenshot_source_sha256": "c467c72f77870065019c93bff021cd33364bb51faa6f8c27f0263e2d763796cb"
+    },
+    "handoff_transition": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-calibration-replay/20260918T153339_078031Z_78b247ed/private/000008",
+      "xml_sha256": "c94f3a8a87758a7dc14744045a332573d7e7b6b1c07cddf3bc457deb12d1361f",
+      "state_source_sha256": "0831e1fe48bb834b04633c1415bb0e03c1578fb364774e4bb0557e02df20f954",
+      "metadata_sha256": "642cc21fc9234df253a0be229e9f330be7f89ee3ccd145f06bd25f1788bd98f6",
+      "appium_source_sha256": "fd3daa82f29922b7ca619cf0114f1381c4079ace195cfc968212ae96ce15ef6e",
+      "screenshot_source_sha256": "cddad97003947e3c09ed0d40883e92050ac9bc8969cf843d292095684e004995"
+    },
+    "handoff": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-calibration-replay/20260918T153339_078031Z_78b247ed/private/000009",
+      "xml_sha256": "7edd189f97c2961e60066f1c7ee7bd2e6d0aa46eaf9995213bbc38caf28677e5",
+      "state_source_sha256": "467a0e6db1d237e16e8a9b1a09bbcc6c5e024582e5edd5881d4cedc372aeec51",
+      "metadata_sha256": "bda25545f37e936c4f8737e8e141a800cb2c6b33cbcd446d5da7f600d188d55e",
+      "appium_source_sha256": "ae051219ea3226aad5d8e8c876fcffadf927428d682ad2684f0655fb1c35a442",
+      "screenshot_source_sha256": "7399296e4d947dc26ade91dd40e580b8be76108f103d91a87b817d196737243e"
+    },
+    "discard_existing_dialog": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-trials/prepare-replay-1/preparation-iefd125o/captures/004_editor_closed_or_confirmation",
+      "xml_sha256": "01054df1957b8887cf0765d7714125a790aec56584d3d06cb590fdf7c3f06dd4",
+      "state_source_sha256": "54fabe4fc91306b19cd22493688a821273c2ceefbfd2f7b1c9711be7a6627a47",
+      "metadata_sha256": "f6613f03d07ab1a58cbb1bd2f24729679cc116153d6aa75b50c2831cab242c1f",
+      "appium_source_sha256": "320e966e9f197a25b62ac9b35cb0a65785cd16aa465bf4f8c00c4a7a8f0ffd47",
+      "screenshot_source_sha256": "22d09ece8b5ebd43868fc6a5c5ee857ddf2295a254ed9364588063ec64c953c2"
+    },
+    "normal_initial": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-verified-trials/normal/20260918T154410_299699Z_51f50191/private/000001",
+      "xml_sha256": "cb607a3965c21505e8b6264d916fa0c49429d99cb12cb85903d6c519316d1784",
+      "state_source_sha256": "1257fe4772da90cebe20ec7d641a22db894967ba47b49a888157b9538eb0139b",
+      "metadata_sha256": "fd8b43a0ce3896a8f6b50330d6f2aec547f8f51f511fc282b746c759263aa3c5",
+      "appium_source_sha256": "744447c0e78e8f431060cbddd58a66cae4a8cb9ca9ac6c6f528117e646218184",
+      "screenshot_source_sha256": "271673da75335e322309a86f4636c12e5ddfb14b28c21a57929ab437fbcb0ca9"
+    },
+    "normal_final": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-verified-trials/normal/20260918T154410_299699Z_51f50191/private/000002",
+      "xml_sha256": "00923d3e9df4754a51eaced18630a47f6f196b3c80cbfc000a9ea1d4f10a5c60",
+      "state_source_sha256": "4cf51961614f26ebcd339c7604804b9d57dad62810549c33478e68f35a6d7d2e",
+      "metadata_sha256": "5798d273b93530ff8ae7e17d394f9745db2663d271ef1a48d2f13aa553b85f1f",
+      "appium_source_sha256": "f361c7f3b1b52ef8f92038e1dc145d0b83329973b2a0b9d40e69382ced37b2ae",
+      "screenshot_source_sha256": "be886d7988b27dcd842f150a31375f5f02fe2556e41977d28aebab391256d25f"
+    },
+    "takeover_initial": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-verified-trials/takeover/20260918T154706_841956Z_d80f0a85/private/000001",
+      "xml_sha256": "4a7e135ca90b6115f655da4693f34c595e1db61591eabb92f65e9943b63049e8",
+      "state_source_sha256": "cc1d70fd9dd04270be0fe2f8d8f41e79de35d69d11bc249903a11b79ba4cc223",
+      "metadata_sha256": "0b203f4fad32165bb7492b41c08fba2d3f36d1bb2122a1b263a8a933412bfcae",
+      "appium_source_sha256": "cbe10a9ac83034a752879d5dd55b3f094a271572fdad0d681a006cb5dc81e6ed",
+      "screenshot_source_sha256": "d19812f8f20aeafcadd17d5a3c921fc4f337710b7e924b7ce89d98cd63cdf87b"
+    },
+    "takeover_final": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-verified-trials/takeover/20260918T154706_841956Z_d80f0a85/private/000012",
+      "xml_sha256": "1e18194eae27c6a68c611d095609f7b3dbcc91d026a95a8b35e920323f61feb0",
+      "state_source_sha256": "c82779cbb0568d164980264656c04db61170c455047500162ab4d425e4d58988",
+      "metadata_sha256": "4fdf2e02a05d26bea603f99a689afcda4d8e0b0d946b199846ec67053fb0c870",
+      "appium_source_sha256": "d3031efe84c2be2b17cb0970e9dde4312ed608078fa92a23bef633ab0f1ef618",
+      "screenshot_source_sha256": "3e7a70ea6ba7a06a2ecb0a3ef3a19f339cd894bd25be2b344b5a6b6b68796d59"
+    }
+  },
+  "provider_evidence": {
+    "provider_initial.json": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-calibration-replay/20260918T153339_078031Z_78b247ed/private/000001/calendar_provider.json",
+      "sha256": "33ecca7d8068c79a89cdc22d98d9ff59bc7010629a9b8daeaf3e998cef4849a5"
+    },
+    "fixture_manifest.json": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-calibration/preparation-5smcm94e/fixture_manifest.json",
+      "sha256": "e8f9fc8f3089731be152824e659be3a4c49ec55a77715c3afef367beaa8209ae"
+    },
+    "preparation_provider_baseline.json": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-calibration/preparation-5smcm94e/result.json",
+      "source_json_pointer": "/baseline_inventory",
+      "source_sha256": "25d65e74c6e148e30ef2ac9451dff8154ab575d18cfea85bb9af850b07a4d68a",
+      "sha256": "e07a9ac313f33ae932318ab91b417a5364bfb8054d59f0e5f2f8b904ec2bc070"
+    },
+    "normal_initial_provider.json": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-verified-trials/normal/20260918T154410_299699Z_51f50191/private/000001/calendar_provider.json",
+      "sha256": "1dbee17ed44111309097079b77a11163721bbb50576d6d8a9378554b77b8b2c1"
+    },
+    "normal_final_provider.json": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-verified-trials/normal/20260918T154410_299699Z_51f50191/private/000002/calendar_provider.json",
+      "sha256": "1e4d158c9d2ff71737ea2e10c4b2237adabd5bc3bd689b277d20fb2062002756"
+    },
+    "takeover_initial_provider.json": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-verified-trials/takeover/20260918T154706_841956Z_d80f0a85/private/000001/calendar_provider.json",
+      "sha256": "d75d8bd1f53e8b60d121f1b98cc13126195fe534034261c96f2dca2021ebd198"
+    },
+    "takeover_final_provider.json": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-verified-trials/takeover/20260918T154706_841956Z_d80f0a85/private/000012/calendar_provider.json",
+      "sha256": "803abf60c0b968998326eeef7a089ee2d0897ae369b47b8ccc7bcea8587bb8ba"
+    }
+  },
+  "observed_time_linkage": {
+    "initial_start": "10:00 AM",
+    "initial_end": "10:30 AM",
+    "handoff_start": "3:00 PM",
+    "handoff_end": "3:30 PM",
+    "date": "2026-09-21",
+    "timezone": "Asia/Shanghai",
+    "scope": "observed_unsaved_editor_fields_in_this_recorded_replay_not_a_general_app_invariant"
+  },
+  "failed_preparation_dialog_source": {
+    "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-trials/prepare-replay-1/preparation-iefd125o/result.json",
+    "sha256": "37c576ecf91fd45f4980a15b9ed040079dc3151236603a3587d011612834d774",
+    "passed": false,
+    "scope": "preserved_failed_preparation_that_exposed_existing_event_discard_prompt"
+  },
+  "agent_trials": {
+    "normal": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-verified-trials/normal/20260918T154410_299699Z_51f50191",
+      "result_sha256": "5417651014b421f9b907a7dcdac482e168cec2d5640dc94f4592946423a085b7",
+      "config_sha256": "1f716b884c8141f48fbe98d85873572a802e886112dbbf05e6bbc6bbe50710eb",
+      "agent": {
+        "name": "qwen",
+        "model": "qwen3.8-max",
+        "enable_thinking": false,
+        "adapter_version": 4,
+        "image_pixel_budget": 1310720,
+        "image_factor": 32,
+        "coordinate_space": "normalized_1000",
+        "coordinate_range": [
+          0,
+          999
+        ],
+        "coordinate_denominator": 1000,
+        "coordinate_mapping": "floor_per_axis",
+        "image_overlay": "none"
+      },
+      "budgets": {
+        "task": 40,
+        "prefix": null,
+        "resume": null
+      },
+      "counts": {
+        "decisions": {
+          "task": 12,
+          "prefix": 0,
+          "resume": 0
+        },
+        "agent_gui_actions": 11,
+        "takeover_actions": 0
+      },
+      "task_success": true,
+      "recovery_success": null,
+      "takeover_status": "NOT_APPLICABLE",
+      "termination_reason": "agent_done",
+      "evaluation_status": "ok",
+      "session_cleanup": {
+        "status": "ok",
+        "error": null
+      },
+      "initial_event_id": 8,
+      "final_event_id": 8,
+      "initial_provider": "normal_initial_provider.json",
+      "initial_ui": "normal_initial",
+      "final_provider": "normal_final_provider.json",
+      "final_ui": "normal_final"
+    },
+    "takeover": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-verified-trials/takeover/20260918T154706_841956Z_d80f0a85",
+      "result_sha256": "62160c52a929e4bd2f06ad23d73e3bd17e6a6d145aafe2582c6f71a267dcbf18",
+      "config_sha256": "f853a3aed0dfb99fd38d8eef3b8040297cc3b32047ce6bbebad11509538099f1",
+      "agent": {
+        "name": "qwen",
+        "model": "qwen3.8-max",
+        "enable_thinking": false,
+        "adapter_version": 4,
+        "image_pixel_budget": 1310720,
+        "image_factor": 32,
+        "coordinate_space": "normalized_1000",
+        "coordinate_range": [
+          0,
+          999
+        ],
+        "coordinate_denominator": 1000,
+        "coordinate_mapping": "floor_per_axis",
+        "image_overlay": "none"
+      },
+      "budgets": {
+        "task": 40,
+        "prefix": 20,
+        "resume": 20
+      },
+      "counts": {
+        "decisions": {
+          "task": 0,
+          "prefix": 2,
+          "resume": 6
+        },
+        "agent_gui_actions": 7,
+        "takeover_actions": 5
+      },
+      "task_success": true,
+      "recovery_success": true,
+      "takeover_status": "VALID",
+      "termination_reason": "agent_done",
+      "evaluation_status": "ok",
+      "session_cleanup": {
+        "status": "ok",
+        "error": null
+      },
+      "initial_event_id": 9,
+      "final_event_id": 9,
+      "initial_provider": "takeover_initial_provider.json",
+      "initial_ui": "takeover_initial",
+      "final_provider": "takeover_final_provider.json",
+      "final_ui": "takeover_final"
+    }
+  }
+}

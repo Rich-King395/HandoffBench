@@ -1,0 +1,77 @@
+name: Offline release checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    # Independent shards keep large registry mutation tests within CI limits.
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      DASHSCOPE_API_KEY: ""
+      DEEPSEEK_API_KEY: ""
+      UI_VOYAGER_API_KEY: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install pinned offline test dependencies
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          # Keep requirements.txt as the single dependency source. The GPU
+          # serving stack is unnecessary for mocked CPU-only regression tests.
+          wanted = {"PyYAML", "dashscope", "openai", "python-dotenv", "urllib3",
+                    "httpx", "Appium-Python-Client", "selenium", "Pillow"}
+          pins = [line.strip() for line in Path("requirements.txt").read_text().splitlines()
+                  if line.split("==", 1)[0] in wanted]
+          assert {pin.split("==", 1)[0] for pin in pins} == wanted
+          assert all("==" in pin for pin in pins)
+          subprocess.run([sys.executable, "-m", "pip", "install", *pins], check=True)
+          PY
+      - name: Audit release candidates
+        run: python scripts/check_release_tree.py --root .
+      - name: Validate ordinary mode without devices or models
+        run: python main.py --mode no_takeover --validate-only
+      - name: Validate takeover mode without devices or models
+        run: python main.py --mode takeover --scenario clock_2001_label_alarm --validate-only
+      - name: Run offline regression shard
+        env:
+          RESUMEBENCH_TEST_SHARD: ${{ matrix.shard }}
+        run: |
+          python - <<'PYTHON'
+          import os
+          import unittest
+
+          def cases(suite):
+              for item in suite:
+                  if isinstance(item, unittest.TestSuite):
+                      yield from cases(item)
+                  else:
+                      yield item
+
+          discovered = unittest.defaultTestLoader.discover(
+              "tests", pattern="test_resumebench_*.py", top_level_dir=".")
+          all_cases = list(cases(discovered))
+          shard = int(os.environ["RESUMEBENCH_TEST_SHARD"])
+          selected = all_cases[shard::4]
+          print(f"Shard {shard + 1}/4: {len(selected)} of {len(all_cases)} tests", flush=True)
+          result = unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(selected))
+          raise SystemExit(not result.wasSuccessful())
+          PYTHON

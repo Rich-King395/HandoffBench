@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/ui-voyager/UI-Voyager",
+  "commit": "67b65e2be093753ecaa2964f48739339b870813e",
+  "source_path": "androidworld/eval/prompts/qwen3vl_instruct.md",
+  "source_url": "https://github.com/ui-voyager/UI-Voyager/blob/67b65e2be093753ecaa2964f48739339b870813e/androidworld/eval/prompts/qwen3vl_instruct.md",
+  "prompt_file": "ui_voyager_qwen3vl_instruct.md",
+  "prompt_sha256": "74fc9dedc01d091c9ad05b7f1cc13314bc4fd0d6be1b398208868a7e76f41980",
+  "license_file": "UI_VOYAGER_LICENSE",
+  "license_sha256": "f7b20aa3079a1779f35284655a65e2f8e95833f6e2412601a6edcda05153b059",
+  "source_copy": "Unmodified files from the pinned upstream archive; copied locally from an existing verified archive extraction."
+}

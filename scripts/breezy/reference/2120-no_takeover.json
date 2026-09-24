@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "task_id": 2120,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "initial_locations",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "content-desc": "Location list"
+        }
+      }
+    },
+    {
+      "name": "initial_settings",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "content-desc": "Settings"
+        }
+      }
+    },
+    {
+      "name": "initial_appearance",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "text": "Appearance"
+        }
+      }
+    },
+    {
+      "name": "initial_units",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "text": "Units"
+        }
+      }
+    },
+    {
+      "name": "initial_temperature",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "text": "Temperature unit"
+        }
+      }
+    },
+    {
+      "name": "initial_fahrenheit",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "text": "degrees Fahrenheit"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "kelvins"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Cancel"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "verify_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Units"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Temperature unit"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "degrees Fahrenheit"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "description": "Public GUI parameter-instance engineering reference; zero model calls, not model performance."
+}

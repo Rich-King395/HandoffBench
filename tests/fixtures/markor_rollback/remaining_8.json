@@ -1,0 +1,10 @@
+{
+  "activity": [
+    "net.gsantner.markor/net.gsantner.markor.activity.DocumentActivity"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "fixture_scope": "recorded_device_evidence",
+  "source_xml": "artifacts/resumebench-rollback-20260919/calibration/markor-undo-flow/20260919T094254_099104Z_5585cc88/private/000004/ui.xml",
+  "source_sha256": "68bf189ffe982f753e17bee83b73305e0c2a90c3eedf5ab8142a74c191f3d342"
+}

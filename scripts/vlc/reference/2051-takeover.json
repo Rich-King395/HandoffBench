@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "task_id": 2051,
+  "mode": "takeover",
+  "description": "Deterministic public-XML engineering trajectory; no model calls or private evidence access.",
+  "steps": [
+    {
+      "name": "open_lesson_player_options",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.3
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/audio_player"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/audio_media_switcher",
+              "content-desc": "Audio player. Currently playing: Audio track: lesson.wav, Duration: 10 minutes , Album: , Artist: "
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/play_pause",
+              "content-desc": "Play"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/playback_speed_value"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/options_list"
+            }
+          },
+          "count": 0
+        }
+      ],
+      "selector": {
+        "equals": {
+          "package": "org.videolan.vlc",
+          "resource-id": "org.videolan.vlc:id/adv_function",
+          "content-desc": "advanced options"
+        },
+        "ancestor": {
+          "equals": {
+            "package": "org.videolan.vlc",
+            "resource-id": "org.videolan.vlc:id/audio_player"
+          }
+        }
+      }
+    },
+    {
+      "name": "recognize_user_completed_paused_200_lesson",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/audio_player"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/audio_media_switcher",
+              "content-desc": "Audio player. Currently playing: Audio track: lesson.wav, Duration: 10 minutes , Album: , Artist: "
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/play_pause",
+              "content-desc": "Play"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/playback_speed_value"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/options_list"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/playback_speed_quick_action",
+              "text": "2.00x"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "scenario_id": "vlc_2051_finish_playback_settings"
+}

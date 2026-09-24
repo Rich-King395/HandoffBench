@@ -1,0 +1,19 @@
+{
+  "activity": [
+    "com.google.android.deskclock/com.android.deskclock.DeskClock"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "serial": "emulator-5554",
+  "capture_started": "2026-09-18T15:28:53.952862+00:00",
+  "capture_finished": "2026-09-18T15:28:54.419911+00:00",
+  "fixture_scope": "recorded_device_evidence",
+  "source_kind": "agent_terminal",
+  "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/clock-trials/normal/20260918T152731_300989Z_f1593d42/private/000002",
+  "xml_file": "goal.xml",
+  "run_id": "20260918T152731_300989Z_f1593d42",
+  "mode": "no_takeover",
+  "task_id": 2005,
+  "xml_sha256": "729466e7bd907f04cd5df499c99838a5f113960c90f79923d0e937f9267b141e",
+  "source_state_sha256": "2f6e5f5467fe3577e79329989766dd470ae32976c5faef8653a2032bdb51aa9b"
+}

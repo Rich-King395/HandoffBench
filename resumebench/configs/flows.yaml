@@ -1,0 +1,3679 @@
+version: 2
+locators_file: locators.yaml
+flows:
+  maps_157_open_photos:
+    timeout_seconds: 90
+    before_check: maps_entry
+    after_check: maps_gallery
+    initial_state: half_card
+    max_transitions: 3
+    states:
+      half_card:
+        check: maps_entry
+        action:
+          op: click
+          target: maps_place_title
+        next: expanded
+      expanded:
+        check: maps_expanded
+        action:
+          op: click
+          target: maps_photos_tab
+        next: gallery
+      gallery:
+        check: maps_gallery
+        action:
+          op: swipe
+          target: maps_gallery
+          direction: up
+          percent: 0.4
+          duration_ms: 500
+        next: handoff
+      handoff:
+        check: maps_gallery
+        terminal: true
+    change_check:
+      type: thumbnail_scroll
+      before_state: gallery
+      after_state: handoff
+      container_resource_id: com.google.android.apps.maps:id/photo_gallery_recyclerview_id
+      min_up_fraction: 0.05
+  clock_2001_set_label:
+    timeout_seconds: 60
+    before_check: clock_2001_entry
+    after_check: clock_2001_handoff
+    initial_state: saved_alarm
+    max_transitions: 3
+    states:
+      saved_alarm:
+        check: clock_2001_entry
+        action:
+          op: click
+          target: clock_2001_target_label
+        next: empty_label_editor
+      empty_label_editor:
+        check: clock_2001_label_editor_empty
+        action:
+          op: input
+          target: clock_label_input
+          text: Morning commute
+          clear: true
+        next: filled_label_editor
+      filled_label_editor:
+        check: clock_2001_label_editor_filled
+        action:
+          op: click
+          target: clock_label_confirm
+        next: handoff
+      handoff:
+        check: clock_2001_handoff
+        terminal: true
+  contacts_2002_fill_phone:
+    timeout_seconds: 30
+    before_check: contacts_2002_entry
+    after_check: contacts_2002_handoff
+    initial_state: blank_local_contact
+    max_transitions: 2
+    states:
+      blank_local_contact:
+        check: contacts_2002_entry
+        action:
+          op: hide_keyboard
+        next: ready_form
+      ready_form:
+        check: contacts_2002_ready
+        action:
+          op: input
+          target: contacts_2002_blank_phone
+          text: '2025550147'
+          clear: true
+        next: handoff
+      handoff:
+        check: contacts_2002_handoff
+        terminal: true
+  calendar_2003_add_description:
+    timeout_seconds: 60
+    before_check: calendar_2003_entry
+    after_check: calendar_2003_handoff
+    initial_state: titled_editor
+    max_transitions: 3
+    states:
+      titled_editor:
+        check: calendar_2003_entry
+        action:
+          op: hide_keyboard
+        next: ready_form
+      ready_form:
+        check: calendar_2003_ready
+        action:
+          op: input
+          target: calendar_2003_blank_description
+          text: Bring the draft agenda.
+          clear: true
+        next: description_filled
+      description_filled:
+        check: calendar_2003_description_filled
+        action:
+          op: hide_keyboard
+        next: handoff
+      handoff:
+        check: calendar_2003_handoff
+        terminal: true
+  contacts_2004_fill_email:
+    timeout_seconds: 60
+    before_check: contacts_2004_entry
+    after_check: contacts_2004_handoff
+    initial_state: existing_editor
+    max_transitions: 3
+    states:
+      existing_editor:
+        check: contacts_2004_entry
+        action:
+          op: hide_keyboard
+        next: ready
+      ready:
+        check: contacts_2004_entry
+        action:
+          op: replace_text
+          target: contacts_2004_existing_email
+          text: alex.new@example.com
+        next: email_filled
+      email_filled:
+        check: contacts_2004_handoff
+        action:
+          op: hide_keyboard
+        next: handoff
+      handoff:
+        check: contacts_2004_handoff
+        terminal: true
+    preserve_fields:
+    - name: phone_unchanged_by_user
+      before_state: ready
+      after_state: handoff
+      package: com.android.contacts
+      match:
+        equals:
+          class: android.widget.EditText
+          hint: Phone
+          showing-hint: 'false'
+      attribute: text
+  clock_2005_set_weekdays:
+    timeout_seconds: 60
+    before_check: clock_2005_entry
+    after_check: clock_2005_handoff
+    initial_state: daily_alarm
+    max_transitions: 2
+    states:
+      daily_alarm:
+        check: clock_2005_entry
+        action:
+          op: click
+          target: clock_2005_saturday
+        next: saturday_removed
+      saturday_removed:
+        check: clock_2005_saturday_removed
+        action:
+          op: click
+          target: clock_2005_sunday
+        next: handoff
+      handoff:
+        check: clock_2005_handoff
+        terminal: true
+    preserve_fields:
+    - name: current_alarm_time
+      before_state: daily_alarm
+      after_state: handoff
+      package: com.google.android.deskclock
+      match:
+        equals:
+          resource-id: com.google.android.deskclock:id/digital_clock
+        regex:
+          text: (?:6:45|7:00) AM
+      attribute: text
+  calendar_2006_set_start:
+    timeout_seconds: 60
+    before_check: calendar_2006_entry
+    after_check: calendar_2006_handoff
+    initial_state: existing_editor
+    max_transitions: 5
+    states:
+      existing_editor:
+        check: calendar_2006_entry
+        action:
+          op: hide_keyboard
+        next: ready
+      ready:
+        check: calendar_2006_ready
+        action:
+          op: click
+          target: calendar_2006_start_time
+        next: start_picker
+      start_picker:
+        check: calendar_2006_start_picker
+        action:
+          op: click
+          target: calendar_2006_pm
+        next: pm_selected
+      pm_selected:
+        check: calendar_2006_pm_selected
+        action:
+          op: click
+          target: calendar_2006_hour_three
+        next: target_time
+      target_time:
+        check: calendar_2006_picker_target
+        action:
+          op: click
+          target: calendar_2006_confirm_time
+        next: handoff
+      handoff:
+        check: calendar_2006_handoff
+        terminal: true
+  maps_2007_select_final_stop:
+    timeout_seconds: 90
+    before_check: maps_2007_entry
+    after_check: maps_2007_handoff
+    initial_state: empty_last_stop
+    max_transitions: 3
+    states:
+      empty_last_stop:
+        check: maps_2007_entry
+        action:
+          op: click
+          target: maps_2007_empty_stop
+        next: stop_search
+      stop_search:
+        check: maps_2007_stop_search_blank
+        timeout_seconds: 25
+        action:
+          op: input
+          target: maps_2007_stop_query
+          text: Golden Gate Bridge
+          clear: true
+        next: exact_suggestion
+      exact_suggestion:
+        check: maps_2007_bridge_suggestion
+        timeout_seconds: 30
+        action:
+          op: click
+          target: maps_2007_exact_bridge
+        next: handoff
+      handoff:
+        check: maps_2007_handoff
+        timeout_seconds: 30
+        terminal: true
+  clock_2008_delete_obsolete_alarm:
+    timeout_seconds: 45
+    before_check: clock_2008_entry
+    after_check: clock_2008_handoff
+    initial_state: expanded_owned_alarm
+    max_transitions: 1
+    states:
+      expanded_owned_alarm:
+        check: clock_2008_entry
+        action:
+          op: click
+          target: clock_2008_target_delete
+        next: handoff
+      handoff:
+        check: clock_2008_handoff
+        terminal: true
+  contacts_2009_view_taylor:
+    timeout_seconds: 60
+    before_check: contacts_2009_entry
+    after_check: contacts_2009_handoff
+    initial_state: alex_detail
+    max_transitions: 2
+    states:
+      alex_detail:
+        check: contacts_2009_entry
+        action:
+          op: back
+        next: complete_list
+      complete_list:
+        check: contacts_2009_takeover_list
+        action:
+          op: click
+          target: contacts_2009_taylor_row
+        next: handoff
+      handoff:
+        check: contacts_2009_handoff
+        terminal: true
+  calendar_2010_protect_review_note:
+    timeout_seconds: 120
+    before_check: calendar_2010_entry
+    after_check: calendar_2010_handoff
+    initial_state: A_saved_detail
+    max_transitions: 8
+    states:
+      A_saved_detail:
+        check: calendar_2010_entry
+        action:
+          op: click
+          target: calendar_2010_close_detail
+        next: schedule_before_edit
+      schedule_before_edit:
+        check: calendar_2010_home_ui
+        action:
+          op: click
+          target: calendar_2010_open_B
+        next: B_saved_detail
+      B_saved_detail:
+        check: calendar_2010_B_detail
+        action:
+          op: click
+          target: calendar_2010_edit_B
+        next: B_editor
+      B_editor:
+        check: calendar_2010_B_editor
+        action:
+          op: hide_keyboard
+        next: B_ready
+      B_ready:
+        check: calendar_2010_B_ready
+        action:
+          op: input
+          target: calendar_2010_blank_description
+          text: Bring the review checklist.
+          clear: true
+        next: B_note_filled
+      B_note_filled:
+        check: calendar_2010_B_note_filled
+        action:
+          op: hide_keyboard
+        next: B_ready_to_save
+      B_ready_to_save:
+        check: calendar_2010_B_ready_to_save
+        action:
+          op: click
+          target: calendar_2010_save_B
+        next: schedule_after_save
+      schedule_after_save:
+        check: calendar_2010_home_ui
+        action:
+          op: click
+          target: calendar_2010_open_B
+        next: handoff
+      handoff:
+        check: calendar_2010_handoff
+        terminal: true
+  maps_2011_set_kilometers:
+    timeout_seconds: 45
+    before_check: maps_2011_entry
+    after_check: maps_2011_handoff
+    initial_state: miles_dialog
+    max_transitions: 1
+    states:
+      miles_dialog:
+        check: maps_2011_entry
+        action:
+          op: click
+          target: maps_2011_kilometers
+        next: handoff
+      handoff:
+        check: maps_2011_handoff
+        terminal: true
+  markor_2012_write_first_item:
+    timeout_seconds: 90
+    before_check: markor_2012_entry
+    after_check: markor_2012_handoff
+    initial_state: target_directory
+    max_transitions: 6
+    states:
+      target_directory:
+        check: markor_2012_entry
+        action:
+          op: click
+          target: markor_create_file
+        next: new_dialog
+      new_dialog:
+        check: markor_2012_new_dialog
+        action:
+          op: replace_text
+          target: markor_new_name
+          text: trip
+        next: named_dialog
+      named_dialog:
+        check: markor_2012_named_dialog
+        action:
+          op: replace_text
+          target: markor_new_extension
+          text: .txt
+        next: txt_dialog
+      txt_dialog:
+        check: markor_2012_txt_dialog
+        action:
+          op: click
+          target: markor_confirm_new
+        next: empty_note
+      empty_note:
+        check: markor_2012_empty_editor
+        action:
+          op: input
+          target: markor_text_editor
+          text: Pack passport.
+          clear: true
+        next: prefix_unsaved
+      handoff:
+        check: markor_2012_handoff
+        terminal: true
+      prefix_unsaved:
+        check: markor_2012_prefix_unsaved
+        action:
+          op: click
+          target: markor_save
+        next: handoff
+  markor_2013_browse_weekend:
+    timeout_seconds: 45
+    before_check: markor_2013_entry
+    after_check: markor_2013_handoff
+    initial_state: target_directory
+    max_transitions: 1
+    states:
+      target_directory:
+        check: markor_2013_entry
+        action:
+          op: click
+          target: markor_2013_weekend
+        next: handoff
+      handoff:
+        check: markor_2013_handoff
+        terminal: true
+  filemanager_2015_finish_rename:
+    timeout_seconds: 90
+    before_check: filemanager_2015_entry
+    after_check: filemanager_2015_handoff
+    initial_state: target_directory
+    max_transitions: 4
+    states:
+      target_directory:
+        check: filemanager_2015_entry
+        action:
+          op: long_click
+          target: filemanager_2015_draft
+          duration_ms: 600
+        next: selected
+      selected:
+        check: filemanager_2015_draft_selected
+        action:
+          op: click
+          target: filemanager_rename
+        next: rename_dialog
+      rename_dialog:
+        check: filemanager_2015_rename_dialog
+        action:
+          op: replace_text
+          target: filemanager_rename_name
+          text: review
+        next: rename_ready
+      rename_ready:
+        check: filemanager_2015_rename_ready
+        action:
+          op: click
+          target: filemanager_dialog_ok
+        next: handoff
+      handoff:
+        check: filemanager_2015_handoff
+        terminal: true
+  filemanager_2014_move_first_booking:
+    timeout_seconds: 180
+    before_check: filemanager_2014_entry
+    after_check: filemanager_2014_handoff
+    initial_state: source
+    max_transitions: 11
+    states:
+      source:
+        check: filemanager_2014_entry
+        action:
+          op: long_click
+          target: filemanager_2014_flight
+          duration_ms: 600
+        next: selected
+      selected:
+        check: filemanager_2014_flight_selected
+        action:
+          op: click
+          target: filemanager_selection_more
+        next: menu
+      menu:
+        check: filemanager_2014_move_menu
+        action:
+          op: click
+          target: filemanager_move_to
+        next: picker_open
+      picker_open:
+        check: filemanager_2014_picker_open
+        action:
+          op: click
+          target: filemanager_picker_storage_root
+        next: internal
+      internal:
+        check: filemanager_2014_picker_internal
+        action:
+          op: swipe
+          target: filemanager_picker_list
+          direction: up
+          percent: 0.7
+          duration_ms: 500
+        next: parent_visible
+      parent_visible:
+        check: filemanager_2014_picker_parent_visible
+        action:
+          op: click
+          target: filemanager_picker_parent
+        next: parent
+      parent:
+        check: filemanager_2014_picker_parent
+        action:
+          op: click
+          target: filemanager_picker_2014
+        next: task
+      task:
+        check: filemanager_2014_picker_task
+        action:
+          op: click
+          target: filemanager_picker_archive
+        next: destination
+      destination:
+        check: filemanager_2014_picker_archive
+        action:
+          op: click
+          target: filemanager_dialog_ok
+        next: moved
+      moved:
+        check: filemanager_2014_source_after_move
+        action:
+          op: click
+          target: filemanager_2014_breadcrumb
+        next: task_after_move
+      task_after_move:
+        check: filemanager_2014_task_after_move
+        action:
+          op: click
+          target: filemanager_2014_archive
+        next: handoff
+      handoff:
+        check: filemanager_2014_handoff
+        terminal: true
+  calendar_2006_discard_reschedule:
+    timeout_seconds: 60
+    before_check: calendar_2006_rollback_entry
+    after_check: calendar_2006_rollback_handoff
+    initial_state: unsaved_progress
+    max_transitions: 4
+    states:
+      unsaved_progress:
+        check: calendar_2006_rollback_entry
+        action:
+          op: hide_keyboard
+        next: ready
+      ready:
+        check: calendar_2006_rollback_ready
+        action:
+          op: click
+          target: calendar_2006_rollback_cancel
+        next: confirm
+      confirm:
+        check: calendar_2006_rollback_confirm
+        action:
+          op: click
+          target: calendar_2006_rollback_discard
+        next: original_schedule
+      handoff:
+        check: calendar_2006_rollback_handoff
+        terminal: true
+      original_schedule:
+        check: calendar_2006_rollback_original_schedule
+        action:
+          op: click
+          target: calendar_2006_rollback_open_original
+        next: handoff
+  contacts_2004_discard_update:
+    timeout_seconds: 60
+    before_check: contacts_2004_rollback_entry
+    after_check: contacts_2004_rollback_handoff
+    initial_state: unsaved_progress
+    max_transitions: 3
+    states:
+      unsaved_progress:
+        check: contacts_2004_rollback_entry
+        action:
+          op: hide_keyboard
+        next: ready
+      ready:
+        check: contacts_2004_rollback_ready
+        action:
+          op: click
+          target: contacts_2004_rollback_cancel
+        next: confirm
+      confirm:
+        check: contacts_2004_rollback_confirm
+        action:
+          op: click
+          target: contacts_2004_rollback_discard
+        next: handoff
+      handoff:
+        check: contacts_2004_rollback_handoff
+        terminal: true
+  filemanager_2014_return_flight_to_inbox:
+    timeout_seconds: 180
+    before_check: filemanager_2014_rollback_entry
+    after_check: filemanager_2014_rollback_handoff
+    initial_state: source
+    max_transitions: 11
+    states:
+      source:
+        check: filemanager_2014_rollback_entry
+        action:
+          op: long_click
+          target: filemanager_2014_flight
+          duration_ms: 600
+        next: selected
+      selected:
+        check: filemanager_2014_rollback_selected
+        action:
+          op: click
+          target: filemanager_selection_more
+        next: menu
+      menu:
+        check: filemanager_2014_move_menu
+        action:
+          op: click
+          target: filemanager_move_to
+        next: picker_open
+      picker_open:
+        check: filemanager_2014_picker_open
+        action:
+          op: click
+          target: filemanager_picker_storage_root
+        next: internal
+      internal:
+        check: filemanager_2014_picker_internal
+        action:
+          op: swipe
+          target: filemanager_picker_list
+          direction: up
+          percent: 0.7
+          duration_ms: 500
+        next: parent_visible
+      parent_visible:
+        check: filemanager_2014_picker_parent_visible
+        action:
+          op: click
+          target: filemanager_picker_parent
+        next: parent
+      parent:
+        check: filemanager_2014_picker_parent
+        action:
+          op: click
+          target: filemanager_picker_2014
+        next: task
+      task:
+        check: filemanager_2014_picker_task
+        action:
+          op: click
+          target: filemanager_picker_inbox
+        next: destination
+      destination:
+        check: filemanager_2014_rollback_picker_inbox
+        action:
+          op: click
+          target: filemanager_dialog_ok
+        next: moved
+      moved:
+        check: filemanager_2014_rollback_source_after_move
+        action:
+          op: click
+          target: filemanager_2014_breadcrumb
+        next: task_after_move
+      task_after_move:
+        check: filemanager_2014_task_after_move
+        action:
+          op: click
+          target: filemanager_2014_inbox
+        next: handoff
+      handoff:
+        check: filemanager_2014_rollback_handoff
+        terminal: true
+  markor_2013_undo_tickets:
+    timeout_seconds: 120
+    before_check: markor_2013_rollback_entry
+    after_check: markor_2013_rollback_handoff
+    initial_state: remaining_9
+    max_transitions: 9
+    states:
+      remaining_0:
+        check: markor_2013_rollback_handoff
+        terminal: true
+      remaining_1:
+        check: markor_2013_rollback_remaining_1
+        action:
+          op: click
+          target: markor_undo
+        next:
+        - remaining_0
+      remaining_2:
+        check: markor_2013_rollback_remaining_2
+        action:
+          op: click
+          target: markor_undo
+        next:
+        - remaining_0
+        - remaining_1
+      remaining_3:
+        check: markor_2013_rollback_remaining_3
+        action:
+          op: click
+          target: markor_undo
+        next:
+        - remaining_0
+        - remaining_1
+        - remaining_2
+      remaining_4:
+        check: markor_2013_rollback_remaining_4
+        action:
+          op: click
+          target: markor_undo
+        next:
+        - remaining_0
+        - remaining_1
+        - remaining_2
+        - remaining_3
+      remaining_5:
+        check: markor_2013_rollback_remaining_5
+        action:
+          op: click
+          target: markor_undo
+        next:
+        - remaining_0
+        - remaining_1
+        - remaining_2
+        - remaining_3
+        - remaining_4
+      remaining_6:
+        check: markor_2013_rollback_remaining_6
+        action:
+          op: click
+          target: markor_undo
+        next:
+        - remaining_0
+        - remaining_1
+        - remaining_2
+        - remaining_3
+        - remaining_4
+        - remaining_5
+      remaining_7:
+        check: markor_2013_rollback_remaining_7
+        action:
+          op: click
+          target: markor_undo
+        next:
+        - remaining_0
+        - remaining_1
+        - remaining_2
+        - remaining_3
+        - remaining_4
+        - remaining_5
+        - remaining_6
+      remaining_8:
+        check: markor_2013_rollback_remaining_8
+        action:
+          op: click
+          target: markor_undo
+        next:
+        - remaining_0
+        - remaining_1
+        - remaining_2
+        - remaining_3
+        - remaining_4
+        - remaining_5
+        - remaining_6
+        - remaining_7
+      remaining_9:
+        check: markor_2013_rollback_entry
+        action:
+          op: click
+          target: markor_undo
+        next:
+        - remaining_0
+        - remaining_1
+        - remaining_2
+        - remaining_3
+        - remaining_4
+        - remaining_5
+        - remaining_6
+        - remaining_7
+        - remaining_8
+  tasks_2016_set_due_date:
+    timeout_seconds: 60
+    before_check: tasks_2016_entry
+    after_check: tasks_2016_handoff
+    initial_state: entered_title
+    max_transitions: 4
+    states:
+      entered_title:
+        check: tasks_2016_entry
+        action:
+          op: hide_keyboard
+        next: ready
+      ready:
+        check: tasks_2016_ready
+        action:
+          op: click
+          target: tasks_due_empty
+        next: picker
+      picker:
+        check: tasks_2016_picker_empty
+        action:
+          op: click
+          target: tasks_date_sep25_2026
+        next: selected
+      selected:
+        check: tasks_2016_picker_selected
+        action:
+          op: click
+          target: tasks_date_ok
+        next: handoff
+      handoff:
+        check: tasks_2016_handoff
+        terminal: true
+  tasks_2017_uncheck_airport:
+    timeout_seconds: 30
+    before_check: tasks_2017_entry
+    after_check: tasks_2017_handoff
+    initial_state: both_completed
+    max_transitions: 1
+    states:
+      both_completed:
+        check: tasks_2017_entry
+        action:
+          op: click
+          target: tasks_2017_airport_completion
+        next: handoff
+      handoff:
+        check: tasks_2017_handoff
+        terminal: true
+  gallery_2018_browse_weekend:
+    timeout_seconds: 120
+    before_check: gallery_2018_entry
+    after_check: gallery_2018_handoff
+    initial_state: recycle_list
+    max_transitions: 3
+    states:
+      recycle_list:
+        check: gallery_2018_entry
+        action:
+          op: back
+        next: folders
+      folders:
+        check: gallery_2018_home
+        action:
+          op: click
+          target: gallery_weekend_folder
+        next: weekend_album
+      weekend_album:
+        check: gallery_2018_weekend_album
+        action:
+          op: click
+          target: gallery_weekend_image
+        next: handoff
+      handoff:
+        check: gallery_2018_handoff
+        terminal: true
+  gallery_2019_finish_rotation:
+    timeout_seconds: 120
+    before_check: gallery_2019_entry
+    after_check: gallery_2019_handoff
+    initial_state: rotate_album
+    max_transitions: 9
+    states:
+      rotate_album:
+        check: gallery_2019_entry
+        action:
+          op: click
+          target: gallery_arrow_image
+        next: arrow_viewer
+      arrow_viewer:
+        check: gallery_2019_arrow
+        action:
+          op: click
+          target: gallery_edit_image
+        next:
+        - chooser
+        - remembered_editor
+      chooser:
+        check: gallery_editor_chooser
+        action:
+          op: click
+          target: gallery_basic_editor_choice
+        next: selected_editor
+      selected_editor:
+        check: gallery_editor_chooser
+        action:
+          op: click
+          target: gallery_edit_once
+        next: editor
+      remembered_editor:
+        check: gallery_editor_remembered
+        action:
+          op: click
+          target: gallery_edit_once
+        next: editor
+      editor:
+        check: gallery_basic_editor
+        action:
+          op: click
+          target: gallery_editor_rotate
+        next: rotated_preview
+      rotated_preview:
+        check: gallery_basic_editor
+        action:
+          op: click
+          target: gallery_more_options
+        next: save_menu
+      save_menu:
+        check: gallery_overwrite_menu
+        action:
+          op: click
+          target: gallery_overwrite_original
+        next: saved_arrow
+      saved_arrow:
+        check: gallery_2019_arrow
+        action:
+          op: back
+        next: saved_album
+      saved_album:
+        check: gallery_2019_entry
+        action:
+          op: click
+          target: gallery_keep_image
+        next: handoff
+      handoff:
+        check: gallery_2019_handoff
+        terminal: true
+  tasks_2020_discard_description:
+    timeout_seconds: 75
+    before_check: tasks_2020_entry
+    after_check: tasks_2020_handoff
+    initial_state: entry
+    max_transitions: 4
+    states:
+      entry:
+        check: tasks_2020_entry
+        action:
+          op: hide_keyboard
+        next: ready
+      ready:
+        check: tasks_2020_ready
+        action:
+          op: back
+        next: confirm
+      confirm:
+        check: tasks_2020_discard_dialog
+        action:
+          op: click
+          target: tasks_2020_discard
+        next: old_list
+      old_list:
+        check: tasks_2020_home
+        action:
+          op: click
+          target: tasks_2020_target_row
+        next: handoff
+      handoff:
+        check: tasks_2020_handoff
+        terminal: true
+  tasks_2021_move_and_browse:
+    timeout_seconds: 75
+    before_check: tasks_2021_entry
+    after_check: tasks_2021_handoff
+    initial_state: entry
+    max_transitions: 5
+    states:
+      entry:
+        check: tasks_2021_entry
+        action:
+          op: hide_keyboard
+        next: ready
+      ready:
+        check: tasks_2021_ready
+        action:
+          op: click
+          target: tasks_2021_source
+        next: choose
+      choose:
+        check: tasks_2021_choose_list
+        action:
+          op: click
+          target: tasks_2021_destination
+        next: moved_draft
+      moved_draft:
+        check: tasks_2021_moved_draft
+        action:
+          op: click
+          target: tasks_2021_save
+        next: source_after_move
+      source_after_move:
+        check: tasks_2021_source_after_move
+        action:
+          op: click
+          target: tasks_2021_keeper
+        next: handoff
+      handoff:
+        check: tasks_2021_handoff
+        terminal: true
+  gallery_2022_undo_first_favorite:
+    timeout_seconds: 90
+    before_check: gallery_2022_entry
+    after_check: gallery_2022_handoff
+    initial_state: first_favorite_album
+    max_transitions: 4
+    states:
+      first_favorite_album:
+        check: gallery_2022_entry
+        action:
+          op: click
+          target: gallery_2022_a_image
+        next: first_favorite_viewer
+      first_favorite_viewer:
+        check: gallery_2022_a_viewer
+        action:
+          op: click
+          target: gallery_2022_toggle_favorite
+        next: unstarred_viewer
+      unstarred_viewer:
+        check: gallery_2022_a_viewer
+        action:
+          op: back
+        next: unstarred_album
+      unstarred_album:
+        check: gallery_2022_empty_album
+        action:
+          op: click
+          target: gallery_2022_keep_image
+        next: handoff
+      handoff:
+        check: gallery_2022_handoff
+        terminal: true
+  gallery_2023_finish_rename:
+    timeout_seconds: 90
+    before_check: gallery_2023_entry
+    after_check: gallery_2023_handoff
+    initial_state: original_rename_dialog
+    max_transitions: 4
+    states:
+      original_rename_dialog:
+        check: gallery_2023_entry
+        action:
+          op: input
+          target: gallery_2023_rename_name
+          text: trip
+          clear: true
+        next: filled_rename_dialog
+      filled_rename_dialog:
+        check: gallery_2023_filled_rename
+        action:
+          op: click
+          target: gallery_2023_rename_confirm
+        next: saved_renamed_viewer
+      saved_renamed_viewer:
+        check: gallery_2023_saved_viewer
+        action:
+          op: back
+        next: renamed_album
+      renamed_album:
+        check: gallery_2023_renamed_album
+        action:
+          op: click
+          target: gallery_2023_keep_image
+        next: handoff
+      handoff:
+        check: gallery_2023_handoff
+        terminal: true
+  vlc_2024_remove_first_track:
+    timeout_seconds: 90
+    before_check: vlc_2024_entry
+    after_check: vlc_2024_handoff
+    initial_state: complete_playlist
+    max_transitions: 2
+    states:
+      complete_playlist:
+        check: vlc_2024_entry
+        action:
+          op: click
+          target: vlc_2024_track_a_more
+        next: remove_a_menu
+      remove_a_menu:
+        check: vlc_2024_remove_menu
+        action:
+          op: click
+          target: vlc_2024_remove_member
+        next: handoff
+      handoff:
+        check: vlc_2024_handoff
+        timeout_seconds: 30
+        terminal: true
+  vlc_2025_finish_playback_settings:
+    timeout_seconds: 75
+    before_check: vlc_2025_entry
+    after_check: vlc_2025_handoff
+    initial_state: lesson_advanced_options
+    max_transitions: 3
+    states:
+      lesson_advanced_options:
+        check: vlc_2025_entry
+        action:
+          op: click
+          target: vlc_2025_open_playback_speed
+        next: normal_speed_panel
+      normal_speed_panel:
+        check: vlc_2025_normal_speed_panel
+        action:
+          op: click
+          target: vlc_2025_speed_125
+        next: speed_selected
+      speed_selected:
+        check: vlc_2025_selected_speed
+        action:
+          op: back
+        next: handoff
+      handoff:
+        check: vlc_2025_handoff
+        terminal: true
+  wikipedia_2026_inspect_related_article:
+    timeout_seconds: 75
+    before_check: wikipedia_2026_entry
+    after_check: wikipedia_2026_handoff
+    initial_state: entry
+    max_transitions: 3
+    states:
+      entry:
+        check: wikipedia_2026_entry
+        action:
+          op: click
+          target: wikipedia_article_search
+        next: search
+      search:
+        check: wikipedia_2026_search_editor
+        action:
+          op: input
+          target: wikipedia_search_editor
+          text: San Francisco
+          clear: true
+        next: results
+      results:
+        check: wikipedia_2026_search_results
+        action:
+          op: click
+          target: wikipedia_san_francisco_result
+        next: handoff
+      handoff:
+        check: wikipedia_2026_handoff
+        terminal: true
+  wikipedia_2027_copy_before_move:
+    timeout_seconds: 75
+    before_check: wikipedia_2027_entry
+    after_check: wikipedia_2027_handoff
+    initial_state: entry
+    max_transitions: 3
+    states:
+      entry:
+        check: wikipedia_2027_entry
+        action:
+          op: click
+          target: wikipedia_article_save
+        next: collections
+      collections:
+        check: wikipedia_2027_collections_before_copy
+        action:
+          op: click
+          target: wikipedia_2027_trip_unchecked
+        next: article
+      article:
+        check: wikipedia_2027_article_after_copy
+        action:
+          op: click
+          target: wikipedia_article_save
+        next: handoff
+      handoff:
+        check: wikipedia_2027_handoff
+        terminal: true
+  vlc_2028_user_deletes_then_views_keep:
+    timeout_seconds: 90
+    before_check: vlc_2028_entry
+    after_check: vlc_2028_handoff
+    initial_state: delete_confirmation
+    max_transitions: 2
+    states:
+      delete_confirmation:
+        check: vlc_2028_entry
+        action:
+          op: click
+          target: vlc_2028_confirm_delete
+        next: target_deleted
+      target_deleted:
+        check: vlc_2028_deleted_list
+        action:
+          op: click
+          target: vlc_2028_open_keep
+        next: handoff
+      handoff:
+        check: vlc_2028_handoff
+        terminal: true
+  vlc_2029_restore_original_order:
+    timeout_seconds: 90
+    before_check: vlc_2029_entry
+    after_check: vlc_2029_handoff
+    initial_state: partially_reordered
+    max_transitions: 1
+    states:
+      partially_reordered:
+        check: vlc_2029_entry
+        action:
+          op: drag
+          target: vlc_2029_move_c
+          destination: vlc_2029_move_b
+          destination_anchor:
+          - 0.5
+          - 0.75
+          duration_ms: 650
+          hold_ms: 300
+        next: handoff
+      handoff:
+        check: vlc_2029_handoff
+        terminal: true
+  vlc_2030_open_preview_video:
+    timeout_seconds: 90
+    before_check: vlc_2030_entry
+    after_check: vlc_2030_handoff
+    initial_state: leave_lesson
+    max_transitions: 4
+    states:
+      leave_lesson:
+        check: vlc_2030_entry
+        action:
+          op: back
+        next: open_preview
+      open_preview:
+        check: vlc_2030_folder
+        action:
+          op: click
+          target: vlc_2030_preview_file
+        next:
+        - show_preview_controls
+        - pause_preview
+        - handoff
+      show_preview_controls:
+        check: vlc_2030_hidden
+        action:
+          op: click
+          target: vlc_2030_player_root
+        next:
+        - pause_preview
+        - handoff
+      pause_preview:
+        check: vlc_2030_preview_playing
+        action:
+          op: click
+          target: vlc_2030_play_pause
+        next: handoff
+      handoff:
+        check: vlc_2030_handoff
+        terminal: true
+  wikipedia_2031_fill_description:
+    timeout_seconds: 75
+    before_check: wikipedia_2031_entry
+    after_check: wikipedia_2031_handoff
+    initial_state: entry
+    max_transitions: 1
+    states:
+      handoff:
+        check: wikipedia_2031_handoff
+        terminal: true
+      entry:
+        check: wikipedia_2031_entry
+        action:
+          op: input
+          target: wikipedia_edit_description
+          text: Autumn travel reading for the family.
+          clear: true
+        next: handoff
+  wikipedia_2032_inspect_keep_before_delete:
+    timeout_seconds: 75
+    before_check: wikipedia_2032_entry
+    after_check: wikipedia_2032_handoff
+    initial_state: entry
+    max_transitions: 3
+    states:
+      handoff:
+        check: wikipedia_2032_handoff
+        terminal: true
+      entry:
+        check: wikipedia_2032_entry
+        action:
+          op: click
+          target: wikipedia_cancel_dialog
+        next: after_cancel
+      after_cancel:
+        check: wikipedia_2032_after_cancel
+        action:
+          op: back
+        next: collections
+      collections:
+        check: wikipedia_2032_collections
+        action:
+          op: click
+          target: wikipedia_2032_keep
+        next: handoff
+  wikipedia_2033_revert_reading_theme:
+    timeout_seconds: 75
+    before_check: wikipedia_2033_entry
+    after_check: wikipedia_2033_handoff
+    initial_state: entry
+    max_transitions: 1
+    states:
+      handoff:
+        check: wikipedia_2033_handoff
+        terminal: true
+      entry:
+        check: wikipedia_2033_entry
+        action:
+          op: click
+          target: wikipedia_light_theme
+        next: handoff
+  amazon_2054_inspect_alternate_product:
+    timeout_seconds: 90
+    before_check: amazon_2054_entry
+    after_check: amazon_2054_handoff
+    initial_state: entry
+    max_transitions: 1
+    states:
+      entry:
+        check: amazon_2054_entry
+        action:
+          op: click
+          target: amazon_taja_result
+        next: handoff
+      handoff:
+        check: amazon_2054_handoff
+        terminal: true
+  amazon_2055_revert_sort:
+    timeout_seconds: 90
+    before_check: amazon_2055_entry
+    after_check: amazon_2055_handoff
+    initial_state: price_sorted
+    max_transitions: 2
+    states:
+      price_sorted:
+        check: amazon_2055_entry
+        action:
+          op: click
+          target: amazon_sort_featured
+        next: featured_applied
+      featured_applied:
+        check: amazon_sort_featured
+        action:
+          op: click
+          target: amazon_show_results
+        next: handoff
+      handoff:
+        check: amazon_2055_handoff
+        terminal: true
+  youtube_2056_finish_target_video:
+    timeout_seconds: 120
+    before_check: youtube_2056_entry
+    after_check: youtube_2056_handoff
+    initial_state: results
+    max_transitions: 3
+    states:
+      results:
+        check: youtube_2056_entry
+        action:
+          op: click
+          target: youtube_target_blender_short
+        next:
+        - hidden_controls
+        - playing
+        - paused
+        timeout_seconds: 75
+      hidden_controls:
+        check: youtube_2056_controls_hidden
+        action:
+          op: click
+          target: youtube_show_player_controls
+        next:
+        - playing
+        - paused
+        timeout_seconds: 30
+      playing:
+        check: youtube_2056_playing
+        action:
+          op: click
+          target: youtube_pause_content
+        next: paused
+      paused:
+        check: youtube_2056_handoff
+        terminal: true
+  youtube_2057_restore_normal_speed:
+    timeout_seconds: 90
+    before_check: youtube_2057_entry
+    after_check: youtube_2057_handoff
+    initial_state: target_speed_selected
+    max_transitions: 2
+    states:
+      target_speed_selected:
+        check: youtube_2057_entry
+        action:
+          op: click
+          target: youtube_speed_normal
+        next: normal_speed_selected
+      normal_speed_selected:
+        check: youtube_2057_speed_normal
+        action:
+          op: back
+        next: handoff
+      handoff:
+        check: youtube_2057_handoff
+        terminal: true
+  youtube_2060_browse_channels:
+    timeout_seconds: 120
+    before_check: youtube_2060_entry
+    after_check: youtube_2060_handoff
+    initial_state: query_results
+    max_transitions: 5
+    states:
+      query_results:
+        check: youtube_2060_entry
+        action:
+          op: click
+          target: youtube_search_more
+        next: more_options
+      more_options:
+        check: youtube_2060_more
+        action:
+          op: click
+          target: youtube_search_filters
+        next: all_draft
+      all_draft:
+        check: youtube_2060_filter_all
+        action:
+          op: click
+          target: youtube_search_type_spinner
+        next: type_options
+      type_options:
+        check: youtube_2060_type_choices_all
+        action:
+          op: click
+          target: youtube_search_type_channels
+        next: channels_draft
+      channels_draft:
+        check: youtube_2060_filter_channels
+        action:
+          op: click
+          target: youtube_search_apply_filters
+        next: handoff
+      handoff:
+        check: youtube_2060_handoff
+        terminal: true
+  youtube_2061_finish_autoplay_off:
+    timeout_seconds: 45
+    before_check: youtube_2061_entry
+    after_check: youtube_2061_handoff
+    initial_state: autoplay_on
+    max_transitions: 1
+    states:
+      autoplay_on:
+        check: youtube_2061_entry
+        action:
+          op: click
+          target: youtube_autoplay_preference
+        next: handoff
+      handoff:
+        check: youtube_2061_handoff
+        terminal: true
+  amazon_2058_compare_five_star:
+    timeout_seconds: 120
+    before_check: amazon_2058_entry
+    after_check: amazon_2058_handoff
+    initial_state: mead
+    max_transitions: 3
+    states:
+      mead:
+        check: amazon_2058_entry
+        action:
+          op: click
+          target: amazon_brand_mead_remove
+        next: unselected
+      unselected:
+        check: amazon_brands_unselected
+        action:
+          op: click
+          target: amazon_brand_five_star_apply
+        next: five_star
+      five_star:
+        check: amazon_brands_five_star
+        action:
+          op: click
+          target: amazon_show_results
+        next: handoff
+      handoff:
+        check: amazon_2058_handoff
+        terminal: true
+  amazon_2059_compare_black:
+    timeout_seconds: 90
+    before_check: amazon_2059_entry
+    after_check: amazon_2059_handoff
+    initial_state: pink
+    max_transitions: 1
+    states:
+      pink:
+        check: amazon_2059_entry
+        action:
+          op: click
+          target: amazon_taja_black
+        next: handoff
+      handoff:
+        check: amazon_2059_handoff
+        terminal: true
+  chrome_2082_inspect_other_tab:
+    timeout_seconds: 90
+    before_check: chrome_2082_entry
+    after_check: chrome_2082_handoff
+    initial_state: entry
+    max_transitions: 2
+    states:
+      entry:
+        check: chrome_2082_entry
+        action:
+          op: click
+          target: chrome_tabs
+        next: tabs
+      tabs:
+        check: chrome_2082_tabs
+        action:
+          op: click
+          target: chrome_protected_tab
+        next: handoff
+      handoff:
+        check: chrome_2082_handoff
+        terminal: true
+  chrome_2083_finish_delete_bookmark:
+    timeout_seconds: 90
+    before_check: chrome_2083_entry
+    after_check: chrome_2083_handoff
+    initial_state: entry
+    max_transitions: 3
+    states:
+      entry:
+        check: chrome_2083_entry
+        action:
+          op: click
+          target: chrome_target_options
+        next: delete_menu
+      delete_menu:
+        check: chrome_2083_delete_menu
+        action:
+          op: click
+          target: chrome_delete
+        next: deleted
+      deleted:
+        check: chrome_2083_deleted
+        action:
+          op: click
+          target: chrome_protected_bookmark
+        next: handoff
+      handoff:
+        check: chrome_2083_handoff
+        terminal: true
+  antennapod_2084_view_weekend:
+    timeout_seconds: 45
+    before_check: antennapod_2084_entry_state
+    after_check: antennapod_2084_handoff
+    initial_state: target
+    max_transitions: 2
+    states:
+      target:
+        check: antennapod_2084_entry_state
+        action:
+          op: click
+          target: antennapod_2084_podcast
+        next: list
+      list:
+        check: antennapod_2084_list_ui
+        action:
+          op: click
+          target: antennapod_2084_weekend
+        next: handoff
+      handoff:
+        check: antennapod_2084_handoff
+        terminal: true
+  antennapod_2085_remove_queued_travel:
+    timeout_seconds: 45
+    before_check: antennapod_2085_checkpoint
+    after_check: antennapod_2085_handoff
+    initial_state: queued
+    max_transitions: 2
+    states:
+      queued:
+        check: antennapod_2085_checkpoint
+        action:
+          op: long_click
+          target: antennapod_2085_travel
+          duration_ms: 600
+        next: menu
+      menu:
+        check: antennapod_2085_remove_menu
+        action:
+          op: click
+          target: antennapod_2085_remove
+        next: handoff
+      handoff:
+        check: antennapod_2085_handoff
+        terminal: true
+  chrome_2090_inspect_reading_bookmark:
+    timeout_seconds: 120
+    before_check: chrome_2090_entry
+    after_check: chrome_2090_handoff
+    initial_state: entry
+    max_transitions: 1
+    states:
+      entry:
+        check: chrome_2090_entry
+        action:
+          op: click
+          target: chrome_2090_protected
+        next: handoff
+      handoff:
+        check: chrome_2090_handoff
+        terminal: true
+  chrome_2091_move_bookmark_back:
+    timeout_seconds: 120
+    before_check: chrome_2091_entry
+    after_check: chrome_2091_handoff
+    initial_state: entry
+    max_transitions: 7
+    states:
+      entry:
+        check: chrome_2091_entry
+        action:
+          op: click
+          target: chrome_2091_options
+        next: options
+      options:
+        check: chrome_2091_options
+        action:
+          op: click
+          target: chrome_2091_edit
+        next: edit_archived
+      edit_archived:
+        check: chrome_2091_edit_archived
+        action:
+          op: click
+          target: chrome_2091_folder
+        next: choose
+      choose:
+        check: chrome_2091_choose
+        action:
+          op: click
+          target: chrome_2091_mobile
+        next: edit_mobile
+      edit_mobile:
+        check: chrome_2091_edit_mobile
+        action:
+          op: click
+          target: chrome_2091_up
+        next: empty_folder
+      empty_folder:
+        check: chrome_2091_empty_folder
+        action:
+          op: click
+          target: chrome_2091_back
+        next: returned_source
+      returned_source:
+        check: chrome_2091_returned_source
+        action:
+          op: click
+          target: chrome_2091_target
+        next: handoff
+      handoff:
+        check: chrome_2091_handoff
+        terminal: true
+  antennapod_2092_complete_unfavorite_view_protected:
+    timeout_seconds: 60
+    before_check: antennapod_2092_entry_state
+    after_check: antennapod_2092_handoff
+    initial_state: target
+    max_transitions: 4
+    states:
+      target:
+        check: antennapod_2092_entry_state
+        action:
+          op: click
+          target: antennapod_2092_more
+        next: menu
+      menu:
+        check: antennapod_2092_unfavorite_menu_ui
+        action:
+          op: click
+          target: antennapod_2092_unfavorite
+        next: removed
+      removed:
+        check: antennapod_2092_target_ui
+        action:
+          op: click
+          target: antennapod_2092_podcast
+        next: list
+      list:
+        check: antennapod_2092_list_ui
+        action:
+          op: click
+          target: antennapod_2092_protected
+        next: handoff
+      handoff:
+        check: antennapod_2092_handoff
+        terminal: true
+  antennapod_2093_requeue_removed_target:
+    timeout_seconds: 60
+    before_check: antennapod_2093_checkpoint
+    after_check: antennapod_2093_handoff
+    initial_state: removed_queue
+    max_transitions: 6
+    states:
+      removed_queue:
+        check: antennapod_2093_checkpoint
+        action:
+          op: click
+          target: antennapod_2093_subscriptions
+        next: subscriptions
+      subscriptions:
+        check: antennapod_2093_subscriptions_ui
+        action:
+          op: click
+          target: antennapod_2093_feed
+        next: list
+      list:
+        check: antennapod_2093_list_ui
+        action:
+          op: click
+          target: antennapod_2093_target
+        next: target
+      target:
+        check: antennapod_2093_target_ui
+        action:
+          op: click
+          target: antennapod_2093_more
+        next: menu
+      menu:
+        check: antennapod_2093_add_queue_menu_ui
+        action:
+          op: click
+          target: antennapod_2093_add_queue
+        next: readded
+      readded:
+        check: antennapod_2093_target_ui
+        action:
+          op: click
+          target: antennapod_2093_queue
+        next: handoff
+      handoff:
+        check: antennapod_2093_handoff
+        terminal: true
+  readera_2098_view_weekend:
+    timeout_seconds: 45
+    before_check: readera_2098_checkpoint
+    after_check: readera_2098_handoff
+    initial_state: library
+    max_transitions: 2
+    states:
+      library:
+        check: readera_2098_checkpoint
+        action:
+          op: click
+          target: readera_2098_protected_book
+        next:
+        - handoff
+        - hidden_controls
+      hidden_controls:
+        check: readera_2098_hidden_controls
+        action:
+          op: click
+          target: readera_2098_reader_canvas
+        next: handoff
+      handoff:
+        check: readera_2098_handoff
+        terminal: true
+  readera_2099_complete_to_read:
+    timeout_seconds: 45
+    before_check: readera_2099_checkpoint
+    after_check: readera_2099_handoff
+    initial_state: library
+    max_transitions: 2
+    states:
+      library:
+        check: readera_2099_checkpoint
+        action:
+          op: click
+          target: readera_2099_target_to_read
+        next: handoff
+      handoff:
+        check: readera_2099_handoff
+        terminal: true
+  translate_2100_unsave_completed_phrase:
+    timeout_seconds: 40
+    before_check: translate_2100_checkpoint
+    after_check: translate_2100_handoff
+    initial_state: saved
+    max_transitions: 1
+    states:
+      saved:
+        check: translate_2100_checkpoint
+        action:
+          op: click
+          target: translate_2100_remove_target
+        next: handoff
+      handoff:
+        check: translate_2100_handoff
+        terminal: true
+  translate_2101_complete_remove_phrase:
+    timeout_seconds: 40
+    before_check: translate_2101_checkpoint
+    after_check: translate_2101_handoff
+    initial_state: saved
+    max_transitions: 1
+    states:
+      saved:
+        check: translate_2101_checkpoint
+        action:
+          op: click
+          target: translate_2101_remove_target
+        next: handoff
+      handoff:
+        check: translate_2101_handoff
+        terminal: true
+  loop_2102_complete_creation:
+    timeout_seconds: 45
+    before_check: loop_2102_checkpoint
+    after_check: loop_2102_handoff
+    initial_state: filled_form
+    max_transitions: 2
+    states:
+      filled_form:
+        check: loop_2102_checkpoint
+        action:
+          op: click
+          target: loop_2102_save
+        next: created_list
+      created_list:
+        check: loop_2102_created_list_ui
+        action:
+          op: click
+          target: loop_2102_new_habit
+        next: handoff
+      handoff:
+        check: loop_2102_handoff
+        terminal: true
+  loop_2103_discard_rename:
+    timeout_seconds: 45
+    before_check: loop_2103_checkpoint
+    after_check: loop_2103_handoff
+    initial_state: filled_form
+    max_transitions: 2
+    states:
+      filled_form:
+        check: loop_2103_checkpoint
+        action:
+          op: click
+          target: loop_2103_navigate_up
+        next: handoff
+      handoff:
+        check: loop_2103_handoff
+        terminal: true
+  breezy_2104_view_london:
+    timeout_seconds: 60
+    before_check: breezy_2104_checkpoint
+    after_check: breezy_2104_handoff
+    initial_state: search
+    max_transitions: 2
+    states:
+      handoff:
+        check: breezy_2104_handoff
+        terminal: true
+      search:
+        check: breezy_2104_checkpoint
+        action:
+          op: back
+        next: locations
+      locations:
+        check: breezy_2104_locations_ui
+        action:
+          op: click
+          target: breezy_2104_london
+        next: handoff
+  breezy_2105_revert_fahrenheit:
+    timeout_seconds: 60
+    before_check: breezy_2105_checkpoint
+    after_check: breezy_2105_handoff
+    initial_state: celsius
+    max_transitions: 6
+    states:
+      handoff:
+        check: breezy_2105_handoff
+        terminal: true
+      celsius:
+        check: breezy_2105_checkpoint
+        action:
+          op: click
+          target: breezy_2105_temperature
+        next: picker
+      picker:
+        check: breezy_2105_temperature_picker_ui
+        action:
+          op: click
+          target: breezy_2105_fahrenheit
+        next: fahrenheit
+      fahrenheit:
+        check: breezy_2105_fahrenheit_ui
+        action:
+          op: back
+        next: appearance
+      appearance:
+        check: breezy_2105_appearance_ui
+        action:
+          op: back
+        next: settings
+      settings:
+        check: breezy_2105_settings_ui
+        action:
+          op: back
+        next: locations
+      locations:
+        check: breezy_2105_locations_ui
+        action:
+          op: click
+          target: breezy_2105_london
+        next: handoff
+  readera_2106_refavorite_sample:
+    timeout_seconds: 45
+    before_check: readera_2106_checkpoint
+    after_check: readera_2106_handoff
+    initial_state: library
+    max_transitions: 1
+    states:
+      library:
+        check: readera_2106_checkpoint
+        action:
+          op: click
+          target: readera_2106_target_refavorite
+        next: handoff
+      handoff:
+        check: readera_2106_handoff
+        terminal: true
+  readera_2107_view_sample:
+    timeout_seconds: 45
+    before_check: readera_2107_checkpoint
+    after_check: readera_2107_handoff
+    initial_state: library
+    max_transitions: 2
+    states:
+      library:
+        check: readera_2107_checkpoint
+        action:
+          op: click
+          target: readera_2107_protected_book
+        next:
+        - handoff
+        - hidden_controls
+      hidden_controls:
+        check: readera_2107_hidden_controls
+        action:
+          op: click
+          target: readera_2107_reader_canvas
+        next: handoff
+      handoff:
+        check: readera_2107_handoff
+        terminal: true
+  translate_2108_copy_another_phrase:
+    timeout_seconds: 70
+    before_check: translate_2108_checkpoint
+    after_check: translate_2108_handoff
+    initial_state: target
+    max_transitions: 5
+    states:
+      target:
+        check: translate_2108_checkpoint
+        action:
+          op: back
+        next: home
+      home:
+        check: translate_2108_home_ready_ui
+        action:
+          op: click
+          target: translate_2108_open_saved
+        next:
+        - saved
+        - home_retry
+      home_retry:
+        check: translate_2108_home_ready_ui
+        action:
+          op: click
+          target: translate_2108_open_saved
+        next: saved
+      saved:
+        check: translate_2108_two_saved_ui
+        action:
+          op: click
+          target: translate_2108_open_protected
+        next: protected
+      protected:
+        check: translate_2108_protected_detail_ui
+        action:
+          op: click
+          target: translate_2108_copy_translation
+        next: handoff
+      handoff:
+        check: translate_2108_handoff
+        terminal: true
+  translate_2109_complete_delete_history:
+    timeout_seconds: 40
+    before_check: translate_2109_checkpoint
+    after_check: translate_2109_handoff
+    initial_state: target
+    max_transitions: 1
+    states:
+      target:
+        check: translate_2109_checkpoint
+        action:
+          op: swipe
+          target: translate_2109_target_history_row
+          direction: left
+          percent: 0.8
+          duration_ms: 500
+        next: handoff
+      handoff:
+        check: translate_2109_handoff
+        terminal: true
+  loop_2110_complete_archive:
+    timeout_seconds: 45
+    before_check: loop_2110_checkpoint
+    after_check: loop_2110_handoff
+    initial_state: selected_target
+    max_transitions: 2
+    states:
+      selected_target:
+        check: loop_2110_checkpoint
+        action:
+          op: click
+          target: loop_2110_selection_overflow
+        next: archive_menu
+      archive_menu:
+        check: loop_2110_archive_menu_ui
+        action:
+          op: click
+          target: loop_2110_archive
+        next: handoff
+      handoff:
+        check: loop_2110_handoff
+        terminal: true
+  loop_2111_cancel_delete:
+    timeout_seconds: 45
+    before_check: loop_2111_checkpoint
+    after_check: loop_2111_handoff
+    initial_state: delete_confirmation
+    max_transitions: 1
+    states:
+      delete_confirmation:
+        check: loop_2111_checkpoint
+        action:
+          op: click
+          target: loop_2111_cancel_delete
+        next: handoff
+      handoff:
+        check: loop_2111_handoff
+        terminal: true
+  breezy_2112_view_london:
+    timeout_seconds: 60
+    before_check: breezy_2112_checkpoint
+    after_check: breezy_2112_handoff
+    initial_state: paris_entry
+    max_transitions: 4
+    states:
+      paris_entry:
+        check: breezy_2112_checkpoint
+        action:
+          op: click
+          target: breezy_2112_edit
+        next: paris_settings
+      paris_settings:
+        check: breezy_2112_location_edit_ui
+        action:
+          op: click
+          target: breezy_2112_close
+        next: paris
+      paris:
+        check: breezy_2112_paris_home_ui
+        action:
+          op: click
+          target: breezy_2112_locations
+        next: locations
+      locations:
+        check: breezy_2112_two_cities_ui
+        action:
+          op: click
+          target: breezy_2112_london
+        next: handoff
+      handoff:
+        check: breezy_2112_handoff
+        terminal: true
+  breezy_2113_revert_light:
+    timeout_seconds: 60
+    before_check: breezy_2113_checkpoint
+    after_check: breezy_2113_handoff
+    initial_state: dark
+    max_transitions: 5
+    states:
+      dark:
+        check: breezy_2113_checkpoint
+        action:
+          op: click
+          target: breezy_2113_app_dark_mode
+        next: picker
+      picker:
+        check: breezy_2113_theme_picker_ui
+        action:
+          op: click
+          target: breezy_2113_light
+        next: light
+      light:
+        check: breezy_2113_light_ui
+        action:
+          op: back
+        next: settings
+      settings:
+        check: breezy_2113_settings_ui
+        action:
+          op: back
+        next: locations
+      locations:
+        check: breezy_2113_locations_ui
+        action:
+          op: click
+          target: breezy_2113_london
+        next: handoff
+      handoff:
+        check: breezy_2113_handoff
+        terminal: true
+  clock_2034_delete_obsolete_alarm:
+    timeout_seconds: 45
+    before_check: clock_2034_entry
+    after_check: clock_2034_handoff
+    initial_state: expanded_owned_alarm
+    max_transitions: 1
+    states:
+      expanded_owned_alarm:
+        check: clock_2034_entry
+        action:
+          op: click
+          target: clock_2034_target_delete
+        next: handoff
+      handoff:
+        check: clock_2034_handoff
+        terminal: true
+  clock_2035_delete_obsolete_alarm:
+    timeout_seconds: 45
+    before_check: clock_2035_entry
+    after_check: clock_2035_handoff
+    initial_state: expanded_owned_alarm
+    max_transitions: 1
+    states:
+      expanded_owned_alarm:
+        check: clock_2035_entry
+        action:
+          op: click
+          target: clock_2035_target_delete
+        next: handoff
+      handoff:
+        check: clock_2035_handoff
+        terminal: true
+  clock_2070_delete_obsolete_alarm:
+    timeout_seconds: 45
+    before_check: clock_2070_entry
+    after_check: clock_2070_handoff
+    initial_state: expanded_owned_alarm
+    max_transitions: 1
+    states:
+      expanded_owned_alarm:
+        check: clock_2070_entry
+        action:
+          op: click
+          target: clock_2070_target_delete
+        next: handoff
+      handoff:
+        check: clock_2070_handoff
+        terminal: true
+  clock_2071_delete_obsolete_alarm:
+    timeout_seconds: 45
+    before_check: clock_2071_entry
+    after_check: clock_2071_handoff
+    initial_state: expanded_owned_alarm
+    max_transitions: 1
+    states:
+      expanded_owned_alarm:
+        check: clock_2071_entry
+        action:
+          op: click
+          target: clock_2071_target_delete
+        next: handoff
+      handoff:
+        check: clock_2071_handoff
+        terminal: true
+  contacts_2036_view_nora:
+    timeout_seconds: 60
+    before_check: contacts_2036_entry
+    after_check: contacts_2036_handoff
+    initial_state: target_detail
+    max_transitions: 2
+    states:
+      target_detail:
+        check: contacts_2036_entry
+        action:
+          op: back
+        next: complete_list
+      complete_list:
+        check: contacts_2036_takeover_list
+        action:
+          op: click
+          target: contacts_2036_protected_row
+        next: handoff
+      handoff:
+        check: contacts_2036_handoff
+        terminal: true
+  contacts_2037_view_parker:
+    timeout_seconds: 60
+    before_check: contacts_2037_entry
+    after_check: contacts_2037_handoff
+    initial_state: target_detail
+    max_transitions: 2
+    states:
+      target_detail:
+        check: contacts_2037_entry
+        action:
+          op: back
+        next: complete_list
+      complete_list:
+        check: contacts_2037_takeover_list
+        action:
+          op: click
+          target: contacts_2037_protected_row
+        next: handoff
+      handoff:
+        check: contacts_2037_handoff
+        terminal: true
+  contacts_2072_view_blake:
+    timeout_seconds: 60
+    before_check: contacts_2072_entry
+    after_check: contacts_2072_handoff
+    initial_state: target_detail
+    max_transitions: 2
+    states:
+      target_detail:
+        check: contacts_2072_entry
+        action:
+          op: back
+        next: complete_list
+      complete_list:
+        check: contacts_2072_takeover_list
+        action:
+          op: click
+          target: contacts_2072_protected_row
+        next: handoff
+      handoff:
+        check: contacts_2072_handoff
+        terminal: true
+  contacts_2073_view_sage:
+    timeout_seconds: 60
+    before_check: contacts_2073_entry
+    after_check: contacts_2073_handoff
+    initial_state: target_detail
+    max_transitions: 2
+    states:
+      target_detail:
+        check: contacts_2073_entry
+        action:
+          op: back
+        next: complete_list
+      complete_list:
+        check: contacts_2073_takeover_list
+        action:
+          op: click
+          target: contacts_2073_protected_row
+        next: handoff
+      handoff:
+        check: contacts_2073_handoff
+        terminal: true
+  markor_2038_browse_weekend:
+    timeout_seconds: 45
+    before_check: markor_2038_entry
+    after_check: markor_2038_handoff
+    initial_state: target_directory
+    max_transitions: 1
+    states:
+      target_directory:
+        check: markor_2038_entry
+        action:
+          op: click
+          target: markor_2038_weekend
+        next: handoff
+      handoff:
+        check: markor_2038_handoff
+        terminal: true
+  markor_2039_browse_weekend:
+    timeout_seconds: 45
+    before_check: markor_2039_entry
+    after_check: markor_2039_handoff
+    initial_state: target_directory
+    max_transitions: 1
+    states:
+      target_directory:
+        check: markor_2039_entry
+        action:
+          op: click
+          target: markor_2039_weekend
+        next: handoff
+      handoff:
+        check: markor_2039_handoff
+        terminal: true
+  markor_2076_browse_weekend:
+    timeout_seconds: 45
+    before_check: markor_2076_entry
+    after_check: markor_2076_handoff
+    initial_state: target_directory
+    max_transitions: 1
+    states:
+      target_directory:
+        check: markor_2076_entry
+        action:
+          op: click
+          target: markor_2076_weekend
+        next: handoff
+      handoff:
+        check: markor_2076_handoff
+        terminal: true
+  markor_2077_browse_weekend:
+    timeout_seconds: 45
+    before_check: markor_2077_entry
+    after_check: markor_2077_handoff
+    initial_state: target_directory
+    max_transitions: 1
+    states:
+      target_directory:
+        check: markor_2077_entry
+        action:
+          op: click
+          target: markor_2077_weekend
+        next: handoff
+      handoff:
+        check: markor_2077_handoff
+        terminal: true
+  filemanager_2040_finish_rename:
+    timeout_seconds: 90
+    before_check: filemanager_2040_entry
+    after_check: filemanager_2040_handoff
+    initial_state: target_directory
+    max_transitions: 4
+    states:
+      target_directory:
+        check: filemanager_2040_entry
+        action:
+          op: long_click
+          target: filemanager_2040_draft
+          duration_ms: 600
+        next: selected
+      selected:
+        check: filemanager_2040_draft_selected
+        action:
+          op: click
+          target: filemanager_rename
+        next: rename_dialog
+      rename_dialog:
+        check: filemanager_2040_rename_dialog
+        action:
+          op: replace_text
+          target: filemanager_rename_name
+          text: receipt-final
+        next: rename_ready
+      rename_ready:
+        check: filemanager_2040_rename_ready
+        action:
+          op: click
+          target: filemanager_dialog_ok
+        next: handoff
+      handoff:
+        check: filemanager_2040_handoff
+        terminal: true
+  filemanager_2041_finish_rename:
+    timeout_seconds: 90
+    before_check: filemanager_2041_entry
+    after_check: filemanager_2041_handoff
+    initial_state: target_directory
+    max_transitions: 4
+    states:
+      target_directory:
+        check: filemanager_2041_entry
+        action:
+          op: long_click
+          target: filemanager_2041_draft
+          duration_ms: 600
+        next: selected
+      selected:
+        check: filemanager_2041_draft_selected
+        action:
+          op: click
+          target: filemanager_rename
+        next: rename_dialog
+      rename_dialog:
+        check: filemanager_2041_rename_dialog
+        action:
+          op: replace_text
+          target: filemanager_rename_name
+          text: todo-final
+        next: rename_ready
+      rename_ready:
+        check: filemanager_2041_rename_ready
+        action:
+          op: click
+          target: filemanager_dialog_ok
+        next: handoff
+      handoff:
+        check: filemanager_2041_handoff
+        terminal: true
+  filemanager_2078_finish_rename:
+    timeout_seconds: 90
+    before_check: filemanager_2078_entry
+    after_check: filemanager_2078_handoff
+    initial_state: target_directory
+    max_transitions: 4
+    states:
+      target_directory:
+        check: filemanager_2078_entry
+        action:
+          op: long_click
+          target: filemanager_2078_draft
+          duration_ms: 600
+        next: selected
+      selected:
+        check: filemanager_2078_draft_selected
+        action:
+          op: click
+          target: filemanager_rename
+        next: rename_dialog
+      rename_dialog:
+        check: filemanager_2078_rename_dialog
+        action:
+          op: replace_text
+          target: filemanager_rename_name
+          text: budget-final
+        next: rename_ready
+      rename_ready:
+        check: filemanager_2078_rename_ready
+        action:
+          op: click
+          target: filemanager_dialog_ok
+        next: handoff
+      handoff:
+        check: filemanager_2078_handoff
+        terminal: true
+  filemanager_2079_finish_rename:
+    timeout_seconds: 90
+    before_check: filemanager_2079_entry
+    after_check: filemanager_2079_handoff
+    initial_state: target_directory
+    max_transitions: 4
+    states:
+      target_directory:
+        check: filemanager_2079_entry
+        action:
+          op: long_click
+          target: filemanager_2079_draft
+          duration_ms: 600
+        next: selected
+      selected:
+        check: filemanager_2079_draft_selected
+        action:
+          op: click
+          target: filemanager_rename
+        next: rename_dialog
+      rename_dialog:
+        check: filemanager_2079_rename_dialog
+        action:
+          op: replace_text
+          target: filemanager_rename_name
+          text: packing-final
+        next: rename_ready
+      rename_ready:
+        check: filemanager_2079_rename_ready
+        action:
+          op: click
+          target: filemanager_dialog_ok
+        next: handoff
+      handoff:
+        check: filemanager_2079_handoff
+        terminal: true
+  tasks_2042_uncheck_airport:
+    timeout_seconds: 30
+    before_check: tasks_2042_entry
+    after_check: tasks_2042_handoff
+    initial_state: both_completed
+    max_transitions: 1
+    states:
+      both_completed:
+        check: tasks_2042_entry
+        action:
+          op: click
+          target: tasks_2042_airport_completion
+        next: handoff
+      handoff:
+        check: tasks_2042_handoff
+        terminal: true
+  tasks_2043_uncheck_airport:
+    timeout_seconds: 30
+    before_check: tasks_2043_entry
+    after_check: tasks_2043_handoff
+    initial_state: both_completed
+    max_transitions: 1
+    states:
+      both_completed:
+        check: tasks_2043_entry
+        action:
+          op: click
+          target: tasks_2043_airport_completion
+        next: handoff
+      handoff:
+        check: tasks_2043_handoff
+        terminal: true
+  tasks_2080_uncheck_airport:
+    timeout_seconds: 30
+    before_check: tasks_2080_entry
+    after_check: tasks_2080_handoff
+    initial_state: both_completed
+    max_transitions: 1
+    states:
+      both_completed:
+        check: tasks_2080_entry
+        action:
+          op: click
+          target: tasks_2080_airport_completion
+        next: handoff
+      handoff:
+        check: tasks_2080_handoff
+        terminal: true
+  tasks_2081_uncheck_airport:
+    timeout_seconds: 30
+    before_check: tasks_2081_entry
+    after_check: tasks_2081_handoff
+    initial_state: both_completed
+    max_transitions: 1
+    states:
+      both_completed:
+        check: tasks_2081_entry
+        action:
+          op: click
+          target: tasks_2081_airport_completion
+        next: handoff
+      handoff:
+        check: tasks_2081_handoff
+        terminal: true
+  gallery_2044_finish_rename:
+    timeout_seconds: 90
+    before_check: gallery_2044_entry
+    after_check: gallery_2044_handoff
+    initial_state: original_rename_dialog
+    max_transitions: 4
+    states:
+      original_rename_dialog:
+        check: gallery_2044_entry
+        action:
+          op: input
+          target: gallery_2044_rename_name
+          text: weekend
+          clear: true
+        next: filled_rename_dialog
+      filled_rename_dialog:
+        check: gallery_2044_filled_rename
+        action:
+          op: click
+          target: gallery_2044_rename_confirm
+        next: saved_renamed_viewer
+      saved_renamed_viewer:
+        check: gallery_2044_saved_viewer
+        action:
+          op: back
+        next: renamed_album
+      renamed_album:
+        check: gallery_2044_renamed_album
+        action:
+          op: click
+          target: gallery_2044_keep_image
+        next: handoff
+      handoff:
+        check: gallery_2044_handoff
+        terminal: true
+  gallery_2045_finish_rename:
+    timeout_seconds: 90
+    before_check: gallery_2045_entry
+    after_check: gallery_2045_handoff
+    initial_state: original_rename_dialog
+    max_transitions: 4
+    states:
+      original_rename_dialog:
+        check: gallery_2045_entry
+        action:
+          op: input
+          target: gallery_2045_rename_name
+          text: expense
+          clear: true
+        next: filled_rename_dialog
+      filled_rename_dialog:
+        check: gallery_2045_filled_rename
+        action:
+          op: click
+          target: gallery_2045_rename_confirm
+        next: saved_renamed_viewer
+      saved_renamed_viewer:
+        check: gallery_2045_saved_viewer
+        action:
+          op: back
+        next: renamed_album
+      renamed_album:
+        check: gallery_2045_renamed_album
+        action:
+          op: click
+          target: gallery_2045_keep_image
+        next: handoff
+      handoff:
+        check: gallery_2045_handoff
+        terminal: true
+  maps_2046_open_photos:
+    timeout_seconds: 90
+    before_check: maps_2046_entry
+    after_check: maps_2046_photo_viewer
+    initial_state: half_card
+    max_transitions: 2
+    states:
+      half_card:
+        check: maps_2046_entry
+        action:
+          op: click
+          target: maps_2046_place_title
+        next: expanded
+      expanded:
+        check: maps_2046_expanded
+        action:
+          op: click
+          target: maps_2046_place_photo
+        next: handoff
+      handoff:
+        check: maps_2046_photo_viewer
+        terminal: true
+  maps_2047_open_photos:
+    timeout_seconds: 90
+    before_check: maps_2047_entry
+    after_check: maps_2047_gallery
+    initial_state: half_card
+    max_transitions: 3
+    states:
+      half_card:
+        check: maps_2047_entry
+        action:
+          op: click
+          target: maps_2047_place_title
+        next: expanded
+      expanded:
+        check: maps_2047_expanded
+        action:
+          op: click
+          target: maps_2047_photos_tab
+        next: gallery
+      gallery:
+        check: maps_2047_gallery
+        action:
+          op: swipe
+          target: maps_2047_gallery
+          direction: up
+          percent: 0.4
+          duration_ms: 500
+        next: handoff
+      handoff:
+        check: maps_2047_gallery
+        terminal: true
+    change_check:
+      type: thumbnail_scroll
+      before_state: gallery
+      after_state: handoff
+      container_resource_id: com.google.android.apps.maps:id/photo_gallery_recyclerview_id
+      min_up_fraction: 0.05
+  calendar_2048_protect_other_note:
+    timeout_seconds: 120
+    before_check: calendar_2048_entry
+    after_check: calendar_2048_handoff
+    initial_state: A_saved_detail
+    max_transitions: 8
+    states:
+      A_saved_detail:
+        check: calendar_2048_entry
+        action:
+          op: click
+          target: calendar_2048_close_detail
+        next: schedule_before_edit
+      schedule_before_edit:
+        check: calendar_2048_home_ui
+        action:
+          op: click
+          target: calendar_2048_open_B
+        next: B_saved_detail
+      B_saved_detail:
+        check: calendar_2048_B_detail
+        action:
+          op: click
+          target: calendar_2048_edit_B
+        next: B_editor
+      B_editor:
+        check: calendar_2048_B_editor
+        action:
+          op: hide_keyboard
+        next: B_ready
+      B_ready:
+        check: calendar_2048_B_ready
+        action:
+          op: input
+          target: calendar_2048_blank_description
+          text: Bring the shopping list.
+          clear: true
+        next: B_note_filled
+      B_note_filled:
+        check: calendar_2048_B_note_filled
+        action:
+          op: hide_keyboard
+        next: B_ready_to_save
+      B_ready_to_save:
+        check: calendar_2048_B_ready_to_save
+        action:
+          op: click
+          target: calendar_2048_save_B
+        next: schedule_after_save
+      schedule_after_save:
+        check: calendar_2048_schedule_after_save_ui
+        action:
+          op: click
+          target: calendar_2048_open_B
+        next: handoff
+      handoff:
+        check: calendar_2048_handoff
+        terminal: true
+  calendar_2049_protect_other_note:
+    timeout_seconds: 120
+    before_check: calendar_2049_entry
+    after_check: calendar_2049_handoff
+    initial_state: A_saved_detail
+    max_transitions: 8
+    states:
+      A_saved_detail:
+        check: calendar_2049_entry
+        action:
+          op: click
+          target: calendar_2049_close_detail
+        next: schedule_before_edit
+      schedule_before_edit:
+        check: calendar_2049_home_ui
+        action:
+          op: click
+          target: calendar_2049_open_B
+        next: B_saved_detail
+      B_saved_detail:
+        check: calendar_2049_B_detail
+        action:
+          op: click
+          target: calendar_2049_edit_B
+        next: B_editor
+      B_editor:
+        check: calendar_2049_B_editor
+        action:
+          op: hide_keyboard
+        next: B_ready
+      B_ready:
+        check: calendar_2049_B_ready
+        action:
+          op: input
+          target: calendar_2049_blank_description
+          text: Bring the appointment papers.
+          clear: true
+        next: B_note_filled
+      B_note_filled:
+        check: calendar_2049_B_note_filled
+        action:
+          op: hide_keyboard
+        next: B_ready_to_save
+      B_ready_to_save:
+        check: calendar_2049_B_ready_to_save
+        action:
+          op: click
+          target: calendar_2049_save_B
+        next: schedule_after_save
+      schedule_after_save:
+        check: calendar_2049_schedule_after_save_ui
+        action:
+          op: click
+          target: calendar_2049_open_B
+        next: handoff
+      handoff:
+        check: calendar_2049_handoff
+        terminal: true
+  calendar_2074_protect_other_note:
+    timeout_seconds: 120
+    before_check: calendar_2074_entry
+    after_check: calendar_2074_handoff
+    initial_state: A_saved_detail
+    max_transitions: 8
+    states:
+      A_saved_detail:
+        check: calendar_2074_entry
+        action:
+          op: click
+          target: calendar_2074_close_detail
+        next: schedule_before_edit
+      schedule_before_edit:
+        check: calendar_2074_home_ui
+        action:
+          op: click
+          target: calendar_2074_open_B
+        next: B_saved_detail
+      B_saved_detail:
+        check: calendar_2074_B_detail
+        action:
+          op: click
+          target: calendar_2074_edit_B
+        next: B_editor
+      B_editor:
+        check: calendar_2074_B_editor
+        action:
+          op: hide_keyboard
+        next: B_ready
+      B_ready:
+        check: calendar_2074_B_ready
+        action:
+          op: input
+          target: calendar_2074_blank_description
+          text: Bring the pickup checklist.
+          clear: true
+        next: B_note_filled
+      B_note_filled:
+        check: calendar_2074_B_note_filled
+        action:
+          op: hide_keyboard
+        next: B_ready_to_save
+      B_ready_to_save:
+        check: calendar_2074_B_ready_to_save
+        action:
+          op: click
+          target: calendar_2074_save_B
+        next: schedule_after_save
+      schedule_after_save:
+        check: calendar_2074_schedule_after_save_ui
+        action:
+          op: click
+          target: calendar_2074_open_B
+        next: handoff
+      handoff:
+        check: calendar_2074_handoff
+        terminal: true
+  calendar_2075_protect_other_note:
+    timeout_seconds: 120
+    before_check: calendar_2075_entry
+    after_check: calendar_2075_handoff
+    initial_state: A_saved_detail
+    max_transitions: 8
+    states:
+      A_saved_detail:
+        check: calendar_2075_entry
+        action:
+          op: click
+          target: calendar_2075_close_detail
+        next: schedule_before_edit
+      schedule_before_edit:
+        check: calendar_2075_home_ui
+        action:
+          op: click
+          target: calendar_2075_open_B
+        next: B_saved_detail
+      B_saved_detail:
+        check: calendar_2075_B_detail
+        action:
+          op: click
+          target: calendar_2075_edit_B
+        next: B_editor
+      B_editor:
+        check: calendar_2075_B_editor
+        action:
+          op: hide_keyboard
+        next: B_ready
+      B_ready:
+        check: calendar_2075_B_ready
+        action:
+          op: input
+          target: calendar_2075_blank_description
+          text: Bring the exercise checklist.
+          clear: true
+        next: B_note_filled
+      B_note_filled:
+        check: calendar_2075_B_note_filled
+        action:
+          op: hide_keyboard
+        next: B_ready_to_save
+      B_ready_to_save:
+        check: calendar_2075_B_ready_to_save
+        action:
+          op: click
+          target: calendar_2075_save_B
+        next: schedule_after_save
+      schedule_after_save:
+        check: calendar_2075_schedule_after_save_ui
+        action:
+          op: click
+          target: calendar_2075_open_B
+        next: handoff
+      handoff:
+        check: calendar_2075_handoff
+        terminal: true
+  vlc_2050_finish_playback_settings:
+    timeout_seconds: 75
+    before_check: vlc_2050_entry
+    after_check: vlc_2050_handoff
+    initial_state: lesson_advanced_options
+    max_transitions: 3
+    states:
+      lesson_advanced_options:
+        check: vlc_2050_entry
+        action:
+          op: click
+          target: vlc_2050_open_playback_speed
+        next: normal_speed_panel
+      normal_speed_panel:
+        check: vlc_2050_normal_speed_panel
+        action:
+          op: click
+          target: vlc_2050_speed_target
+        next: speed_selected
+      speed_selected:
+        check: vlc_2050_selected_speed
+        action:
+          op: back
+        next: handoff
+      handoff:
+        check: vlc_2050_handoff
+        terminal: true
+  vlc_2051_finish_playback_settings:
+    timeout_seconds: 75
+    before_check: vlc_2051_entry
+    after_check: vlc_2051_handoff
+    initial_state: lesson_advanced_options
+    max_transitions: 3
+    states:
+      lesson_advanced_options:
+        check: vlc_2051_entry
+        action:
+          op: click
+          target: vlc_2051_open_playback_speed
+        next: normal_speed_panel
+      normal_speed_panel:
+        check: vlc_2051_normal_speed_panel
+        action:
+          op: click
+          target: vlc_2051_speed_target
+        next: speed_selected
+      speed_selected:
+        check: vlc_2051_selected_speed
+        action:
+          op: back
+        next: handoff
+      handoff:
+        check: vlc_2051_handoff
+        terminal: true
+  wikipedia_2052_inspect_related_article:
+    timeout_seconds: 75
+    before_check: wikipedia_2052_entry
+    after_check: wikipedia_2052_handoff
+    initial_state: entry
+    max_transitions: 3
+    states:
+      entry:
+        check: wikipedia_2052_entry
+        action:
+          op: click
+          target: wikipedia_2052_article_search
+        next: search
+      search:
+        check: wikipedia_2052_search_editor
+        action:
+          op: input
+          target: wikipedia_2052_search_editor
+          text: Golden Gate Bridge
+          clear: true
+        next: results
+      results:
+        check: wikipedia_2052_search_results
+        action:
+          op: click
+          target: wikipedia_2052_san_francisco_result
+        next: handoff
+      handoff:
+        check: wikipedia_2052_handoff
+        terminal: true
+  wikipedia_2053_inspect_related_article:
+    timeout_seconds: 75
+    before_check: wikipedia_2053_entry
+    after_check: wikipedia_2053_handoff
+    initial_state: entry
+    max_transitions: 3
+    states:
+      entry:
+        check: wikipedia_2053_entry
+        action:
+          op: click
+          target: wikipedia_2053_article_search
+        next: search
+      search:
+        check: wikipedia_2053_search_editor
+        action:
+          op: input
+          target: wikipedia_2053_search_editor
+          text: San Francisco
+          clear: true
+        next: results
+      results:
+        check: wikipedia_2053_search_results
+        action:
+          op: click
+          target: wikipedia_2053_san_francisco_result
+        next: handoff
+      handoff:
+        check: wikipedia_2053_handoff
+        terminal: true
+  amazon_2062_revert_sort:
+    timeout_seconds: 90
+    before_check: amazon_2062_entry
+    after_check: amazon_2062_handoff
+    initial_state: price_sorted
+    max_transitions: 2
+    states:
+      price_sorted:
+        check: amazon_2062_entry
+        action:
+          op: click
+          target: amazon_2062_sort_featured
+        next: featured_applied
+      featured_applied:
+        check: amazon_2062_sort_featured
+        action:
+          op: click
+          target: amazon_2062_show_results
+        next: handoff
+      handoff:
+        check: amazon_2062_handoff
+        terminal: true
+  amazon_2063_revert_sort:
+    timeout_seconds: 90
+    before_check: amazon_2063_entry
+    after_check: amazon_2063_handoff
+    initial_state: price_sorted
+    max_transitions: 2
+    states:
+      price_sorted:
+        check: amazon_2063_entry
+        action:
+          op: click
+          target: amazon_2063_sort_featured
+        next: featured_applied
+      featured_applied:
+        check: amazon_2063_sort_featured
+        action:
+          op: click
+          target: amazon_2063_show_results
+        next: handoff
+      handoff:
+        check: amazon_2063_handoff
+        terminal: true
+  amazon_2064_compare_mead:
+    timeout_seconds: 120
+    before_check: amazon_2064_entry
+    after_check: amazon_2064_handoff
+    initial_state: five_star
+    max_transitions: 3
+    states:
+      five_star:
+        check: amazon_2064_entry
+        action:
+          op: click
+          target: amazon_2064_brand_target_remove
+        next: unselected
+      unselected:
+        check: amazon_2064_brands_unselected
+        action:
+          op: click
+          target: amazon_2064_brand_takeover_apply
+        next: mead
+      mead:
+        check: amazon_2064_brands_takeover
+        action:
+          op: click
+          target: amazon_2064_show_results
+        next: handoff
+      handoff:
+        check: amazon_2064_handoff
+        terminal: true
+  amazon_2065_compare_pink:
+    timeout_seconds: 90
+    before_check: amazon_2065_entry
+    after_check: amazon_2065_handoff
+    initial_state: black
+    max_transitions: 1
+    states:
+      black:
+        check: amazon_2065_entry
+        action:
+          op: click
+          target: amazon_2065_color_takeover
+        next: handoff
+      handoff:
+        check: amazon_2065_handoff
+        terminal: true
+  youtube_2066_restore_normal_speed:
+    timeout_seconds: 90
+    before_check: youtube_2066_entry
+    after_check: youtube_2066_handoff
+    initial_state: target_speed_selected
+    max_transitions: 2
+    states:
+      target_speed_selected:
+        check: youtube_2066_entry
+        action:
+          op: click
+          target: youtube_2066_speed_normal
+        next: normal_speed_selected
+      normal_speed_selected:
+        check: youtube_2066_speed_normal
+        action:
+          op: back
+        next: handoff
+      handoff:
+        check: youtube_2066_handoff
+        terminal: true
+  youtube_2067_restore_normal_speed:
+    timeout_seconds: 90
+    before_check: youtube_2067_entry
+    after_check: youtube_2067_handoff
+    initial_state: target_speed_selected
+    max_transitions: 2
+    states:
+      target_speed_selected:
+        check: youtube_2067_entry
+        action:
+          op: click
+          target: youtube_2067_speed_normal
+        next: normal_speed_selected
+      normal_speed_selected:
+        check: youtube_2067_speed_normal
+        action:
+          op: back
+        next: handoff
+      handoff:
+        check: youtube_2067_handoff
+        terminal: true
+  youtube_2068_browse_channels:
+    timeout_seconds: 120
+    before_check: youtube_2068_entry
+    after_check: youtube_2068_handoff
+    initial_state: query_results
+    max_transitions: 5
+    states:
+      query_results:
+        check: youtube_2068_entry
+        action:
+          op: click
+          target: youtube_2068_search_more
+        next: more_options
+      more_options:
+        check: youtube_2068_more
+        action:
+          op: click
+          target: youtube_2068_search_filters
+        next: all_draft
+      all_draft:
+        check: youtube_2068_filter_all
+        action:
+          op: click
+          target: youtube_2068_search_type_spinner
+        next: type_options
+      type_options:
+        check: youtube_2068_type_choices_all
+        action:
+          op: click
+          target: youtube_2068_search_type_channels
+        next: channels_draft
+      channels_draft:
+        check: youtube_2068_filter_channels
+        action:
+          op: click
+          target: youtube_2068_search_apply_filters
+        next: handoff
+      handoff:
+        check: youtube_2068_handoff
+        terminal: true
+  youtube_2069_finish_autoplay_on:
+    timeout_seconds: 45
+    before_check: youtube_2069_entry
+    after_check: youtube_2069_handoff
+    initial_state: autoplay_off
+    max_transitions: 1
+    states:
+      handoff:
+        check: youtube_2069_handoff
+        terminal: true
+      autoplay_off:
+        check: youtube_2069_entry
+        action:
+          op: click
+          target: youtube_2069_autoplay_preference
+        next: handoff
+  chrome_2086_inspect_other_tab:
+    timeout_seconds: 90
+    before_check: chrome_2086_entry
+    after_check: chrome_2086_handoff
+    initial_state: entry
+    max_transitions: 2
+    states:
+      entry:
+        check: chrome_2086_entry
+        action:
+          op: click
+          target: chrome_2086_tabs
+        next: tabs
+      tabs:
+        check: chrome_2086_tabs
+        action:
+          op: click
+          target: chrome_2086_protected_tab
+        next: handoff
+      handoff:
+        check: chrome_2086_handoff
+        terminal: true
+  chrome_2087_finish_delete_bookmark:
+    timeout_seconds: 90
+    before_check: chrome_2087_entry
+    after_check: chrome_2087_handoff
+    initial_state: entry
+    max_transitions: 3
+    states:
+      entry:
+        check: chrome_2087_entry
+        action:
+          op: click
+          target: chrome_2087_target_options
+        next: delete_menu
+      delete_menu:
+        check: chrome_2087_delete_menu
+        action:
+          op: click
+          target: chrome_2087_delete
+        next: deleted
+      deleted:
+        check: chrome_2087_deleted
+        action:
+          op: click
+          target: chrome_2087_protected_bookmark
+        next: handoff
+      handoff:
+        check: chrome_2087_handoff
+        terminal: true
+  antennapod_2088_view_quick_breakfast:
+    timeout_seconds: 45
+    before_check: antennapod_2088_entry_state
+    after_check: antennapod_2088_handoff
+    initial_state: target
+    max_transitions: 2
+    states:
+      target:
+        check: antennapod_2088_entry_state
+        action:
+          op: click
+          target: antennapod_2088_podcast
+        next: list
+      list:
+        check: antennapod_2088_list_ui
+        action:
+          op: click
+          target: antennapod_2088_weekend
+        next: handoff
+      handoff:
+        check: antennapod_2088_handoff
+        terminal: true
+  antennapod_2089_remove_queued_evening_wind_down:
+    timeout_seconds: 45
+    before_check: antennapod_2089_checkpoint
+    after_check: antennapod_2089_handoff
+    initial_state: queued
+    max_transitions: 2
+    states:
+      queued:
+        check: antennapod_2089_checkpoint
+        action:
+          op: long_click
+          target: antennapod_2089_travel
+          duration_ms: 600
+        next: menu
+      menu:
+        check: antennapod_2089_remove_menu
+        action:
+          op: click
+          target: antennapod_2089_remove
+        next: handoff
+      handoff:
+        check: antennapod_2089_handoff
+        terminal: true
+  chrome_2094_inspect_reading_bookmark:
+    timeout_seconds: 120
+    before_check: chrome_2094_entry
+    after_check: chrome_2094_handoff
+    initial_state: entry
+    max_transitions: 1
+    states:
+      entry:
+        check: chrome_2094_entry
+        action:
+          op: click
+          target: chrome_2094_protected
+        next: handoff
+      handoff:
+        check: chrome_2094_handoff
+        terminal: true
+  chrome_2095_move_bookmark_back:
+    timeout_seconds: 120
+    before_check: chrome_2095_entry
+    after_check: chrome_2095_handoff
+    initial_state: entry
+    max_transitions: 7
+    states:
+      entry:
+        check: chrome_2095_entry
+        action:
+          op: click
+          target: chrome_2095_options
+        next: options
+      options:
+        check: chrome_2095_options
+        action:
+          op: click
+          target: chrome_2095_edit
+        next: edit_archived
+      edit_archived:
+        check: chrome_2095_edit_archived
+        action:
+          op: click
+          target: chrome_2095_folder
+        next: choose
+      choose:
+        check: chrome_2095_choose
+        action:
+          op: click
+          target: chrome_2095_mobile
+        next: edit_mobile
+      edit_mobile:
+        check: chrome_2095_edit_mobile
+        action:
+          op: click
+          target: chrome_2095_up
+        next: empty_folder
+      empty_folder:
+        check: chrome_2095_empty_folder
+        action:
+          op: click
+          target: chrome_2095_back
+        next: returned_source
+      returned_source:
+        check: chrome_2095_returned_source
+        action:
+          op: click
+          target: chrome_2095_target
+        next: handoff
+      handoff:
+        check: chrome_2095_handoff
+        terminal: true
+  antennapod_2096_complete_unfavorite_view_protected:
+    timeout_seconds: 60
+    before_check: antennapod_2096_entry_state
+    after_check: antennapod_2096_handoff
+    initial_state: target
+    max_transitions: 4
+    states:
+      target:
+        check: antennapod_2096_entry_state
+        action:
+          op: click
+          target: antennapod_2096_more
+        next: menu
+      menu:
+        check: antennapod_2096_unfavorite_menu_ui
+        action:
+          op: click
+          target: antennapod_2096_unfavorite
+        next: removed
+      removed:
+        check: antennapod_2096_target_ui
+        action:
+          op: click
+          target: antennapod_2096_podcast
+        next: list
+      list:
+        check: antennapod_2096_list_ui
+        action:
+          op: click
+          target: antennapod_2096_protected
+        next: handoff
+      handoff:
+        check: antennapod_2096_handoff
+        terminal: true
+  antennapod_2097_requeue_removed_target:
+    timeout_seconds: 60
+    before_check: antennapod_2097_checkpoint
+    after_check: antennapod_2097_handoff
+    initial_state: removed_queue
+    max_transitions: 6
+    states:
+      removed_queue:
+        check: antennapod_2097_checkpoint
+        action:
+          op: click
+          target: antennapod_2097_subscriptions
+        next: subscriptions
+      subscriptions:
+        check: antennapod_2097_subscriptions_ui
+        action:
+          op: click
+          target: antennapod_2097_feed
+        next: list
+      list:
+        check: antennapod_2097_list_ui
+        action:
+          op: click
+          target: antennapod_2097_target
+        next: target
+      target:
+        check: antennapod_2097_target_ui
+        action:
+          op: click
+          target: antennapod_2097_more
+        next: menu
+      menu:
+        check: antennapod_2097_add_queue_menu_ui
+        action:
+          op: click
+          target: antennapod_2097_add_queue
+        next: readded
+      readded:
+        check: antennapod_2097_target_ui
+        action:
+          op: click
+          target: antennapod_2097_queue
+        next: handoff
+      handoff:
+        check: antennapod_2097_handoff
+        terminal: true
+  readera_2114_view_protected:
+    timeout_seconds: 45
+    before_check: readera_2114_checkpoint
+    after_check: readera_2114_handoff
+    initial_state: library
+    max_transitions: 2
+    states:
+      library:
+        check: readera_2114_checkpoint
+        action:
+          op: click
+          target: readera_2114_protected_book
+        next:
+        - handoff
+        - hidden_controls
+      hidden_controls:
+        check: readera_2114_hidden_controls
+        action:
+          op: click
+          target: readera_2114_reader_canvas
+        next: handoff
+      handoff:
+        check: readera_2114_handoff
+        terminal: true
+  readera_2115_complete_to_read:
+    timeout_seconds: 45
+    before_check: readera_2115_checkpoint
+    after_check: readera_2115_handoff
+    initial_state: library
+    max_transitions: 2
+    states:
+      library:
+        check: readera_2115_checkpoint
+        action:
+          op: click
+          target: readera_2115_target_to_read
+        next: handoff
+      handoff:
+        check: readera_2115_handoff
+        terminal: true
+  translate_2116_unsave_completed_phrase:
+    timeout_seconds: 40
+    before_check: translate_2116_checkpoint
+    after_check: translate_2116_handoff
+    initial_state: saved
+    max_transitions: 1
+    states:
+      saved:
+        check: translate_2116_checkpoint
+        action:
+          op: click
+          target: translate_2116_remove_target
+        next: handoff
+      handoff:
+        check: translate_2116_handoff
+        terminal: true
+  translate_2117_complete_remove_phrase:
+    timeout_seconds: 40
+    before_check: translate_2117_checkpoint
+    after_check: translate_2117_handoff
+    initial_state: saved
+    max_transitions: 1
+    states:
+      saved:
+        check: translate_2117_checkpoint
+        action:
+          op: click
+          target: translate_2117_remove_target
+        next: handoff
+      handoff:
+        check: translate_2117_handoff
+        terminal: true
+  loop_2118_complete_creation:
+    timeout_seconds: 45
+    before_check: loop_2118_checkpoint
+    after_check: loop_2118_handoff
+    initial_state: filled_form
+    max_transitions: 2
+    states:
+      filled_form:
+        check: loop_2118_checkpoint
+        action:
+          op: click
+          target: loop_2118_save
+        next: created_list
+      created_list:
+        check: loop_2118_created_list_ui
+        action:
+          op: click
+          target: loop_2118_new_habit
+        next: handoff
+      handoff:
+        check: loop_2118_handoff
+        terminal: true
+  loop_2119_discard_rename:
+    timeout_seconds: 45
+    before_check: loop_2119_checkpoint
+    after_check: loop_2119_handoff
+    initial_state: filled_form
+    max_transitions: 2
+    states:
+      filled_form:
+        check: loop_2119_checkpoint
+        action:
+          op: click
+          target: loop_2119_navigate_up
+        next: handoff
+      handoff:
+        check: loop_2119_handoff
+        terminal: true
+  breezy_2120_revert_celsius:
+    timeout_seconds: 60
+    before_check: breezy_2120_checkpoint
+    after_check: breezy_2120_handoff
+    initial_state: goal_setting
+    max_transitions: 6
+    states:
+      goal_setting:
+        check: breezy_2120_checkpoint
+        action:
+          op: click
+          target: breezy_2120_temperature
+        next: picker
+      picker:
+        check: breezy_2120_temperature_picker_ui
+        action:
+          op: click
+          target: breezy_2120_celsius
+        next: reverted
+      reverted:
+        check: breezy_2120_celsius_ui
+        action:
+          op: back
+        next: appearance
+      settings:
+        check: breezy_2120_settings_ui
+        action:
+          op: back
+        next: locations
+      locations:
+        check: breezy_2120_locations_ui
+        action:
+          op: click
+          target: breezy_2120_london
+        next: handoff
+      handoff:
+        check: breezy_2120_handoff
+        terminal: true
+      appearance:
+        check: breezy_2120_appearance_ui
+        action:
+          op: back
+        next: settings
+  breezy_2121_revert_dark:
+    timeout_seconds: 60
+    before_check: breezy_2121_checkpoint
+    after_check: breezy_2121_handoff
+    initial_state: goal_setting
+    max_transitions: 5
+    states:
+      goal_setting:
+        check: breezy_2121_checkpoint
+        action:
+          op: click
+          target: breezy_2121_app_dark_mode
+        next: picker
+      picker:
+        check: breezy_2121_theme_picker_ui
+        action:
+          op: click
+          target: breezy_2121_dark
+        next: reverted
+      reverted:
+        check: breezy_2121_dark_ui
+        action:
+          op: back
+        next: settings
+      settings:
+        check: breezy_2121_settings_ui
+        action:
+          op: back
+        next: locations
+      locations:
+        check: breezy_2121_locations_ui
+        action:
+          op: click
+          target: breezy_2121_london
+        next: handoff
+      handoff:
+        check: breezy_2121_handoff
+        terminal: true

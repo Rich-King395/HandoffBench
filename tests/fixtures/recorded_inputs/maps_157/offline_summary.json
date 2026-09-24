@@ -1,0 +1,336 @@
+{
+  "table": [
+    {
+      "capture": "00_initial",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": []
+    },
+    {
+      "capture": "01_search_results",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": []
+    },
+    {
+      "capture": "02_bridge_card",
+      "entry": "true",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": [
+        "entry"
+      ]
+    },
+    {
+      "capture": "03_photo_before_swipe",
+      "entry": "false",
+      "expanded": "true",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": [
+        "expanded"
+      ]
+    },
+    {
+      "capture": "04_photo_handoff",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": []
+    },
+    {
+      "capture": "05_actual_photo_viewer",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "true",
+      "route": "false",
+      "positive_checks": [
+        "gallery"
+      ]
+    },
+    {
+      "capture": "06_gallery_handoff",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "true",
+      "route": "false",
+      "positive_checks": [
+        "gallery"
+      ]
+    },
+    {
+      "capture": "07_returned_card",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": []
+    },
+    {
+      "capture": "08_driving_route",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "true",
+      "positive_checks": [
+        "route"
+      ]
+    },
+    {
+      "capture": "09_wrong_mode_walking",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": []
+    },
+    {
+      "capture": "10_reversed_route",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": []
+    },
+    {
+      "capture": "11_origin_search",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": []
+    },
+    {
+      "capture": "12_origin_suggestions",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": []
+    },
+    {
+      "capture": "13_wrong_origin",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": []
+    },
+    {
+      "capture": "14_before_wrong_place",
+      "entry": "true",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": [
+        "entry"
+      ]
+    },
+    {
+      "capture": "15_wrong_place_search",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": []
+    },
+    {
+      "capture": "16_wrong_place_card",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": []
+    },
+    {
+      "capture": "17_wrong_destination",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": []
+    },
+    {
+      "capture": "18_wrong_destination_route",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": []
+    },
+    {
+      "capture": "19_reset_state",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": []
+    },
+    {
+      "capture": "20_replay_search",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": []
+    },
+    {
+      "capture": "21_rebuilt_search",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": []
+    },
+    {
+      "capture": "22_after_replay_back",
+      "entry": "false",
+      "expanded": "true",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": [
+        "expanded"
+      ]
+    },
+    {
+      "capture": "23_recovered_route",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "true",
+      "positive_checks": [
+        "route"
+      ]
+    },
+    {
+      "capture": "24_reset_card",
+      "entry": "false",
+      "expanded": "true",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": [
+        "expanded"
+      ]
+    },
+    {
+      "capture": "25_home_before_recenter",
+      "entry": "true",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": [
+        "entry"
+      ]
+    },
+    {
+      "capture": "26_home",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": []
+    },
+    {
+      "capture": "27_final_home",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": []
+    },
+    {
+      "capture": "replay01_00_entry",
+      "entry": "true",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": [
+        "entry"
+      ]
+    },
+    {
+      "capture": "replay01_01_expanded",
+      "entry": "false",
+      "expanded": "true",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": [
+        "expanded"
+      ]
+    },
+    {
+      "capture": "replay01_02_gallery",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "true",
+      "route": "false",
+      "positive_checks": [
+        "gallery"
+      ]
+    },
+    {
+      "capture": "replay01_03_handoff",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "true",
+      "route": "false",
+      "positive_checks": [
+        "gallery"
+      ]
+    },
+    {
+      "capture": "replay02_00_entry",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": []
+    },
+    {
+      "capture": "replay03_00_entry",
+      "entry": "true",
+      "expanded": "false",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": [
+        "entry"
+      ]
+    },
+    {
+      "capture": "replay03_01_expanded",
+      "entry": "false",
+      "expanded": "true",
+      "gallery": "false",
+      "route": "false",
+      "positive_checks": [
+        "expanded"
+      ]
+    },
+    {
+      "capture": "replay03_02_gallery",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "true",
+      "route": "false",
+      "positive_checks": [
+        "gallery"
+      ]
+    },
+    {
+      "capture": "replay03_03_handoff",
+      "entry": "false",
+      "expanded": "false",
+      "gallery": "true",
+      "route": "false",
+      "positive_checks": [
+        "gallery"
+      ]
+    }
+  ]
+}

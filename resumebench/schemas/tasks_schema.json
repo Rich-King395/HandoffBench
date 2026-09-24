@@ -1,0 +1,822 @@
+{
+  "alarms": [
+    {
+      "name": "_id",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "name": "task",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "time",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "type",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "repeat",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "interval",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    }
+  ],
+  "attachment": [
+    {
+      "name": "attachment_id",
+      "type": "INTEGER",
+      "nullable": true,
+      "pk": true
+    },
+    {
+      "name": "task",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "file",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "file_uuid",
+      "type": "TEXT",
+      "nullable": false,
+      "pk": false
+    }
+  ],
+  "attachment_file": [
+    {
+      "name": "file_id",
+      "type": "INTEGER",
+      "nullable": true,
+      "pk": true
+    },
+    {
+      "name": "file_uuid",
+      "type": "TEXT",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "filename",
+      "type": "TEXT",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "uri",
+      "type": "TEXT",
+      "nullable": false,
+      "pk": false
+    }
+  ],
+  "caldav_accounts": [
+    {
+      "name": "cda_id",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "name": "cda_uuid",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "cda_name",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "cda_url",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "cda_username",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "cda_password",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "cda_error",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "cda_account_type",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "cda_collapsed",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "cda_server_type",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    }
+  ],
+  "caldav_lists": [
+    {
+      "name": "cdl_id",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "name": "cdl_account",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "cdl_uuid",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "cdl_name",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "cdl_color",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "cdl_ctag",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "cdl_url",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "cdl_icon",
+      "type": "INTEGER",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "cdl_order",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "cdl_access",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "cdl_last_sync",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    }
+  ],
+  "caldav_tasks": [
+    {
+      "name": "cd_id",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "name": "cd_task",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "cd_calendar",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "cd_remote_id",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "cd_object",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "cd_etag",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "cd_last_sync",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "cd_deleted",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "cd_remote_parent",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "gt_moved",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "gt_remote_order",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    }
+  ],
+  "filters": [
+    {
+      "name": "_id",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "name": "title",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "sql",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "values",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "criterion",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "f_color",
+      "type": "INTEGER",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "f_icon",
+      "type": "INTEGER",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "f_order",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    }
+  ],
+  "geofences": [
+    {
+      "name": "geofence_id",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "name": "task",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "place",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "arrival",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "departure",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    }
+  ],
+  "notification": [
+    {
+      "name": "uid",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "name": "task",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "timestamp",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "type",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "location",
+      "type": "INTEGER",
+      "nullable": true,
+      "pk": false
+    }
+  ],
+  "places": [
+    {
+      "name": "place_id",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "name": "uid",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "name",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "address",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "phone",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "url",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "latitude",
+      "type": "REAL",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "longitude",
+      "type": "REAL",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "place_color",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "place_icon",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "place_order",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "radius",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    }
+  ],
+  "principal_access": [
+    {
+      "name": "id",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "name": "principal",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "list",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "invite",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "access",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    }
+  ],
+  "principals": [
+    {
+      "name": "id",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "name": "account",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "href",
+      "type": "TEXT",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "email",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "display_name",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    }
+  ],
+  "tagdata": [
+    {
+      "name": "_id",
+      "type": "INTEGER",
+      "nullable": true,
+      "pk": true
+    },
+    {
+      "name": "remoteId",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "name",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "color",
+      "type": "INTEGER",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "tagOrdering",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "td_icon",
+      "type": "INTEGER",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "td_order",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    }
+  ],
+  "tags": [
+    {
+      "name": "_id",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "name": "task",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "name",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "tag_uid",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "task_uid",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    }
+  ],
+  "task_list_metadata": [
+    {
+      "name": "_id",
+      "type": "INTEGER",
+      "nullable": true,
+      "pk": true
+    },
+    {
+      "name": "tag_uuid",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "filter",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "task_ids",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    }
+  ],
+  "tasks": [
+    {
+      "name": "_id",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": true
+    },
+    {
+      "name": "title",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "importance",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "dueDate",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "hideUntil",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "created",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "modified",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "completed",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "deleted",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "notes",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "estimatedSeconds",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "elapsedSeconds",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "timerStart",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "notificationFlags",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "lastNotified",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "recurrence",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "repeat_from",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "calendarUri",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "remoteId",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "collapsed",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "parent",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    },
+    {
+      "name": "order",
+      "type": "INTEGER",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "read_only",
+      "type": "INTEGER",
+      "nullable": false,
+      "pk": false
+    }
+  ],
+  "userActivity": [
+    {
+      "name": "_id",
+      "type": "INTEGER",
+      "nullable": true,
+      "pk": true
+    },
+    {
+      "name": "remoteId",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "message",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "picture",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "target_id",
+      "type": "TEXT",
+      "nullable": true,
+      "pk": false
+    },
+    {
+      "name": "created_at",
+      "type": "INTEGER",
+      "nullable": true,
+      "pk": false
+    }
+  ]
+}

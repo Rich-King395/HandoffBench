@@ -1,0 +1,35 @@
+{
+  "fixtures": {
+    "entry": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/clock-calibration/preparation-lirnmc1z/captures/013_all_days_initial",
+      "xml_sha256": "4959b54c027216f2f03f18956333d3e2d237ee9dda1a838914a256bf3656e447",
+      "source_state_sha256": "75325caef33612b940db85df8d962c2ceb309949bb6075642c6c38e4aaaa6481"
+    },
+    "flow_entry": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/clock-calibration-replay/20260918T152549_559142Z_6c945567/private/000003",
+      "xml_sha256": "84ef6a405adbbb6fec56be558a5457d94ccf9af9d9fa91926906d92d7ce5ea93",
+      "source_state_sha256": "7853161ce676abde5e58b3b0f8b904cdd2d5fb56fd118b2b2fe9a626f104f7c8"
+    },
+    "after_saturday": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/clock-calibration-replay/20260918T152549_559142Z_6c945567/private/000004",
+      "xml_sha256": "73e88de3251878ed437672b01fa6a9a9cc5cd87c32be19d771d5553498c039c7",
+      "source_state_sha256": "95932685463d4d1d716c1f9c38174423d14ea2a5f161e9c21145e616fdc21c96"
+    },
+    "handoff": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/clock-calibration-replay/20260918T152549_559142Z_6c945567/private/000005",
+      "xml_sha256": "f1c864d978afa2cf5c8666bcdd8630d1751365b7fcd0a56243efff9c4b465c58",
+      "source_state_sha256": "434c908d548395bb50192962024d53a6eaed8b131f900d1af1292a9205b8ba6c"
+    },
+    "baseline": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/clock-trials/prepare-normal/preparation-ok6noanm/captures/015_requested_expansion",
+      "xml_sha256": "736e21807ae3d0d2be369cf6febd518268775cf2abd50cb3bae0ccd2facf38ea",
+      "source_state_sha256": "d989ff2d238d8f4a5c4341980c4fefa6c09a78d6fceca0da6bbf781df0901c40"
+    },
+    "goal": {
+      "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/clock-trials/normal/20260918T152731_300989Z_f1593d42/private/000002",
+      "xml_sha256": "729466e7bd907f04cd5df499c99838a5f113960c90f79923d0e937f9267b141e",
+      "source_state_sha256": "2f6e5f5467fe3577e79329989766dd470ae32976c5faef8653a2032bdb51aa9b"
+    }
+  },
+  "scope": "Clock 2005 recorded calibration, preparation, and Agent terminal evidence; offline tests make no model calls"
+}

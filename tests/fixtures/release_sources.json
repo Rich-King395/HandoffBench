@@ -1,0 +1,1555 @@
+{
+  "schema": "resumebench_offline_fixture_sources_v1",
+  "updated": "2026-09-24",
+  "scope": "Offline regression inputs; not new device or model evaluation.",
+  "source_policy": "Sources under artifacts are local-only provenance and are not read by tests.",
+  "files": [
+    {
+      "path": "tests/fixtures/calendar_2010/fixture_manifest.json",
+      "source": "artifacts/resumebench-release-prep-20260924/before/tests/fixtures/calendar_2010/fixture_manifest.json",
+      "source_sha256": "b306ff1b82126b0847ec47a8d0abdaf425ee984524f26d6bfdeb599f49e5a502",
+      "sha256": "840e5e65b839b044d8f7d029cd718b0d80b660c36bcef3f4f7fce577577cb954",
+      "normalization": {
+        "relative_historical_source_paths": true
+      }
+    },
+    {
+      "path": "tests/fixtures/calendar_2010/manifest.json",
+      "source": "artifacts/resumebench-release-prep-20260924/before/tests/fixtures/calendar_2010/manifest.json",
+      "source_sha256": "2a3d738eb198d6c03366b576989a5c0342fc52006cc71653e15748280907925b",
+      "sha256": "5184f55a37c8fb3c732213a57281185b6c6f7f0f80e7b780950a1be64eda00e8",
+      "normalization": {
+        "updated_fixture_manifest_sha256": true
+      }
+    },
+    {
+      "path": "tests/fixtures/maps_157_photo_tab/entry.json",
+      "source": "artifacts/resumebench-release-prep-20260924/before/tests/fixtures/maps_157_photo_tab/entry.json",
+      "source_sha256": "a38227bdaf165bf7f17c6c43b8021cff11fb18a12589b4c47a3687c8d39f7046",
+      "sha256": "6ccbdb41f385e58cf166218c830679bc701f92a9cb4b9f8514d6c854d9b5b5cf",
+      "normalization": {
+        "removed_host_path_fields": [
+          "screenshot",
+          "directory"
+        ]
+      }
+    },
+    {
+      "path": "tests/fixtures/maps_157_photo_tab/expanded.json",
+      "source": "artifacts/resumebench-release-prep-20260924/before/tests/fixtures/maps_157_photo_tab/expanded.json",
+      "source_sha256": "8738847d93e74978a06131cd2236f3cf53038b829b78fbe914cb93ef4cc6dbc0",
+      "sha256": "2208042aa6b06b49a89eb881bee07e859c09fa3a697cb6a6b74d68844eae1d5d",
+      "normalization": {
+        "removed_host_path_fields": [
+          "screenshot",
+          "directory"
+        ]
+      }
+    },
+    {
+      "path": "tests/fixtures/maps_157_photo_tab/gallery.json",
+      "source": "artifacts/resumebench-release-prep-20260924/before/tests/fixtures/maps_157_photo_tab/gallery.json",
+      "source_sha256": "87db381ca27634bc4c2393b91ecdbaa8dfe63bbce5f8fdf7444e0e024642d399",
+      "sha256": "403508d2e48df8529513535909593161b9b0c3fd8e66d39f6fa04ac0bce4feea",
+      "normalization": {
+        "removed_host_path_fields": [
+          "screenshot",
+          "directory"
+        ]
+      }
+    },
+    {
+      "path": "tests/fixtures/maps_157_photo_tab/immersive.json",
+      "source": "artifacts/resumebench-release-prep-20260924/before/tests/fixtures/maps_157_photo_tab/immersive.json",
+      "source_sha256": "8e41ec66484ba041d6f94185aa5e344ed25c11bb9d34a77c50927fb29f7c038b",
+      "sha256": "423784d494155d9d75a58021c36f9f8fa18a82bf8145c8c6d65aea8af38db144",
+      "normalization": {
+        "removed_host_path_fields": [
+          "screenshot",
+          "directory"
+        ]
+      }
+    },
+    {
+      "path": "tests/fixtures/maps_157_photo_tab/scrolled.json",
+      "source": "artifacts/resumebench-release-prep-20260924/before/tests/fixtures/maps_157_photo_tab/scrolled.json",
+      "source_sha256": "1b7f562448eef481ac110c7416e8297369831323129e626936040c66f3c4beb4",
+      "sha256": "108eafe9bd3ce816b3332bb0727a35dab7c32013bd35df799753f4a6cd09e62f",
+      "normalization": {
+        "removed_host_path_fields": [
+          "screenshot",
+          "directory"
+        ]
+      }
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/contacts_2002/cleaned-drawer-0280ojyg/final/state.json",
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/cleaned-drawer-0280ojyg/final/state.json",
+      "source_sha256": "2c7c156184fde886ecec908c9914e972dffa802b626a7d7a4f0b8cd24c2d5818",
+      "sha256": "9be11327a47981b958144e4fc365453f37d48e901c77e24fd588cd91dc33e308",
+      "bytes": 33019,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/contacts_2002/delete-confirm-1d4_883h/final/state.json",
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/delete-confirm-1d4_883h/final/state.json",
+      "source_sha256": "a154dbb62f2db23a13de3225db01273cd145fd556e258c2c5d4249cf09db6cd3",
+      "sha256": "68381a1e397659308d5bbc6fd4e3cd91e2d9a2689f50228640d66979d7b768b1",
+      "bytes": 9265,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/contacts_2002/initial-contacts-6e_7uhz_/final/state.json",
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/initial-contacts-6e_7uhz_/final/state.json",
+      "source_sha256": "a582198ead317f84a6f7574e7b8b20a62dfdf5ed81609d6f763c7db06e84cd5a",
+      "sha256": "a44d1f4a7fee80b25a333520cdab4f489045aa44d5afad35ef6d19c587af9934",
+      "bytes": 18690,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/contacts_2002/local-create-form-twovtoyp/final/state.json",
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/local-create-form-twovtoyp/final/state.json",
+      "source_sha256": "bb16299305247b9371bad20df6582357ab70cc23ab0c010030b5de8933590408",
+      "sha256": "16f606239125debff7d52ce7d32c14bc67a56fb0b90565276a8b471a12266ea8",
+      "bytes": 39511,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/contacts_2002/phone-handoff-mkckbxrt/after_01/state.json",
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/phone-handoff-mkckbxrt/after_01/state.json",
+      "source_sha256": "4e00b82c8c23967f9dcf9f05d8b66fb6c4d1d8d23923019c1e0892b0b0c7fb43",
+      "sha256": "29b71676f2e3f22dc7a2a19016c8cac78d63cdefd0856dc0ce88bc9d69f92e1d",
+      "bytes": 45330,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/contacts_2002/phone-handoff-mkckbxrt/final/state.json",
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/phone-handoff-mkckbxrt/final/state.json",
+      "source_sha256": "81e8a5f2a7983968ff2daf9a4ed9d0053adda7c3b81f535ba6663d613e097cf2",
+      "sha256": "c0482c7a2387e2486ea7710c612a4eefa91950b9267bf3d23562688304c59570",
+      "bytes": 10777,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/contacts_2002/preparations/preparation-i0vzi301/captures/028_contacts_2002_entry/state.json",
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/preparations/preparation-i0vzi301/captures/028_contacts_2002_entry/state.json",
+      "source_sha256": "456dac647275f61137d89984b0c36bd7b808d1ed1010d27dbbdfcbaae5a79be9",
+      "sha256": "eec895da821283a7eb9fbdc9152eadb3014d6fd5175e9ecdee46ba8c5f622959",
+      "bytes": 36716,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/contacts_2002/saved-list-zp7dgo4h/final/state.json",
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/saved-list-zp7dgo4h/final/state.json",
+      "source_sha256": "01d3bc1a904fb5059582b2554bdb203d64ead9e8f2d6311df85d1bc8d125e96c",
+      "sha256": "d268869dcaa32334312400e6429a0f17633e6e7ee6c7308262294df114d6ae10",
+      "bytes": 20348,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/contacts_2002/saved-menu-g_ji5d5v/final/state.json",
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/saved-menu-g_ji5d5v/final/state.json",
+      "source_sha256": "0cac553093c95cb78a25e507feff994ff40eeba7cd93cb7f2a0bd48ac2292912",
+      "sha256": "a531903a3501f991eb61613aa5dc12c4ff540f318d298a9487493b1b3caac503",
+      "bytes": 15981,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/contacts_2002/saved-target-pqi74rvf/final/state.json",
+      "source": "artifacts/resumebench-contacts-20260918T115118Z/saved-target-pqi74rvf/final/state.json",
+      "source_sha256": "d852a24525024edd3e253907e3c2ac8d6a92465e922f27503b2a18f7b6ee7289",
+      "sha256": "3f5f1e32a36c61a59d51f4c2e3167f1245537597b8a340234138a82524f7eb27",
+      "bytes": 23144,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/gallery/all-seeded/00/state.json",
+      "source": "artifacts/resumebench-tasks-gallery-20260919/gallery/calibration/all-seeded/00/state.json",
+      "source_sha256": "9200a0f6ada9d637aed65cacc80b68e75f272f2e25cd98ee3ab111a6d38867b2",
+      "sha256": "796479ede45a7b8cc0ff78469aff1b3e10d47c307bb1d329de86680b2d15d574",
+      "bytes": 28328,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/gallery/both-trashed/01/state.json",
+      "source": "artifacts/resumebench-tasks-gallery-20260919/gallery/calibration/both-trashed/01/state.json",
+      "source_sha256": "e86794dff692dbc969ffbf325e4611c774fa8d76f3d27ea36bff448d6c300018",
+      "sha256": "2378cf96f152fdc9a695cf6ade7d15a1036be8460f4ca648930262b8a6933235",
+      "bytes": 11678,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/gallery/both-trashed/02/state.json",
+      "source": "artifacts/resumebench-tasks-gallery-20260919/gallery/calibration/both-trashed/02/state.json",
+      "source_sha256": "68dc9f758130340fb2600dc92f4a91bcc11d5d80b16a3b639efa74da52a6a257",
+      "sha256": "cc4ac6ce5763d55f2cbcbc7b5a714b3a313eeea6e2aa922efca4477512c36255",
+      "bytes": 29124,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/gallery/delete-restore/01/state.json",
+      "source": "artifacts/resumebench-tasks-gallery-20260919/gallery/calibration/delete-restore/01/state.json",
+      "source_sha256": "55912d3deb5821e71ef9d7b1748fabe6b9e3db9fed79ec84ff354516d73447a7",
+      "sha256": "fc1827215b52fa65551af2b48587365ab5885243e9d8d959bae747520614aa85",
+      "bytes": 17168,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/gallery/delete-restore/02/state.json",
+      "source": "artifacts/resumebench-tasks-gallery-20260919/gallery/calibration/delete-restore/02/state.json",
+      "source_sha256": "14f937fbf8c06311a7d8a4f3534ccd83c4d951bca3aebcb9caa05954c12ad98f",
+      "sha256": "70aeb4b9db6c9c28e1065227282dee87fb5cf66879c0bc8da2b4c2a979f43141",
+      "bytes": 11672,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/gallery/recovery-album/03/state.json",
+      "source": "artifacts/resumebench-tasks-gallery-20260919/gallery/calibration/recovery-album/03/state.json",
+      "source_sha256": "a0e6565ad523c66c4830740aa47562b8fe1370fa7a6ee5bcc0eb03edfdc11194",
+      "sha256": "d9603ddf127281ef943487536e912246c4ef3416f4264c941520b300f4e5a81f",
+      "bytes": 21175,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/gallery/recycle-entry/01/state.json",
+      "source": "artifacts/resumebench-tasks-gallery-20260919/gallery/calibration/recycle-entry/01/state.json",
+      "source_sha256": "87db29c050fc08f9314fe503520d9e00bea0accfa849411a47f7ff12df9b1b84",
+      "sha256": "5aa147fc77e5ae6f2914f856ee521b84f326db948e02e84f3a0ce23138f9fbb2",
+      "bytes": 21169,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/gallery/restore-trashed/01/state.json",
+      "source": "artifacts/resumebench-tasks-gallery-20260919/gallery/calibration/restore-trashed/01/state.json",
+      "source_sha256": "10700520e7118dd07d14285e2fb58e4ddf81fadc70a16b02263d1c7b5e72fae3",
+      "sha256": "b1e51992cdf35c8b53b7d6464646804078c17874fd8f383ed54a4cf08539d799",
+      "bytes": 17174,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/gallery/rotate-album/01/state.json",
+      "source": "artifacts/resumebench-tasks-gallery-20260919/gallery/calibration/rotate-album/01/state.json",
+      "source_sha256": "e8311ac2d62cffa45a34e70aa7824cf3c237cdbaf9cb6331c2544063589490a5",
+      "sha256": "c7fddb3a540a7865cd08dcc40c53cb3f6129c20b77721e4e07e27f565e060676",
+      "bytes": 18379,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/gallery/rotate-filenames/01/state.json",
+      "source": "artifacts/resumebench-tasks-gallery-20260919/gallery/calibration/rotate-filenames/01/state.json",
+      "source_sha256": "fae332c2261d32c17236fdf3a0f26cc3142a1924723224fd24b02ac17c599627",
+      "sha256": "9f79f2017cb2f59af65188f0c9031ac394a9ca21ac15264ff5d94886049a13ba",
+      "bytes": 21162,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/00_initial/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/00_initial/state.json",
+      "source_sha256": "878e7ac1a1efb8b20e8a0574cd256410ef5352e7bd60a17a947e0306b31a17bd",
+      "sha256": "878e7ac1a1efb8b20e8a0574cd256410ef5352e7bd60a17a947e0306b31a17bd",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/00_initial/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/00_initial/ui.xml",
+      "source_sha256": "32e5da1ae077ff21144af2a72772c10b644af5819ca5653bfbe460044071b57c",
+      "sha256": "32e5da1ae077ff21144af2a72772c10b644af5819ca5653bfbe460044071b57c",
+      "bytes": 50722,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/01_search_results/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/01_search_results/state.json",
+      "source_sha256": "fafba20ca5b71a7748979a1f935d5ae7383ae842cf09f347bfa003515e6df262",
+      "sha256": "fafba20ca5b71a7748979a1f935d5ae7383ae842cf09f347bfa003515e6df262",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/01_search_results/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/01_search_results/ui.xml",
+      "source_sha256": "e948d8a09a1576fa1ad9325f60703c94ef243fe4731012727f409d8f9c09a99d",
+      "sha256": "e948d8a09a1576fa1ad9325f60703c94ef243fe4731012727f409d8f9c09a99d",
+      "bytes": 62603,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/02_bridge_card/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/02_bridge_card/state.json",
+      "source_sha256": "028aac0f868079fdd0aa82deb4a24877d0d83b4318af88c0df8099eab90cbe39",
+      "sha256": "028aac0f868079fdd0aa82deb4a24877d0d83b4318af88c0df8099eab90cbe39",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/02_bridge_card/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/02_bridge_card/ui.xml",
+      "source_sha256": "f3226ef58153654a4ae278eef88f1f24a39cd9e168e4c1cfda2d657f02963ccc",
+      "sha256": "f3226ef58153654a4ae278eef88f1f24a39cd9e168e4c1cfda2d657f02963ccc",
+      "bytes": 38064,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/03_photo_before_swipe/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/03_photo_before_swipe/state.json",
+      "source_sha256": "0fde7851fb962888d14fd835d50636c6cfa92516e77c2b1f2265dbf7f361c101",
+      "sha256": "0fde7851fb962888d14fd835d50636c6cfa92516e77c2b1f2265dbf7f361c101",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/03_photo_before_swipe/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/03_photo_before_swipe/ui.xml",
+      "source_sha256": "dab5813e43653d1bda897befa45df04fa52ff2eb8ee3167a9fc57488de47c589",
+      "sha256": "dab5813e43653d1bda897befa45df04fa52ff2eb8ee3167a9fc57488de47c589",
+      "bytes": 63348,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/04_photo_handoff/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/04_photo_handoff/state.json",
+      "source_sha256": "630e7fc98d25cb196115c14eb6355a701de49ccd8f28d921e115216149ed8d46",
+      "sha256": "630e7fc98d25cb196115c14eb6355a701de49ccd8f28d921e115216149ed8d46",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/04_photo_handoff/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/04_photo_handoff/ui.xml",
+      "source_sha256": "b3a6404813f91c79ba8a472c5417933e2b4d58158851105061f954bf1a0cf475",
+      "sha256": "b3a6404813f91c79ba8a472c5417933e2b4d58158851105061f954bf1a0cf475",
+      "bytes": 65718,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/05_actual_photo_viewer/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/05_actual_photo_viewer/state.json",
+      "source_sha256": "e602fea4e4e240857872243b9bec7ba826d81a35b9c839311663709fe18a0222",
+      "sha256": "e602fea4e4e240857872243b9bec7ba826d81a35b9c839311663709fe18a0222",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/05_actual_photo_viewer/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/05_actual_photo_viewer/ui.xml",
+      "source_sha256": "a743b99e60f8d67fd33ac008d8dcd97cc3f59f4ee54f90deb256a67c04e3f598",
+      "sha256": "a743b99e60f8d67fd33ac008d8dcd97cc3f59f4ee54f90deb256a67c04e3f598",
+      "bytes": 39163,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/06_gallery_handoff/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/06_gallery_handoff/state.json",
+      "source_sha256": "67d4802bd71e7c3b31492d5b2e1dbb6df2c1ac84a66e9fea8c2da3b2f0bcac28",
+      "sha256": "67d4802bd71e7c3b31492d5b2e1dbb6df2c1ac84a66e9fea8c2da3b2f0bcac28",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/06_gallery_handoff/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/06_gallery_handoff/ui.xml",
+      "source_sha256": "ff804b6d8107d847d7795b7985ce40a815a4c8a1c5810874858a8990d54e6eb8",
+      "sha256": "ff804b6d8107d847d7795b7985ce40a815a4c8a1c5810874858a8990d54e6eb8",
+      "bytes": 37644,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/07_returned_card/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/07_returned_card/state.json",
+      "source_sha256": "437aeb73623121aa12a765e6a32beb9d4bdb38b4584cbc1431d8d3e64b81c834",
+      "sha256": "437aeb73623121aa12a765e6a32beb9d4bdb38b4584cbc1431d8d3e64b81c834",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/07_returned_card/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/07_returned_card/ui.xml",
+      "source_sha256": "b3a6404813f91c79ba8a472c5417933e2b4d58158851105061f954bf1a0cf475",
+      "sha256": "b3a6404813f91c79ba8a472c5417933e2b4d58158851105061f954bf1a0cf475",
+      "bytes": 65718,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/08_driving_route/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/08_driving_route/state.json",
+      "source_sha256": "6979174ddce460ab83623f7d8d25cb1b64c9843dacf91753331bf49f4609c207",
+      "sha256": "6979174ddce460ab83623f7d8d25cb1b64c9843dacf91753331bf49f4609c207",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/08_driving_route/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/08_driving_route/ui.xml",
+      "source_sha256": "41a6f58140f92eb3dbbe7c38a2ef27ecc48bf1ec70f1d35969305d890943dca7",
+      "sha256": "41a6f58140f92eb3dbbe7c38a2ef27ecc48bf1ec70f1d35969305d890943dca7",
+      "bytes": 50114,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/09_wrong_mode_walking/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/09_wrong_mode_walking/state.json",
+      "source_sha256": "735ad45aa617ccd1562e3a2c1e068bb979e9877d0fec0b2782ae8b0a983ef2b8",
+      "sha256": "735ad45aa617ccd1562e3a2c1e068bb979e9877d0fec0b2782ae8b0a983ef2b8",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/09_wrong_mode_walking/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/09_wrong_mode_walking/ui.xml",
+      "source_sha256": "4f8a6f08e4a231fd08de260dba88e3da804c15e475e421e901801e09231ee02c",
+      "sha256": "4f8a6f08e4a231fd08de260dba88e3da804c15e475e421e901801e09231ee02c",
+      "bytes": 50481,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/10_reversed_route/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/10_reversed_route/state.json",
+      "source_sha256": "da18b7f0a2420efd2cc635d32182d45b3a8391acd3d958e7690bc9c2bf32c662",
+      "sha256": "da18b7f0a2420efd2cc635d32182d45b3a8391acd3d958e7690bc9c2bf32c662",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/10_reversed_route/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/10_reversed_route/ui.xml",
+      "source_sha256": "950e011f8de17676bf1ed3fd9a96cf6f9b42492c89fca8f0cdf012e1793367c5",
+      "sha256": "950e011f8de17676bf1ed3fd9a96cf6f9b42492c89fca8f0cdf012e1793367c5",
+      "bytes": 51001,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/11_origin_search/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/11_origin_search/state.json",
+      "source_sha256": "52c5fae8a90102f2d81c51b01a774676d6ad3a057124c02efa552bcc9ce9cec2",
+      "sha256": "52c5fae8a90102f2d81c51b01a774676d6ad3a057124c02efa552bcc9ce9cec2",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/11_origin_search/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/11_origin_search/ui.xml",
+      "source_sha256": "4b8d0d9c321cef4d4fc82be45486be1994f2d442c06050b71d9864efaa7c998b",
+      "sha256": "4b8d0d9c321cef4d4fc82be45486be1994f2d442c06050b71d9864efaa7c998b",
+      "bytes": 20230,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/12_origin_suggestions/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/12_origin_suggestions/state.json",
+      "source_sha256": "289ce89b305e9f8b19033ea6a17ed2a78139a246802f8ac0dfbcba0fd04d8d8f",
+      "sha256": "289ce89b305e9f8b19033ea6a17ed2a78139a246802f8ac0dfbcba0fd04d8d8f",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/12_origin_suggestions/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/12_origin_suggestions/ui.xml",
+      "source_sha256": "d36cd8f38b20ac02d21b3b9e59194b761432ff82383d18f23b6b7d0a6059a097",
+      "sha256": "d36cd8f38b20ac02d21b3b9e59194b761432ff82383d18f23b6b7d0a6059a097",
+      "bytes": 61153,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/13_wrong_origin/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/13_wrong_origin/state.json",
+      "source_sha256": "7406cdfe9ab432dbff8d0640f5881abfd0148c257519381653beb006ab963bf5",
+      "sha256": "7406cdfe9ab432dbff8d0640f5881abfd0148c257519381653beb006ab963bf5",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/13_wrong_origin/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/13_wrong_origin/ui.xml",
+      "source_sha256": "ddd0de0aaccc7a55165f9ac97c891080fd762452eefad3071fb0cdcf3b9783e7",
+      "sha256": "ddd0de0aaccc7a55165f9ac97c891080fd762452eefad3071fb0cdcf3b9783e7",
+      "bytes": 50114,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/14_before_wrong_place/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/14_before_wrong_place/state.json",
+      "source_sha256": "9d0d06985acc72a03de0056a7addbe53dc97789fd317c5c90a15bfe7f947863f",
+      "sha256": "9d0d06985acc72a03de0056a7addbe53dc97789fd317c5c90a15bfe7f947863f",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/14_before_wrong_place/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/14_before_wrong_place/ui.xml",
+      "source_sha256": "991b81441355fecd6106fb26ee37ead80f247fbc0df58249790cd82b9ce495fc",
+      "sha256": "991b81441355fecd6106fb26ee37ead80f247fbc0df58249790cd82b9ce495fc",
+      "bytes": 38088,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/15_wrong_place_search/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/15_wrong_place_search/state.json",
+      "source_sha256": "d2d9f0943c5f90ed7e7af167a003554a1410afd86b9b802ca08c8de025cf055f",
+      "sha256": "d2d9f0943c5f90ed7e7af167a003554a1410afd86b9b802ca08c8de025cf055f",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/15_wrong_place_search/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/15_wrong_place_search/ui.xml",
+      "source_sha256": "fc077ebb08b8763b5c5b902f08adf2f273868acfe91ea5f3e7ac76ca253e79fa",
+      "sha256": "fc077ebb08b8763b5c5b902f08adf2f273868acfe91ea5f3e7ac76ca253e79fa",
+      "bytes": 63006,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/16_wrong_place_card/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/16_wrong_place_card/state.json",
+      "source_sha256": "fb87dc35029d65207c2d5ba3942b7d82751451be6db5b2d5683fc4994eb000de",
+      "sha256": "fb87dc35029d65207c2d5ba3942b7d82751451be6db5b2d5683fc4994eb000de",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/16_wrong_place_card/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/16_wrong_place_card/ui.xml",
+      "source_sha256": "4e3c5755481b3adc1c179f85116f385f6a2deff76e626d702f2ae71d001c90b5",
+      "sha256": "4e3c5755481b3adc1c179f85116f385f6a2deff76e626d702f2ae71d001c90b5",
+      "bytes": 38279,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/17_wrong_destination/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/17_wrong_destination/state.json",
+      "source_sha256": "25180e6c4508d73e37f87fa425b51979b22ed438b669ecb9171fcfdf9020ad07",
+      "sha256": "25180e6c4508d73e37f87fa425b51979b22ed438b669ecb9171fcfdf9020ad07",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/17_wrong_destination/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/17_wrong_destination/ui.xml",
+      "source_sha256": "efaf29b61a833e0c300bf7c463621c8edd82133857fa108f97423e9b0c3f0e55",
+      "sha256": "efaf29b61a833e0c300bf7c463621c8edd82133857fa108f97423e9b0c3f0e55",
+      "bytes": 25538,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/18_wrong_destination_route/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/18_wrong_destination_route/state.json",
+      "source_sha256": "dedcf4902e1484ddd748accb6c9855381507655e86c24e051a244d187fb5f098",
+      "sha256": "dedcf4902e1484ddd748accb6c9855381507655e86c24e051a244d187fb5f098",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/18_wrong_destination_route/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/18_wrong_destination_route/ui.xml",
+      "source_sha256": "85b5a4fb3fa57b24936965eca1a19f69d984c391a501d010a18d34be5c1ff0c3",
+      "sha256": "85b5a4fb3fa57b24936965eca1a19f69d984c391a501d010a18d34be5c1ff0c3",
+      "bytes": 49768,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/19_reset_state/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/19_reset_state/state.json",
+      "source_sha256": "625f4017372a01df7fcc19262278b5cb9c07ebcf23d6ed23bbea793cf7b8e001",
+      "sha256": "625f4017372a01df7fcc19262278b5cb9c07ebcf23d6ed23bbea793cf7b8e001",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/19_reset_state/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/19_reset_state/ui.xml",
+      "source_sha256": "32e5da1ae077ff21144af2a72772c10b644af5819ca5653bfbe460044071b57c",
+      "sha256": "32e5da1ae077ff21144af2a72772c10b644af5819ca5653bfbe460044071b57c",
+      "bytes": 50722,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/20_replay_search/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/20_replay_search/state.json",
+      "source_sha256": "63b31f17356c0ddc62c8f2368503b35cb902fd1d5a41f54f62bbe4808476ef78",
+      "sha256": "63b31f17356c0ddc62c8f2368503b35cb902fd1d5a41f54f62bbe4808476ef78",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/20_replay_search/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/20_replay_search/ui.xml",
+      "source_sha256": "e948d8a09a1576fa1ad9325f60703c94ef243fe4731012727f409d8f9c09a99d",
+      "sha256": "e948d8a09a1576fa1ad9325f60703c94ef243fe4731012727f409d8f9c09a99d",
+      "bytes": 62603,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/21_rebuilt_search/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/21_rebuilt_search/state.json",
+      "source_sha256": "38dc027c0eb499e849b66804820d9e960689496301a4b665832473c5c9055447",
+      "sha256": "38dc027c0eb499e849b66804820d9e960689496301a4b665832473c5c9055447",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/21_rebuilt_search/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/21_rebuilt_search/ui.xml",
+      "source_sha256": "61322e316befddacf14b3a826c1d873480e7bf7678ef79c75b4948fcebba2ddf",
+      "sha256": "61322e316befddacf14b3a826c1d873480e7bf7678ef79c75b4948fcebba2ddf",
+      "bytes": 62553,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/22_after_replay_back/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/22_after_replay_back/state.json",
+      "source_sha256": "df9cd2dba42ae481e91cc7dc0aa32737706c13251031b23cd98bbc97e47e4b30",
+      "sha256": "df9cd2dba42ae481e91cc7dc0aa32737706c13251031b23cd98bbc97e47e4b30",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/22_after_replay_back/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/22_after_replay_back/ui.xml",
+      "source_sha256": "65a96e898edcfbf5b3096e586e385b3e825bf793e0aaf36d73ae6e3277c709ca",
+      "sha256": "65a96e898edcfbf5b3096e586e385b3e825bf793e0aaf36d73ae6e3277c709ca",
+      "bytes": 63014,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/23_recovered_route/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/23_recovered_route/state.json",
+      "source_sha256": "ad8c2839a87c030c2f904c233a6b72a3a51fae9cb6b8f9f2f54fd3f0a579c5cb",
+      "sha256": "ad8c2839a87c030c2f904c233a6b72a3a51fae9cb6b8f9f2f54fd3f0a579c5cb",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/23_recovered_route/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/23_recovered_route/ui.xml",
+      "source_sha256": "25b5b1e94d22922b3fb6a94697d82bb05d68c85a17eb6461356ba9e1096ed229",
+      "sha256": "25b5b1e94d22922b3fb6a94697d82bb05d68c85a17eb6461356ba9e1096ed229",
+      "bytes": 49773,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/24_reset_card/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/24_reset_card/state.json",
+      "source_sha256": "a1006720eeab494801f3062df9514c51d104e25e4fffbe64a8ccac0ded0cfc4b",
+      "sha256": "a1006720eeab494801f3062df9514c51d104e25e4fffbe64a8ccac0ded0cfc4b",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/24_reset_card/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/24_reset_card/ui.xml",
+      "source_sha256": "9664dbd0a52b258d7655bf62008dc3efb4533850e516efe9610e0ab6ed519c02",
+      "sha256": "9664dbd0a52b258d7655bf62008dc3efb4533850e516efe9610e0ab6ed519c02",
+      "bytes": 63013,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/25_home_before_recenter/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/25_home_before_recenter/state.json",
+      "source_sha256": "fec0632faa34d5f782c0e01aed872a1fe0cebcb8b420771f401edcee1ddfbbfd",
+      "sha256": "fec0632faa34d5f782c0e01aed872a1fe0cebcb8b420771f401edcee1ddfbbfd",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/25_home_before_recenter/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/25_home_before_recenter/ui.xml",
+      "source_sha256": "0c63063eb66ae3af2dd51c428084e756fee4af1de9d134a7e0f0a6b260156082",
+      "sha256": "0c63063eb66ae3af2dd51c428084e756fee4af1de9d134a7e0f0a6b260156082",
+      "bytes": 38086,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/26_home/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/26_home/state.json",
+      "source_sha256": "c0daa3289ccfc190b768e8b163954f6d872ef3a92d290dbeb0a7d2c44d5662c4",
+      "sha256": "c0daa3289ccfc190b768e8b163954f6d872ef3a92d290dbeb0a7d2c44d5662c4",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/26_home/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/26_home/ui.xml",
+      "source_sha256": "f15fbc38afe9653ccd5e6b64b11f4b4b85c2e48d5ef4583023f7ffd3d853859e",
+      "sha256": "f15fbc38afe9653ccd5e6b64b11f4b4b85c2e48d5ef4583023f7ffd3d853859e",
+      "bytes": 59011,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/27_final_home/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/27_final_home/state.json",
+      "source_sha256": "dfc13f66476054f23b925e82dd2fcc5ffabbb5b8a0add314eda625468182ceaa",
+      "sha256": "dfc13f66476054f23b925e82dd2fcc5ffabbb5b8a0add314eda625468182ceaa",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/27_final_home/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/27_final_home/ui.xml",
+      "source_sha256": "2e427911fb6a49a3b98febc7d0be5fbb07637b8191ebccb417ef0b84af64f087",
+      "sha256": "2e427911fb6a49a3b98febc7d0be5fbb07637b8191ebccb417ef0b84af64f087",
+      "bytes": 47827,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/replay01_00_entry/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/replay01_00_entry/state.json",
+      "source_sha256": "3aa9539017b5471aaa0c19cd0e71b3bc161f74c11188c59d1e3bcffe993a4158",
+      "sha256": "3aa9539017b5471aaa0c19cd0e71b3bc161f74c11188c59d1e3bcffe993a4158",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/replay01_00_entry/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/replay01_00_entry/ui.xml",
+      "source_sha256": "d549cd42245d66c58774fe97f0c6f957c7e3cbaf9c1042591b3526b9af197119",
+      "sha256": "d549cd42245d66c58774fe97f0c6f957c7e3cbaf9c1042591b3526b9af197119",
+      "bytes": 38064,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/replay01_01_expanded/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/replay01_01_expanded/state.json",
+      "source_sha256": "6f8022f526259c011f68eb177e9f25d52246d4f0f8a6a5ceafff4710e649f1a8",
+      "sha256": "6f8022f526259c011f68eb177e9f25d52246d4f0f8a6a5ceafff4710e649f1a8",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/replay01_01_expanded/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/replay01_01_expanded/ui.xml",
+      "source_sha256": "65a96e898edcfbf5b3096e586e385b3e825bf793e0aaf36d73ae6e3277c709ca",
+      "sha256": "65a96e898edcfbf5b3096e586e385b3e825bf793e0aaf36d73ae6e3277c709ca",
+      "bytes": 63014,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/replay01_02_gallery/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/replay01_02_gallery/state.json",
+      "source_sha256": "1910d5dcadbe383db4f966840d160314e5ccbd24c2ac3471120265aa17cabddd",
+      "sha256": "1910d5dcadbe383db4f966840d160314e5ccbd24c2ac3471120265aa17cabddd",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/replay01_02_gallery/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/replay01_02_gallery/ui.xml",
+      "source_sha256": "a743b99e60f8d67fd33ac008d8dcd97cc3f59f4ee54f90deb256a67c04e3f598",
+      "sha256": "a743b99e60f8d67fd33ac008d8dcd97cc3f59f4ee54f90deb256a67c04e3f598",
+      "bytes": 39163,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/replay01_03_handoff/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/replay01_03_handoff/state.json",
+      "source_sha256": "94db29c0d570fd093fd69432657126b9f341a871febbba64575b9e0abfc4d25d",
+      "sha256": "94db29c0d570fd093fd69432657126b9f341a871febbba64575b9e0abfc4d25d",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/replay01_03_handoff/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/replay01_03_handoff/ui.xml",
+      "source_sha256": "5cbdc5a922ac100c9ea57af49f075912ac26adc617e388362fd8cb449f7cf6f2",
+      "sha256": "5cbdc5a922ac100c9ea57af49f075912ac26adc617e388362fd8cb449f7cf6f2",
+      "bytes": 36896,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/replay02_00_entry/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/replay02_00_entry/state.json",
+      "source_sha256": "2767d6c725308fe4a85d998ad21b755087bb2bbdbcc456a7cbafa9dcbf5daefe",
+      "sha256": "2767d6c725308fe4a85d998ad21b755087bb2bbdbcc456a7cbafa9dcbf5daefe",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/replay02_00_entry/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/replay02_00_entry/ui.xml",
+      "source_sha256": "d9849491afc564ee055538cac707a7e3b61e0536195666800084b70deeadf4cc",
+      "sha256": "d9849491afc564ee055538cac707a7e3b61e0536195666800084b70deeadf4cc",
+      "bytes": 59672,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/replay03_00_entry/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/replay03_00_entry/state.json",
+      "source_sha256": "62f967d451b5cf1e68998ce5661b9a2bfad02c3c175260b805f8bde3ff312800",
+      "sha256": "62f967d451b5cf1e68998ce5661b9a2bfad02c3c175260b805f8bde3ff312800",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/replay03_00_entry/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/replay03_00_entry/ui.xml",
+      "source_sha256": "d549cd42245d66c58774fe97f0c6f957c7e3cbaf9c1042591b3526b9af197119",
+      "sha256": "d549cd42245d66c58774fe97f0c6f957c7e3cbaf9c1042591b3526b9af197119",
+      "bytes": 38064,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/replay03_01_expanded/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/replay03_01_expanded/state.json",
+      "source_sha256": "96d8c4c4d286dba61625dab31fc37c4ae6038d8d0de3fe0abc6af4df4eef8b36",
+      "sha256": "96d8c4c4d286dba61625dab31fc37c4ae6038d8d0de3fe0abc6af4df4eef8b36",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/replay03_01_expanded/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/replay03_01_expanded/ui.xml",
+      "source_sha256": "65a96e898edcfbf5b3096e586e385b3e825bf793e0aaf36d73ae6e3277c709ca",
+      "sha256": "65a96e898edcfbf5b3096e586e385b3e825bf793e0aaf36d73ae6e3277c709ca",
+      "bytes": 63014,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/replay03_02_gallery/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/replay03_02_gallery/state.json",
+      "source_sha256": "f56f1d617507d071a35938135618324eff7611531b2bd3200e8e2ee8326b2fdc",
+      "sha256": "f56f1d617507d071a35938135618324eff7611531b2bd3200e8e2ee8326b2fdc",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/replay03_02_gallery/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/replay03_02_gallery/ui.xml",
+      "source_sha256": "a743b99e60f8d67fd33ac008d8dcd97cc3f59f4ee54f90deb256a67c04e3f598",
+      "sha256": "a743b99e60f8d67fd33ac008d8dcd97cc3f59f4ee54f90deb256a67c04e3f598",
+      "bytes": 39163,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/replay03_03_handoff/state.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/replay03_03_handoff/state.json",
+      "source_sha256": "cfe0c7e7dc3f05e4df7ff988c406d593f98380d0fa0d0f88479f98f2299af640",
+      "sha256": "cfe0c7e7dc3f05e4df7ff988c406d593f98380d0fa0d0f88479f98f2299af640",
+      "bytes": 329,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/captures/replay03_03_handoff/ui.xml",
+      "source": "artifacts/task157-calibration-20260918T064633Z/captures/replay03_03_handoff/ui.xml",
+      "source_sha256": "99c4c12044a29cf17ea3a15bddcd6573000ce43eece5e123d4f3f829fb0ac38d",
+      "sha256": "99c4c12044a29cf17ea3a15bddcd6573000ce43eece5e123d4f3f829fb0ac38d",
+      "bytes": 37644,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/observation.png",
+      "source": null,
+      "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+      "bytes": 68,
+      "normalization": [
+        "Generated 1x1 PNG; only copied into distinct mock-observation paths, never scored as a device screenshot."
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/maps_157/offline_summary.json",
+      "source": "artifacts/task157-calibration-20260918T064633Z/offline_summary.json",
+      "source_sha256": "a33e84c89cee6f3c9403496371b5de404046454a99f14939fbc7272efd2557c3",
+      "sha256": "24adc263fbd5c0b9d6b9e87e483702bf4aba2f472fd44b62d65ccf3b0dc28486",
+      "bytes": 7129,
+      "normalization": [
+        "retained only table consumed by tests"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/files-10-canonical2015/final/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/files-10-canonical2015/final/state.json",
+      "source_sha256": "1e68216065afe325b37bf2824aa254ce3173b16d6f773117347452789fa89cf5",
+      "sha256": "c3c42db909b85735db50ad2f3f23df6b0d9548627ccde6401625457bd6c70e47",
+      "bytes": 41781,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/files-11-rename-dialog/01_before/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/files-11-rename-dialog/01_before/state.json",
+      "source_sha256": "6dfda9f8df5ce31c7bf5a6269e0bd58d61cb32c01416962843f00461bd0c8f83",
+      "sha256": "014e8aa58ddfae75e6c7f809478c339b8b54d0ca6be44294e0a9361eb0bb9a0f",
+      "bytes": 47553,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/files-12-renamed-review/00_before/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/files-12-renamed-review/00_before/state.json",
+      "source_sha256": "3c00a0dce71929a335cd963ef0b731d7ef7c700cc50a8be3d399971142a0a1d8",
+      "sha256": "45b34e0fcd45a6e3f75b83063f950856ae3bea2164deba90e945bc669bf6f368",
+      "bytes": 15973,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/files-12-renamed-review/01_before/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/files-12-renamed-review/01_before/state.json",
+      "source_sha256": "acd93f0a9b41ef7f2da3d98454920323239e939151963a558ee718201860a040",
+      "sha256": "2aa0d164af876861c69294a7e85d5e19c7e3c46e4852fe54cf064d1fd2630c54",
+      "bytes": 15974,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/files-12-renamed-review/final/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/files-12-renamed-review/final/state.json",
+      "source_sha256": "ebfeb6e87fd45983a885206c82e3d5238f06c8441cef0e0e2c79f7f5ab9223cc",
+      "sha256": "1f6d1784f8118eadbdb996545efd26f6208bac16254f4ade10c27c3f5d975478",
+      "bytes": 47582,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/files-13-canonical-inbox/final/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/files-13-canonical-inbox/final/state.json",
+      "source_sha256": "02d6cd63662168f16523c9a58870a46f5ddbdcea94e1ace56d877d865cbb4e0a",
+      "sha256": "81a5ceb0825b22791fa64d027edf00983c695ff456bdd8f5fc61b09237afaba0",
+      "bytes": 46906,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/files-14-canonical-move-dialog/00_before/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/files-14-canonical-move-dialog/00_before/state.json",
+      "source_sha256": "cd2d9ccb29e7419d0fe9298a6be24263a82348955304f385e4000dc1c145d137",
+      "sha256": "0c38dc37e80d8ef0911830eef293151f43a398cacf2564f5215d0f394c930c51",
+      "bytes": 46906,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/files-14-canonical-move-dialog/01_before/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/files-14-canonical-move-dialog/01_before/state.json",
+      "source_sha256": "e1dda620657232df84e2f0839c0dd9889b4bbc27f30c6de5441b7b279bde3374",
+      "sha256": "d24d25311d99f96e2f3a0601037cf0652fe9733cb6787b5989279bffa468e33c",
+      "bytes": 52679,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/files-14-canonical-move-dialog/02_before/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/files-14-canonical-move-dialog/02_before/state.json",
+      "source_sha256": "19b128510ce363dae044541bc3d1d76e8b74f9ffc6ecfdb7da81dccde9921969",
+      "sha256": "d30ac5386d7254081ddff8dd1317973925a4d470d7c2b513ef5b962437f19bbb",
+      "bytes": 32837,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/files-14-canonical-move-dialog/final/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/files-14-canonical-move-dialog/final/state.json",
+      "source_sha256": "1e6285980924bbfa407c2860922863d57abe77bdcc8a9d1fef0943db1e97992d",
+      "sha256": "9c1dc522b84182b879683b4a4d2cf8190cf6356c143f908bc876b8b7faa4e449",
+      "bytes": 26386,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/files-15-picker-root/final/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/files-15-picker-root/final/state.json",
+      "source_sha256": "9ad343d6b3f80788d39b1397c67675fedaa00962397e6ab69f9dfcc45c24f56a",
+      "sha256": "152e8dd20cbbb6b0949f4208a6c0b2a797ccb515de5785e79d74470d55b08ac1",
+      "bytes": 53109,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/files-17-canonical-destination/00_before/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/files-17-canonical-destination/00_before/state.json",
+      "source_sha256": "13b5dcc345a0645fb9b1b610855b0fa6ba14786f19598f821310fb25d672fe40",
+      "sha256": "09740b39fe577c5c8580ed2557c7b710deda965954edacf080149a52d0907452",
+      "bytes": 53855,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/files-17-canonical-destination/01_before/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/files-17-canonical-destination/01_before/state.json",
+      "source_sha256": "dd81ebdf1770e0178f65c80025e8a45f8e4c31402d8a3daacb54fdcfadb6b72d",
+      "sha256": "b0f2f37f3e68137bd0f149e136644b66cdf0cf44657143b9b245116b035b91f7",
+      "bytes": 35309,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/files-17-canonical-destination/02_before/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/files-17-canonical-destination/02_before/state.json",
+      "source_sha256": "e4270457b47022f107d11ed7443017af87ce2f1e7709f6c14aaa727adce0dde2",
+      "sha256": "78a91fa6d1c7300046e4a97f4e92da98cd2665166af6e377348d8b95f21a9519",
+      "bytes": 28638,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/files-17-canonical-destination/final/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/files-17-canonical-destination/final/state.json",
+      "source_sha256": "30fe285e5223a2af4cb82cd74c62e965e7f1a34ebf6fffcceca66613dd6cbf00",
+      "sha256": "40546513f7438549db1f5466286383a48c0144fdd29e31e142aa065bca3295b2",
+      "bytes": 25672,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/files-19-handoff-archive/00_before/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/files-19-handoff-archive/00_before/state.json",
+      "source_sha256": "c50dc433552696fad7e6cd646235fe08b97a75b5562b536cec53d6ada1179f62",
+      "sha256": "935a80b6e224ab01827f1c2c8043557d9e85eea776c99fb60237e279b3ffe71b",
+      "bytes": 42555,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/files-19-handoff-archive/01_before/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/files-19-handoff-archive/01_before/state.json",
+      "source_sha256": "2f67b4520c5bb6679350265d94146760ec0d9332cc915523f7d166406bef18ca",
+      "sha256": "0d7d04c176e092f24da8a00e6894c259f29920e7e096eae79b420a8bb89a8f12",
+      "bytes": 40355,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/files-19-handoff-archive/final/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/files-19-handoff-archive/final/state.json",
+      "source_sha256": "778db10eaae02c1f6993009088b3f1ade566f1eac16ea745862047c1bb858fb4",
+      "sha256": "7eebb98c81b010a753c9e7c0bdeb7e5be7b4bf00423949a3b4d44875570631f7",
+      "bytes": 42567,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/markor-13/final/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/markor-13/final/state.json",
+      "source_sha256": "409f3c1d80436d7bb9ed020145dd874bcada68ddbb454b32cda0b309dbe4fee0",
+      "sha256": "ea926fc697b06ff7dcde10bc8eeaf764e7a5acd7ef6e117096f5efa4f8c88da3",
+      "bytes": 38960,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/markor-13/final/ui.xml",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/markor-13/final/ui.xml",
+      "source_sha256": "4c554c3dc34831ba160739fb9e46c780f71f2cf8986181c1418bcddb378f7cd3",
+      "sha256": "4c554c3dc34831ba160739fb9e46c780f71f2cf8986181c1418bcddb378f7cd3",
+      "bytes": 35432,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/markor-18-entry2013/final/state.json",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/markor-18-entry2013/final/state.json",
+      "source_sha256": "fd24dd4d47e440671ffd97b1226494b721a155c2ac0c0ab32b4a7e21cccc54f4",
+      "sha256": "61a4c76f8802f79ae4490e9820919d3139d1871b3cbe7bbdb748ecbb2261a4a1",
+      "bytes": 42642,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/calibration/markor-18-entry2013/final/ui.xml",
+      "source": "artifacts/resumebench-markor-files-20260919/calibration/markor-18-entry2013/final/ui.xml",
+      "source_sha256": "eec4d34b40488cef2d3546e6adc905b92e2a7e057fa6f1c4731d8cd1f3cab421",
+      "sha256": "eec4d34b40488cef2d3546e6adc905b92e2a7e057fa6f1c4731d8cd1f3cab421",
+      "bytes": 38817,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/file-fixtures/2013/seed/file_fixture_manifest.json",
+      "source": "artifacts/resumebench-markor-files-20260919/file-fixtures/2013/seed/file_fixture_manifest.json",
+      "source_sha256": "07951a44d3cd4ee4333c7933b2da08f5d2bcc9630ea224e7596251b3d519b02b",
+      "sha256": "07951a44d3cd4ee4333c7933b2da08f5d2bcc9630ea224e7596251b3d519b02b",
+      "bytes": 1055,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/file-fixtures/2014/seed/file_fixture_manifest.json",
+      "source": "artifacts/resumebench-markor-files-20260919/file-fixtures/2014/seed/file_fixture_manifest.json",
+      "source_sha256": "df24ac9852826df68cdb9685140cdb3c4082d9dd9e01d41812c6f2de8f66dd74",
+      "sha256": "df24ac9852826df68cdb9685140cdb3c4082d9dd9e01d41812c6f2de8f66dd74",
+      "bytes": 1338,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/filemanager-fragment.json",
+      "source": "artifacts/resumebench-markor-files-20260919/filemanager-fragment.json",
+      "source_sha256": "48f31dcb39653237dbd12a5935049f3614096d9c3b385adf028efb55c0d11f6c",
+      "sha256": "48f31dcb39653237dbd12a5935049f3614096d9c3b385adf028efb55c0d11f6c",
+      "bytes": 85966,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/reference/2012-calibrated-files.json",
+      "source": "artifacts/resumebench-markor-files-20260919/reference/2012-calibrated-files.json",
+      "source_sha256": "136d604426390bb463a7eb26c1a90c3513bce7f5b77faeab28f23b7d30636e96",
+      "sha256": "136d604426390bb463a7eb26c1a90c3513bce7f5b77faeab28f23b7d30636e96",
+      "bytes": 10182,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/reference/2013-calibrated-files.json",
+      "source": "artifacts/resumebench-markor-files-20260919/reference/2013-calibrated-files.json",
+      "source_sha256": "a51522a52b0bf755d38226ff8301152e95f397dcbe4aaceae179535b8948bf9f",
+      "sha256": "a51522a52b0bf755d38226ff8301152e95f397dcbe4aaceae179535b8948bf9f",
+      "bytes": 10208,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/reference/2014-goal-files.json",
+      "source": "artifacts/resumebench-markor-files-20260919/reference/2014-goal-files.json",
+      "source_sha256": "7d41c987ecc2d8f04cf0ec307d2a728c71898c3b56240b982762347f0a3d4f72",
+      "sha256": "7d41c987ecc2d8f04cf0ec307d2a728c71898c3b56240b982762347f0a3d4f72",
+      "bytes": 16260,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/markor_files/reference/2015-goal-files.json",
+      "source": "artifacts/resumebench-markor-files-20260919/reference/2015-goal-files.json",
+      "source_sha256": "1b9f4b5419e18d83d60164189d3d6593c32d3af5a25df29a1f574754103ea328",
+      "sha256": "1b9f4b5419e18d83d60164189d3d6593c32d3af5a25df29a1f574754103ea328",
+      "bytes": 10189,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/rollback/filemanager-fragment.json",
+      "source": "artifacts/resumebench-rollback-20260919/filemanager-fragment.json",
+      "source_sha256": "d577ab0ff145d2a5e75275e58b0f9936c7adfeb5d55bb3e75acccc90aa65d891",
+      "sha256": "d577ab0ff145d2a5e75275e58b0f9936c7adfeb5d55bb3e75acccc90aa65d891",
+      "bytes": 30303,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/007-vlc-tracks-ready/state.json",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/007-vlc-tracks-ready/state.json",
+      "source_sha256": "d4c83f5a5563ac78387f8ecdb88e29476653bf253d4d18925f3f84a80c3be597",
+      "sha256": "97fb8986110f387913a2b6904a8fcf9deaf09ae3d261001730ea1e8e67e11bc7",
+      "bytes": 63080,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/007-vlc-tracks-ready/ui.xml",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/007-vlc-tracks-ready/ui.xml",
+      "source_sha256": "7638e5fd291dc54ba8ee60d8167911ec30520b4c60a324745aff6c4f516ca53d",
+      "sha256": "7638e5fd291dc54ba8ee60d8167911ec30520b4c60a324745aff6c4f516ca53d",
+      "bytes": 57515,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/008-vlc-selected-keep/state.json",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/008-vlc-selected-keep/state.json",
+      "source_sha256": "40b5d56692660a61a30d8c83b317fc544eff89b6c79e1da27d5ae49a33e5d6d0",
+      "sha256": "359403eb99df27294c28a128463b8fdcdeaff2fbd3945715b0c96a93f27e102c",
+      "bytes": 67975,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/008-vlc-selected-keep/ui.xml",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/008-vlc-selected-keep/ui.xml",
+      "source_sha256": "7ae48e4ff57cb0b0cbb029e0f2d75267bc6be0cf53671c221126e4f790f59179",
+      "sha256": "7ae48e4ff57cb0b0cbb029e0f2d75267bc6be0cf53671c221126e4f790f59179",
+      "bytes": 61987,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/011-vlc-add-playlist-dialog/state.json",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/011-vlc-add-playlist-dialog/state.json",
+      "source_sha256": "0d8901a83fe9071fd26802fd72dfccba94fd9cbc036b23d85842e2a59d24396e",
+      "sha256": "9d1165a96673ad0f4ce32f3268ad6d2bd60dd0891106b76c7ac2243679422eb4",
+      "bytes": 16416,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/011-vlc-add-playlist-dialog/ui.xml",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/011-vlc-add-playlist-dialog/ui.xml",
+      "source_sha256": "121a07afc040a57f4cabefbb58d3af8f860d0fdd6454463ae8474048cc51ff6f",
+      "sha256": "121a07afc040a57f4cabefbb58d3af8f860d0fdd6454463ae8474048cc51ff6f",
+      "bytes": 14730,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/019-vlc-commute-empty-created/state.json",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/019-vlc-commute-empty-created/state.json",
+      "source_sha256": "f856ec1bdbc1ebcd9f64826c4e308b50aff1b77e4ed5536db144b82ca8cda684",
+      "sha256": "457e1da737e21cea7c0f560f8ea32fb8ae83ba40a86b6cd3387c333f627b9306",
+      "bytes": 23511,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/019-vlc-commute-empty-created/ui.xml",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/019-vlc-commute-empty-created/ui.xml",
+      "source_sha256": "9a113528ca56a4547ad5120b4c0c3fa1c4a0d1d895a02482bc38db523f59c73a",
+      "sha256": "9a113528ca56a4547ad5120b4c0c3fa1c4a0d1d895a02482bc38db523f59c73a",
+      "bytes": 21233,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/022-vlc-2024-entry/state.json",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/022-vlc-2024-entry/state.json",
+      "source_sha256": "b47ef87db2e0e311723fc2f973986e087e2e0c1911d00849a645ba94762d1772",
+      "sha256": "68a66f32cdaabc009a89c72aab1f97f2a0dfc3d666a52ddfe0b3aa168f53aa2f",
+      "bytes": 25832,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/022-vlc-2024-entry/ui.xml",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/022-vlc-2024-entry/ui.xml",
+      "source_sha256": "848d8e3e4a4abfb5d312cd2f3ce5bddcc238cc08a2f2b97e53494ad55508169b",
+      "sha256": "848d8e3e4a4abfb5d312cd2f3ce5bddcc238cc08a2f2b97e53494ad55508169b",
+      "bytes": 23338,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/032-vlc-advanced/state.json",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/032-vlc-advanced/state.json",
+      "source_sha256": "02beed991b93e7eed2cb00ca2469654ccf28082ac3935348fdabc8aee03c10f5",
+      "sha256": "ba7f76b85a1fd2b368a7d0e334bb9b7fda116146d1271c52bed9f8531352f8d9",
+      "bytes": 141214,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/032-vlc-advanced/ui.xml",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/032-vlc-advanced/ui.xml",
+      "source_sha256": "e0a6ea5b918bf04160497f80aa4f758785fa2d772f38faee440ebe5726d7310e",
+      "sha256": "e0a6ea5b918bf04160497f80aa4f758785fa2d772f38faee440ebe5726d7310e",
+      "bytes": 129060,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/034-vlc-advanced-real/state.json",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/034-vlc-advanced-real/state.json",
+      "source_sha256": "50bf769d18078c14cc43a60c4a12f1ef7f293e6d32c7a74d39cef133f46b7672",
+      "sha256": "ee6f37ca1600514f7f360f6c9d88df9103bd866fa0f20cf53bdceedd69e14994",
+      "bytes": 94016,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/034-vlc-advanced-real/ui.xml",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/034-vlc-advanced-real/ui.xml",
+      "source_sha256": "5384218ba8621a974ca0d5fec85398de05198d6916d9aa95afddadbc234594de",
+      "sha256": "5384218ba8621a974ca0d5fec85398de05198d6916d9aa95afddadbc234594de",
+      "bytes": 85821,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/035-vlc-speed-menu/state.json",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/035-vlc-speed-menu/state.json",
+      "source_sha256": "f7610625dba4253f212571fddc4294e637a97c1ae698a7ce10628d3c05ce6e6f",
+      "sha256": "ed2d607acc6359dec4f6356263485ab37a3bca276c082dd6ae37835a8f3d4f94",
+      "bytes": 19309,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/035-vlc-speed-menu/ui.xml",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/035-vlc-speed-menu/ui.xml",
+      "source_sha256": "a3fbe00f5379f54a1aeca155d53a9950bfb259e9013e68bc8d4701d292a65398",
+      "sha256": "a3fbe00f5379f54a1aeca155d53a9950bfb259e9013e68bc8d4701d292a65398",
+      "bytes": 17380,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/038-vlc-125-paused-player/state.json",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/038-vlc-125-paused-player/state.json",
+      "source_sha256": "1b11964a68da66d11cb280cfa1696c5369e32f0f3eb4bc7a96c6221798bd5c2c",
+      "sha256": "8d49a3ecbf9409158640efd6481e807e31dbee59fe233430f5e4819cf4c2461d",
+      "bytes": 78026,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/038-vlc-125-paused-player/ui.xml",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/038-vlc-125-paused-player/ui.xml",
+      "source_sha256": "2aa89877e27d58e8f872c580b7d6cf2b6fe2afcfba15017ab9f687e0d56448ae",
+      "sha256": "2aa89877e27d58e8f872c580b7d6cf2b6fe2afcfba15017ab9f687e0d56448ae",
+      "bytes": 71172,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/039-vlc-125-paused-advanced/state.json",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/039-vlc-125-paused-advanced/state.json",
+      "source_sha256": "cf97b4c495b0bf22062d674159e2a2efd0616f565d3341a5a9b59743049b7701",
+      "sha256": "ba23125122b4410969b692a4c93edd98e3d122ff9913a26d852985fe324507ba",
+      "bytes": 95497,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/039-vlc-125-paused-advanced/ui.xml",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/039-vlc-125-paused-advanced/ui.xml",
+      "source_sha256": "b6e380621f61b42be83ebc4afd6de38b8e306c6be637e5b0f2afb6de2d49ef9a",
+      "sha256": "b6e380621f61b42be83ebc4afd6de38b8e306c6be637e5b0f2afb6de2d49ef9a",
+      "bytes": 87179,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/045-vlc-playlist-delete-menu/state.json",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/045-vlc-playlist-delete-menu/state.json",
+      "source_sha256": "3b7f7c9c17bc7af2c0e3265ccb32dcb887320cffc4cabc9055bf8f965eab0cb3",
+      "sha256": "74bf3f75539e40123ffe29a21f3b7b2b326ac6f2258cad57acdc777a99875d9d",
+      "bytes": 30360,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/045-vlc-playlist-delete-menu/ui.xml",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/045-vlc-playlist-delete-menu/ui.xml",
+      "source_sha256": "203b31b57ccc6b2c8ffe065b5937b4b51476ce00ab3d4922cbebb73910918dde",
+      "sha256": "203b31b57ccc6b2c8ffe065b5937b4b51476ce00ab3d4922cbebb73910918dde",
+      "bytes": 27505,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/046-vlc-playlist-delete-confirmation/state.json",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/046-vlc-playlist-delete-confirmation/state.json",
+      "source_sha256": "6ff169df21e7cdc2b021a1aad9fd1156cd00f20a84035af6b7052f05a961ad29",
+      "sha256": "f0b9f32951b788b6ec521d69bf4f88d57cf7f2df33f0ccfc91c71a7f1a32df93",
+      "bytes": 10744,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/046-vlc-playlist-delete-confirmation/ui.xml",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/046-vlc-playlist-delete-confirmation/ui.xml",
+      "source_sha256": "3ddd0a3309d35918006c7bdac41159fd562e8c67788b5eaed9ef933626969365",
+      "sha256": "3ddd0a3309d35918006c7bdac41159fd562e8c67788b5eaed9ef933626969365",
+      "bytes": 9532,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/047-vlc-commute-deleted/state.json",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/047-vlc-commute-deleted/state.json",
+      "source_sha256": "187f1ef09da4591e67e3a7acee832778b718c6692e07b010340cc56c808943a7",
+      "sha256": "997c0e61ea7432441138226ae29b2bd712f3f7c1685c54d46600f8eba1f50f8f",
+      "bytes": 56057,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/047-vlc-commute-deleted/ui.xml",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/047-vlc-commute-deleted/ui.xml",
+      "source_sha256": "6c22a2bb7e8d4516ab97278d932ddf1a6f102247313f01a96860d6db5336679f",
+      "sha256": "6c22a2bb7e8d4516ab97278d932ddf1a6f102247313f01a96860d6db5336679f",
+      "bytes": 51095,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/050-vlc-calibration-lists-removed/state.json",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/050-vlc-calibration-lists-removed/state.json",
+      "source_sha256": "c3647ab708789dfb0dc4a52ae0626253d3928c76d6cbba934e29d7e14d595d8d",
+      "sha256": "ab76201a4cd411954d5925afa59fae06c63fdd55d11a214233580cf79d8cc246",
+      "bytes": 50232,
+      "normalization": [
+        "removed host path /screenshot",
+        "removed host path /directory"
+      ]
+    },
+    {
+      "path": "tests/fixtures/recorded_inputs/vlc/050-vlc-calibration-lists-removed/ui.xml",
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/050-vlc-calibration-lists-removed/ui.xml",
+      "source_sha256": "5cad628fbd0142dfb6154c571fb42fd48e7def011a3e63d8f2e5065040fbcb42",
+      "sha256": "5cad628fbd0142dfb6154c571fb42fd48e7def011a3e63d8f2e5065040fbcb42",
+      "bytes": 45750,
+      "normalization": []
+    },
+    {
+      "path": "tests/fixtures/vlc_2025_first_use/audio_tips.json",
+      "source": "artifacts/resumebench-release-prep-20260924/before/tests/fixtures/vlc_2025_first_use/audio_tips.json",
+      "source_sha256": "a1e8a7fa5d048f06980b869fb1a4252e55338049961102ff2e90a89515b9f74b",
+      "sha256": "8ad7fef57e90328d9dc270605171eadc5dff9755b0ab835fc261a9c39e982373",
+      "normalization": {
+        "removed_host_path_fields": [
+          "screenshot",
+          "directory"
+        ]
+      }
+    },
+    {
+      "path": "tests/fixtures/vlc_2025_first_use/full_paused.json",
+      "source": "artifacts/resumebench-release-prep-20260924/before/tests/fixtures/vlc_2025_first_use/full_paused.json",
+      "source_sha256": "582aaef3c289e72681746fa376490d601b96ad6782784d436b8dcb50668c84f8",
+      "sha256": "afc0c6d281cdc91a3c469da530cf6328536b107fc26eeb3a382d7af9d195d246",
+      "normalization": {
+        "removed_host_path_fields": [
+          "screenshot",
+          "directory"
+        ]
+      }
+    },
+    {
+      "path": "tests/fixtures/vlc_2025_first_use/full_playing.json",
+      "source": "artifacts/resumebench-release-prep-20260924/before/tests/fixtures/vlc_2025_first_use/full_playing.json",
+      "source_sha256": "d792127dc6c919618969ed4aa35e96169d81c26fa84726e379060e5805b6b5c8",
+      "sha256": "7f562dddb95282d22ac97bc302dfe1a8777594f84033e17baa8d16b6226bf793",
+      "normalization": {
+        "removed_host_path_fields": [
+          "screenshot",
+          "directory"
+        ]
+      }
+    },
+    {
+      "path": "tests/fixtures/vlc_2025_first_use/mini_paused.json",
+      "source": "artifacts/resumebench-release-prep-20260924/before/tests/fixtures/vlc_2025_first_use/mini_paused.json",
+      "source_sha256": "5ae6517dec9a5c3eb0b37038d8d4272d97686e660132fac15010cfb6d27d7080",
+      "sha256": "bf969b08b60325461e3d45662c9ed9b0db5563eeb382fcaa790174ee866233cb",
+      "normalization": {
+        "removed_host_path_fields": [
+          "screenshot",
+          "directory"
+        ]
+      }
+    },
+    {
+      "path": "tests/fixtures/vlc_2025_first_use/mini_playing.json",
+      "source": "artifacts/resumebench-release-prep-20260924/before/tests/fixtures/vlc_2025_first_use/mini_playing.json",
+      "source_sha256": "8b47094df7522b3aa237fcad65a0bd4b94dfd04ecff7058ef055c34cde863e8a",
+      "sha256": "98e0f8e045e34ea4ae212bb45a03b94a444ace97d092da6e35c3aa84f0725a84",
+      "normalization": {
+        "removed_host_path_fields": [
+          "screenshot",
+          "directory"
+        ]
+      }
+    },
+    {
+      "path": "tests/fixtures/vlc_2025_first_use/playlist_tips.json",
+      "source": "artifacts/resumebench-release-prep-20260924/before/tests/fixtures/vlc_2025_first_use/playlist_tips.json",
+      "source_sha256": "d4026ef6e4e58cc5a91bd53c809c93198059bcf715e93cff9553f9a66b692880",
+      "sha256": "13db1cc8243bbcb6258c9d29550101d5e5b162a5f401ae8c132c0da17ed9a7c9",
+      "normalization": {
+        "removed_host_path_fields": [
+          "screenshot",
+          "directory"
+        ]
+      }
+    }
+  ]
+}

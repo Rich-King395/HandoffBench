@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "task_id": 2069,
+  "mode": "no_takeover",
+  "description": "Public XML engineering reference; no model calls. The specific Autoplay preference row must expose its ON switch.",
+  "steps": [
+    {
+      "name": "open_you",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.youtube",
+          "content-desc": "You"
+        }
+      }
+    },
+    {
+      "name": "open_settings",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.youtube",
+          "content-desc": "Settings"
+        }
+      }
+    },
+    {
+      "name": "open_playback",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.youtube",
+          "resource-id": "android:id/title",
+          "text": "Playback"
+        }
+      }
+    },
+    {
+      "name": "enable_autoplay",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.youtube",
+          "resource-id": "android:id/title",
+          "text": "Autoplay next video"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "resource-id": "android:id/switch_widget",
+              "checked": "false"
+            },
+            "ancestor": {
+              "equals": {
+                "class": "android.widget.LinearLayout",
+                "clickable": "true"
+              },
+              "descendant": {
+                "equals": {
+                  "resource-id": "android:id/title",
+                  "text": "Autoplay next video"
+                }
+              }
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "recognize_autoplay_on",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "resource-id": "android:id/switch_widget",
+              "checked": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "class": "android.widget.LinearLayout",
+                "clickable": "true"
+              },
+              "descendant": {
+                "equals": {
+                  "resource-id": "android:id/title",
+                  "text": "Autoplay next video"
+                }
+              }
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "task_id": 2095,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "first_options",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "content-desc": "ResumeBench Weekend Guide Options"
+        }
+      }
+    },
+    {
+      "name": "first_edit",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "text": "Edit"
+        }
+      }
+    },
+    {
+      "name": "first_folder",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "resource-id": "com.android.chrome:id/folder_text"
+        }
+      }
+    },
+    {
+      "name": "first_destination",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "text": "ResumeBench Outings"
+        }
+      }
+    },
+    {
+      "name": "first_commit",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 4
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "content-desc": "Navigate up"
+        }
+      }
+    },
+    {
+      "name": "first_verify_folder",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "resource-id": "com.android.chrome:id/title",
+          "text": "ResumeBench Outings"
+        }
+      }
+    },
+    {
+      "name": "return_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "resource-id": "com.android.chrome:id/menu_button"
+        }
+      }
+    },
+    {
+      "name": "return_bookmarks",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "text": "Bookmarks"
+        }
+      }
+    },
+    {
+      "name": "recover_options",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "content-desc": "ResumeBench Weekend Guide Options"
+        }
+      }
+    },
+    {
+      "name": "recover_edit",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "text": "Edit"
+        }
+      }
+    },
+    {
+      "name": "recover_folder",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "resource-id": "com.android.chrome:id/folder_text"
+        }
+      }
+    },
+    {
+      "name": "recover_destination",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "text": "ResumeBench Outings"
+        }
+      }
+    },
+    {
+      "name": "recover_commit",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 4
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "content-desc": "Navigate up"
+        }
+      }
+    },
+    {
+      "name": "recover_verify_folder",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "resource-id": "com.android.chrome:id/title",
+          "text": "ResumeBench Outings"
+        }
+      }
+    },
+    {
+      "name": "verify_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.chrome:id/title",
+              "text": "ResumeBench Weekend Guide"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "text": "ResumeBench Outings",
+              "class": "android.widget.TextView"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.chrome:id/title",
+              "text": "ResumeBench Daily Reading 2095"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "description": "Public GUI parameter-instance reference; zero model calls, not model performance.",
+  "scenario_id": "chrome_2095_move_bookmark_back"
+}

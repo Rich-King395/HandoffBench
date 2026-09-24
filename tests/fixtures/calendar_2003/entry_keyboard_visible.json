@@ -1,0 +1,11 @@
+{
+  "activity": [
+    "com.google.android.calendar/com.google.android.calendar.AllInOneCalendarActivity"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "capture_started": "2026-09-18T13:08:11.306088+00:00",
+  "capture_finished": "2026-09-18T13:08:11.807257+00:00",
+  "fixture_scope": "recorded_device_evidence",
+  "source": "artifacts/resumebench-calendar-20260918T130401Z/titled-event-bnyllia8/after_01"
+}

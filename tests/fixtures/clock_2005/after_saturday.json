@@ -1,0 +1,15 @@
+{
+  "activity": [
+    "com.google.android.deskclock/com.android.deskclock.DeskClock"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "serial": "emulator-5554",
+  "capture_started": "2026-09-18T15:25:53.778934+00:00",
+  "capture_finished": "2026-09-18T15:25:54.216501+00:00",
+  "fixture_scope": "recorded_device_evidence",
+  "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/clock-calibration-replay/20260918T152549_559142Z_6c945567/private/000004",
+  "xml_file": "after_saturday.xml",
+  "xml_sha256": "73e88de3251878ed437672b01fa6a9a9cc5cd87c32be19d771d5553498c039c7",
+  "source_state_sha256": "95932685463d4d1d716c1f9c38174423d14ea2a5f161e9c21145e616fdc21c96"
+}

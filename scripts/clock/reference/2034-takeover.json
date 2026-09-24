@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "task_id": 2034,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "expand_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.deskclock:id/arrow"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.view.ViewGroup",
+            "clickable": "true"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/label",
+              "text": "Old shopping reminder"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/digital_clock"
+            }
+          },
+          "count": 2
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/label",
+              "text": "Old shopping reminder"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/edit_label",
+              "text": "Old shopping reminder"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "scenario_id": "clock_2034_delete_obsolete_alarm"
+}

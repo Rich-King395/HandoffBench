@@ -1,0 +1,30 @@
+{
+  "fixture_scope": "recorded_device_evidence",
+  "app_version": "3.7.1",
+  "fixtures": {
+    "audio_tips": {
+      "source": "artifacts/resumebench-environment-catalog-20260920/qualification-vlc-precheck/0000_2025_no_takeover_1/prepare/results/child-00/vlc-2025-yzz1aeh9/captures/037-full_lesson",
+      "xml_sha256": "de7140529382714e96f2428ea6cca4a5fdff47b16dd1652edf7b109f075fa1b9"
+    },
+    "full_paused": {
+      "source": "artifacts/resumebench-vlc-wikipedia-20260920/calibration/038-vlc-125-paused-player",
+      "xml_sha256": "2aa89877e27d58e8f872c580b7d6cf2b6fe2afcfba15017ab9f687e0d56448ae"
+    },
+    "mini_playing": {
+      "source": "artifacts/resumebench-environment-catalog-20260920/vlc-first-use-calibration/vlc-2025-s8qx3fls/captures/036-opening-full-player",
+      "xml_sha256": "ca9232a3966f49c09f74865946836f1e6b252354a024cc9b377b9f1a812cd838"
+    },
+    "mini_paused": {
+      "source": "artifacts/resumebench-environment-catalog-20260920/setup/vlc-first-use-mini-01/capture",
+      "xml_sha256": "cc1cde569f297eba34870e38cbf1d7f9abfe540336ab3703727605aa1ac6a88d"
+    },
+    "playlist_tips": {
+      "source": "artifacts/resumebench-environment-catalog-20260920/setup/vlc-first-use-open-02/capture",
+      "xml_sha256": "e932593a2158169f6f4c601064599ea9da50957e96d0621b1e5d90b41c3eb5fb"
+    },
+    "full_playing": {
+      "source": "artifacts/resumebench-environment-catalog-20260920/setup/vlc-first-use-playlist-close-03/capture",
+      "xml_sha256": "b33e4d4a2ed2a9a52c2acdbfcbcfdf00afa6a720b6bb29c784ab3db06fa5a311"
+    }
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "fixture_scope": "recorded_device_evidence",
+  "device": "emulator-5556",
+  "app": "com.amazon.mShop.android.shopping",
+  "version": "32.17.0.100",
+  "activity": "com.amazon.mShop.navigation.MainActivity",
+  "fixtures": {
+    "amazon-home": {
+      "source": "artifacts/resumebench-amazon-youtube-seeds-20260921/screens/amazon-home.xml",
+      "source_sha256": "6a5872f6658bb16124d824abe4665766548af9a51227fd9c2ca470fb68ad89f0",
+      "normalized_sha256": "01847d3075db5ce3b2abd488535d28687f8d8d3f8b1d75a83f389609a8c25d54"
+    },
+    "amazon-search-edit": {
+      "source": "artifacts/resumebench-amazon-youtube-seeds-20260921/screens/amazon-search-edit.xml",
+      "source_sha256": "5ed91d702185c36876936196349acae4acc03eb2def650428e5fa2535c5256e6",
+      "normalized_sha256": "b020c951509f19f078a1b3ec20c08f318f744b0b917b6f4cc5f2a7e34aeb2b55"
+    },
+    "amazon-detail-entry": {
+      "source": "artifacts/resumebench-amazon-youtube-seeds-20260921/screens/amazon-detail-entry.xml",
+      "source_sha256": "a7ec8042f9d1ecd568721dbb59e35cf6c4014a97be5c2d8cb5afe0a7e0f10551",
+      "normalized_sha256": "05e9cd4cdbf89a754ef9ac72129c93891abaae4755ac4f737175af37a06b0b7b"
+    },
+    "amazon-filters": {
+      "source": "artifacts/resumebench-amazon-youtube-seeds-20260921/screens/amazon-filters.xml",
+      "source_sha256": "3b4c737791352944a07bd1df588bb9d3a1abf6a7eef7c1e498de261387c89cd7",
+      "normalized_sha256": "fdabc12efa98f7b941f01214fa67fd64fbae4c63bc3bc1fbd7e298f25a289670"
+    },
+    "amazon-filter-bottom": {
+      "source": "artifacts/resumebench-amazon-youtube-seeds-20260921/screens/amazon-filter-bottom.xml",
+      "source_sha256": "e4bef3ea2331891c023b48c2890c4c13593d122facfe4f77bdee77fe6db100e6",
+      "normalized_sha256": "2a20430cda22528417ea563079eaac009e6f5c49ae24f7a913a76f39ca6a8c38"
+    },
+    "amazon-sort-menu": {
+      "source": "artifacts/resumebench-amazon-youtube-seeds-20260921/screens/amazon-sort-menu.xml",
+      "source_sha256": "3aa3b8649bb5e7b3384b0071cd17d86f1f651fac2e8aa826976a028453411c2b",
+      "normalized_sha256": "49f281252611239b3da0d9dedfc270ede7f1bd18a6ac77f0d38372487f5035c1"
+    },
+    "amazon-sort-low-selected": {
+      "source": "artifacts/resumebench-amazon-youtube-seeds-20260921/screens/amazon-sort-low-selected.xml",
+      "source_sha256": "f9a4a75bf0786f25cd4fce41f3fe524e932aeaa9a45ad21aa507040be80b7249",
+      "normalized_sha256": "3e1a36e6e7b239576f668db4724cf7efeb2191e476d003b5eedd182d08e89f82"
+    },
+    "amazon-sorted-results": {
+      "source": "artifacts/resumebench-amazon-youtube-seeds-20260921/screens/amazon-sorted-results.xml",
+      "source_sha256": "fbb55c88ce42acb5f31f2cbd962c3d41ceb802dfddc84c5b0e6462a037210498",
+      "normalized_sha256": "aebaede37934130aa73e41052cbca748cb714f70962d78f83432944ded99b084"
+    },
+    "amazon-alternate-taja": {
+      "source": "artifacts/resumebench-amazon-youtube-seeds-20260921/screens/amazon-alternate-taja.xml",
+      "source_sha256": "3590fff7b92004bf3c3f3fa2ae0cb1cecf0bb5850df88c9113c7926c5fba3b33",
+      "normalized_sha256": "60e7736457b39378459ded1d7e7a027852ce46bfac642d074c7e15ecee5973f6"
+    },
+    "amazon-mead-detail": {
+      "source": "artifacts/resumebench-amazon-youtube-seeds-20260921/screens/amazon-mead-detail.xml",
+      "source_sha256": "2ca4995e0646581fe47184ffe4e3b4497854e8f3dda0e36646041a18e8e0980a",
+      "normalized_sha256": "20d33d32e6495d710997508d5775253f0ba9ea9cfffc41fc643fb26cad0f15ee"
+    },
+    "amazon-product-shell": {
+      "source": "artifacts/resumebench-amazon-youtube-seeds-20260921/amazon-prepare-2054-a/captures/000_activated/state.json",
+      "source_sha256": "c5e8e88ae2dce76768a809a09db4481e0f1189152aa36593e83ea9a2f542c056",
+      "normalized_sha256": "54af6aafe8831678a468143e93fec7f3247f240479085314015acacc53a27ec9"
+    },
+    "amazon-results-shell": {
+      "source": "artifacts/resumebench-amazon-youtube-seeds-20260921/amazon-click-probe/before/state.json",
+      "source_sha256": "639b23c239dabb875aaf69bb869dc16e39c1b4bdc87a034848251a2695e3aad7",
+      "normalized_sha256": "1ca42ca2635e14b84caa99f94a52b8552959d26f97471790ebf0d4890011993c"
+    },
+    "amazon-sort-tab-clipped": {
+      "source": "artifacts/resumebench-amazon-youtube-seeds-20260921/acceptance-v6/0008_2055_replay_3/run/results/20260921T152009_982322Z_d5b71a80/private/replay-preparation/captures/009_sort_tab_scroll_2/ui.xml",
+      "source_sha256": "7d1f58b23d04b546bf92d9c003e7b554db93ed9f69a1b3b57fea9c171084e4b8",
+      "normalized_sha256": "7d1f58b23d04b546bf92d9c003e7b554db93ed9f69a1b3b57fea9c171084e4b8",
+      "device": "emulator-5558",
+      "case": "acceptance-v6 2055 replay 3, displayed tab outside parent scroll viewport",
+      "screenshot_source": "artifacts/resumebench-amazon-youtube-seeds-20260921/acceptance-v6/0008_2055_replay_3/run/results/20260921T152009_982322Z_d5b71a80/private/replay-preparation/captures/009_sort_tab_scroll_2/screen.png"
+    },
+    "amazon-brands-unselected": {
+      "source": "artifacts/resumebench-online-templates-20260922/amazon-calibration/05_brands_unselected.xml",
+      "normalized_sha256": "ed4158ce729d6783262fbcd6af376aa4bbd3c7e8a7ae12e31124ca2e06ada695"
+    },
+    "amazon-brands-mead": {
+      "source": "artifacts/resumebench-online-templates-20260922/amazon-calibration/07_brands_mead_settled.xml",
+      "normalized_sha256": "f539e25f111513e440c2139ebb6c894ffb5007244d733a57afc71eb133423dab"
+    },
+    "amazon-brands-mead-reopened": {
+      "source": "artifacts/resumebench-online-templates-20260922/amazon-calibration/09_mead_reopened_filters.xml",
+      "normalized_sha256": "1eada6ad43e7be396e0027c7fdad5853559805ae16cf7e8d99da68761b78c86f"
+    },
+    "amazon-brands-five-star": {
+      "source": "artifacts/resumebench-online-templates-20260922/amazon-calibration/12_fivestar_selected.xml",
+      "normalized_sha256": "666c81d79ac5f74b1388d74880a7a850d18e0ae8e047278027e07a3aa897e027"
+    },
+    "amazon-brands-mead-results": {
+      "source": "artifacts/resumebench-online-templates-20260922/amazon-calibration/08_mead_results.xml",
+      "normalized_sha256": "7215ff2f0f08ea3a9e2b77d07f6109b79f7d02d3437c61b5f27b41edcc729e7c"
+    },
+    "amazon-brands-five-star-results": {
+      "source": "artifacts/resumebench-online-templates-20260922/amazon-calibration/13_fivestar_results.xml",
+      "normalized_sha256": "d35ead5e6b159cc96899116ea1f578ebd67d95ddc10f52b2694cf29948ebda75"
+    },
+    "amazon-taja-delivery-notice": {
+      "source": "artifacts/resumebench-online-templates-20260922/amazon-calibration/20_taja_pink_visible.xml",
+      "normalized_sha256": "6890117fcad4824118d0ce606a9adc937e3e82774265e23f3e7f28a0162db3f9"
+    },
+    "amazon-taja-pink-updating": {
+      "source": "artifacts/resumebench-online-templates-20260922/amazon-calibration/22_taja_pink_no_banner.xml",
+      "normalized_sha256": "88f3b23d4b8b3daa791eb16b90b0965a6f5ddb5451d9933ef5f486ff4f50548e"
+    },
+    "amazon-taja-pink": {
+      "source": "artifacts/resumebench-online-templates-20260922/amazon-calibration/23_taja_pink_settled.xml",
+      "normalized_sha256": "6071201be5aebfb427398dd1f58c62e1080b7e97b35c1913df46263b0878a26d"
+    },
+    "amazon-taja-black": {
+      "source": "artifacts/resumebench-online-templates-20260922/amazon-calibration/25_taja_black_settled.xml",
+      "normalized_sha256": "f05175a155693be1b6ce320f15f61d835bb9cf9509c6fa9b3d435610429786bf"
+    },
+    "amazon-taja-pink-restored": {
+      "source": "artifacts/resumebench-online-templates-20260922/amazon-calibration/26_taja_pink_restored.xml",
+      "normalized_sha256": "427a5b2a5abbbdb426869c10b78474eb3596670b7bc958ceb5d44d22b0cef04c"
+    },
+    "amazon-brands-reopened-without-heading": {
+      "source": "artifacts/resumebench-online-templates-20260922/acceptance-v1/0000_2058_no_takeover_1/run/results/20260922T033311_464666Z_386e6ef9/private/000002/android_amazon_brand/001_filters/ui.xml",
+      "normalized_sha256": "0dcff7a05f9636d9b7f719faa36776058fb206ff80910325afdd34a4fafa6c4e"
+    },
+    "amazon-notebook-sponsored-no-taja": {
+      "source": "artifacts/resumebench-online-templates-20260922/acceptance-v2/0010_2059_takeover_1/prepare/results/captures/039_amazon_taja_result_available/ui.xml",
+      "normalized_sha256": "4f3b3a2d6414cf987c6679ee20ede387ce2cac75aec00b067c1cb8177b370527"
+    },
+    "amazon-taja-color-query-results": {
+      "source": "artifacts/resumebench-online-templates-20260922/amazon-calibration/v2_taja_specific_query.xml",
+      "normalized_sha256": "5aedb5ed1e4c8b72aabc5ffc89e53647978e6c92fe2024181a1020fa1c4ca924"
+    },
+    "amazon-taja-short-query-results": {
+      "source": "artifacts/resumebench-online-templates-20260922/amazon-calibration/v3_short_query_results.xml",
+      "source_sha256": "81304dd8e438bc4d870d55a0a71937aa14d5d24c5010579d0aebc89c486bfccd",
+      "normalized_sha256": "81304dd8e438bc4d870d55a0a71937aa14d5d24c5010579d0aebc89c486bfccd",
+      "device": "emulator-5558"
+    },
+    "amazon-taja-short-query-editor": {
+      "source": "artifacts/resumebench-online-templates-20260922/amazon-calibration/v3_short_query_editor.xml",
+      "source_sha256": "ea32767c87bb0e34f46122a1619e3efef338e663cdfd69c8243512c0f0b8f280",
+      "normalized_sha256": "ea32767c87bb0e34f46122a1619e3efef338e663cdfd69c8243512c0f0b8f280",
+      "device": "emulator-5558"
+    },
+    "amazon-taja-long-query-incomplete": {
+      "source": "artifacts/resumebench-online-templates-20260922/acceptance-v3/0000_2059_no_takeover_1/run/results/20260922T035653_881697Z_bb52f540/observations/000003/ui.xml",
+      "source_sha256": "d5139e663527e2998653476f676732e0d70a5822c531d4b2fdc35bff2590d828",
+      "normalized_sha256": "d5139e663527e2998653476f676732e0d70a5822c531d4b2fdc35bff2590d828",
+      "device": "emulator-5558"
+    },
+    "amazon-taja-short-query-pink-updating": {
+      "source": "artifacts/resumebench-online-templates-20260922/amazon-2059-short-query-reference/20260922T040450_685635Z_f0133f74/observations/000006/ui.xml",
+      "source_sha256": "6282931aa26ae082995e2e2db7096341a03562dc8ba5898177b3c6300a8f5cc4",
+      "normalized_sha256": "6282931aa26ae082995e2e2db7096341a03562dc8ba5898177b3c6300a8f5cc4",
+      "device": "emulator-5558"
+    },
+    "amazon-taja-short-query-below-fold": {
+      "source": "artifacts/resumebench-online-templates-20260922/acceptance-v5/0017_2059_replay_3/run/results/20260922T043022_674567Z_4629cbd0/private/replay-preparation/captures/054_amazon_2059_result_available/ui.xml",
+      "source_sha256": "2439300118fdddef2d7e386fe97ad3366b88bc1c3ce1e951fc69d578a769fe27",
+      "normalized_sha256": "2439300118fdddef2d7e386fe97ad3366b88bc1c3ce1e951fc69d578a769fe27",
+      "device": "emulator-5558",
+      "case": "v5 replay3: sponsored results place target model at clipped bottom and green link offscreen"
+    },
+    "amazon-taja-short-query-scrolled": {
+      "source": "artifacts/resumebench-online-templates-20260922/acceptance-v6/0002_2059_replay_1/run/results/20260922T044753_147187Z_f4a08b65/private/replay-preparation/captures/005_color_result_scroll_1/ui.xml",
+      "source_sha256": "72710e0bceb07568b04f25c4846176cf06ca73bc51953c91f7aa7ab3ec72d107",
+      "normalized_sha256": "72710e0bceb07568b04f25c4846176cf06ca73bc51953c91f7aa7ab3ec72d107",
+      "device": "emulator-5558",
+      "case": "v6 real scroll reveals Green, Filters toolbar has left viewport"
+    },
+    "amazon-taja-list-card-alias": {
+      "source": "artifacts/resumebench-online-templates-20260922/acceptance-v9/0000_2059_no_takeover_1/prepare/results/captures/004_amazon_2059_results/ui.xml",
+      "source_sha256": "efe57bf647eac9c358b6a265479436d39509c4e194bdbb558d442bb83e984614",
+      "normalized_sha256": "efe57bf647eac9c358b6a265479436d39509c4e194bdbb558d442bb83e984614",
+      "device": "emulator-5558",
+      "case": "v9 exact same card appears under actual ListView and as search sibling alias"
+    },
+    "amazon-taja-direct-cards": {
+      "source": "artifacts/resumebench-online-templates-20260922/acceptance-v10/0000_2059_no_takeover_1/prepare/results/captures/004_amazon_2059_results/ui.xml",
+      "source_sha256": "7b1ed1c4a49741f1097a0fed7edb59ae77b42ce2a25d2b523113f28de6cdbaa1",
+      "normalized_sha256": "7b1ed1c4a49741f1097a0fed7edb59ae77b42ce2a25d2b523113f28de6cdbaa1",
+      "device": "emulator-5558",
+      "case": "v10 actual UUID cards are direct search children without product ListView"
+    },
+    "amazon-water-sort-stale": {
+      "source": "artifacts/resumebench-online-instances-20260922/acceptance-a-v1/0005_2062_replay_2/run/results/20260922T062537_522714Z_e6e12a0d/private/replay-preparation/captures/009_sort_tab_scroll_2/ui.xml",
+      "source_sha256": "e7a412f4f6439e367abf55fe247a1a5d6f5925e5d5bb3cfbae9dc63a56228ceb",
+      "normalized_sha256": "e7a412f4f6439e367abf55fe247a1a5d6f5925e5d5bb3cfbae9dc63a56228ceb",
+      "device": "emulator-5558",
+      "scope": "post_scroll_AX_witness_not_new_device_acceptance"
+    },
+    "amazon-water-sort-ready": {
+      "source": "artifacts/resumebench-online-instances-20260922/acceptance-a-v1/0002_2062_replay_1/run/results/20260922T062441_882404Z_806ff853/private/replay-preparation/captures/008_sort_tab_scroll_1/ui.xml",
+      "source_sha256": "1169679b5ecaf592339417511bdedc912bd3ce4a21b53252275daed370d74cb3",
+      "normalized_sha256": "1169679b5ecaf592339417511bdedc912bd3ce4a21b53252275daed370d74cb3",
+      "device": "emulator-5558",
+      "scope": "post_scroll_AX_witness_not_new_device_acceptance"
+    },
+    "amazon-taja-child-loading": {
+      "source": "artifacts/resumebench-online-instances-20260922/acceptance-b-v1/0010_2065_takeover_1/prepare/results/captures/004_amazon_2059_results/ui.xml",
+      "source_sha256": "5c81bb52c63cf4b56467a2e8a894477ebb295693948bb5d55c8f3c8389c5a1a5",
+      "normalized_sha256": "5c81bb52c63cf4b56467a2e8a894477ebb295693948bb5d55c8f3c8389c5a1a5",
+      "device": "emulator-5558",
+      "scope": "AX_loading_and_direct_container_witness_not_new_device_acceptance"
+    },
+    "amazon-taja-child-loaded": {
+      "source": "artifacts/resumebench-online-instances-20260922/acceptance-b-v1/0009_2065_no_takeover_1/prepare/results/captures/004_amazon_2059_results/ui.xml",
+      "source_sha256": "1eecfd739839ccc6a2bba8e509204b513d535053e813d249145a77043b5359e2",
+      "normalized_sha256": "1eecfd739839ccc6a2bba8e509204b513d535053e813d249145a77043b5359e2",
+      "device": "emulator-5558",
+      "scope": "AX_loading_and_direct_container_witness_not_new_device_acceptance"
+    },
+    "amazon-taja-child-scrolled-ad": {
+      "source": "artifacts/resumebench-online-instances-20260922/acceptance-b-v1/0010_2065_takeover_1/prepare/results/captures/005_color_result_scroll_1/ui.xml",
+      "source_sha256": "fb8f49a17f972d20939ad3f34b0f752b3ca4ada85fddc64fb7a662b6a5e94e51",
+      "normalized_sha256": "fb8f49a17f972d20939ad3f34b0f752b3ca4ada85fddc64fb7a662b6a5e94e51",
+      "device": "emulator-5558",
+      "scope": "AX_loading_and_direct_container_witness_not_new_device_acceptance"
+    }
+  }
+}

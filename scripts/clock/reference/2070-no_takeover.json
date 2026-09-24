@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "task_id": 2070,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "expand_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.deskclock:id/arrow"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.view.ViewGroup",
+            "clickable": "true"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/label",
+              "text": "Old pickup reminder"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "delete_only_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.deskclock:id/delete"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.view.ViewGroup",
+            "clickable": "true"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/edit_label",
+              "text": "Old pickup reminder"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/digital_clock"
+            }
+          },
+          "count": 2
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/label",
+              "text": "Old pickup reminder"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/edit_label",
+              "text": "Old pickup reminder"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ]
+}

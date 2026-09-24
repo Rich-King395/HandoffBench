@@ -1,0 +1,12 @@
+{
+  "activity": [
+    "com.google.android.calendar/com.google.android.calendar.AllInOneCalendarActivity"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "capture_started": "2026-09-18T13:22:57.279875+00:00",
+  "capture_finished": "2026-09-18T13:22:57.674941+00:00",
+  "fixture_scope": "recorded_device_evidence",
+  "source": "artifacts/resumebench-calendar-20260918T130401Z/cancel-probe-draft-456fs4w6/after_07",
+  "xml_sha256": "c9d5fa374867c1fd8aadd9c3ae3ab778ded62b4bfc0ec8c7c28795d74749b948"
+}

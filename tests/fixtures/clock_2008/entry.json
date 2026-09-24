@@ -1,0 +1,12 @@
+{
+  "activity": [
+    "com.google.android.deskclock/com.android.deskclock.DeskClock"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "serial": "emulator-5554",
+  "fixture_scope": "recorded_device_evidence",
+  "source": "artifacts/resumebench-p2-expansion-20260918T160642Z/clock-calibration/preparation-7asu1_9y/captures/014_owned_alarm_disabled/state.json",
+  "xml_sha256": "e50c60917b747f619c465d1fc76e5854fb3bdd3d4cda2985ab84129c9b2a2df2",
+  "source_state_sha256": "ec3f90ffc1203f43ce0555e22ebfd92ea1f5362dfe8ea3d81db519949af0f696"
+}

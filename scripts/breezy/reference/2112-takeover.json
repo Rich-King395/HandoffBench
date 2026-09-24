@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "task_id": 2112,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "initial_locations",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "content-desc": "Location list"
+        }
+      }
+    },
+    {
+      "name": "initial_paris",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "resource-id": "org.breezyweather:id/title1",
+          "text": "Paris"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Locations"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "resource-id": "org.breezyweather:id/title1",
+              "text": "London"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "resume_locations",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "content-desc": "Location list"
+        }
+      }
+    },
+    {
+      "name": "resume_paris",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "resource-id": "org.breezyweather:id/title1",
+          "text": "Paris"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Locations"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "resource-id": "org.breezyweather:id/title1",
+              "text": "London"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "resume_edit_paris",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "resource-id": "org.breezyweather:id/action_edit",
+          "content-desc": "Edit this location"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Paris"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "delete_paris",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "text": "Delete"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Edit this location"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Close"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "confirm_delete_paris",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "text": "Confirm"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Delete location?"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "You’re about to delete “Paris” from your list of saved locations."
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Cancel"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "inspect_remaining_locations",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "content-desc": "Location list"
+        }
+      }
+    },
+    {
+      "name": "verify_london_retained_and_paris_absent",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Locations"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "resource-id": "org.breezyweather:id/title1",
+              "text": "London"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "resource-id": "org.breezyweather:id/title1",
+              "text": "Paris"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "description": "Public UI engineering reference, no model or private evaluator access.",
+  "scenario_id": "breezy_2112_view_london"
+}

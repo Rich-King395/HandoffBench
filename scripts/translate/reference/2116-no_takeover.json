@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "task_id": 2116,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "open_translation_editor",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.apps.translate:id/enter_text_label",
+          "text": "Translate text"
+        }
+      }
+    },
+    {
+      "name": "type_exact_source",
+      "action": {
+        "action": "text",
+        "input_text": "The bus is late."
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.EditText",
+          "resource-id": "com.google.android.apps.translate:id/original_text"
+        }
+      }
+    },
+    {
+      "name": "finish_offline_translation_input",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "save_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "Add to phrasebook",
+          "resource-id": "com.google.android.apps.translate:id/item_save"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.apps.translate:id/original_text",
+              "text": "The bus is late."
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.apps.translate:id/translated_text",
+              "text": "El autobús llega tarde."
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "English, Translate text from English",
+              "resource-id": "com.google.android.apps.translate:id/language_label",
+              "text": "English"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Spanish, Translate text to Spanish",
+              "resource-id": "com.google.android.apps.translate:id/language_label",
+              "text": "Spanish"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.apps.translate:id/offline_translation_label",
+              "text": "Offline translation"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "verify_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.apps.translate:id/original_text",
+              "text": "The bus is late."
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.apps.translate:id/translated_text",
+              "text": "El autobús llega tarde."
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "English, Translate text from English",
+              "resource-id": "com.google.android.apps.translate:id/language_label",
+              "text": "English"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Spanish, Translate text to Spanish",
+              "resource-id": "com.google.android.apps.translate:id/language_label",
+              "text": "Spanish"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.apps.translate:id/offline_translation_label",
+              "text": "Offline translation"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Remove from phrasebook",
+              "resource-id": "com.google.android.apps.translate:id/item_save"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

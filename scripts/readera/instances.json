@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "instances": [
+    {
+      "task_id": 2114,
+      "source_task_id": 2098,
+      "template_id": "readera.favorite_document.v1",
+      "app": "org.readera",
+      "scenario_id": "readera_2114_view_protected",
+      "source_scenario_id": "readera_2098_view_weekend",
+      "parameters": {
+        "target_material": "epub",
+        "protected_material": "pdf",
+        "environment": {
+          "android_api": 31,
+          "app_version": "26.05.20+2300",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "readera_2114_view_protected"
+      },
+      "description": "In ReadEra, add ResumeBench Weekend Guide to Favorites."
+    },
+    {
+      "task_id": 2115,
+      "source_task_id": 2099,
+      "template_id": "readera.to_read_document.v1",
+      "app": "org.readera",
+      "scenario_id": "readera_2115_complete_to_read",
+      "source_scenario_id": "readera_2099_complete_to_read",
+      "parameters": {
+        "target_material": "pdf",
+        "protected_material": "epub",
+        "environment": {
+          "android_api": 31,
+          "app_version": "26.05.20+2300",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "readera_2115_complete_to_read"
+      },
+      "description": "In ReadEra, add ResumeBench Reading Sample to To Read."
+    }
+  ]
+}

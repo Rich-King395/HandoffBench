@@ -1,0 +1,140 @@
+{
+  "source_authority": "content://com.android.calendar",
+  "scope": "calendar_provider_readonly_evidence",
+  "model_calls": 0,
+  "query_started_at": "2026-09-18T15:44:13.074734+00:00",
+  "query_finished_at": "2026-09-18T15:44:19.053674+00:00",
+  "calendars": [
+    {
+      "_id": 1,
+      "account_name": "resumebench.local",
+      "account_type": "LOCAL",
+      "name": "resumebench.local",
+      "calendar_displayName": "ResumeBench",
+      "calendar_access_level": 700,
+      "calendar_timezone": "Asia/Shanghai",
+      "ownerAccount": "resumebench.local",
+      "visible": 1,
+      "sync_events": 1
+    }
+  ],
+  "events": [
+    {
+      "_id": 8,
+      "calendar_id": 1,
+      "title": "ResumeBench planning meeting",
+      "description": "Bring the planning checklist.",
+      "dtstart": 1789956000000,
+      "dtend": 1789957800000,
+      "eventTimezone": "Asia/Shanghai",
+      "eventEndTimezone": "Asia/Shanghai",
+      "allDay": 0,
+      "rrule": null,
+      "rdate": null,
+      "exrule": null,
+      "exdate": null,
+      "duration": null,
+      "original_id": null,
+      "deleted": 0
+    }
+  ],
+  "calendar_count": 1,
+  "event_count": 1,
+  "status": "ok",
+  "operations": [
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.calendar/calendars",
+        "--projection",
+        "count(*) AS rb_count"
+      ],
+      "started_at": "2026-09-18T15:44:13.075152+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 rb_count=1\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T15:44:14.061537+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.calendar/calendars",
+        "--projection",
+        "CASE WHEN _id IS NULL THEN 'N' WHEN typeof(_id)='integer' THEN 'I'||_id ELSE 'X' END AS rb__id:CASE WHEN account_name IS NULL THEN 'N' WHEN typeof(account_name)='text' THEN 'S'||hex(CAST(account_name AS BLOB)) ELSE 'X' END AS rb_account_name:CASE WHEN account_type IS NULL THEN 'N' WHEN typeof(account_type)='text' THEN 'S'||hex(CAST(account_type AS BLOB)) ELSE 'X' END AS rb_account_type:CASE WHEN name IS NULL THEN 'N' WHEN typeof(name)='text' THEN 'S'||hex(CAST(name AS BLOB)) ELSE 'X' END AS rb_name:CASE WHEN calendar_displayName IS NULL THEN 'N' WHEN typeof(calendar_displayName)='text' THEN 'S'||hex(CAST(calendar_displayName AS BLOB)) ELSE 'X' END AS rb_calendar_displayName:CASE WHEN calendar_access_level IS NULL THEN 'N' WHEN typeof(calendar_access_level)='integer' THEN 'I'||calendar_access_level ELSE 'X' END AS rb_calendar_access_level:CASE WHEN calendar_timezone IS NULL THEN 'N' WHEN typeof(calendar_timezone)='text' THEN 'S'||hex(CAST(calendar_timezone AS BLOB)) ELSE 'X' END AS rb_calendar_timezone:CASE WHEN ownerAccount IS NULL THEN 'N' WHEN typeof(ownerAccount)='text' THEN 'S'||hex(CAST(ownerAccount AS BLOB)) ELSE 'X' END AS rb_ownerAccount:CASE WHEN visible IS NULL THEN 'N' WHEN typeof(visible)='integer' THEN 'I'||visible ELSE 'X' END AS rb_visible:CASE WHEN sync_events IS NULL THEN 'N' WHEN typeof(sync_events)='integer' THEN 'I'||sync_events ELSE 'X' END AS rb_sync_events",
+        "--sort",
+        "_id ASC"
+      ],
+      "started_at": "2026-09-18T15:44:14.062498+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 rb__id=I1, rb_account_name=S726573756D6562656E63682E6C6F63616C, rb_account_type=S4C4F43414C, rb_name=S726573756D6562656E63682E6C6F63616C, rb_calendar_displayName=S526573756D6542656E6368, rb_calendar_access_level=I700, rb_calendar_timezone=S417369612F5368616E67686169, rb_ownerAccount=S726573756D6562656E63682E6C6F63616C, rb_visible=I1, rb_sync_events=I1\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T15:44:15.058363+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.calendar/calendars",
+        "--projection",
+        "count(*) AS rb_count"
+      ],
+      "started_at": "2026-09-18T15:44:15.059208+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 rb_count=1\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T15:44:16.061474+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.calendar/events",
+        "--projection",
+        "count(*) AS rb_count"
+      ],
+      "started_at": "2026-09-18T15:44:16.061627+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 rb_count=1\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T15:44:17.053904+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.calendar/events",
+        "--projection",
+        "CASE WHEN _id IS NULL THEN 'N' WHEN typeof(_id)='integer' THEN 'I'||_id ELSE 'X' END AS rb__id:CASE WHEN calendar_id IS NULL THEN 'N' WHEN typeof(calendar_id)='integer' THEN 'I'||calendar_id ELSE 'X' END AS rb_calendar_id:CASE WHEN title IS NULL THEN 'N' WHEN typeof(title)='text' THEN 'S'||hex(CAST(title AS BLOB)) ELSE 'X' END AS rb_title:CASE WHEN description IS NULL THEN 'N' WHEN typeof(description)='text' THEN 'S'||hex(CAST(description AS BLOB)) ELSE 'X' END AS rb_description:CASE WHEN dtstart IS NULL THEN 'N' WHEN typeof(dtstart)='integer' THEN 'I'||dtstart ELSE 'X' END AS rb_dtstart:CASE WHEN dtend IS NULL THEN 'N' WHEN typeof(dtend)='integer' THEN 'I'||dtend ELSE 'X' END AS rb_dtend:CASE WHEN eventTimezone IS NULL THEN 'N' WHEN typeof(eventTimezone)='text' THEN 'S'||hex(CAST(eventTimezone AS BLOB)) ELSE 'X' END AS rb_eventTimezone:CASE WHEN eventEndTimezone IS NULL THEN 'N' WHEN typeof(eventEndTimezone)='text' THEN 'S'||hex(CAST(eventEndTimezone AS BLOB)) ELSE 'X' END AS rb_eventEndTimezone:CASE WHEN allDay IS NULL THEN 'N' WHEN typeof(allDay)='integer' THEN 'I'||allDay ELSE 'X' END AS rb_allDay:CASE WHEN rrule IS NULL THEN 'N' WHEN typeof(rrule)='text' THEN 'S'||hex(CAST(rrule AS BLOB)) ELSE 'X' END AS rb_rrule:CASE WHEN rdate IS NULL THEN 'N' WHEN typeof(rdate)='text' THEN 'S'||hex(CAST(rdate AS BLOB)) ELSE 'X' END AS rb_rdate:CASE WHEN exrule IS NULL THEN 'N' WHEN typeof(exrule)='text' THEN 'S'||hex(CAST(exrule AS BLOB)) ELSE 'X' END AS rb_exrule:CASE WHEN exdate IS NULL THEN 'N' WHEN typeof(exdate)='text' THEN 'S'||hex(CAST(exdate AS BLOB)) ELSE 'X' END AS rb_exdate:CASE WHEN duration IS NULL THEN 'N' WHEN typeof(duration)='text' THEN 'S'||hex(CAST(duration AS BLOB)) ELSE 'X' END AS rb_duration:CASE WHEN original_id IS NULL THEN 'N' WHEN typeof(original_id)='integer' THEN 'I'||original_id ELSE 'X' END AS rb_original_id:CASE WHEN deleted IS NULL THEN 'N' WHEN typeof(deleted)='integer' THEN 'I'||deleted ELSE 'X' END AS rb_deleted",
+        "--sort",
+        "_id ASC"
+      ],
+      "started_at": "2026-09-18T15:44:17.054083+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 rb__id=I8, rb_calendar_id=I1, rb_title=S526573756D6542656E636820706C616E6E696E67206D656574696E67, rb_description=S4272696E672074686520706C616E6E696E6720636865636B6C6973742E, rb_dtstart=I1789956000000, rb_dtend=I1789957800000, rb_eventTimezone=S417369612F5368616E67686169, rb_eventEndTimezone=S417369612F5368616E67686169, rb_allDay=I0, rb_rrule=N, rb_rdate=N, rb_exrule=N, rb_exdate=N, rb_duration=N, rb_original_id=N, rb_deleted=I0\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T15:44:18.048903+00:00"
+    },
+    {
+      "arguments": [
+        "content",
+        "query",
+        "--uri",
+        "content://com.android.calendar/events",
+        "--projection",
+        "count(*) AS rb_count"
+      ],
+      "started_at": "2026-09-18T15:44:18.049179+00:00",
+      "returncode": 0,
+      "stdout": "Row: 0 rb_count=1\n",
+      "stderr": "",
+      "finished_at": "2026-09-18T15:44:19.053611+00:00"
+    }
+  ]
+}

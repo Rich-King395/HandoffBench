@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "task_id": 2023,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_rename_album",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/dir_name",
+          "text": "RB2023Rename"
+        }
+      }
+    },
+    {
+      "name": "open_original",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/medium_name",
+          "text": "travel.png"
+        }
+      }
+    },
+    {
+      "name": "open_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "More options"
+        }
+      }
+    },
+    {
+      "name": "open_rename",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/title",
+          "text": "Rename"
+        }
+      }
+    },
+    {
+      "name": "leave_protected_viewer",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "inspect_completed_rename",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/medium_name",
+          "text": "trip.png"
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ],
+  "description": "Deterministic public-UI engineering reference; not model evaluation.",
+  "include_system_windows": true,
+  "scenario_id": "gallery_2023_finish_rename"
+}

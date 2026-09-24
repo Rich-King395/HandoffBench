@@ -1,0 +1,14 @@
+{
+  "activity": [
+    "com.google.android.calendar/com.google.android.calendar.AllInOneCalendarActivity"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "serial": "emulator-5554",
+  "capture_started": "2026-09-18T16:56:40.338929+00:00",
+  "capture_finished": "2026-09-18T16:56:40.781346+00:00",
+  "fixture_scope": "recorded_calendar_2010_device_evidence",
+  "source": "artifacts/resumebench-p2-expansion-20260918T160642Z/calendar-note-reference-rvpxyh8p/after_07",
+  "source_ui_sha256": "032c83169dc4e26781cfb7accfc46121f47d8503c1b59858e0b9db38c5e16252",
+  "source_state_sha256": "6874b9cac7167e46bd31f46c013200de1eedbaf920509614552b0bf4616f4c59"
+}

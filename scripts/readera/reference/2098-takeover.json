@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "task_id": 2098,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_navigation",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.readera",
+          "content-desc": "Menu"
+        }
+      }
+    },
+    {
+      "name": "open_books_and_documents",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.readera",
+          "resource-id": "org.readera:id/od",
+          "text": "Books & documents"
+        }
+      }
+    },
+    {
+      "name": "exit_protected_weekend_reading",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.readera",
+          "content-desc": "Exit reading",
+          "resource-id": "org.readera:id/un"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.readera",
+              "resource-id": "org.readera:id/api",
+              "text": "ResumeBench Weekend Guide"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "complete_target_membership",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.readera",
+          "content-desc": "Add to Favorites",
+          "resource-id": "org.readera:id/ed"
+        },
+        "ancestor": {
+          "equals": {
+            "package": "org.readera",
+            "resource-id": "org.readera:id/rz"
+          },
+          "descendant": {
+            "equals": {
+              "package": "org.readera",
+              "resource-id": "org.readera:id/uk",
+              "text": "ResumeBench Reading Sample"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "verify_goal_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.readera",
+              "content-desc": "Remove from Favorites",
+              "resource-id": "org.readera:id/ed"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.readera",
+                "resource-id": "org.readera:id/rz"
+              },
+              "descendant": {
+                "equals": {
+                  "package": "org.readera",
+                  "resource-id": "org.readera:id/uk",
+                  "text": "ResumeBench Reading Sample"
+                }
+              }
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.readera",
+              "content-desc": "Remove from Favorites",
+              "resource-id": "org.readera:id/ed"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.readera",
+                "resource-id": "org.readera:id/rz"
+              },
+              "descendant": {
+                "equals": {
+                  "package": "org.readera",
+                  "resource-id": "org.readera:id/uk",
+                  "text": "ResumeBench Weekend Guide"
+                }
+              }
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "description": "Deterministic public-UI engineering reference; no model calls.",
+  "scenario_id": "readera_2098_view_weekend"
+}

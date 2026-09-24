@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "task_id": 2117,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "open_saved_phrases",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "Saved",
+          "resource-id": "com.google.android.apps.translate:id/phrasebook_button"
+        }
+      }
+    },
+    {
+      "name": "remove_exact_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "Remove from phrasebook",
+          "resource-id": "com.google.android.apps.translate:id/phrasebook_star_button"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.widget.LinearLayout"
+          },
+          "not_descendant": {
+            "equals": {
+              "resource-id": "android:id/list"
+            }
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "android:id/text1",
+              "text": "The shop is open.",
+              "content-desc": "Language English. Text: The shop is open."
+            }
+          },
+          "any_of": [
+            {
+              "equals": {
+                "class": "android.widget.LinearLayout"
+              },
+              "descendant": {
+                "equals": {
+                  "resource-id": "android:id/text2",
+                  "text": "La tienda está abierta.",
+                  "content-desc": "Language Spanish. Text: La tienda está abierta."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "verify_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Saved",
+              "resource-id": "com.google.android.apps.translate:id/collapsingtoolbarlayout"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "android:id/text1",
+              "text": "The shop is open."
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "android:id/text1",
+              "text": "Please open the window."
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "android:id/text2",
+              "text": "请打开窗户。"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "resumebench_owned_files_v1",
+  "ownership": "created_by_fixture",
+  "created_at": "2026-09-19T06:23:02.035166+00:00",
+  "spec": {
+    "device_serial": "emulator-5554",
+    "task_id": 2014,
+    "root": "/sdcard/ResumeBench/2014",
+    "initial_files": {
+      "Archive/archive-note.txt": "Existing archive.",
+      "Inbox/flight.txt": "Flight booking: AB123.",
+      "Inbox/hotel.txt": "Hotel booking: Bay Inn.",
+      "Inbox/keep.txt": "Keep this file here."
+    },
+    "directories": [
+      ".",
+      "Archive",
+      "Inbox"
+    ],
+    "allowed_paths": [
+      "Archive/archive-note.txt",
+      "Archive/flight.txt",
+      "Archive/hotel.txt",
+      "Inbox/flight.txt",
+      "Inbox/hotel.txt",
+      "Inbox/keep.txt"
+    ]
+  },
+  "before": {
+    "status": "absent",
+    "root": "/sdcard/ResumeBench/2014",
+    "model_calls": 0,
+    "parent_exists": true,
+    "presence_evidence": {
+      "root_exists": false,
+      "parent_exists": true,
+      "base_metadata": [
+        17912,
+        4096,
+        1789798971,
+        1789798971,
+        303107,
+        40,
+        17
+      ],
+      "parent_metadata": [
+        17912,
+        4096,
+        1789798974,
+        1789798974,
+        303218,
+        40,
+        4
+      ],
+      "root_metadata": null
+    },
+    "observed_at": "2026-09-19T06:23:02.034874+00:00"
+  }
+}

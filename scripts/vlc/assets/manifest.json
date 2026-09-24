@@ -1,0 +1,22 @@
+{
+  "generator": "synthetic_opencv_mp4v_portrait180x320_5fps_120s",
+  "opencv": "4.12.0",
+  "files": {
+    "rb2030_english.srt": {
+      "bytes": 68,
+      "sha256": "66aef66c09506c92b3de10ae676e791bf5383216774b412480c064eadd5d72fa"
+    },
+    "rb2030_lesson.mp4": {
+      "bytes": 237577,
+      "sha256": "b47855ca4e7b304d78f97dae56e00af1a6805e9859647391d03280eea9d80641"
+    },
+    "rb2030_other.srt": {
+      "bytes": 75,
+      "sha256": "66bf864c9dddf424c7b939e0fbc811f5720911fbae1f8ce934c01acfb525ec89"
+    },
+    "rb2030_preview.mp4": {
+      "bytes": 234477,
+      "sha256": "336f53d32121456ba273d82e8b02f34e2d7963d22099d0370ab7b25b45c963b4"
+    }
+  }
+}

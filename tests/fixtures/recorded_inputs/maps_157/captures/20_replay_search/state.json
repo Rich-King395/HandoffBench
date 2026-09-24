@@ -1,0 +1,9 @@
+{
+  "capture_started": "2026-09-18T06:57:34.545191+00:00",
+  "capture_finished": "2026-09-18T06:57:36.972655+00:00",
+  "serial": "emulator-5554",
+  "activity": [
+    "mResumedActivity: ActivityRecord{70fcb7c u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity t14}"
+  ],
+  "private_calibration_evidence": true
+}

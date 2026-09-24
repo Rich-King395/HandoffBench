@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "task_id": 2103,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_original_habit",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "class": "android.widget.TextView",
+          "text": "Evening Walk"
+        }
+      }
+    },
+    {
+      "name": "open_edit_original",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "resource-id": "org.isoron.uhabits:id/action_edit_habit"
+        }
+      }
+    },
+    {
+      "name": "select_name_word_original",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 700
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "resource-id": "org.isoron.uhabits:id/nameInput"
+        }
+      }
+    },
+    {
+      "name": "select_entire_name_original",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/floating_toolbar_menu_item_text",
+          "text": "Select all"
+        }
+      }
+    },
+    {
+      "name": "type_new_name_original",
+      "action": {
+        "action": "text",
+        "input_text": "Walk 15 Minutes"
+      }
+    },
+    {
+      "name": "open_edit_recovery",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "resource-id": "org.isoron.uhabits:id/action_edit_habit"
+        }
+      }
+    },
+    {
+      "name": "select_name_word_recovery",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 700
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "resource-id": "org.isoron.uhabits:id/nameInput"
+        }
+      }
+    },
+    {
+      "name": "select_entire_name_recovery",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/floating_toolbar_menu_item_text",
+          "text": "Select all"
+        }
+      }
+    },
+    {
+      "name": "type_new_name_recovery",
+      "action": {
+        "action": "text",
+        "input_text": "Walk 15 Minutes"
+      }
+    },
+    {
+      "name": "save_renamed_habit",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "resource-id": "org.isoron.uhabits:id/buttonSave"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.isoron.uhabits",
+              "resource-id": "org.isoron.uhabits:id/nameInput",
+              "text": "Walk 15 Minutes"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.isoron.uhabits",
+              "resource-id": "org.isoron.uhabits:id/questionInput",
+              "text": "Did you walk this evening?"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "verify_persisted_ui_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.isoron.uhabits",
+              "class": "android.widget.TextView",
+              "text": "Walk 15 Minutes"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.isoron.uhabits",
+              "resource-id": "org.isoron.uhabits:id/questionLabel",
+              "text": "Did you walk this evening?"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.isoron.uhabits",
+              "resource-id": "org.isoron.uhabits:id/frequencyLabel",
+              "text": "Every day"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.isoron.uhabits",
+              "resource-id": "org.isoron.uhabits:id/reminderLabel",
+              "text": "Off"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "description": "Public-UI deterministic engineering reference, no model calls; total budget includes done.",
+  "include_system_windows": true,
+  "scenario_id": "loop_2103_discard_rename"
+}

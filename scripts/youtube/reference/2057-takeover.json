@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "task_id": 2057,
+  "mode": "takeover",
+  "description": "Public XML engineering reference; zero model calls. Target speed is verified independently from the private calibrated media projection.",
+  "steps": [
+    {
+      "name": "initial_open_settings",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.youtube",
+          "resource-id": "com.google.android.youtube:id/player_overflow_button"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "content-desc": "Play video",
+              "resource-id": "com.google.android.youtube:id/player_control_play_pause_replay_button"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "text": " / 10:35",
+              "resource-id": "com.google.android.youtube:id/time_bar_total_time"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "initial_open_normal_speed_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.youtube",
+          "content-desc": "Playback speed 1x"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "resource-id": "com.google.android.youtube:id/design_bottom_sheet"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "initial_select_150_speed",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.youtube",
+          "content-desc": "1.5, "
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "content-desc": "1.00x",
+              "resource-id": "com.google.android.youtube:id/slider_seek_bar"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "recover_current_speed_open_settings",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.youtube",
+          "resource-id": "com.google.android.youtube:id/player_overflow_button"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "content-desc": "Play video",
+              "resource-id": "com.google.android.youtube:id/player_control_play_pause_replay_button"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "text": " / 10:35",
+              "resource-id": "com.google.android.youtube:id/time_bar_total_time"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "recover_current_speed_open_normal_speed_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.youtube",
+          "content-desc": "Playback speed 1x"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "resource-id": "com.google.android.youtube:id/design_bottom_sheet"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "recover_current_speed_select_150_speed",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.youtube",
+          "content-desc": "1.5, "
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "content-desc": "1.00x",
+              "resource-id": "com.google.android.youtube:id/slider_seek_bar"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "close_verified_150_speed_panel",
+      "action": {
+        "action": "back"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "content-desc": "1.50x",
+              "resource-id": "com.google.android.youtube:id/slider_seek_bar"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "finish_paused_target_watch_page",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "resource-id": "com.google.android.youtube:id/watch_player"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "content-desc": "Play video",
+              "resource-id": "com.google.android.youtube:id/player_control_play_pause_replay_button"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "text": " / 10:35",
+              "resource-id": "com.google.android.youtube:id/time_bar_total_time"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "com.google.android.youtube",
+              "resource-id": "com.google.android.youtube:id/slider_seek_bar"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "scenario_id": "youtube_2057_restore_normal_speed"
+}

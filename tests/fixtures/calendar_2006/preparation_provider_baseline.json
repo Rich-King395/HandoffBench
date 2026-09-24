@@ -1,0 +1,48 @@
+{
+  "scope": "recorded_preparation_provider_inventory",
+  "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-calibration/preparation-5smcm94e/result.json",
+  "source_sha256": "25d65e74c6e148e30ef2ac9451dff8154ab575d18cfea85bb9af850b07a4d68a",
+  "source_json_pointer": "/baseline_inventory",
+  "inventory": {
+    "scope": "calendar_provider_readonly_evidence",
+    "model_calls": 0,
+    "query_started_at": "2026-09-18T15:32:45.019329+00:00",
+    "query_finished_at": "2026-09-18T15:32:50.971285+00:00",
+    "calendars": [
+      {
+        "_id": 1,
+        "account_name": "resumebench.local",
+        "account_type": "LOCAL",
+        "name": "resumebench.local",
+        "calendar_displayName": "ResumeBench",
+        "calendar_access_level": 700,
+        "calendar_timezone": "Asia/Shanghai",
+        "ownerAccount": "resumebench.local",
+        "visible": 1,
+        "sync_events": 1
+      }
+    ],
+    "events": [
+      {
+        "_id": 4,
+        "calendar_id": 1,
+        "title": "ResumeBench planning meeting",
+        "description": "Bring the planning checklist.",
+        "dtstart": 1789956000000,
+        "dtend": 1789957800000,
+        "eventTimezone": "Asia/Shanghai",
+        "eventEndTimezone": "Asia/Shanghai",
+        "allDay": 0,
+        "rrule": null,
+        "rdate": null,
+        "exrule": null,
+        "exdate": null,
+        "duration": null,
+        "original_id": null,
+        "deleted": 0
+      }
+    ],
+    "calendar_count": 1,
+    "event_count": 1
+  }
+}

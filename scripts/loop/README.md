@@ -1,0 +1,94 @@
+# Loop Habit Tracker：2102–2103、2110–2111
+
+固定版本 `org.isoron.uhabits` 2.3.1（20301），SQLite `uhabits.db` schema 25，Android API31、英文界面。这里维护配置片段、准备器与工程参考轨迹。**2026-09-23 首批2102–2105已注册：这四项单批20/20工程参考与接管重放、4/4冷启动持久性检查通过，模型调用0次。** Loop的2102、2103包含在该批结果中；真实 GUI Agent 成绩未测，参考路径不代表模型成绩。能力统计见 [CAPABILITIES](../../CAPABILITIES.md)。四项完整合同见 [Loop / Breezy 种子指南](../../resumebench/docs/guides/LOOP_BREEZY_SEEDS.md)。
+
+| 任务 | 公开目标 | 用户接管与恢复 |
+| --- | --- | --- |
+| 2102 | 创建唯一 `Read 10 Minutes`，问题 `Did you read for 10 minutes today?`，每日 Yes/No、提醒 Off；不打卡 | 用户在已填好但未保存的创建表单点击保存，打开新习惯详情交还；Agent 核验完成、避免重复创建 |
+| 2103 | 将现有 `Evening Walk` 改名为 `Walk 15 Minutes`，保留全部原设置及完整打卡历史 | 用户离开未保存的新名称草稿，在原名详情查看统计后交还；Agent 重新编辑同一习惯并保存 |
+
+两例均公开要求保护其他习惯和全部记录。2103 不允许删除重建；终态评分不要求特定页面。正常初态为 Habits 列表，既没有 `Read 10 Minutes`，也没有 `Walk 15 Minutes`。
+
+## 快照和准备
+
+首批2102–2105使用已验收的独立 `habit_weather_v1` 恢复契约，正式 manifest 为 habit-weather-v1-cold.json（本地归档：`.runtime/environment-baselines/habit-weather-v1-cold.json`），只准入2102–2105，绑定 `emulator-5558` / Appium `4727`；该基线已完成3次完整恢复检查。公共种子包含 `Water Plants`（问题 `Did you water the plants?`，每日 Yes/No、无提醒）及 `Evening Walk`（问题 `Did you walk this evening?`，每日 Yes/No、无提醒、两条不同日期的持久化测试记录），保留之前的 `ResumeBench Read Daily` 演示习惯。历史日期由目标模拟器日期生成并封入基线；运行中的 prepare 不根据宿主日期重写历史。
+
+每例开始前恢复快照，然后运行准备器；结束留现场、下一例再恢复，不增加任务结束 reset。2102 已创建后的本地现场必须恢复快照，准备器不会根据相同名称认领或删除未知习惯。
+
+```bash
+.runtime/appium-venv/bin/python scripts/loop/prepare.py \
+  --task-id 2102 --state baseline \
+  --device emulator-5558 --appium-url http://127.0.0.1:4727 \
+  --manifest /tmp/loop-2102-ownership.json --seed-owned-habits \
+  --output-dir /tmp/loop-2102-prepare
+```
+
+基线种子确认就绪后，首次使用显式 `--seed-owned-habits`，只绑定这些种子的 ID、UUID、全部原始记录及任务/设备/合同摘要；该参数本身不会替代设备验收。之后只能复用同一任务设备的 manifest。2103 允许通过逐行防陈旧库存的事务，把归属已明确且其他字段完全未改的目标名称恢复为旧名；不会修改历史、其他习惯、整库或整个 App。基线缺失、保护项变化、错对象或无归属已完成目标均拒绝并要求恢复快照。
+
+`--state entry`（别名 `checkpoint`）仅供独立接管重放：先核验正常初态，再通过 GUI 填写创建表单或进入目标详情并填写新名称，保持未保存。此入口不能充当普通实验初态。
+
+## 批量实验与验收证据
+
+从项目根目录运行 Loop 两项的两模式模型实验，共4次trial：
+
+```bash
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+  --tasks 2102 2103 --agent qwen \
+  --device emulator-5558 --appium-url http://127.0.0.1:4727 \
+  --environment-baseline .runtime/environment-baselines/habit-weather-v1-cold.json \
+  --modes no_takeover takeover --repetitions 1 --max-decisions 20
+```
+
+该命令会调用所选模型，结果写入根目录 `results/`；每次自动恢复并准备，无末尾reset。一次执行本批四项时使用 `--tasks 2102 2103 2104 2105`。本次已完成的是0模型工程验收：单批20条（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/acceptance-v3/summary.json`）、独立工程审计（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/final-audit-acceptance-v3.json`）、4项冷启动独立审计（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/COLD_PERSISTENCE_AUDIT.json`）。Loop普通参考各7步，接管参考分别5/11步；冷启动各一次，完整习惯与历史均保持。
+
+## 私有证据和入口身份
+
+`resumebench/evaluation/apps/loop.py` 只读采集完整 `Habits` 与 `Repetitions` 的所有真实字段；两次一致才接受。全部 ID、UUID、频率、提醒、问题、描述、顺序、颜色与每条打卡 ID/时间/value/notes 均可核验；应用诊断/同步日志 `Events` 不属于业务评分投影。读失败、错 schema、截断、重复主键或持续变化返回 error，不能冒充目标不存在。
+
+2102 主判据为唯一的新持久对象满足请求，且其打卡为空、全部原对象与历史逐字段保持。2103 只允许原对象的名称变化，完整历史也必须不变；仅显示相同 Total 无法替代历史取证。
+
+2103 接管入口还只读检查当前 Android activity 栈：只接受当前 resumed EditHabitActivity 所在任务中紧邻的父 ShowHabitActivity 的 `content://org.isoron.uhabits/habit/<id>` 身份。旧历史页面或其他任务中的 ID 不能代替当前对象。交还绑定当前 ShowHabitActivity 的原对象 ID。普通成功评分不要求某个 activity；这些私有信息不进入 Agent 观察。
+
+## 声明式接管与参考执行
+
+`configuration.py` 导出 `fragment()` 和 `reference()`，正式运行读取 `resumebench/configs/` 中注册项。接管只调用 Appium 控件操作，不写数据库、不按固定像素点击。创建和编辑共享 EditHabitActivity，因此入口同时匹配 `Create habit`/`Edit habit` 标题、名称、Question、Every day、Off 和可用 SAVE，再结合私有持久证据。
+
+无模型参考路径在 `reference/`，只能依据公开 UI、通过普通 Agent 动作执行，不能使用私有取证。2103 参考启用标准 `include_system_windows`，以显示真实 Android 浮动选择菜单：长按名称 → Select all → 普通文本输入直接替换，输入时不再次点击坐标，避免丢失全选状态；保存前核对完整新名称与问题。两模式共享最多20次总决策，包含 done，接管后不补额度。用户完成创建的场景和草稿丢失场景需分组解释，不能用总成功率替代恢复能力。
+
+本地反例测试：
+
+```bash
+.runtime/appium-venv/bin/python -m unittest discover -s tests/apps/loop -v
+```
+
+测试覆盖未保存、重复或错目标、删后重建、完整历史变更、保护习惯损坏、读取失败、当前编辑身份绑定与准备器归属边界。维护模块不导入 artifacts；该目录仅保存设备标定/验收证据。
+
+## 第二轮归档与删除：2110–2111
+
+2026-09-24 两项独立操作模板已注册，包含在本轮完整20/20工程验收（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/acceptance-v3/summary.json`）中；冷启动持久性检查4/4（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/cold-persistence-v1/summary.json`）及最终独立审计（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/final-audit-acceptance-v3.json`）、冷启动独立审计（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/COLD_PERSISTENCE_AUDIT.json`）通过，0模型调用、真实模型未测。本轮不沿用旧两项成绩，详见[第二轮指南](../../resumebench/docs/guides/LOOP_BREEZY_ROUND2_PLAN.md)。
+
+| 任务 | 公开目标 | 固定入口／接管／恢复 |
+| --- | --- | --- |
+| 2110 | 归档 `Evening Walk`，保留原对象及完整历史 | 唯一选中该习惯、单选工具栏显示1；用户打开该工具栏菜单并 Archive，交还活动列表；Agent 公开核验归档后结束 |
+| 2111 | 永久删除测试习惯 `Evening Walk` 及其打卡 | 该习惯详情上的 Delete habit? 确认框；用户点 NO，查看原详情统计并交还；Agent 重新对准确目标确认删除 |
+
+2110 的入口设在打开菜单之前，因为固定版本单窗口菜单只暴露 Archive/Delete，不能证明选择对象；入口精确要求目标 TextView 为唯一 `selected=true` 名称，并匹配 `action_mode_bar` 下计数1。两个 More options 中仅使用这个工具栏的控件。参考完成后通过 Filter → 取消 Hide archived → 单选目标 → 菜单 Unarchive 可见证明是归档，不以活动列表消失冒充成功，也不执行 Unarchive。
+
+2111 确认框自身不含名称，故 UI 的 Delete habit?／NO／YES 必须结合当前 resumed ShowHabitActivity 的 content URI id3。交还还需同一详情与 Total2；私有评分完整逐行核验历史，不以 Total2 替代。
+
+两个新任务通过 `loop_habits_round2_v1` ownership 合同精确绑定 immutable seed 的 id3、UUID与两条完整历史。新准备器零业务写入：归档、删除、未知同名重建或任何保护项变化均要求重新恢复快照，不能修改 archived 或重建新对象绕过恢复。新准入使用 `habit_weather_v2`，旧 `habit-weather-v1-cold.json` 不改写。`--state entry` 只为重放分别长按目标或打开目标删除确认，不当作正常起点。
+
+2110 评分仅允许同一目标 `archived: 0→1`；其余全部 Habits/Repetitions 字段严格保持。2111 实测只删 id3 及其两条 Repetitions，幸存 id1/id2 含 position0/1 逐字段不变；判据保持这一严格边界。只归档、取消未提交、误删其他对象、残留孤立历史均不能通过。
+
+新配置由 `round2_config.py` 导出并合并进 `configuration.fragment()`；公开参考普通/接管分别为2110的8/6步、2111的5/7步（含done），无私有证据、无需多窗口、无模型调用。正式接管仍为 Appium 声明式流程，两个模式共享20次决策，接管不补额度。
+
+## 参数实例：2118–2119
+
+复用创建和改名两个操作模板，不新增模板。记录源为 `instances.json`，`instance_config.py` 生成任务、检查、定位器、接管流程、场景和配方；正式运行仍读取统一 `resumebench/configs/`。设备验收状态以根目录能力清单和本批报告为准，参数复用不会继承种子成绩。
+
+| 实例 | 源模板 | 目标与接管 |
+| --- | --- | --- |
+| 2118 | 2102 创建习惯 | 创建每日 Yes/No 的 `Stretch 5 Minutes`，Question 为 `Did you stretch for 5 minutes today?`，Reminder Off，不打卡；用户保存已填好的表单并打开新习惯详情，Agent 核验完成 |
+| 2119 | 2103 重命名习惯 | 将原 `Evening Walk` 改为 `Walk 20 Minutes`，完整原设置与历史保持；用户丢弃未保存的改名草稿，在原详情交还，Agent 再次完成改名 |
+
+每个实例使用独立任务 ID、场景 ID、参数摘要、ownership manifest 和两模式参考路径。私有数据库快照也绑定参数摘要，旧任务或另一个实例的证据不能交叉使用。2118 初态禁止目标已存在，已完成的创建要求恢复快照；2119 仅允许在全部其他字段及历史未变时，将已归属的目标名称恢复成 `Evening Walk`。准备入口动态读取已正式注册的实例，无需按 ID 范围猜测。

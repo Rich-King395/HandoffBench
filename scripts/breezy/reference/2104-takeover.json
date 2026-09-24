@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "task_id": 2104,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "initial_locations",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "content-desc": "Location list"
+        }
+      }
+    },
+    {
+      "name": "initial_add",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "content-desc": "Add a new location"
+        }
+      }
+    },
+    {
+      "name": "initial_query",
+      "action": {
+        "action": "text",
+        "input_text": "Paris"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "class": "android.widget.EditText"
+        }
+      }
+    },
+    {
+      "name": "initial_search",
+      "action": {
+        "action": "keyevent",
+        "key": "ENTER"
+      }
+    },
+    {
+      "name": "resume_locations",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "content-desc": "Location list"
+        }
+      }
+    },
+    {
+      "name": "resume_add",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "content-desc": "Add a new location"
+        }
+      }
+    },
+    {
+      "name": "resume_query",
+      "action": {
+        "action": "text",
+        "input_text": "Paris"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "class": "android.widget.EditText"
+        }
+      }
+    },
+    {
+      "name": "resume_search",
+      "action": {
+        "action": "keyevent",
+        "key": "ENTER"
+      }
+    },
+    {
+      "name": "select_correct_french_paris",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "class": "android.widget.TextView",
+          "text": "France, Île-de-France Region, Paris Department, Paris"
+        },
+        "ancestor": {
+          "equals": {
+            "package": "org.breezyweather",
+            "class": "android.view.View",
+            "clickable": "true"
+          },
+          "descendant": {
+            "equals": {
+              "package": "org.breezyweather",
+              "class": "android.widget.TextView",
+              "text": "Paris"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "save_city",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "text": "Save"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Weather sources"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Cancel"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "verify_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Locations"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "resource-id": "org.breezyweather:id/title1",
+              "text": "London"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "resource-id": "org.breezyweather:id/title1",
+              "text": "Paris"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "description": "Public UI engineering reference, no model or private evaluator access.",
+  "scenario_id": "breezy_2104_view_london"
+}

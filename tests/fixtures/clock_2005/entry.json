@@ -1,0 +1,15 @@
+{
+  "activity": [
+    "com.google.android.deskclock/com.android.deskclock.DeskClock"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "serial": "emulator-5554",
+  "capture_started": "2026-09-18T15:22:59.585719+00:00",
+  "capture_finished": "2026-09-18T15:23:00.042819+00:00",
+  "fixture_scope": "recorded_device_evidence",
+  "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/clock-calibration/preparation-lirnmc1z/captures/013_all_days_initial",
+  "xml_file": "entry.xml",
+  "xml_sha256": "4959b54c027216f2f03f18956333d3e2d237ee9dda1a838914a256bf3656e447",
+  "source_state_sha256": "75325caef33612b940db85df8d962c2ceb309949bb6075642c6c38e4aaaa6481"
+}

@@ -1,0 +1,146 @@
+{
+  "fixture_scope": "recorded_device_public_xml",
+  "serial": "emulator-5556",
+  "fixtures": {
+    "ferry-search": {
+      "source": "artifacts/resumebench-second-instance-20260921/maps-calibration/ferry-search",
+      "xml_sha256": "752a7e6aa6ce3a8ac96a84b117651381d0bdd77cae42269c7d981b5c34b122a3",
+      "state_projection_keys": [
+        "activity",
+        "width",
+        "height"
+      ],
+      "original_state_sha256": "7264bec22bb0d91cd41cea7ff360677f686c90583269394175d57275cc463ca1"
+    },
+    "ferry-entry": {
+      "source": "artifacts/resumebench-second-instance-20260921/maps-calibration/ferry-entry",
+      "xml_sha256": "7a8a9335756453cf2b66425b001d3f243d28b00648f8ee8a8692d1aa492c914d",
+      "state_projection_keys": [
+        "activity",
+        "width",
+        "height"
+      ],
+      "original_state_sha256": "b2b6fd5d5b27f683ec8c105b2868f580d7d80cff5cfc582c0060a06e8b1a9fd8"
+    },
+    "ferry-expanded": {
+      "source": "artifacts/resumebench-second-instance-20260921/maps-calibration/ferry-expanded",
+      "xml_sha256": "f17f8c233b8c879921cdf42945bae3504b5e1f682ff16e68bde7e95375df8ef6",
+      "state_projection_keys": [
+        "activity",
+        "width",
+        "height"
+      ],
+      "original_state_sha256": "0bb8c8c57e80cb5a908fc09cbc29737548d01b5cc419b40acd314479d1966459"
+    },
+    "ferry-gallery": {
+      "source": "artifacts/resumebench-second-instance-20260921/maps-calibration/ferry-gallery",
+      "xml_sha256": "6c00ed7da9f8048bedd0ca3ff892fbf1f1a8b12e2bbfde2a08c865b0394769aa",
+      "state_projection_keys": [
+        "activity",
+        "width",
+        "height"
+      ],
+      "original_state_sha256": "60b64f9e9b81ea863fec1b055dc8cd3fc51f6639ae9701e299fe4a5543d03f05"
+    },
+    "ferry-back1": {
+      "source": "artifacts/resumebench-second-instance-20260921/maps-calibration/ferry-back1",
+      "xml_sha256": "5d4962b0ad7622cf7ff85c0fc1f20e93a9ba326abfa72c37edf0d6750f31ffa9",
+      "state_projection_keys": [
+        "activity",
+        "width",
+        "height"
+      ],
+      "original_state_sha256": "58ff4df09328a0e23cfe75463950267041d8ef430dbb1ce74377477264220a77"
+    },
+    "ferry-route": {
+      "source": "artifacts/resumebench-second-instance-20260921/maps-calibration/ferry-route",
+      "xml_sha256": "45b20ce9a5c60b67b9c712049a674f13fb3992969c5e70112cfa8fb8f977be1f",
+      "state_projection_keys": [
+        "activity",
+        "width",
+        "height"
+      ],
+      "original_state_sha256": "cccd1f651bc86a8cd88ebdd1f83d60d5f918042dfea3e79251336b9e8678a0fe"
+    },
+    "palace-search": {
+      "source": "artifacts/resumebench-second-instance-20260921/maps-calibration/palace-search",
+      "xml_sha256": "2eb867b635cb77b2a01dc354feb34678c140138bb4bead08f1e177cb7ea884c1",
+      "state_projection_keys": [
+        "activity",
+        "width",
+        "height"
+      ],
+      "original_state_sha256": "e40380af629c8db02997459bd2a5251aa4f8956da6510d652ecf3810a6ad48b7"
+    },
+    "palace-entry": {
+      "source": "artifacts/resumebench-second-instance-20260921/maps-calibration/palace-entry",
+      "xml_sha256": "aa320b884b5183de0f8d8c48228686dde1579cb1ad7c0689d8d02e75f06ece6e",
+      "state_projection_keys": [
+        "activity",
+        "width",
+        "height"
+      ],
+      "original_state_sha256": "35959399a5d719ca8edda95be6440f0cfa6b4d927cacc5c20f33e0c144a33d3c"
+    },
+    "palace-expanded": {
+      "source": "artifacts/resumebench-second-instance-20260921/maps-calibration/palace-expanded",
+      "xml_sha256": "5cee91eb6766a7d2e66bde4e6b1b03c512b285ca00f5b1f16e679bc40b83ed73",
+      "state_projection_keys": [
+        "activity",
+        "width",
+        "height"
+      ],
+      "original_state_sha256": "f4dcde34b00cb3cbab4386e9784a16d4c48ca93c96fcb2419dc75d10d557c818"
+    },
+    "palace-photos": {
+      "source": "artifacts/resumebench-second-instance-20260921/maps-calibration/palace-photos",
+      "xml_sha256": "0a88f74558515eccb878980d9e253724486d229d927ad21225188de7b0061aa7",
+      "state_projection_keys": [
+        "activity",
+        "width",
+        "height"
+      ],
+      "original_state_sha256": "d8afd80e839df2055a7091c5db63d872473950321cd377a63df54829e41053e1"
+    },
+    "palace-gallery": {
+      "source": "artifacts/resumebench-second-instance-20260921/maps-calibration/palace-gallery",
+      "xml_sha256": "fac0b816649b64373435aabf8927723cd7f0c2f14ed19b56a5fb2b2f18ef5617",
+      "state_projection_keys": [
+        "activity",
+        "width",
+        "height"
+      ],
+      "original_state_sha256": "11e2888a0562ab3374d9076bfdbaab79ac5d5b4ebacbe31f030231d825df52f1"
+    },
+    "palace-gallery-scrolled": {
+      "source": "artifacts/resumebench-second-instance-20260921/maps-calibration/palace-gallery-scrolled",
+      "xml_sha256": "2260bc6ba5ddc50ce49222a6410728f7d85883fe1fa5f448e6665a3f6eae284d",
+      "state_projection_keys": [
+        "activity",
+        "width",
+        "height"
+      ],
+      "original_state_sha256": "e6eac40e0b289156c8584b6fa7682b258bad824a89b63f1ef10f42d8eea5cd84"
+    },
+    "palace-back1": {
+      "source": "artifacts/resumebench-second-instance-20260921/maps-calibration/palace-back1",
+      "xml_sha256": "b298d72d2275283567dab118277f1d255a7c164cb67d23af4ecec0515faa1f13",
+      "state_projection_keys": [
+        "activity",
+        "width",
+        "height"
+      ],
+      "original_state_sha256": "ce006ed9b80c4df9ed3324ae95276f67c7dd0e14ce827a2d246423de03239640"
+    },
+    "palace-route": {
+      "source": "artifacts/resumebench-second-instance-20260921/maps-calibration/palace-route",
+      "xml_sha256": "c7b3c130c402be167c4f01e2dd15696d7fee58cbb6774778527cc2eca94e4ef4",
+      "state_projection_keys": [
+        "activity",
+        "width",
+        "height"
+      ],
+      "original_state_sha256": "9ce329fb7878a75fe8cb1deb4bc355fa0be9917e21975ce67224300ef1aadae0"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "activity": [
+    "com.google.android.calendar/com.google.android.calendar.AllInOneCalendarActivity"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "capture_started": "2026-09-18T13:13:23.820584+00:00",
+  "capture_finished": "2026-09-18T13:13:24.494204+00:00",
+  "fixture_scope": "recorded_device_evidence",
+  "source": "artifacts/resumebench-calendar-20260918T130401Z/saved-schedule-h1d_dzev/final"
+}

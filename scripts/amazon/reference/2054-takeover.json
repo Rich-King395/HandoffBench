@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "task_id": 2054,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_search",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 1
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.amazon.mShop.android.shopping:id/chrome_search_box"
+        }
+      }
+    },
+    {
+      "name": "type_notebook",
+      "action": {
+        "action": "text",
+        "wait_seconds": 1,
+        "input_text": "notebook"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.amazon.mShop.android.shopping:id/rs_search_src_text"
+        }
+      }
+    },
+    {
+      "name": "submit_notebook",
+      "action": {
+        "action": "keyevent",
+        "wait_seconds": 7,
+        "key": "ENTER"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.amazon.mShop.android.shopping:id/rs_search_src_text",
+              "text": "notebook"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "return_from_taja_detail",
+      "action": {
+        "action": "back",
+        "wait_seconds": 3
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "class": "android.view.View",
+              "text": "Taja Lined Spiral Notebook for Work, 5.7\"x7.9\" Spiral Journal College Ruled Green, Journals for Writing, Hardcover Work Notebooks for Note Taking and Office School Supplies, 140 Pages"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "inline-twister-dimension-expander-color_name",
+              "text": "Selected Color is A-Green. Tap to expand."
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "open_exact_mead_product",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 6
+      },
+      "selector": {
+        "equals": {
+          "class": "android.view.View",
+          "text": "Mead Spiral Notebook, 1 Subject, College Ruled Paper, 7-1/2\" x 10-1/2\", 70 Sheets per Notebook, Colors Will Vary, 6 Pack (73065)"
+        }
+      }
+    },
+    {
+      "name": "recognize_exact_mead_detail",
+      "action": {
+        "action": "done",
+        "wait_seconds": 0
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "title_feature_div"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "class": "android.view.View",
+              "text": "Mead Spiral Notebook, 1 Subject, College Ruled Paper, 7-1/2\" x 10-1/2\", 70 Sheets per Notebook, Colors Will Vary, 6 Pack (73065)"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "inline-twister-dimension-expander-size_name",
+              "text": "Selected Size is Pack of 6. Tap to expand."
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "scenario_id": "amazon_2054_inspect_alternate_product"
+}

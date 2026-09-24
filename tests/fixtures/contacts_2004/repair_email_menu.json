@@ -1,0 +1,13 @@
+{
+  "activity": [
+    "com.android.contacts/com.android.contacts.activities.ContactEditorActivity"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "serial": "emulator-5554",
+  "capture_started": "2026-09-18T15:12:57.862408+00:00",
+  "capture_finished": "2026-09-18T15:12:58.241945+00:00",
+  "fixture_scope": "recorded_device_calibration",
+  "source": "artifacts/resumebench-p1-expansion-20260918T144601Z/contacts-repair-phone-3gnqqxys/final",
+  "xml_file": "repair_email_menu.xml"
+}

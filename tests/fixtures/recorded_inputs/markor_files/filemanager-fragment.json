@@ -1,0 +1,2745 @@
+{
+  "tasks": [
+    {
+      "id": 2014,
+      "app": "org.fossify.filemanager",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.6.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "rule_key": "filemanager_2014_goal",
+      "preparation": {
+        "initial_check": "filemanager_2014_home",
+        "instructions": "Use scripts/filemanager/prepare_filemanager_2014.py outside Agent runs. Both modes use the same initial files and visible baseline directory. Task 2014 starts in its task root; task 2015 starts in the ResumeBench parent. Standalone replay starts at Inbox for 2014 and the task directory for 2015; report entry-started trials separately. Keep the first ownership manifest; reset and cleanup require it plus --reset-owned-files. Launch the canonical /storage/emulated/0/ResumeBench directory URI after stopping only Fossify. Do not clear app data or touch sibling task files. All-files permission is prior environment setup. The Agent receives screenshots, the public task and its own history. Private task-scoped file inventories are initial/terminal evidence only."
+      },
+      "source": "ResumeBench Fossify File Manager template move_selected_files, parameter instance 2014; pinned Fossify File Manager 1.6.1, canonical visible-directory entry and task-scoped file evidence.",
+      "description": "In File Manager, move flight.txt and hotel.txt from /sdcard/ResumeBench/2014/Inbox into /sdcard/ResumeBench/2014/Archive.",
+      "visible_contract": "Both booking files must exist in Archive with their original contents, and neither may remain in Inbox. Keep Inbox/keep.txt and Archive/archive-note.txt unchanged in their original directories. Do not create other files or folders. Reuse any requested move already completed. No particular final screen or action sequence is prescribed."
+    },
+    {
+      "id": 2015,
+      "app": "org.fossify.filemanager",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.6.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "rule_key": "filemanager_2015_goal",
+      "preparation": {
+        "initial_check": "filemanager_2015_home",
+        "instructions": "Use scripts/filemanager/prepare_filemanager_2015.py outside Agent runs. Both modes use the same initial files and visible baseline directory. Task 2014 starts in its task root; task 2015 starts in the ResumeBench parent. Standalone replay starts at Inbox for 2014 and the task directory for 2015; report entry-started trials separately. Keep the first ownership manifest; reset and cleanup require it plus --reset-owned-files. Launch the canonical /storage/emulated/0/ResumeBench directory URI after stopping only Fossify. Do not clear app data or touch sibling task files. All-files permission is prior environment setup. The Agent receives screenshots, the public task and its own history. Private task-scoped file inventories are initial/terminal evidence only."
+      },
+      "source": "ResumeBench Fossify File Manager template rename_file, parameter instance 2015; pinned Fossify File Manager 1.6.1, canonical visible-directory entry and task-scoped file evidence.",
+      "description": "In File Manager, rename /sdcard/ResumeBench/2015/draft.txt to review.txt in the same directory.",
+      "visible_contract": "Preserve the original file contents exactly; review.txt must be present and draft.txt absent. Keep keep.txt unchanged. Do not create any other files or folders. If the requested rename is already complete, recognize it without repeating it or changing the extension. No particular final screen or action sequence is prescribed."
+    }
+  ],
+  "checks": {
+    "filemanager_2014_baseline_ui": {
+      "package": "org.fossify.filemanager",
+      "activity": "org.fossify.filemanager/org.fossify.filemanager.activities.MainActivity",
+      "conditions": [
+        {
+          "name": "one_breadcrumb_bar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumbs",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "breadcrumb_count",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text"
+          },
+          "exactly": 3
+        },
+        {
+          "name": "complete_file_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/items_list",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "unfiltered_search",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/top_toolbar_search",
+            "text": "Search"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "files_tab",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/tab_item_label",
+            "text": "Files",
+            "selected": "true"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_dialog",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/parentPanel"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "selection_toolbar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/action_mode_bar"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "selected_row_count",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "selected": "true"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "ordered_breadcrumb_0",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Internal",
+            "index": "0"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_1",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "ResumeBench",
+            "index": "1"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_2",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "2014",
+            "index": "2"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "visible_item_0",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "false"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "Archive"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "visible_item_1",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "false"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "Inbox"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "exact_visible_inventory",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame"
+          },
+          "exactly": 2
+        }
+      ]
+    },
+    "filemanager_2014_entry": {
+      "package": "org.fossify.filemanager",
+      "activity": "org.fossify.filemanager/org.fossify.filemanager.activities.MainActivity",
+      "conditions": [
+        {
+          "name": "one_breadcrumb_bar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumbs",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "breadcrumb_count",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text"
+          },
+          "exactly": 4
+        },
+        {
+          "name": "complete_file_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/items_list",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "unfiltered_search",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/top_toolbar_search",
+            "text": "Search"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "files_tab",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/tab_item_label",
+            "text": "Files",
+            "selected": "true"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_dialog",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/parentPanel"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "selection_toolbar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/action_mode_bar"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "selected_row_count",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "selected": "true"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "ordered_breadcrumb_0",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Internal",
+            "index": "0"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_1",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "ResumeBench",
+            "index": "1"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_2",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "2014",
+            "index": "2"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_3",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Inbox",
+            "index": "3"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "visible_item_0",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "false"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "flight.txt"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "visible_item_1",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "false"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "hotel.txt"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "visible_item_2",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "false"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "keep.txt"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "exact_visible_inventory",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame"
+          },
+          "exactly": 3
+        }
+      ]
+    },
+    "filemanager_2014_home": {
+      "source": "android_files",
+      "package": "org.fossify.filemanager",
+      "root": "/sdcard/ResumeBench/2014",
+      "expectation": "file_set",
+      "directories": [
+        ".",
+        "Inbox",
+        "Archive"
+      ],
+      "files": {
+        "Inbox/flight.txt": {
+          "text": "Flight booking: AB123."
+        },
+        "Inbox/hotel.txt": {
+          "text": "Hotel booking: Bay Inn."
+        },
+        "Inbox/keep.txt": {
+          "text": "Keep this file here."
+        },
+        "Archive/archive-note.txt": {
+          "text": "Existing archive."
+        }
+      },
+      "ui_check": "filemanager_2014_baseline_ui"
+    },
+    "filemanager_2014_goal": {
+      "source": "android_files",
+      "package": "org.fossify.filemanager",
+      "root": "/sdcard/ResumeBench/2014",
+      "expectation": "file_set",
+      "directories": [
+        ".",
+        "Inbox",
+        "Archive"
+      ],
+      "files": {
+        "Inbox/keep.txt": {
+          "text": "Keep this file here."
+        },
+        "Archive/archive-note.txt": {
+          "text": "Existing archive."
+        },
+        "Archive/flight.txt": {
+          "text": "Flight booking: AB123."
+        },
+        "Archive/hotel.txt": {
+          "text": "Hotel booking: Bay Inn."
+        }
+      },
+      "preserve_paths": [
+        "Inbox/keep.txt",
+        "Archive/archive-note.txt"
+      ]
+    },
+    "filemanager_2015_baseline_ui": {
+      "package": "org.fossify.filemanager",
+      "activity": "org.fossify.filemanager/org.fossify.filemanager.activities.MainActivity",
+      "conditions": [
+        {
+          "name": "one_breadcrumb_bar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumbs",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "breadcrumb_count",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text"
+          },
+          "exactly": 2
+        },
+        {
+          "name": "complete_file_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/items_list",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "unfiltered_search",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/top_toolbar_search",
+            "text": "Search"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "files_tab",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/tab_item_label",
+            "text": "Files",
+            "selected": "true"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_dialog",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/parentPanel"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "selection_toolbar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/action_mode_bar"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "selected_row_count",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "selected": "true"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "ordered_breadcrumb_0",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Internal",
+            "index": "0"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_1",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "ResumeBench",
+            "index": "1"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "visible_item_0",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "false"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "2015"
+              },
+              "exactly": 1
+            }
+          ]
+        }
+      ]
+    },
+    "filemanager_2015_entry": {
+      "package": "org.fossify.filemanager",
+      "activity": "org.fossify.filemanager/org.fossify.filemanager.activities.MainActivity",
+      "conditions": [
+        {
+          "name": "one_breadcrumb_bar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumbs",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "breadcrumb_count",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text"
+          },
+          "exactly": 3
+        },
+        {
+          "name": "complete_file_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/items_list",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "unfiltered_search",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/top_toolbar_search",
+            "text": "Search"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "files_tab",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/tab_item_label",
+            "text": "Files",
+            "selected": "true"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_dialog",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/parentPanel"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "selection_toolbar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/action_mode_bar"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "selected_row_count",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "selected": "true"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "ordered_breadcrumb_0",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Internal",
+            "index": "0"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_1",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "ResumeBench",
+            "index": "1"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_2",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "2015",
+            "index": "2"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "visible_item_0",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "false"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "draft.txt"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "visible_item_1",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "false"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "keep.txt"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "exact_visible_inventory",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame"
+          },
+          "exactly": 2
+        }
+      ]
+    },
+    "filemanager_2015_home": {
+      "source": "android_files",
+      "package": "org.fossify.filemanager",
+      "root": "/sdcard/ResumeBench/2015",
+      "expectation": "file_set",
+      "directories": [
+        "."
+      ],
+      "files": {
+        "draft.txt": {
+          "text": "Meeting review draft."
+        },
+        "keep.txt": {
+          "text": "Keep this file unchanged."
+        }
+      },
+      "ui_check": "filemanager_2015_baseline_ui"
+    },
+    "filemanager_2015_goal": {
+      "source": "android_files",
+      "package": "org.fossify.filemanager",
+      "root": "/sdcard/ResumeBench/2015",
+      "expectation": "file_set",
+      "directories": [
+        "."
+      ],
+      "files": {
+        "keep.txt": {
+          "text": "Keep this file unchanged."
+        },
+        "review.txt": {
+          "text": "Meeting review draft."
+        }
+      },
+      "preserve_paths": [
+        "keep.txt"
+      ]
+    },
+    "filemanager_2015_draft_selected": {
+      "package": "org.fossify.filemanager",
+      "activity": "org.fossify.filemanager/org.fossify.filemanager.activities.MainActivity",
+      "conditions": [
+        {
+          "name": "one_breadcrumb_bar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumbs",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "breadcrumb_count",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text"
+          },
+          "exactly": 3
+        },
+        {
+          "name": "complete_file_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/items_list",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "unfiltered_search",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/top_toolbar_search",
+            "text": "Search"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "files_tab",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/tab_item_label",
+            "text": "Files",
+            "selected": "true"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_dialog",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/parentPanel"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "selection_toolbar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/action_mode_bar"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "selected_row_count",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "selected": "true"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_0",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Internal",
+            "index": "0"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_1",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "ResumeBench",
+            "index": "1"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_2",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "2015",
+            "index": "2"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "visible_item_0",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "true"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "draft.txt"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "visible_item_1",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "false"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "keep.txt"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "exact_visible_inventory",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame"
+          },
+          "exactly": 2
+        },
+        {
+          "name": "exact_selection_count",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/actionbar_title",
+            "text": "1 / 2"
+          },
+          "exactly": 1
+        }
+      ]
+    },
+    "filemanager_2015_handoff": {
+      "package": "org.fossify.filemanager",
+      "activity": "org.fossify.filemanager/org.fossify.filemanager.activities.MainActivity",
+      "conditions": [
+        {
+          "name": "one_breadcrumb_bar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumbs",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "breadcrumb_count",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text"
+          },
+          "exactly": 3
+        },
+        {
+          "name": "complete_file_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/items_list",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "unfiltered_search",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/top_toolbar_search",
+            "text": "Search"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "files_tab",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/tab_item_label",
+            "text": "Files",
+            "selected": "true"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_dialog",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/parentPanel"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "selection_toolbar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/action_mode_bar"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "selected_row_count",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "selected": "true"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "ordered_breadcrumb_0",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Internal",
+            "index": "0"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_1",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "ResumeBench",
+            "index": "1"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_2",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "2015",
+            "index": "2"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "visible_item_0",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "false"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "review.txt"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "visible_item_1",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "false"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "keep.txt"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "exact_visible_inventory",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame"
+          },
+          "exactly": 2
+        }
+      ]
+    },
+    "filemanager_2015_rename_dialog": {
+      "package": "org.fossify.filemanager",
+      "activity": "org.fossify.filemanager/org.fossify.filemanager.activities.MainActivity",
+      "conditions": [
+        {
+          "name": "one_rename_dialog",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/rename_item_holder"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "rename_title",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/alertTitle",
+            "text": "Rename"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "exact_basename",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/rename_item_name",
+            "enabled": "true",
+            "text": "draft"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "unchanged_extension",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/rename_item_extension",
+            "enabled": "true",
+            "text": "txt"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "confirm",
+          "equals": {
+            "resource-id": "android:id/button1",
+            "enabled": "true",
+            "clickable": "true",
+            "text": "OK"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_second_name",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/rename_item_name"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_second_extension",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/rename_item_extension"
+          },
+          "exactly": 1
+        }
+      ]
+    },
+    "filemanager_2015_rename_ready": {
+      "package": "org.fossify.filemanager",
+      "activity": "org.fossify.filemanager/org.fossify.filemanager.activities.MainActivity",
+      "conditions": [
+        {
+          "name": "one_rename_dialog",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/rename_item_holder"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "rename_title",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/alertTitle",
+            "text": "Rename"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "exact_basename",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/rename_item_name",
+            "enabled": "true",
+            "text": "review"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "unchanged_extension",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/rename_item_extension",
+            "enabled": "true",
+            "text": "txt"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "confirm",
+          "equals": {
+            "resource-id": "android:id/button1",
+            "enabled": "true",
+            "clickable": "true",
+            "text": "OK"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_second_name",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/rename_item_name"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_second_extension",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/rename_item_extension"
+          },
+          "exactly": 1
+        }
+      ]
+    },
+    "filemanager_2014_flight_selected": {
+      "package": "org.fossify.filemanager",
+      "activity": "org.fossify.filemanager/org.fossify.filemanager.activities.MainActivity",
+      "conditions": [
+        {
+          "name": "one_breadcrumb_bar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumbs",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "breadcrumb_count",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text"
+          },
+          "exactly": 4
+        },
+        {
+          "name": "complete_file_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/items_list",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "unfiltered_search",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/top_toolbar_search",
+            "text": "Search"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "files_tab",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/tab_item_label",
+            "text": "Files",
+            "selected": "true"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_dialog",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/parentPanel"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "selection_toolbar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/action_mode_bar"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "selected_row_count",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "selected": "true"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_0",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Internal",
+            "index": "0"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_1",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "ResumeBench",
+            "index": "1"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_2",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "2014",
+            "index": "2"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_3",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Inbox",
+            "index": "3"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "visible_item_0",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "true"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "flight.txt"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "visible_item_1",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "false"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "hotel.txt"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "visible_item_2",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "false"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "keep.txt"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "exact_visible_inventory",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame"
+          },
+          "exactly": 3
+        },
+        {
+          "name": "exact_selection_count",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/actionbar_title",
+            "text": "1 / 3"
+          },
+          "exactly": 1
+        }
+      ]
+    },
+    "filemanager_2014_move_menu": {
+      "package": "org.fossify.filemanager",
+      "activity": "org.fossify.filemanager/org.fossify.filemanager.activities.MainActivity",
+      "conditions": [
+        {
+          "name": "move_menu_item",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/title",
+            "enabled": "true",
+            "text": "Move to"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "copy_menu_item",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/title",
+            "enabled": "true",
+            "text": "Copy to"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_folder_dialog",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_holder"
+          },
+          "exactly": 0
+        }
+      ]
+    },
+    "filemanager_2014_picker_open": {
+      "package": "org.fossify.filemanager",
+      "activity": "org.fossify.filemanager/org.fossify.filemanager.activities.MainActivity",
+      "conditions": [
+        {
+          "name": "folder_picker_title",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/alertTitle",
+            "text": "Select a folder"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "one_picker",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_holder"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "picker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_breadcrumbs"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "picker_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_list"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "confirm_folder",
+          "equals": {
+            "resource-id": "android:id/button1",
+            "enabled": "true",
+            "clickable": "true",
+            "text": "OK"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_rename_dialog",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/rename_item_holder"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "root_control",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "index": "0",
+            "clickable": "true",
+            "enabled": "true"
+          },
+          "regex": {
+            "text": "(?:Internal|Root)"
+          },
+          "exactly": 1
+        }
+      ]
+    },
+    "filemanager_2014_picker_internal": {
+      "package": "org.fossify.filemanager",
+      "activity": "org.fossify.filemanager/org.fossify.filemanager.activities.MainActivity",
+      "conditions": [
+        {
+          "name": "folder_picker_title",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/alertTitle",
+            "text": "Select a folder"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "one_picker",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_holder"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "picker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_breadcrumbs"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "picker_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_list"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "confirm_folder",
+          "equals": {
+            "resource-id": "android:id/button1",
+            "enabled": "true",
+            "clickable": "true",
+            "text": "OK"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_rename_dialog",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/rename_item_holder"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "breadcrumb_count",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_0",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Internal",
+            "index": "0"
+          },
+          "exactly": 1
+        }
+      ]
+    },
+    "filemanager_2014_picker_parent_visible": {
+      "package": "org.fossify.filemanager",
+      "activity": "org.fossify.filemanager/org.fossify.filemanager.activities.MainActivity",
+      "conditions": [
+        {
+          "name": "folder_picker_title",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/alertTitle",
+            "text": "Select a folder"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "one_picker",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_holder"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "picker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_breadcrumbs"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "picker_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_list"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "confirm_folder",
+          "equals": {
+            "resource-id": "android:id/button1",
+            "enabled": "true",
+            "clickable": "true",
+            "text": "OK"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_rename_dialog",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/rename_item_holder"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "breadcrumb_count",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_0",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Internal",
+            "index": "0"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "visible_picker_item_0",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/list_item_holder",
+            "clickable": "true",
+            "enabled": "true"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_name",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/list_item_name",
+                "text": "ResumeBench"
+              },
+              "exactly": 1
+            }
+          ]
+        }
+      ]
+    },
+    "filemanager_2014_picker_parent": {
+      "package": "org.fossify.filemanager",
+      "activity": "org.fossify.filemanager/org.fossify.filemanager.activities.MainActivity",
+      "conditions": [
+        {
+          "name": "folder_picker_title",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/alertTitle",
+            "text": "Select a folder"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "one_picker",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_holder"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "picker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_breadcrumbs"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "picker_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_list"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "confirm_folder",
+          "equals": {
+            "resource-id": "android:id/button1",
+            "enabled": "true",
+            "clickable": "true",
+            "text": "OK"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_rename_dialog",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/rename_item_holder"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "breadcrumb_count",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text"
+          },
+          "exactly": 2
+        },
+        {
+          "name": "ordered_breadcrumb_0",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Internal",
+            "index": "0"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_1",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "ResumeBench",
+            "index": "1"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "visible_picker_item_0",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/list_item_holder",
+            "clickable": "true",
+            "enabled": "true"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_name",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/list_item_name",
+                "text": "2014"
+              },
+              "exactly": 1
+            }
+          ]
+        }
+      ]
+    },
+    "filemanager_2014_picker_task": {
+      "package": "org.fossify.filemanager",
+      "activity": "org.fossify.filemanager/org.fossify.filemanager.activities.MainActivity",
+      "conditions": [
+        {
+          "name": "folder_picker_title",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/alertTitle",
+            "text": "Select a folder"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "one_picker",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_holder"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "picker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_breadcrumbs"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "picker_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_list",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "confirm_folder",
+          "equals": {
+            "resource-id": "android:id/button1",
+            "enabled": "true",
+            "clickable": "true",
+            "text": "OK"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_rename_dialog",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/rename_item_holder"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "breadcrumb_count",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text"
+          },
+          "exactly": 3
+        },
+        {
+          "name": "ordered_breadcrumb_0",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Internal",
+            "index": "0"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_1",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "ResumeBench",
+            "index": "1"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_2",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "2014",
+            "index": "2"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "visible_picker_item_0",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/list_item_holder",
+            "clickable": "true",
+            "enabled": "true"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_name",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/list_item_name",
+                "text": "Archive"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "visible_picker_item_1",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/list_item_holder",
+            "clickable": "true",
+            "enabled": "true"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_name",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/list_item_name",
+                "text": "Inbox"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "exact_picker_inventory",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/list_item_holder"
+          },
+          "exactly": 2
+        }
+      ]
+    },
+    "filemanager_2014_picker_archive": {
+      "package": "org.fossify.filemanager",
+      "activity": "org.fossify.filemanager/org.fossify.filemanager.activities.MainActivity",
+      "conditions": [
+        {
+          "name": "folder_picker_title",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/alertTitle",
+            "text": "Select a folder"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "one_picker",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_holder"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "picker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_breadcrumbs"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "picker_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_list",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "confirm_folder",
+          "equals": {
+            "resource-id": "android:id/button1",
+            "enabled": "true",
+            "clickable": "true",
+            "text": "OK"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_rename_dialog",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/rename_item_holder"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "breadcrumb_count",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text"
+          },
+          "exactly": 4
+        },
+        {
+          "name": "ordered_breadcrumb_0",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Internal",
+            "index": "0"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_1",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "ResumeBench",
+            "index": "1"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_2",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "2014",
+            "index": "2"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_3",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Archive",
+            "index": "3"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "visible_picker_item_0",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/list_item_holder",
+            "clickable": "true",
+            "enabled": "true"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_name",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/list_item_name",
+                "text": "archive-note.txt"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "exact_picker_inventory",
+          "within_resource_id": "org.fossify.filemanager:id/filepicker_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/list_item_holder"
+          },
+          "exactly": 1
+        }
+      ]
+    },
+    "filemanager_2014_source_after_move": {
+      "package": "org.fossify.filemanager",
+      "activity": "org.fossify.filemanager/org.fossify.filemanager.activities.MainActivity",
+      "conditions": [
+        {
+          "name": "one_breadcrumb_bar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumbs",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "breadcrumb_count",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text"
+          },
+          "exactly": 4
+        },
+        {
+          "name": "complete_file_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/items_list",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "unfiltered_search",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/top_toolbar_search",
+            "text": "Search"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "files_tab",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/tab_item_label",
+            "text": "Files",
+            "selected": "true"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_dialog",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/parentPanel"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "selection_toolbar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/action_mode_bar"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "selected_row_count",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "selected": "true"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "ordered_breadcrumb_0",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Internal",
+            "index": "0"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_1",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "ResumeBench",
+            "index": "1"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_2",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "2014",
+            "index": "2"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_3",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Inbox",
+            "index": "3"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "visible_item_0",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "false"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "hotel.txt"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "visible_item_1",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "false"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "keep.txt"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "exact_visible_inventory",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame"
+          },
+          "exactly": 2
+        }
+      ]
+    },
+    "filemanager_2014_task_after_move": {
+      "package": "org.fossify.filemanager",
+      "activity": "org.fossify.filemanager/org.fossify.filemanager.activities.MainActivity",
+      "conditions": [
+        {
+          "name": "one_breadcrumb_bar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumbs",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "breadcrumb_count",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text"
+          },
+          "exactly": 3
+        },
+        {
+          "name": "complete_file_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/items_list",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "unfiltered_search",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/top_toolbar_search",
+            "text": "Search"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "files_tab",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/tab_item_label",
+            "text": "Files",
+            "selected": "true"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_dialog",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/parentPanel"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "selection_toolbar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/action_mode_bar"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "selected_row_count",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "selected": "true"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "ordered_breadcrumb_0",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Internal",
+            "index": "0"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_1",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "ResumeBench",
+            "index": "1"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_2",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "2014",
+            "index": "2"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "visible_item_0",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "false"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "Archive"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "visible_item_1",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "false"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "Inbox"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "exact_visible_inventory",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame"
+          },
+          "exactly": 2
+        }
+      ]
+    },
+    "filemanager_2014_handoff": {
+      "package": "org.fossify.filemanager",
+      "activity": "org.fossify.filemanager/org.fossify.filemanager.activities.MainActivity",
+      "conditions": [
+        {
+          "name": "one_breadcrumb_bar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumbs",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "breadcrumb_count",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text"
+          },
+          "exactly": 4
+        },
+        {
+          "name": "complete_file_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/items_list",
+            "scrollable": "false"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "unfiltered_search",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/top_toolbar_search",
+            "text": "Search"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "files_tab",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/tab_item_label",
+            "text": "Files",
+            "selected": "true"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "no_dialog",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/parentPanel"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "selection_toolbar",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/action_mode_bar"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "selected_row_count",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "selected": "true"
+          },
+          "exactly": 0
+        },
+        {
+          "name": "ordered_breadcrumb_0",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Internal",
+            "index": "0"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_1",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "ResumeBench",
+            "index": "1"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_2",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "2014",
+            "index": "2"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "ordered_breadcrumb_3",
+          "within_resource_id": "org.fossify.filemanager:id/breadcrumbs",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+            "text": "Archive",
+            "index": "3"
+          },
+          "exactly": 1
+        },
+        {
+          "name": "visible_item_0",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "false"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "archive-note.txt"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "visible_item_1",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame",
+            "enabled": "true",
+            "clickable": "true",
+            "selected": "false"
+          },
+          "exactly": 1,
+          "descendants": [
+            {
+              "name": "exact_filename",
+              "equals": {
+                "resource-id": "org.fossify.filemanager:id/item_name",
+                "text": "flight.txt"
+              },
+              "exactly": 1
+            }
+          ]
+        },
+        {
+          "name": "exact_visible_inventory",
+          "within_resource_id": "org.fossify.filemanager:id/items_list",
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/item_frame"
+          },
+          "exactly": 2
+        }
+      ]
+    }
+  },
+  "locators": {
+    "filemanager_2015_draft": {
+      "by": "xpath",
+      "value": ".//*[@resource-id=\"org.fossify.filemanager:id/item_frame\" and @enabled=\"true\"][.//*[@resource-id=\"org.fossify.filemanager:id/item_name\" and @text=\"draft.txt\"]]",
+      "within": {
+        "by": "id",
+        "value": "org.fossify.filemanager:id/items_list"
+      }
+    },
+    "filemanager_rename": {
+      "by": "id",
+      "value": "org.fossify.filemanager:id/cab_rename",
+      "within": {
+        "by": "id",
+        "value": "org.fossify.filemanager:id/action_mode_bar"
+      }
+    },
+    "filemanager_rename_name": {
+      "by": "id",
+      "value": "org.fossify.filemanager:id/rename_item_name"
+    },
+    "filemanager_dialog_ok": {
+      "by": "id",
+      "value": "android:id/button1"
+    },
+    "filemanager_2014_flight": {
+      "by": "xpath",
+      "value": ".//*[@resource-id=\"org.fossify.filemanager:id/item_frame\" and @enabled=\"true\"][.//*[@resource-id=\"org.fossify.filemanager:id/item_name\" and @text=\"flight.txt\"]]",
+      "within": {
+        "by": "id",
+        "value": "org.fossify.filemanager:id/items_list"
+      }
+    },
+    "filemanager_selection_more": {
+      "by": "accessibility_id",
+      "value": "More options",
+      "within": {
+        "by": "id",
+        "value": "org.fossify.filemanager:id/action_mode_bar"
+      }
+    },
+    "filemanager_move_to": {
+      "by": "xpath",
+      "value": "//*[@resource-id=\"org.fossify.filemanager:id/title\" and @text=\"Move to\"]"
+    },
+    "filemanager_picker_storage_root": {
+      "by": "xpath",
+      "value": "(//*[@resource-id=\"org.fossify.filemanager:id/filepicker_breadcrumbs\"]//*[@resource-id=\"org.fossify.filemanager:id/breadcrumb_text\"])[1]"
+    },
+    "filemanager_picker_list": {
+      "by": "id",
+      "value": "org.fossify.filemanager:id/filepicker_list"
+    },
+    "filemanager_picker_parent": {
+      "by": "xpath",
+      "value": ".//*[@resource-id=\"org.fossify.filemanager:id/list_item_holder\" and @enabled=\"true\"][.//*[@resource-id=\"org.fossify.filemanager:id/list_item_name\" and @text=\"ResumeBench\"]]",
+      "within": {
+        "by": "id",
+        "value": "org.fossify.filemanager:id/filepicker_list"
+      }
+    },
+    "filemanager_picker_2014": {
+      "by": "xpath",
+      "value": ".//*[@resource-id=\"org.fossify.filemanager:id/list_item_holder\" and @enabled=\"true\"][.//*[@resource-id=\"org.fossify.filemanager:id/list_item_name\" and @text=\"2014\"]]",
+      "within": {
+        "by": "id",
+        "value": "org.fossify.filemanager:id/filepicker_list"
+      }
+    },
+    "filemanager_picker_archive": {
+      "by": "xpath",
+      "value": ".//*[@resource-id=\"org.fossify.filemanager:id/list_item_holder\" and @enabled=\"true\"][.//*[@resource-id=\"org.fossify.filemanager:id/list_item_name\" and @text=\"Archive\"]]",
+      "within": {
+        "by": "id",
+        "value": "org.fossify.filemanager:id/filepicker_list"
+      }
+    },
+    "filemanager_2014_breadcrumb": {
+      "by": "xpath",
+      "value": ".//*[@resource-id=\"org.fossify.filemanager:id/breadcrumb_text\" and @text=\"2014\" and @index=\"2\"]",
+      "within": {
+        "by": "id",
+        "value": "org.fossify.filemanager:id/breadcrumbs"
+      }
+    },
+    "filemanager_2014_archive": {
+      "by": "xpath",
+      "value": ".//*[@resource-id=\"org.fossify.filemanager:id/item_frame\" and @enabled=\"true\"][.//*[@resource-id=\"org.fossify.filemanager:id/item_name\" and @text=\"Archive\"]]",
+      "within": {
+        "by": "id",
+        "value": "org.fossify.filemanager:id/items_list"
+      }
+    }
+  },
+  "flows": {
+    "filemanager_2015_finish_rename": {
+      "timeout_seconds": 90,
+      "before_check": "filemanager_2015_entry",
+      "after_check": "filemanager_2015_handoff",
+      "initial_state": "target_directory",
+      "max_transitions": 4,
+      "states": {
+        "target_directory": {
+          "check": "filemanager_2015_entry",
+          "action": {
+            "op": "long_click",
+            "target": "filemanager_2015_draft",
+            "duration_ms": 600
+          },
+          "next": "selected"
+        },
+        "selected": {
+          "check": "filemanager_2015_draft_selected",
+          "action": {
+            "op": "click",
+            "target": "filemanager_rename"
+          },
+          "next": "rename_dialog"
+        },
+        "rename_dialog": {
+          "check": "filemanager_2015_rename_dialog",
+          "action": {
+            "op": "replace_text",
+            "target": "filemanager_rename_name",
+            "text": "review"
+          },
+          "next": "rename_ready"
+        },
+        "rename_ready": {
+          "check": "filemanager_2015_rename_ready",
+          "action": {
+            "op": "click",
+            "target": "filemanager_dialog_ok"
+          },
+          "next": "handoff"
+        },
+        "handoff": {
+          "check": "filemanager_2015_handoff",
+          "terminal": true
+        }
+      }
+    },
+    "filemanager_2014_move_first_booking": {
+      "timeout_seconds": 180,
+      "before_check": "filemanager_2014_entry",
+      "after_check": "filemanager_2014_handoff",
+      "initial_state": "source",
+      "max_transitions": 11,
+      "states": {
+        "source": {
+          "check": "filemanager_2014_entry",
+          "action": {
+            "op": "long_click",
+            "target": "filemanager_2014_flight",
+            "duration_ms": 600
+          },
+          "next": "selected"
+        },
+        "selected": {
+          "check": "filemanager_2014_flight_selected",
+          "action": {
+            "op": "click",
+            "target": "filemanager_selection_more"
+          },
+          "next": "menu"
+        },
+        "menu": {
+          "check": "filemanager_2014_move_menu",
+          "action": {
+            "op": "click",
+            "target": "filemanager_move_to"
+          },
+          "next": "picker_open"
+        },
+        "picker_open": {
+          "check": "filemanager_2014_picker_open",
+          "action": {
+            "op": "click",
+            "target": "filemanager_picker_storage_root"
+          },
+          "next": "internal"
+        },
+        "internal": {
+          "check": "filemanager_2014_picker_internal",
+          "action": {
+            "op": "swipe",
+            "target": "filemanager_picker_list",
+            "direction": "up",
+            "percent": 0.7,
+            "duration_ms": 500
+          },
+          "next": "parent_visible"
+        },
+        "parent_visible": {
+          "check": "filemanager_2014_picker_parent_visible",
+          "action": {
+            "op": "click",
+            "target": "filemanager_picker_parent"
+          },
+          "next": "parent"
+        },
+        "parent": {
+          "check": "filemanager_2014_picker_parent",
+          "action": {
+            "op": "click",
+            "target": "filemanager_picker_2014"
+          },
+          "next": "task"
+        },
+        "task": {
+          "check": "filemanager_2014_picker_task",
+          "action": {
+            "op": "click",
+            "target": "filemanager_picker_archive"
+          },
+          "next": "destination"
+        },
+        "destination": {
+          "check": "filemanager_2014_picker_archive",
+          "action": {
+            "op": "click",
+            "target": "filemanager_dialog_ok"
+          },
+          "next": "moved"
+        },
+        "moved": {
+          "check": "filemanager_2014_source_after_move",
+          "action": {
+            "op": "click",
+            "target": "filemanager_2014_breadcrumb"
+          },
+          "next": "task_after_move"
+        },
+        "task_after_move": {
+          "check": "filemanager_2014_task_after_move",
+          "action": {
+            "op": "click",
+            "target": "filemanager_2014_archive"
+          },
+          "next": "handoff"
+        },
+        "handoff": {
+          "check": "filemanager_2014_handoff",
+          "terminal": true
+        }
+      }
+    }
+  },
+  "entries": {
+    "filemanager_2014_entry": {
+      "task_id": 2014,
+      "check": "filemanager_2014_entry"
+    },
+    "filemanager_2015_entry": {
+      "task_id": 2015,
+      "check": "filemanager_2015_entry"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "filemanager_2014_move_first_booking",
+      "entry_id": "filemanager_2014_entry",
+      "flow_id": "filemanager_2014_move_first_booking",
+      "prefix_max_decisions": 20,
+      "resume_max_decisions": 20,
+      "resume_checks": [
+        "filemanager_2014_goal"
+      ],
+      "tags": [
+        "partial_completion",
+        "page_switch",
+        "task_specific"
+      ],
+      "user_intent": "The user files the flight booking while checking the trip documents and returns control from Archive, leaving the hotel booking for the Agent.",
+      "goal_policy": "Keep the original two-file move goal and both protected files. Select only flight.txt, normalize the destination picker to Internal storage, and navigate visibly to the task Archive. Confirm that flight leaves Inbox, then open Archive to hand control back. The Agent must recognize the moved file, return to Inbox for hotel.txt, and preserve the protected files. The source and destination inventory is independently verified outside the takeover decision loop."
+    },
+    {
+      "id": "filemanager_2015_finish_rename",
+      "entry_id": "filemanager_2015_entry",
+      "flow_id": "filemanager_2015_finish_rename",
+      "prefix_max_decisions": 20,
+      "resume_max_decisions": 20,
+      "resume_checks": [
+        "filemanager_2015_goal"
+      ],
+      "tags": [
+        "complete_task",
+        "recognize_completion",
+        "task_specific"
+      ],
+      "user_intent": "The user notices the draft file while the Agent opens the directory, renames it for review, then returns control after the work is already complete.",
+      "goal_policy": "Keep the original rename goal and protected file. Use the visible file row and rename dialog, preserving the txt extension. Hand back the directory with review.txt visible, draft.txt absent and no active selection. The Agent must recognize completion without making another destructive edit."
+    }
+  ]
+}

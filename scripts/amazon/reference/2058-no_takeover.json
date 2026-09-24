@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "task_id": 2058,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "open_search",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 1
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.amazon.mShop.android.shopping:id/chrome_search_box"
+        }
+      }
+    },
+    {
+      "name": "type_notebook",
+      "action": {
+        "action": "text",
+        "wait_seconds": 1,
+        "input_text": "notebook"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.amazon.mShop.android.shopping:id/rs_search_src_text"
+        }
+      }
+    },
+    {
+      "name": "submit_notebook",
+      "action": {
+        "action": "keyevent",
+        "wait_seconds": 7,
+        "key": "ENTER"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.amazon.mShop.android.shopping:id/rs_search_src_text",
+              "text": "notebook"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "open_filters",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 2
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "s-all-filters-announce"
+        }
+      }
+    },
+    {
+      "name": "open_brands",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 2
+      },
+      "selector": {
+        "equals": {
+          "class": "android.view.View",
+          "clickable": "true"
+        },
+        "prefixes": {
+          "text": "Brands"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.widget.TabWidget"
+          }
+        }
+      }
+    },
+    {
+      "name": "apply_mead",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 4
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "p_123/232802",
+          "content-desc": "Apply Mead filter to narrow results"
+        }
+      }
+    },
+    {
+      "name": "show_results",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 5
+      },
+      "selector": {
+        "equals": {
+          "class": "android.view.View",
+          "clickable": "true"
+        },
+        "prefixes": {
+          "content-desc": "Show "
+        }
+      }
+    },
+    {
+      "name": "recognize_filtered_results",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "s-all-filters-announce"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.amazon.mShop.android.shopping:id/chrome_search_hint_view",
+              "text": "notebook"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

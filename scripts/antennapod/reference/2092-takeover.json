@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "task_id": 2092,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+          "text": "Daily Briefing"
+        }
+      }
+    },
+    {
+      "name": "return_original_feed",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "de.danoeh.antennapod:id/txtvPodcast",
+          "text": "ResumeBench 2092 Daily Audio"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+              "text": "Weekend Stories"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "inspect_original_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+          "text": "Daily Briefing"
+        }
+      }
+    },
+    {
+      "name": "inspect_favorite_status",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "More options"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "de.danoeh.antennapod:id/txtvTitle",
+              "text": "Daily Briefing"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "de.danoeh.antennapod:id/txtvPodcast",
+              "text": "ResumeBench 2092 Daily Audio"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "finish_after_visible_unfavorite",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "de.danoeh.antennapod:id/title",
+              "text": "Add to favorites"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "scenario_id": "antennapod_2092_complete_unfavorite_view_protected"
+}

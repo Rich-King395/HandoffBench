@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "task_id": 2006,
+  "scope": "private_preparation_provenance_not_agent_input",
+  "recipe": "calendar_existing_planning_meeting_v1",
+  "calendar_id": 1,
+  "event_id": 4,
+  "original_event": {
+    "_id": 4,
+    "calendar_id": 1,
+    "title": "ResumeBench planning meeting",
+    "description": "Bring the planning checklist.",
+    "dtstart": 1789956000000,
+    "dtend": 1789957800000,
+    "eventTimezone": "Asia/Shanghai",
+    "eventEndTimezone": "Asia/Shanghai",
+    "allDay": 0,
+    "rrule": null,
+    "rdate": null,
+    "exrule": null,
+    "exdate": null,
+    "duration": null,
+    "original_id": null,
+    "deleted": 0
+  },
+  "calendar": {
+    "_id": 1,
+    "account_name": "resumebench.local",
+    "account_type": "LOCAL",
+    "name": "resumebench.local",
+    "calendar_displayName": "ResumeBench",
+    "calendar_access_level": 700,
+    "calendar_timezone": "Asia/Shanghai",
+    "ownerAccount": "resumebench.local",
+    "visible": 1,
+    "sync_events": 1
+  },
+  "target": {
+    "dtstart": 1789974000000,
+    "dtend": 1789977600000
+  },
+  "preserved_event_fields": [
+    "_id",
+    "calendar_id",
+    "title",
+    "description",
+    "eventTimezone",
+    "allDay",
+    "rrule",
+    "rdate",
+    "exrule",
+    "exdate",
+    "duration",
+    "original_id",
+    "deleted"
+  ],
+  "cleanup_scope": "one_exact_owned_event_row_only; calendar_container_preserved"
+}

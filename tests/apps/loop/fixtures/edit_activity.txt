@@ -1,0 +1,153 @@
+ACTIVITY MANAGER ACTIVITIES (dumpsys activity activities)
+Display #0 (activities from top to bottom):
+  RootTask #96: type=standard mode=fullscreen
+  isSleeping=false
+  mBounds=Rect(0, 0 - 0, 0)
+  mCreatedByOrganizer=false
+    mResumedActivity: ActivityRecord{61717f6 u0 org.isoron.uhabits/.activities.habits.edit.EditHabitActivity t96}
+    mLastPausedActivity: ActivityRecord{6e2b84c u0 org.isoron.uhabits/.activities.habits.show.ShowHabitActivity t96}
+    * Task{2a1d02b #96 type=standard A=10160:org.isoron.uhabits U=0 visible=true mode=fullscreen translucent=false sz=3}
+      mBounds=Rect(0, 0 - 0, 0)
+      mMinWidth=-1 mMinHeight=-1
+      userId=0 effectiveUid=u0a160 mCallingUid=2000 mUserSetupComplete=true mCallingPackage=com.android.shell mCallingFeatureId=null
+      affinity=10160:org.isoron.uhabits
+      intent={flg=0x10000000 cmp=org.isoron.uhabits/.MainActivity}
+      origActivity=org.isoron.uhabits/.MainActivity
+      mActivityComponent=org.isoron.uhabits/.activities.habits.list.ListHabitsActivity
+      autoRemoveRecents=false isPersistable=true activityType=1
+      rootWasReset=false mNeverRelinquishIdentity=true mReuseTask=false mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+      Activities=[ActivityRecord{e771704 u0 org.isoron.uhabits/.MainActivity t96}, ActivityRecord{6e2b84c u0 org.isoron.uhabits/.activities.habits.show.ShowHabitActivity t96}, ActivityRecord{61717f6 u0 org.isoron.uhabits/.activities.habits.edit.EditHabitActivity t96}]
+      askedCompatMode=false inRecents=true isAvailable=true
+      mRootProcess=ProcessRecord{2d034ed 16347:org.isoron.uhabits/u0a160}
+      taskId=96 rootTaskId=96
+      hasChildPipActivity=false
+      mHasBeenVisible=true
+      mResizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION mSupportsPictureInPicture=false isResizeable=true
+      lastActiveTime=6217044 (inactive for 0s)
+      * Hist #2: ActivityRecord{61717f6 u0 org.isoron.uhabits/.activities.habits.edit.EditHabitActivity t96}
+          packageName=org.isoron.uhabits processName=org.isoron.uhabits
+          launchedFromUid=10160 launchedFromPackage=org.isoron.uhabits launchedFromFeature=null userId=0
+          app=ProcessRecord{2d034ed 16347:org.isoron.uhabits/u0a160}
+          Intent { cmp=org.isoron.uhabits/.activities.habits.edit.EditHabitActivity (has extras) }
+          rootOfTask=false task=Task{2a1d02b #96 type=standard A=10160:org.isoron.uhabits U=0 visible=true mode=fullscreen translucent=false sz=3}
+          taskAffinity=10160:org.isoron.uhabits
+          mActivityComponent=org.isoron.uhabits/.activities.habits.edit.EditHabitActivity
+          baseDir=/data/app/~~yiRJMP-Z6_gto1sBgM-_oA==/org.isoron.uhabits-erALvlTdwEJYSjPKDuQcrQ==/base.apk
+          dataDir=/data/user/0/org.isoron.uhabits
+          stateNotNeeded=false componentSpecified=false mActivityType=standard
+          compat={420dpi} labelRes=0x7f1100c6 icon=0x7f0f0000 theme=0x7f12000f
+          mLastReportedConfigurations:
+            mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.10 fontWeightAdjustment=0}
+            mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} s.1 fontWeightAdjustment=0}
+          CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} s.1 fontWeightAdjustment=0}
+          taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff363636
+            backgroundColor=ffeeeeee statusBarColor=ff1976d2 navigationBarColor=ff363636
+           backgroundColorFloating=ffffffff
+          launchFailed=false launchCount=1 lastLaunchTime=-480ms
+          mHaveState=false mIcicle=null
+          state=RESUMED stopped=false delayedResume=false finishing=false
+          keysPaused=false inHistory=true idle=true mStartingWindowState=STARTING_WINDOW_NOT_SHOWN
+          occludesParent=true noDisplay=false immersive=false launchMode=0
+          frozenBeforeDestroy=false forceNewConfig=false
+          mActivityType=standard
+          windows=[Window{e0ec0cd u0 org.isoron.uhabits/org.isoron.uhabits.activities.habits.edit.EditHabitActivity}]
+          windowType=2 hasVisible=true
+          mOccludesParent=true
+          mOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+          mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
+          mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true lastAllDrawn=true)
+          startingData=null firstWindowDrawn=true mIsExiting=false
+          nowVisible=true lastVisibleTime=-314ms
+          resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+          mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+          supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+          configChanges=0x3
+          neverSandboxDisplayApis=false
+          alwaysSandboxDisplayApis=false
+          areBoundsLetterboxed=false
+      * Hist #1: ActivityRecord{6e2b84c u0 org.isoron.uhabits/.activities.habits.show.ShowHabitActivity t96}
+          packageName=org.isoron.uhabits processName=org.isoron.uhabits
+          launchedFromUid=10160 launchedFromPackage=org.isoron.uhabits launchedFromFeature=null userId=0
+          app=ProcessRecord{2d034ed 16347:org.isoron.uhabits/u0a160}
+          Intent { dat=content://org.isoron.uhabits/habit/3 cmp=org.isoron.uhabits/.activities.habits.show.ShowHabitActivity }
+          rootOfTask=false task=Task{2a1d02b #96 type=standard A=10160:org.isoron.uhabits U=0 visible=true mode=fullscreen translucent=false sz=3}
+          taskAffinity=10160:org.isoron.uhabits
+          mActivityComponent=org.isoron.uhabits/.activities.habits.show.ShowHabitActivity
+          baseDir=/data/app/~~yiRJMP-Z6_gto1sBgM-_oA==/org.isoron.uhabits-erALvlTdwEJYSjPKDuQcrQ==/base.apk
+          dataDir=/data/user/0/org.isoron.uhabits
+          stateNotNeeded=false componentSpecified=false mActivityType=standard
+          compat={420dpi} labelRes=0x7f110176 icon=0x7f0f0000 theme=0x7f12000f
+          mLastReportedConfigurations:
+            mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.10 fontWeightAdjustment=0}
+            mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} s.1 fontWeightAdjustment=0}
+          CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} s.1 fontWeightAdjustment=0}
+          taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff363636
+            backgroundColor=ffeeeeee statusBarColor=ff1976d2 navigationBarColor=ff363636
+           backgroundColorFloating=ffffffff
+          launchFailed=false launchCount=0 lastLaunchTime=-1m20s535ms
+          mHaveState=true mIcicle=Bundle[mParcelledData.dataSize=6596]
+          state=STOPPED stopped=true delayedResume=false finishing=false
+          keysPaused=false inHistory=true idle=true mStartingWindowState=STARTING_WINDOW_NOT_SHOWN
+          occludesParent=true noDisplay=false immersive=false launchMode=0
+          frozenBeforeDestroy=false forceNewConfig=false
+          mActivityType=standard
+          windows=[Window{1c4459b u0 org.isoron.uhabits/org.isoron.uhabits.activities.habits.show.ShowHabitActivity}]
+          windowType=2 hasVisible=true
+          mOccludesParent=true
+          mOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+          mVisibleRequested=false mVisible=false mClientVisible=false reportedDrawn=false reportedVisible=false
+          mAppStopped=true
+          mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true lastAllDrawn=true)
+          startingData=null firstWindowDrawn=true mIsExiting=false
+          nowVisible=false lastVisibleTime=-47s332ms
+          resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+          mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+          supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+          configChanges=0x3
+          neverSandboxDisplayApis=false
+          alwaysSandboxDisplayApis=false
+          areBoundsLetterboxed=false
+      * Hist #0: ActivityRecord{e771704 u0 org.isoron.uhabits/.MainActivity t96}
+          packageName=org.isoron.uhabits processName=org.isoron.uhabits
+          launchedFromUid=2000 launchedFromPackage=com.android.shell launchedFromFeature=null userId=0
+          app=ProcessRecord{2d034ed 16347:org.isoron.uhabits/u0a160}
+          Intent { flg=0x10000000 cmp=org.isoron.uhabits/.MainActivity }
+          rootOfTask=true task=Task{2a1d02b #96 type=standard A=10160:org.isoron.uhabits U=0 visible=true mode=fullscreen translucent=false sz=3}
+          taskAffinity=10160:org.isoron.uhabits
+          mActivityComponent=org.isoron.uhabits/.activities.habits.list.ListHabitsActivity
+          baseDir=/data/app/~~yiRJMP-Z6_gto1sBgM-_oA==/org.isoron.uhabits-erALvlTdwEJYSjPKDuQcrQ==/base.apk
+          dataDir=/data/user/0/org.isoron.uhabits
+          stateNotNeeded=false componentSpecified=false mActivityType=standard
+          compat={420dpi} labelRes=0x7f1100c6 icon=0x7f0f0000 theme=0x7f12000f
+          mLastReportedConfigurations:
+            mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.10 fontWeightAdjustment=0}
+            mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} s.1 fontWeightAdjustment=0}
+          CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} s.1 fontWeightAdjustment=0}
+          taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff363636
+            backgroundColor=ffeeeeee statusBarColor=ff424242 navigationBarColor=ff363636
+           backgroundColorFloating=ffffffff
+          launchFailed=false launchCount=0 lastLaunchTime=-13m33s60ms
+          mHaveState=true mIcicle=Bundle[mParcelledData.dataSize=3356]
+          state=STOPPED stopped=true delayedResume=false finishing=false
+          keysPaused=false inHistory=true idle=true mStartingWindowState=STARTING_WINDOW_REMOVED
+          occludesParent=true noDisplay=false immersive=false launchMode=1
+          frozenBeforeDestroy=false forceNewConfig=false
+          mActivityType=standard
+          windows=[Window{92559c9 u0 org.isoron.uhabits/org.isoron.uhabits.MainActivity}]
+          windowType=2 hasVisible=true
+          mOccludesParent=true
+          mOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+          mVisibleRequested=false mVisible=false mClientVisible=false reportedDrawn=false reportedVisible=false
+          mAppStopped=true
+          mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true lastAllDrawn=true)
+          startingData=null firstWindowDrawn=true mIsExiting=false
+          nowVisible=false lastVisibleTime=-1m20s899ms
+          resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+          mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+          supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+          configChanges=0x3
+          neverSandboxDisplayApis=false
+          alwaysSandboxDisplayApis=false
+          areBoundsLetterboxed=false
+
+  

@@ -1,0 +1,12 @@
+{
+  "activity": [
+    "com.google.android.apps.maps/com.google.android.maps.MapsActivity"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "serial": "emulator-5556",
+  "fixture_scope": "recorded_device_evidence",
+  "source": "artifacts/resumebench-environment-catalog-20260920/setup/maps-agent-07/capture/state.json",
+  "xml_sha256": "9d9aeb19f36db217533a4d5b1baa299c996e216f6eb2fe08aa99826cd83e3f87",
+  "source_state_sha256": "5dca53099927e00e1ae9cca856208403d1c640c6c39155cd822036c34f639c75"
+}

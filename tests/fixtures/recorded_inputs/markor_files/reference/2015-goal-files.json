@@ -1,0 +1,407 @@
+{
+  "source": "android_files",
+  "scope": "task_owned_files_readonly_evidence",
+  "root": "/sdcard/ResumeBench/2015",
+  "model_calls": 0,
+  "query_started_at": "2026-09-19T06:50:59.991630+00:00",
+  "status": "ok",
+  "consistency": "two_matching_complete_inventories_with_content_and_metadata",
+  "directories": [
+    "."
+  ],
+  "files": {
+    "keep.txt": {
+      "text": "Keep this file unchanged.",
+      "sha256": "709635dff9a4cd4cba10b7e03771f495619991ae1a58a875841c130bbd5885a8",
+      "bytes": 25
+    },
+    "review.txt": {
+      "text": "Meeting review draft.",
+      "sha256": "cfd8f5a0135bf6113ff95d555394d3fe4d4aa3be82111dc348bdab37d0d62598",
+      "bytes": 21
+    }
+  },
+  "query_finished_at": "2026-09-19T06:51:00.693382+00:00",
+  "operations": [
+    {
+      "arguments": [
+        "readlink",
+        "-f",
+        "/sdcard"
+      ],
+      "started_at": "2026-09-19T06:50:59.991669+00:00",
+      "returncode": 0,
+      "stdout_bytes": 20,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.013311+00:00"
+    },
+    {
+      "arguments": [
+        "stat",
+        "-c",
+        "%f|%s|%Y|%Z|%i|%d|%h",
+        "--",
+        "/sdcard/ResumeBench"
+      ],
+      "started_at": "2026-09-19T06:51:00.013335+00:00",
+      "returncode": 0,
+      "stdout_bytes": 44,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.035224+00:00"
+    },
+    {
+      "arguments": [
+        "stat",
+        "-c",
+        "%f|%s|%Y|%Z|%i|%d|%h",
+        "--",
+        "/sdcard/ResumeBench/2015"
+      ],
+      "started_at": "2026-09-19T06:51:00.035273+00:00",
+      "returncode": 0,
+      "stdout_bytes": 44,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.057814+00:00"
+    },
+    {
+      "arguments": [
+        "sh",
+        "-c",
+        "(find /sdcard/ResumeBench/2015 -print0 && printf '\\036RESUMEBENCH_FILES_END\\000') | head -c 262145"
+      ],
+      "started_at": "2026-09-19T06:51:00.057876+00:00",
+      "returncode": 0,
+      "stdout_bytes": 118,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.098728+00:00"
+    },
+    {
+      "arguments": [
+        "stat",
+        "-c",
+        "%f|%s|%Y|%Z|%i|%d|%h",
+        "--",
+        "/sdcard/ResumeBench/2015"
+      ],
+      "started_at": "2026-09-19T06:51:00.098809+00:00",
+      "returncode": 0,
+      "stdout_bytes": 44,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.121361+00:00"
+    },
+    {
+      "arguments": [
+        "stat",
+        "-c",
+        "%f|%s|%Y|%Z|%i|%d|%h",
+        "--",
+        "/sdcard/ResumeBench/2015/keep.txt"
+      ],
+      "started_at": "2026-09-19T06:51:00.121415+00:00",
+      "returncode": 0,
+      "stdout_bytes": 42,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.143978+00:00"
+    },
+    {
+      "arguments": [
+        "head",
+        "-c",
+        "1048577",
+        "--",
+        "/sdcard/ResumeBench/2015/keep.txt"
+      ],
+      "started_at": "2026-09-19T06:51:00.144049+00:00",
+      "returncode": 0,
+      "stdout_bytes": 25,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.165721+00:00"
+    },
+    {
+      "arguments": [
+        "stat",
+        "-c",
+        "%f|%s|%Y|%Z|%i|%d|%h",
+        "--",
+        "/sdcard/ResumeBench/2015/keep.txt"
+      ],
+      "started_at": "2026-09-19T06:51:00.165746+00:00",
+      "returncode": 0,
+      "stdout_bytes": 42,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.188207+00:00"
+    },
+    {
+      "arguments": [
+        "stat",
+        "-c",
+        "%f|%s|%Y|%Z|%i|%d|%h",
+        "--",
+        "/sdcard/ResumeBench/2015/review.txt"
+      ],
+      "started_at": "2026-09-19T06:51:00.188276+00:00",
+      "returncode": 0,
+      "stdout_bytes": 42,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.211216+00:00"
+    },
+    {
+      "arguments": [
+        "head",
+        "-c",
+        "1048577",
+        "--",
+        "/sdcard/ResumeBench/2015/review.txt"
+      ],
+      "started_at": "2026-09-19T06:51:00.211269+00:00",
+      "returncode": 0,
+      "stdout_bytes": 21,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.233170+00:00"
+    },
+    {
+      "arguments": [
+        "stat",
+        "-c",
+        "%f|%s|%Y|%Z|%i|%d|%h",
+        "--",
+        "/sdcard/ResumeBench/2015/review.txt"
+      ],
+      "started_at": "2026-09-19T06:51:00.233202+00:00",
+      "returncode": 0,
+      "stdout_bytes": 42,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.255715+00:00"
+    },
+    {
+      "arguments": [
+        "sh",
+        "-c",
+        "(find /sdcard/ResumeBench/2015 -print0 && printf '\\036RESUMEBENCH_FILES_END\\000') | head -c 262145"
+      ],
+      "started_at": "2026-09-19T06:51:00.255787+00:00",
+      "returncode": 0,
+      "stdout_bytes": 118,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.297333+00:00"
+    },
+    {
+      "arguments": [
+        "stat",
+        "-c",
+        "%f|%s|%Y|%Z|%i|%d|%h",
+        "--",
+        "/sdcard/ResumeBench/2015"
+      ],
+      "started_at": "2026-09-19T06:51:00.297405+00:00",
+      "returncode": 0,
+      "stdout_bytes": 44,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.320027+00:00"
+    },
+    {
+      "arguments": [
+        "stat",
+        "-c",
+        "%f|%s|%Y|%Z|%i|%d|%h",
+        "--",
+        "/sdcard/ResumeBench"
+      ],
+      "started_at": "2026-09-19T06:51:00.320077+00:00",
+      "returncode": 0,
+      "stdout_bytes": 44,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.342804+00:00"
+    },
+    {
+      "arguments": [
+        "readlink",
+        "-f",
+        "/sdcard"
+      ],
+      "started_at": "2026-09-19T06:51:00.342958+00:00",
+      "returncode": 0,
+      "stdout_bytes": 20,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.364464+00:00"
+    },
+    {
+      "arguments": [
+        "stat",
+        "-c",
+        "%f|%s|%Y|%Z|%i|%d|%h",
+        "--",
+        "/sdcard/ResumeBench"
+      ],
+      "started_at": "2026-09-19T06:51:00.364489+00:00",
+      "returncode": 0,
+      "stdout_bytes": 44,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.386740+00:00"
+    },
+    {
+      "arguments": [
+        "stat",
+        "-c",
+        "%f|%s|%Y|%Z|%i|%d|%h",
+        "--",
+        "/sdcard/ResumeBench/2015"
+      ],
+      "started_at": "2026-09-19T06:51:00.386792+00:00",
+      "returncode": 0,
+      "stdout_bytes": 44,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.408939+00:00"
+    },
+    {
+      "arguments": [
+        "sh",
+        "-c",
+        "(find /sdcard/ResumeBench/2015 -print0 && printf '\\036RESUMEBENCH_FILES_END\\000') | head -c 262145"
+      ],
+      "started_at": "2026-09-19T06:51:00.408997+00:00",
+      "returncode": 0,
+      "stdout_bytes": 118,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.449664+00:00"
+    },
+    {
+      "arguments": [
+        "stat",
+        "-c",
+        "%f|%s|%Y|%Z|%i|%d|%h",
+        "--",
+        "/sdcard/ResumeBench/2015"
+      ],
+      "started_at": "2026-09-19T06:51:00.449736+00:00",
+      "returncode": 0,
+      "stdout_bytes": 44,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.472658+00:00"
+    },
+    {
+      "arguments": [
+        "stat",
+        "-c",
+        "%f|%s|%Y|%Z|%i|%d|%h",
+        "--",
+        "/sdcard/ResumeBench/2015/keep.txt"
+      ],
+      "started_at": "2026-09-19T06:51:00.472713+00:00",
+      "returncode": 0,
+      "stdout_bytes": 42,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.495264+00:00"
+    },
+    {
+      "arguments": [
+        "head",
+        "-c",
+        "1048577",
+        "--",
+        "/sdcard/ResumeBench/2015/keep.txt"
+      ],
+      "started_at": "2026-09-19T06:51:00.495318+00:00",
+      "returncode": 0,
+      "stdout_bytes": 25,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.517381+00:00"
+    },
+    {
+      "arguments": [
+        "stat",
+        "-c",
+        "%f|%s|%Y|%Z|%i|%d|%h",
+        "--",
+        "/sdcard/ResumeBench/2015/keep.txt"
+      ],
+      "started_at": "2026-09-19T06:51:00.517407+00:00",
+      "returncode": 0,
+      "stdout_bytes": 42,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.539400+00:00"
+    },
+    {
+      "arguments": [
+        "stat",
+        "-c",
+        "%f|%s|%Y|%Z|%i|%d|%h",
+        "--",
+        "/sdcard/ResumeBench/2015/review.txt"
+      ],
+      "started_at": "2026-09-19T06:51:00.539475+00:00",
+      "returncode": 0,
+      "stdout_bytes": 42,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.561822+00:00"
+    },
+    {
+      "arguments": [
+        "head",
+        "-c",
+        "1048577",
+        "--",
+        "/sdcard/ResumeBench/2015/review.txt"
+      ],
+      "started_at": "2026-09-19T06:51:00.561874+00:00",
+      "returncode": 0,
+      "stdout_bytes": 21,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.583391+00:00"
+    },
+    {
+      "arguments": [
+        "stat",
+        "-c",
+        "%f|%s|%Y|%Z|%i|%d|%h",
+        "--",
+        "/sdcard/ResumeBench/2015/review.txt"
+      ],
+      "started_at": "2026-09-19T06:51:00.583420+00:00",
+      "returncode": 0,
+      "stdout_bytes": 42,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.606221+00:00"
+    },
+    {
+      "arguments": [
+        "sh",
+        "-c",
+        "(find /sdcard/ResumeBench/2015 -print0 && printf '\\036RESUMEBENCH_FILES_END\\000') | head -c 262145"
+      ],
+      "started_at": "2026-09-19T06:51:00.606297+00:00",
+      "returncode": 0,
+      "stdout_bytes": 118,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.647221+00:00"
+    },
+    {
+      "arguments": [
+        "stat",
+        "-c",
+        "%f|%s|%Y|%Z|%i|%d|%h",
+        "--",
+        "/sdcard/ResumeBench/2015"
+      ],
+      "started_at": "2026-09-19T06:51:00.647291+00:00",
+      "returncode": 0,
+      "stdout_bytes": 44,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.670519+00:00"
+    },
+    {
+      "arguments": [
+        "stat",
+        "-c",
+        "%f|%s|%Y|%Z|%i|%d|%h",
+        "--",
+        "/sdcard/ResumeBench"
+      ],
+      "started_at": "2026-09-19T06:51:00.670572+00:00",
+      "returncode": 0,
+      "stdout_bytes": 44,
+      "stderr": "",
+      "finished_at": "2026-09-19T06:51:00.693240+00:00"
+    }
+  ]
+}

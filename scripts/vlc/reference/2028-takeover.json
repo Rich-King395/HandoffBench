@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "task_id": 2028,
+  "mode": "takeover",
+  "description": "Deterministic public-XML engineering trajectory; no model calls or private evidence access.",
+  "steps": [
+    {
+      "name": "target_playlist_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.videolan.vlc:id/item_more"
+        },
+        "ancestor": {
+          "equals": {
+            "resource-id": "org.videolan.vlc:id/container"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/title",
+              "text": "ResumeBench 2028 Finished Lessons"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "request_delete",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.videolan.vlc:id/context_option_title",
+          "text": "Delete"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/ctx_title",
+              "text": "ResumeBench 2028 Finished Lessons"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "recognize_completed_deletion",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.videolan.vlc:id/header_list_title",
+              "text": "ResumeBench 2028 Keep"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "scenario_id": "vlc_2028_user_deletes_then_views_keep"
+}

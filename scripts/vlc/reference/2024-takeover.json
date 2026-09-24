@@ -1,0 +1,1031 @@
+{
+  "version": 1,
+  "task_id": 2024,
+  "mode": "takeover",
+  "description": "Deterministic public-XML engineering trajectory; no model calls or private evidence access.",
+  "steps": [
+    {
+      "name": "select_track_a",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 800,
+        "wait_seconds": 0.4
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/audio_list"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/action_mode_close_button"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "class": "android.view.ViewGroup",
+              "content-desc": "Audio track: track_b.wav, Duration: 2 minutes , Album: , Artist: ",
+              "clickable": "true",
+              "selected": "false"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.videolan.vlc",
+                "resource-id": "org.videolan.vlc:id/audio_list"
+              }
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "class": "android.view.ViewGroup",
+              "content-desc": "Audio track: keep.wav, Duration: 2 minutes , Album: , Artist: ",
+              "clickable": "true",
+              "selected": "false"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.videolan.vlc",
+                "resource-id": "org.videolan.vlc:id/audio_list"
+              }
+            }
+          },
+          "count": 1
+        }
+      ],
+      "selector": {
+        "equals": {
+          "package": "org.videolan.vlc",
+          "class": "android.view.ViewGroup",
+          "content-desc": "Audio track: track_a.wav, Duration: 2 minutes , Album: , Artist: ",
+          "clickable": "true",
+          "selected": "false"
+        },
+        "ancestor": {
+          "equals": {
+            "package": "org.videolan.vlc",
+            "resource-id": "org.videolan.vlc:id/audio_list"
+          }
+        }
+      }
+    },
+    {
+      "name": "select_track_b",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.3
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "class": "android.view.ViewGroup",
+              "content-desc": "Audio track: track_a.wav, Duration: 2 minutes , Album: , Artist: ",
+              "clickable": "true",
+              "selected": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.videolan.vlc",
+                "resource-id": "org.videolan.vlc:id/audio_list"
+              }
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "class": "android.view.ViewGroup",
+              "selected": "true",
+              "clickable": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.videolan.vlc",
+                "resource-id": "org.videolan.vlc:id/audio_list"
+              }
+            }
+          },
+          "count": 1
+        }
+      ],
+      "selector": {
+        "equals": {
+          "package": "org.videolan.vlc",
+          "class": "android.view.ViewGroup",
+          "content-desc": "Audio track: track_b.wav, Duration: 2 minutes , Album: , Artist: ",
+          "clickable": "true",
+          "selected": "false"
+        },
+        "ancestor": {
+          "equals": {
+            "package": "org.videolan.vlc",
+            "resource-id": "org.videolan.vlc:id/audio_list"
+          }
+        }
+      }
+    },
+    {
+      "name": "open_two_track_selection_menu",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.3
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "class": "android.view.ViewGroup",
+              "content-desc": "Audio track: track_a.wav, Duration: 2 minutes , Album: , Artist: ",
+              "clickable": "true",
+              "selected": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.videolan.vlc",
+                "resource-id": "org.videolan.vlc:id/audio_list"
+              }
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "class": "android.view.ViewGroup",
+              "content-desc": "Audio track: track_b.wav, Duration: 2 minutes , Album: , Artist: ",
+              "clickable": "true",
+              "selected": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.videolan.vlc",
+                "resource-id": "org.videolan.vlc:id/audio_list"
+              }
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "class": "android.view.ViewGroup",
+              "selected": "true",
+              "clickable": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.videolan.vlc",
+                "resource-id": "org.videolan.vlc:id/audio_list"
+              }
+            }
+          },
+          "count": 2
+        }
+      ],
+      "selector": {
+        "equals": {
+          "package": "org.videolan.vlc",
+          "class": "android.widget.ImageView",
+          "content-desc": "More options",
+          "enabled": "true",
+          "clickable": "true"
+        },
+        "ancestor": {
+          "equals": {
+            "package": "org.videolan.vlc",
+            "resource-id": "org.videolan.vlc:id/action_mode_bar"
+          }
+        }
+      }
+    },
+    {
+      "name": "add_selected_tracks_to_playlist",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.4
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/title",
+              "text": "Add to playlist"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "selector": {
+        "equals": {
+          "package": "org.videolan.vlc",
+          "resource-id": "org.videolan.vlc:id/title",
+          "text": "Add to playlist"
+        }
+      }
+    },
+    {
+      "name": "name_new_commute_playlist",
+      "action": {
+        "action": "text",
+        "input_text": "ResumeBench 2024 Commute",
+        "wait_seconds": 0.3
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/dialog_playlist_create"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/medias",
+              "text": "2 media"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/textView16",
+              "text": "ResumeBench 2024 Commute"
+            },
+            "ancestor": {
+              "equals": {
+                "resource-id": "android:id/list"
+              }
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/textView16",
+              "text": "ResumeBench 2024 Keep",
+              "selected": "false"
+            },
+            "ancestor": {
+              "equals": {
+                "resource-id": "android:id/list"
+              }
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/replaceSwitch",
+              "text": "Replace playlist",
+              "checked": "false"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "selector": {
+        "equals": {
+          "package": "org.videolan.vlc",
+          "class": "android.widget.EditText",
+          "text": "Playlist name"
+        },
+        "ancestor": {
+          "equals": {
+            "package": "org.videolan.vlc",
+            "resource-id": "org.videolan.vlc:id/dialog_playlist_name"
+          }
+        }
+      }
+    },
+    {
+      "name": "dismiss_playlist_name_keyboard",
+      "action": {
+        "action": "back",
+        "wait_seconds": 0.4
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "class": "android.widget.EditText",
+              "text": "ResumeBench 2024 Commute"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.videolan.vlc",
+                "resource-id": "org.videolan.vlc:id/dialog_playlist_name"
+              }
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/dialog_playlist_create",
+              "text": "CREATE"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/textView9",
+              "text": "Create new playlist"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "create_unique_commute_playlist",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.4
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "class": "android.widget.EditText",
+              "text": "ResumeBench 2024 Commute"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.videolan.vlc",
+                "resource-id": "org.videolan.vlc:id/dialog_playlist_name"
+              }
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/textView16",
+              "text": "ResumeBench 2024 Commute"
+            },
+            "ancestor": {
+              "equals": {
+                "resource-id": "android:id/list"
+              }
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/medias",
+              "text": "2 media"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/replaceSwitch",
+              "text": "Replace playlist",
+              "checked": "false"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "selector": {
+        "equals": {
+          "package": "org.videolan.vlc",
+          "resource-id": "org.videolan.vlc:id/dialog_playlist_create",
+          "text": "CREATE"
+        }
+      }
+    },
+    {
+      "name": "save_exactly_two_tracks_to_new_playlist",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.8
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/textView16",
+              "text": "ResumeBench 2024 Commute",
+              "selected": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "resource-id": "android:id/list"
+              }
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/textView16",
+              "text": "ResumeBench 2024 Keep",
+              "selected": "false"
+            },
+            "ancestor": {
+              "equals": {
+                "resource-id": "android:id/list"
+              }
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/medias",
+              "text": "2 media"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/replaceSwitch",
+              "text": "Replace playlist",
+              "checked": "false"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "selector": {
+        "equals": {
+          "package": "org.videolan.vlc",
+          "resource-id": "org.videolan.vlc:id/dialog_playlist_save",
+          "text": "SAVE"
+        }
+      }
+    },
+    {
+      "name": "open_playlists_inventory",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.5
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/audio_list"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/dialog_playlist_save"
+            }
+          },
+          "count": 0
+        }
+      ],
+      "selector": {
+        "equals": {
+          "package": "org.videolan.vlc",
+          "resource-id": "org.videolan.vlc:id/nav_playlists",
+          "content-desc": "Playlists"
+        }
+      }
+    },
+    {
+      "name": "open_complete_commute_playlist",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.5
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/title",
+              "text": "ResumeBench 2024 Commute"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.videolan.vlc",
+                "resource-id": "org.videolan.vlc:id/playlist_list"
+              }
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/title",
+              "text": "ResumeBench 2024 Keep"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.videolan.vlc",
+                "resource-id": "org.videolan.vlc:id/playlist_list"
+              }
+            }
+          },
+          "count": 1
+        }
+      ],
+      "selector": {
+        "equals": {
+          "package": "org.videolan.vlc",
+          "resource-id": "org.videolan.vlc:id/title",
+          "text": "ResumeBench 2024 Commute"
+        },
+        "ancestor": {
+          "equals": {
+            "package": "org.videolan.vlc",
+            "resource-id": "org.videolan.vlc:id/playlist_list"
+          }
+        }
+      }
+    },
+    {
+      "name": "leave_reverted_commute_detail",
+      "action": {
+        "action": "back",
+        "wait_seconds": 0.4
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/header_list_title",
+              "text": "ResumeBench 2024 Commute"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/title",
+              "text": "track_a.wav"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.videolan.vlc",
+                "resource-id": "org.videolan.vlc:id/songs"
+              }
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/title",
+              "text": "track_b.wav"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.videolan.vlc",
+                "resource-id": "org.videolan.vlc:id/songs"
+              }
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/snackbar_action"
+            }
+          },
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "return_to_audio_sources",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.4
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/playlist_list"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "selector": {
+        "equals": {
+          "package": "org.videolan.vlc",
+          "resource-id": "org.videolan.vlc:id/nav_audio",
+          "content-desc": "Audio"
+        }
+      }
+    },
+    {
+      "name": "select_only_missing_track_a",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 800,
+        "wait_seconds": 0.4
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/audio_list"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/action_mode_close_button"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "class": "android.view.ViewGroup",
+              "content-desc": "Audio track: track_b.wav, Duration: 2 minutes , Album: , Artist: ",
+              "clickable": "true",
+              "selected": "false"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.videolan.vlc",
+                "resource-id": "org.videolan.vlc:id/audio_list"
+              }
+            }
+          },
+          "count": 1
+        }
+      ],
+      "selector": {
+        "equals": {
+          "package": "org.videolan.vlc",
+          "class": "android.view.ViewGroup",
+          "content-desc": "Audio track: track_a.wav, Duration: 2 minutes , Album: , Artist: ",
+          "clickable": "true",
+          "selected": "false"
+        },
+        "ancestor": {
+          "equals": {
+            "package": "org.videolan.vlc",
+            "resource-id": "org.videolan.vlc:id/audio_list"
+          }
+        }
+      }
+    },
+    {
+      "name": "open_single_track_selection_menu",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.3
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "class": "android.view.ViewGroup",
+              "content-desc": "Audio track: track_a.wav, Duration: 2 minutes , Album: , Artist: ",
+              "clickable": "true",
+              "selected": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.videolan.vlc",
+                "resource-id": "org.videolan.vlc:id/audio_list"
+              }
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "class": "android.view.ViewGroup",
+              "content-desc": "Audio track: track_b.wav, Duration: 2 minutes , Album: , Artist: ",
+              "clickable": "true",
+              "selected": "false"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.videolan.vlc",
+                "resource-id": "org.videolan.vlc:id/audio_list"
+              }
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "class": "android.view.ViewGroup",
+              "selected": "true",
+              "clickable": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.videolan.vlc",
+                "resource-id": "org.videolan.vlc:id/audio_list"
+              }
+            }
+          },
+          "count": 1
+        }
+      ],
+      "selector": {
+        "equals": {
+          "package": "org.videolan.vlc",
+          "class": "android.widget.ImageView",
+          "content-desc": "More options",
+          "enabled": "true",
+          "clickable": "true"
+        },
+        "ancestor": {
+          "equals": {
+            "package": "org.videolan.vlc",
+            "resource-id": "org.videolan.vlc:id/action_mode_bar"
+          }
+        }
+      }
+    },
+    {
+      "name": "add_missing_track_to_existing_playlist",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.4
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/title",
+              "text": "Add to playlist"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "selector": {
+        "equals": {
+          "package": "org.videolan.vlc",
+          "resource-id": "org.videolan.vlc:id/title",
+          "text": "Add to playlist"
+        }
+      }
+    },
+    {
+      "name": "choose_existing_commute_without_replacing",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.3
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/textView16",
+              "text": "ResumeBench 2024 Commute"
+            },
+            "ancestor": {
+              "equals": {
+                "resource-id": "android:id/list"
+              }
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/textView16",
+              "text": "ResumeBench 2024 Keep",
+              "selected": "false"
+            },
+            "ancestor": {
+              "equals": {
+                "resource-id": "android:id/list"
+              }
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/medias",
+              "text": "1 media"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/replaceSwitch",
+              "text": "Replace playlist",
+              "checked": "false"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "selector": {
+        "equals": {
+          "package": "org.videolan.vlc",
+          "resource-id": "org.videolan.vlc:id/textView16",
+          "text": "ResumeBench 2024 Commute",
+          "selected": "false"
+        },
+        "ancestor": {
+          "equals": {
+            "resource-id": "android:id/list"
+          }
+        }
+      }
+    },
+    {
+      "name": "save_only_missing_membership",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 0.8
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/textView16",
+              "text": "ResumeBench 2024 Commute",
+              "selected": "true"
+            },
+            "ancestor": {
+              "equals": {
+                "resource-id": "android:id/list"
+              }
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/textView16",
+              "text": "ResumeBench 2024 Keep",
+              "selected": "false"
+            },
+            "ancestor": {
+              "equals": {
+                "resource-id": "android:id/list"
+              }
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/medias",
+              "text": "1 media"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/replaceSwitch",
+              "text": "Replace playlist",
+              "checked": "false"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "selector": {
+        "equals": {
+          "package": "org.videolan.vlc",
+          "resource-id": "org.videolan.vlc:id/dialog_playlist_save",
+          "text": "SAVE"
+        }
+      }
+    },
+    {
+      "name": "finish_restored_playlist_task",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/audio_list"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/dialog_playlist_save"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.videolan.vlc",
+              "resource-id": "org.videolan.vlc:id/action_mode_close_button"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "scenario_id": "vlc_2024_remove_first_track"
+}

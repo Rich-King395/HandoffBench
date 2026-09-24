@@ -1,0 +1,8 @@
+{
+  "fixture_scope": "recorded_device_evidence",
+  "activity": [
+    "com.google.android.apps.maps/com.google.android.maps.MapsActivity"
+  ],
+  "width": 1080,
+  "height": 2400
+}

@@ -1,0 +1,36 @@
+{
+  "fixture_scope": "recorded_appium_xpath_queries",
+  "source": "artifacts/resumebench-environment-catalog-20260920/maps-157-recalibration/xpath-probe-01/result.json",
+  "device": "emulator-5556",
+  "probes": [
+    {
+      "name": "original_self",
+      "xpath": "./self::*[count(.//*[@resource-id=\"com.google.android.apps.maps:id/photos_tab_view\"])=1 and count(.//*[@content-desc=\"Photos\"])=1]//*[@resource-id=\"com.google.android.apps.maps:id/photos_tab_view\" and @enabled=\"true\"]//android.widget.TextView[@content-desc=\"Photos\" and @text=\"PHOTOS\" and @enabled=\"true\"] | ./self::*[not(.//*[@resource-id=\"com.google.android.apps.maps:id/photos_tab_view\"]) and not(.//*[@content-desc=\"Photos\"]) and count(.//*[@content-desc=\"Photo\"])=1]//android.widget.ImageView[@content-desc=\"Photo\" and @enabled=\"true\" and @clickable=\"true\"]",
+      "matches": []
+    },
+    {
+      "name": "descendant_or_self_root",
+      "xpath": "./descendant-or-self::*[@resource-id=\"com.google.android.apps.maps:id/action_bar_root\"][count(.//*[@resource-id=\"com.google.android.apps.maps:id/photos_tab_view\"])=1 and count(.//*[@content-desc=\"Photos\"])=1]//*[@resource-id=\"com.google.android.apps.maps:id/photos_tab_view\" and @enabled=\"true\"]//android.widget.TextView[@content-desc=\"Photos\" and @text=\"PHOTOS\" and @enabled=\"true\"] | ./descendant-or-self::*[@resource-id=\"com.google.android.apps.maps:id/action_bar_root\"][not(.//*[@resource-id=\"com.google.android.apps.maps:id/photos_tab_view\"]) and not(.//*[@content-desc=\"Photos\"]) and count(.//*[@content-desc=\"Photo\"])=1]//android.widget.ImageView[@content-desc=\"Photo\" and @enabled=\"true\" and @clickable=\"true\"]",
+      "matches": [
+        {
+          "displayed": true,
+          "enabled": true,
+          "description": "Photos",
+          "text": "PHOTOS"
+        }
+      ]
+    },
+    {
+      "name": "descendant_root",
+      "xpath": ".//*[@resource-id=\"com.google.android.apps.maps:id/action_bar_root\"][count(.//*[@resource-id=\"com.google.android.apps.maps:id/photos_tab_view\"])=1 and count(.//*[@content-desc=\"Photos\"])=1]//*[@resource-id=\"com.google.android.apps.maps:id/photos_tab_view\" and @enabled=\"true\"]//android.widget.TextView[@content-desc=\"Photos\" and @text=\"PHOTOS\" and @enabled=\"true\"] | .//*[@resource-id=\"com.google.android.apps.maps:id/action_bar_root\"][not(.//*[@resource-id=\"com.google.android.apps.maps:id/photos_tab_view\"]) and not(.//*[@content-desc=\"Photos\"]) and count(.//*[@content-desc=\"Photo\"])=1]//android.widget.ImageView[@content-desc=\"Photo\" and @enabled=\"true\" and @clickable=\"true\"]",
+      "matches": [
+        {
+          "displayed": true,
+          "enabled": true,
+          "description": "Photos",
+          "text": "PHOTOS"
+        }
+      ]
+    }
+  ]
+}
