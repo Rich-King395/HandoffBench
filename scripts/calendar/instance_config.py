@@ -18,7 +18,7 @@ def _render(value, replacements):
     return value
 
 
-def build(base, records):
+def _delete_build(base, records):
     output = {'tasks': [], 'scenarios': {'entries': {}, 'scenarios': []},
               'flows': {}, 'locators': {}, 'checks': {}, 'recipes': []}
     old_prefix = 'calendar_2010_'
@@ -91,7 +91,7 @@ def build(base, records):
     return output
 
 
-def reference_plan(record, mode):
+def _delete_reference_plan(record, mode):
     validate_record(record)
     if mode not in ('no_takeover', 'takeover'):
         raise ValueError('Unknown reference mode')
@@ -128,3 +128,23 @@ def reference_plan(record, mode):
     if mode == 'takeover':
         plan['scenario_id'] = record['scenario_id']
     return plan
+
+
+def build(base, records):
+    from scripts.calendar.operation_instances import build as build_operations
+    result = _delete_build(base, [r for r in records if r.get('source_task_id') == 2010])
+    extra = build_operations(base, [r for r in records if r.get('source_task_id') != 2010])
+    for section in ('tasks', 'recipes'):
+        result[section].extend(extra[section])
+    for section in ('flows', 'locators', 'checks'):
+        result[section].update(extra[section])
+    result['scenarios']['entries'].update(extra['scenarios']['entries'])
+    result['scenarios']['scenarios'].extend(extra['scenarios']['scenarios'])
+    return result
+
+
+def reference_plan(record, mode, **kwargs):
+    if record.get('source_task_id') == 2010:
+        return _delete_reference_plan(record, mode)
+    from scripts.calendar.operation_instances import reference_plan as operation_plan
+    return operation_plan(record, mode, **kwargs)

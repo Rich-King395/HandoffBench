@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "task_id": 2184,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "open_search_tab",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.wikipedia:id/nav_tab_search"
+        }
+      }
+    },
+    {
+      "name": "open_search_editor",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.wikipedia:id/search_text_view"
+        }
+      }
+    },
+    {
+      "name": "search_original_article",
+      "action": {
+        "action": "text",
+        "input_text": "Golden Gate Bridge"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.wikipedia:id/search_src_text",
+          "class": "android.widget.AutoCompleteTextView"
+        }
+      }
+    },
+    {
+      "name": "open_exact_original_article",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.TextView",
+          "text": "Golden Gate Bridge"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/search_src_text",
+              "text": "Golden Gate Bridge"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "open_original_article_collections",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.wikipedia:id/page_save",
+          "text": "Save"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "class": "android.webkit.WebView",
+              "text": "Golden Gate Bridge"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/link_preview_title"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/design_bottom_sheet"
+            }
+          },
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "expand_collections",
+      "action": {
+        "action": "swipe",
+        "duration_ms": 500
+      },
+      "direction": "up",
+      "selector": {
+        "equals": {
+          "resource-id": "org.wikipedia:id/design_bottom_sheet",
+          "class": "android.widget.FrameLayout",
+          "dismissable": "true"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "class": "android.widget.TextView",
+              "text": "Collections"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "class": "android.widget.TextView",
+              "text": "Golden Gate Bridge"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "save_to_original_trip",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "class": "android.view.View",
+          "checkable": "true",
+          "checked": "false",
+          "clickable": "true"
+        },
+        "descendant": {
+          "equals": {
+            "class": "android.widget.TextView",
+            "text": "Golden Gate Reading"
+          }
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "class": "android.webkit.WebView",
+              "text": "Golden Gate Bridge"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/link_preview_title"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/design_bottom_sheet"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ]
+}

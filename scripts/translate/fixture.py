@@ -3,7 +3,7 @@ from copy import deepcopy
 import json
 from pathlib import Path
 
-from resumebench.schemas.translate import PACKAGE, SCHEMA_VERSION, PROTECTED, ROUND2_TASKS, contract, contract_sha256
+from resumebench.schemas.translate import PACKAGE, SCHEMA_VERSION, PROTECTED, contract, contract_sha256
 from resumebench.evaluation.apps.translate import (
     validate_translate_snapshot, business_rows, exact_phrase, matches, fixture_valid,
 )
@@ -61,7 +61,8 @@ def validate_ownership(before, task_id, serial, manifest=None, *, seed_owned_phr
     untouched = lambda rows: business_rows([row for row in rows if not matches(row, target_phrase)])
     if untouched(tables['saved']) != untouched(baseline['saved']) or tables['cloud'] != original['cloud']:
         raise FixtureError('translate_unowned_saved_state_changed_restore_snapshot')
-    if task_id in ROUND2_TASKS and untouched(tables['history']) != untouched(baseline['history']):
+    if (contract(task_id)['operation'] in ('copy_translation', 'delete_history')
+            and untouched(tables['history']) != untouched(baseline['history'])):
         raise FixtureError('translate_unowned_history_state_changed_restore_snapshot')
 
 
@@ -108,7 +109,8 @@ def validate_protected_history_rebuild(before, after):
     """
     first, second = validate_translate_snapshot(before), validate_translate_snapshot(after)
     task_id = before['task_id']
-    if task_id not in ROUND2_TASKS or after['task_id'] != task_id:
+    if (contract(task_id)['operation'] not in ('copy_translation', 'delete_history')
+            or after['task_id'] != task_id):
         raise FixtureError('protected_history_rebuild_requires_round2_task')
     for tables in (first, second):
         protected = [row for row in tables['saved'] if matches(row, PROTECTED)]

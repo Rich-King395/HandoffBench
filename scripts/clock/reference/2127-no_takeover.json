@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "task_id": 2127,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "expand_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.deskclock:id/arrow"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.view.ViewGroup",
+            "clickable": "true"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/label",
+              "text": "ResumeBench school run"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "change_time",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.deskclock:id/digital_clock"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.view.ViewGroup",
+            "clickable": "true"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/edit_label",
+              "text": "ResumeBench school run"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "switch_to_numeric_input",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/toggle_mode",
+          "content-desc": "Switch to text input mode for the time input."
+        }
+      }
+    },
+    {
+      "name": "set_hour",
+      "action": {
+        "action": "text",
+        "input_text": "6"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/input_hour"
+        }
+      }
+    },
+    {
+      "name": "set_minute",
+      "action": {
+        "action": "text",
+        "input_text": "45"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/input_minute"
+        }
+      }
+    },
+    {
+      "name": "open_meridiem",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/am_pm_spinner"
+        }
+      }
+    },
+    {
+      "name": "select_am",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.CheckedTextView",
+          "text": "AM"
+        }
+      }
+    },
+    {
+      "name": "save_time",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/button1"
+        }
+      }
+    },
+    {
+      "name": "disable_saturday",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.deskclock:id/day_button_box",
+          "content-desc": "Saturday",
+          "checked": "true"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.view.ViewGroup",
+            "clickable": "true"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/edit_label",
+              "text": "ResumeBench school run"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "disable_sunday",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.deskclock:id/day_button_box",
+          "content-desc": "Sunday",
+          "checked": "true"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.view.ViewGroup",
+            "clickable": "true"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/edit_label",
+              "text": "ResumeBench school run"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/digital_clock"
+            }
+          },
+          "count": 3
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/digital_clock",
+              "text": "6:45 AM"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

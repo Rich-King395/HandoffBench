@@ -1,4 +1,4 @@
-"""Explicit parameter-instance entry for the Clock delete fixture."""
+"""Explicit parameter-instance entry for Clock creation, editing and deletion."""
 from pathlib import Path
 import argparse
 import sys
@@ -17,6 +17,8 @@ def main(argv=None):
     instance = get_instance(selected.task_id)
     if instance is None:
         raise ValueError("Unregistered Clock parameter instance")
+    if instance["source_task_id"] in (2001, 2005):
+        from scripts.clock.create_edit_instances import main as prepare, instance_contract
     instance_contract(instance)
     return prepare(remaining, instance=instance)
 

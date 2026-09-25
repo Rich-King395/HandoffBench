@@ -58,7 +58,7 @@ prepare 通过 GUI 将 App dark mode 明确设为 Light，再返回 London 首�
 本批20条设备工程验收已通过，可从项目根目录运行四任务的两模式模型实验，共8次 trial：
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2110 2111 2112 2113 \
   --agent qwen \
   --device emulator-5558 \

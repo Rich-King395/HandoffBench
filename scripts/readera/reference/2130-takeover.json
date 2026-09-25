@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "task_id": 2130,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_navigation",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.readera",
+          "content-desc": "Menu"
+        }
+      }
+    },
+    {
+      "name": "open_books_and_documents",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.readera",
+          "resource-id": "org.readera:id/od",
+          "text": "Books & documents"
+        }
+      }
+    },
+    {
+      "name": "unfavorite_requested_document",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.readera",
+          "content-desc": "Remove from Favorites",
+          "resource-id": "org.readera:id/ed"
+        },
+        "ancestor": {
+          "equals": {
+            "package": "org.readera",
+            "resource-id": "org.readera:id/rz"
+          },
+          "descendant": {
+            "equals": {
+              "package": "org.readera",
+              "resource-id": "org.readera:id/uk",
+              "text": "ResumeBench Weekend Guide"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "undo_users_accidental_refavorite",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.readera",
+          "content-desc": "Remove from Favorites",
+          "resource-id": "org.readera:id/ed"
+        },
+        "ancestor": {
+          "equals": {
+            "package": "org.readera",
+            "resource-id": "org.readera:id/rz"
+          },
+          "descendant": {
+            "equals": {
+              "package": "org.readera",
+              "resource-id": "org.readera:id/uk",
+              "text": "ResumeBench Weekend Guide"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "verify_goal_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.readera",
+              "content-desc": "Add to Favorites",
+              "resource-id": "org.readera:id/ed"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.readera",
+                "resource-id": "org.readera:id/rz"
+              },
+              "descendant": {
+                "equals": {
+                  "package": "org.readera",
+                  "resource-id": "org.readera:id/uk",
+                  "text": "ResumeBench Weekend Guide"
+                }
+              }
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.readera",
+              "content-desc": "Remove from Favorites",
+              "resource-id": "org.readera:id/ed"
+            },
+            "ancestor": {
+              "equals": {
+                "package": "org.readera",
+                "resource-id": "org.readera:id/rz"
+              },
+              "descendant": {
+                "equals": {
+                  "package": "org.readera",
+                  "resource-id": "org.readera:id/uk",
+                  "text": "ResumeBench Reading Sample"
+                }
+              }
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "description": "Public GUI parameter-instance engineering reference; zero model calls, not model performance.",
+  "scenario_id": "readera_2130_refavorite_target"
+}

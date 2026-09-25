@@ -119,6 +119,9 @@ def directory_rule(task_id, *, state="entry"):
     task_id = _task_id(task_id)
     if state not in {"baseline", "entry"}:
         raise PreparationError("A directory guard requires baseline or entry state")
+    if task_id in {2143, 2144}:
+        from scripts.filemanager.seed_operations import baseline_rule, entry_rule
+        return baseline_rule(task_id) if state == "baseline" else entry_rule(task_id)
     if task_id != 2014 and state == "baseline":
         return visible_directory_rule(["Internal", "ResumeBench"], [str(task_id)], exact_inventory=False)
     if task_id == 2014:
@@ -131,6 +134,10 @@ def directory_rule(task_id, *, state="entry"):
 
 def launch_path(task_id, state):
     _task_id(task_id)
+    if task_id == 2143 and state == "baseline":
+        return CANONICAL_PARENT
+    if task_id in {2143, 2144}:
+        return f"{CANONICAL_PARENT}/{task_id}"
     if task_id != 2014 and state == "baseline":
         return CANONICAL_PARENT
     suffix = "/Inbox" if task_id == 2014 and state == "entry" else ""
@@ -182,7 +189,8 @@ class FileManagerPreparer:
         recipe = deepcopy(FIXTURES[self.task_id])
         fixture = prepare_files(self.device.adb_path, self.device.serial, self.task_id,
             recipe["files"], recipe["directories"], recipe["allowed_paths"], self.directory / "fixture",
-            reset=reset_owned_files and state != "clean", cleanup=state == "clean", manifest_path=fixture_manifest)
+            reset=reset_owned_files and state != "clean", cleanup=state == "clean", manifest_path=fixture_manifest,
+            **({"allowed_directories": recipe["allowed_directories"]} if "allowed_directories" in recipe else {}))
         self.report["file_fixture"] = fixture
         self.report["fixture_manifest"] = fixture.get("manifest_path")
         if state == "clean":
@@ -190,6 +198,10 @@ class FileManagerPreparer:
             return
         path = launch_path(self.task_id, state)
         self.shell("am", "start", "-W", "-n", MAIN, "-a", "android.intent.action.VIEW", "-d", "file://" + path, "-t", "resource/folder")
+        if self.task_id == 2144 and state == "entry":
+            from scripts.filemanager.seed_operations import prepare_entry
+            self.wait_page("baseline")
+            prepare_entry(self)
         captured = self.wait_page(state)
         evidence = read_files_snapshot(self.device.adb_path, self.device.serial,
                                        f"{PARENT}/{self.task_id}", deadline=self.deadline)

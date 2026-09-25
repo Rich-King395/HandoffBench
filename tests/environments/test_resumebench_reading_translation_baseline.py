@@ -138,6 +138,40 @@ class ReadingTranslationBaselineTests(unittest.TestCase):
             with self.assertRaises(baseline.BaselineError):
                 baseline.validate_baseline(changed)
 
+    def test_v4_adds_only_four_instances_and_keeps_v3_manifest_and_public_state_unchanged(self):
+        previous = baseline.profile_contract("reading_translation_offline_v3")
+        current = baseline.profile_contract("reading_translation_offline_v4")
+        expected_previous = [2098, 2099, 2100, 2101, 2106, 2107, 2108, 2109, 2114, 2115, 2116, 2117]
+        self.assertEqual(previous["allowed_task_ids"], expected_previous)
+        self.assertEqual(current["allowed_task_ids"], [*expected_previous, 2130, 2131, 2132, 2133])
+        for key in ("schema_version", "environment", "app_versions", "verification"):
+            self.assertEqual(current[key], previous[key])
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = baseline_file(root, profile="reading_translation_offline_v3")
+            before = source.read_bytes()
+            for tid in (2130, 2131, 2132, 2133):
+                with self.subTest(old_profile_task=tid), self.assertRaises(baseline.BaselineError):
+                    baseline.load_baseline(source, task_ids=[tid])
+            self.assertEqual(source.read_bytes(), before)
+            target = root / "v4"
+            target.mkdir()
+            value = baseline.load_baseline(baseline_file(target, profile="reading_translation_offline_v4"),
+                                           task_ids=current["allowed_task_ids"])
+        for tid in (2097, 2102, 2118, 2129, 2134):
+            with self.subTest(unrelated_task=tid), self.assertRaises(baseline.BaselineError):
+                baseline.validate_baseline(value, task_ids=[tid])
+        for mutate in (lambda v: v["verification"]["network"].update(wifi_on="1"),
+                       lambda v: v["allowed_task_ids"].append(2134),
+                       lambda v: v["allowed_task_ids"].remove(2133),
+                       lambda v: v["verification"]["readera"]["documents"][0].update(sha256="0" * 64),
+                       lambda v: v["verification"]["translate"]["offline_assets"][0].update(sha256="0" * 64)):
+            changed = deepcopy(value)
+            mutate(changed)
+            changed["manifest_sha256"] = baseline.manifest_digest(changed)
+            with self.assertRaises(baseline.BaselineError):
+                baseline.validate_baseline(changed)
+
     def test_offline_requires_exact_radio_settings_and_verified_absent_default_network(self):
         controller = self.controller()
         controller.shell = Mock(side_effect=["1", "0", "0", "NetworkFactories for:\nActive default network: none\n"])

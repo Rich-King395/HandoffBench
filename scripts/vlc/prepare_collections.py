@@ -7,6 +7,8 @@ import time
 from resumebench.evaluation.checks import Checker
 from resumebench.evaluation.apps import vlc_evidence as vlc
 from resumebench.evaluation.apps.vlc_collections import CONTRACTS, ordered_members, playlist, protected_inventory
+from resumebench.core.instances import semantic_digest
+from resumebench.schemas.vlc import deletion_parameters
 from scripts.vlc.fixture import playlist_inventory, prepare_media_files, write_json
 from scripts.vlc.prepare import VlcPreparer, PreparationError, PREFIX, MAIN, DETAIL, condition, rule, selector
 
@@ -69,6 +71,8 @@ class VlcCollectionPreparer(VlcPreparer):
         self.device, self.task_id, self.directory, self.report = device, task_id, Path(directory), report
         self.deadline, self.official_checker = time.monotonic() + timeout, checker
         self.contract = CONTRACTS[task_id]
+        self.parameters_sha256 = (semantic_digest(deletion_parameters(task_id))
+                                  if task_id in vlc.DELETION_TASKS and task_id != 2028 else None)
         report.update(actions=[], captures=[], checks=[], evidence=[])
         self.checker = Checker({"version": 8, "checks": collection_ui_rules(task_id)})
 
@@ -139,6 +143,8 @@ class VlcCollectionPreparer(VlcPreparer):
                 or manifest.get("serial") != self.device.serial or manifest.get("package") != vlc.PACKAGE
                 or not isinstance(manifest.get("media_manifest"), str)):
             raise PreparationError("invalid_collection_ownership_manifest")
+        if self.parameters_sha256 is not None and manifest.get("parameters_sha256") != self.parameters_sha256:
+            raise PreparationError("collection_parameters_differ_from_ownership_manifest")
         baseline = vlc.validate_vlc_snapshot(manifest.get("baseline_snapshot"), self.task_id)
         if vlc.evaluate_vlc({"source": vlc.SOURCE, "package": vlc.PACKAGE, "task_id": self.task_id, "kind": "initial"},
                             {"vlc_snapshot": baseline})["status"] != "true":
@@ -165,7 +171,7 @@ class VlcCollectionPreparer(VlcPreparer):
         target = playlist(current["tables"], self.contract["target"])
         same_id = next((row for row in current["tables"]["Playlist"] if row["id_playlist"] == old["id_playlist"]), None)
         if target is None:
-            if self.task_id != 2028 or same_id is not None:
+            if self.task_id not in vlc.DELETION_TASKS or same_id is not None:
                 raise PreparationError("owned_target_missing_or_renamed")
         elif target != old:
             raise PreparationError("owned_target_identity_or_fields_changed")
@@ -187,7 +193,7 @@ class VlcCollectionPreparer(VlcPreparer):
                    != protected_inventory(baseline["tables"], before_target["id_playlist"])):
             raise PreparationError("preparation_changed_protected_objects")
         if recreated:
-            if self.task_id != 2028:
+            if self.task_id not in vlc.DELETION_TASKS:
                 raise PreparationError("invalid_recreated_owned_target")
         elif after_target != before_target:
             raise PreparationError("preparation_changed_original_target_identity")
@@ -215,6 +221,8 @@ class VlcCollectionPreparer(VlcPreparer):
                 "serial": self.device.serial, "package": vlc.PACKAGE, "stage": "seeding",
                 "media_manifest": files["manifest_path"], "original_snapshot": deepcopy(current),
                 "original_playlists": playlist_inventory(current)}
+            if self.parameters_sha256 is not None:
+                manifest["parameters_sha256"] = self.parameters_sha256
             write_json(manifest_path, manifest, exclusive=True)
             self.add_playlist(self.contract["keep"], self.contract["keep_members"])
             self.add_playlist(self.contract["target"], self.contract["members"])
@@ -261,7 +269,7 @@ class VlcCollectionPreparer(VlcPreparer):
             self.assert_prepared_preservation(current, manifest, recreated=target is None)
             manifest["baseline_snapshot"] = deepcopy(current)
             if state == "entry":
-                if self.task_id == 2028:
+                if self.task_id in vlc.DELETION_TASKS:
                     page = self.delete_confirmation(self.contract["target"])
                 else:
                     self.open_target()

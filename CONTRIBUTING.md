@@ -9,8 +9,8 @@ ResumeBench 当前处于开发版源码整理阶段，尚未发布正式 Release
 在仓库根目录，用已安装依赖的 Python 运行：
 
 ```bash
-python main.py --mode no_takeover --validate-only
-python main.py --mode takeover --scenario clock_2001_label_alarm --validate-only
+python main.py --task-id-space legacy --mode no_takeover --validate-only
+python main.py --task-id-space legacy --mode takeover --scenario clock_2001_label_alarm --validate-only
 python -m unittest discover -s tests -t . -p 'test_resumebench_*.py'
 python scripts/check_release_tree.py --root . --output-dir artifacts/release-audit
 ```
@@ -19,9 +19,13 @@ python scripts/check_release_tree.py --root . --output-dir artifacts/release-aud
 
 ## 任务与接管修改
 
+公共实例编号由 `resumebench/configs/instance_ids.json` 固定，现有编号不得重排；新增实例在末尾追加（当前下一号为202）。业务配置、fixture、场景名与历史证据继续使用稳定 `task_id`。同步维护 [CAPABILITIES.md](CAPABILITIES.md) 的双编号表，并验证公共入口和 `--task-id-space legacy` 兼容入口。[编号约定](resumebench/docs/guides/INSTANCE_NUMBERING.md)。
+
 任务和场景以 `resumebench/configs/tasks.json`、`scenarios.yaml`、`flows.yaml`、`checks.yaml` 为事实来源。修改相关能力时，在同一次变更中同步 `CAPABILITIES.md` 的任务／场景 ID、模板和实例数量、证据与状态，以及受影响的 README 和 App 指南。注册、设备工程验收、真实模型成绩必须分别陈述。
 
-新增任务优先选择单 App、单一主要目标、短流程。参数实例复用既有模板时，仍需独立准备数据、固定接管入口、动作、成功判据和恢复配方；参数变化不自动继承旧实例的验收。参数声明、派生配置与 `suite_bindings.json` 一起更新，见[包索引](resumebench/README.md)。
+当前维护范围固定为现有18个App，后续按[任务拓展计划](resumebench/docs/guides/EXISTING_APP_TASK_PLAN.md)增加任务，历史新App候选不属于当前实施范围。新增任务优先选择单 App、单一主要目标、短流程。参数实例复用既有模板时，仍需独立准备数据、固定接管入口、动作、成功判据和恢复配方；参数变化不自动继承旧实例的验收。参数声明、派生配置与 `suite_bindings.json` 一起更新，见[包索引](resumebench/README.md)。
+
+复用成熟模板采用[轻量验收](resumebench/docs/guides/TASK_ACCEPTANCE.md#已有模板的轻量扩展)：尽量只补参数与绑定，复用现有准备器、流程、判据和参考路径；每个新实例默认普通／接管模式完整无模型参考各一次，不固定追加三次独立接管重放。新流程、页面变化或不稳定问题按影响补验。配置冻结后统一运行相关离线回归和设备验收，避免每个参数重复测试整套模板；真实 GUI Agent 全程测试不是新增实例的前置条件。完整离线测试和干净副本检查安排在发布候选阶段。
 
 保留以下执行约束：
 

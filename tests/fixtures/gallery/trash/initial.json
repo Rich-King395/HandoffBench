@@ -1,0 +1,60 @@
+{
+  "status": "ok",
+  "source": "fossify_gallery",
+  "package": "org.fossify.gallery",
+  "root": "/sdcard/ResumeBench/2145",
+  "scope": "task_owned_gallery_media_and_recycle_state",
+  "consistency": "two_matching_complete_scoped_gallery_reads",
+  "model_calls": 0,
+  "live": {
+    "directories": [
+      ".",
+      "RB2145Trash"
+    ],
+    "files": {
+      "RB2145Trash/keep.png": {
+        "bytes": 2473,
+        "sha256": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d",
+        "format": "PNG",
+        "width": 400,
+        "height": 400,
+        "rgba_sha256": "ff2b8ec008fabad9a0c3e32528063548b9b825dcaa89a979a5c238f57827e91f",
+        "exif_orientation": 1
+      },
+      "RB2145Trash/travel.png": {
+        "bytes": 2902,
+        "sha256": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+        "format": "PNG",
+        "width": 400,
+        "height": 400,
+        "rgba_sha256": "b6ea2cdef293647becaf5a8b68c37691036fbdf66ab5985fbba0eda375af1cf4",
+        "exif_orientation": 1
+      }
+    }
+  },
+  "trash_storage": {
+    "directories": [],
+    "files": {}
+  },
+  "media": [
+    {
+      "id": 5,
+      "path": "RB2145Trash/travel.png",
+      "state": "live",
+      "deleted_ts": 0,
+      "favorite": 0,
+      "type": 1,
+      "size": 0
+    },
+    {
+      "id": 6,
+      "path": "RB2145Trash/keep.png",
+      "state": "live",
+      "deleted_ts": 0,
+      "favorite": 0,
+      "type": 1,
+      "size": 0
+    }
+  ],
+  "favorites": []
+}

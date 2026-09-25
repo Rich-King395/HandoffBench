@@ -25,9 +25,9 @@ D-GARA 来源归属和随源码保留的 UI-Voyager 提示词许可必须保留�
 从项目根目录使用已安装根 `requirements.txt` 的 Python 执行：
 
 ```bash
-python main.py --help
-python main.py --mode no_takeover --validate-only
-python main.py --mode takeover --scenario clock_2001_label_alarm --validate-only
+python main.py --task-id-space legacy --help
+python main.py --task-id-space legacy --mode no_takeover --validate-only
+python main.py --task-id-space legacy --mode takeover --scenario clock_2001_label_alarm --validate-only
 python -m unittest discover -s tests -t . -p 'test_resumebench_*.py'
 python scripts/check_release_tree.py --root . \
   --output-dir artifacts/resumebench-release-prep-20260924/release-audit

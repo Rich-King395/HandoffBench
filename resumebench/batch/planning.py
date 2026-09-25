@@ -14,6 +14,7 @@ from resumebench.core.budgets import BUDGET_POLICY, resolve_budgets
 from resumebench.core.config import _read, load_suite
 from resumebench.paths import PROJECT_ROOT as ROOT, python_sources, SCHEMA_DIR, experiment_name
 from resumebench.core.instances import INSTANCE_PATH, instance_metadata, get_instance
+from resumebench.core.numbering import NUMBERING_PATH, NUMBERING_VERSION, numbering_metadata, resolve_task_ids
 
 
 ADAPTER_MODULES = {
@@ -132,7 +133,7 @@ def build_plan(args, registry):
         scenario_id=recipes[0]["scenarios"][0].get("id"), include_all_scenarios=True)
     contexts, scenario_owners = {}, {}
     sources = {args.recipes.resolve(), args.tasks_config.resolve(), ROOT / "scripts/run_resumebench_batch.py",
-               ROOT / "main.py", ROOT / "requirements.txt", INSTANCE_PATH, *python_sources(), *SCHEMA_DIR.rglob("*.json")}
+               ROOT / "main.py", ROOT / "requirements.txt", INSTANCE_PATH, NUMBERING_PATH, *python_sources(), *SCHEMA_DIR.rglob("*.json")}
     sources.update(Path(p) for p in suite["config_paths"])
     for recipe in recipes:
         fields = {"task_id", "adapter", "scenarios", "prepare_timeout_seconds", "run_timeout_seconds", "cleanup_timeout_seconds"}
@@ -173,7 +174,10 @@ def build_plan(args, registry):
             sources.update(Path(p) for p in selected["config_paths"])
         sources.update((ROOT / p).resolve() for p in module.source_paths())
         contexts[task_id] = {"recipe": recipe, "task": tasks[task_id], "suite": suite, "suites": scenario_suites}
-    selected_ids = list(contexts) if args.all_tasks else args.tasks
+    id_space = getattr(args, "task_id_space", "legacy")
+    selected_ids = list(contexts) if args.all_tasks else resolve_task_ids(args.tasks, id_space)
+    if id_space == "public" and any(not numbering_metadata(task_id) for task_id in selected_ids):
+        raise ValueError("Selected task has no public instance number; use --task-id-space legacy for custom tasks")
     if not selected_ids or len(set(selected_ids)) != len(selected_ids):
         raise ValueError("Select unique tasks; use --repetitions for repeated trials")
     if not set(selected_ids) <= contexts.keys():
@@ -209,6 +213,8 @@ def build_plan(args, registry):
     plan = {"schema_version": 2, "batch_id": batch_id, "created_at": datetime.now(timezone.utc).isoformat(),
             "directory": str(directory), "device": args.device, "agent": args.agent, "task_ids": selected_ids,
             "execution": "serial_no_retry", "budget_policy": BUDGET_POLICY,
+            "task_id_space": "legacy", "selection_id_space": id_space, "numbering_version": NUMBERING_VERSION,
+            "instance_ids": [numbering_metadata(task_id).get("instance_id") for task_id in selected_ids],
             "scenario_policy": "selected" if requested else args.scenario_policy,
             "fixture_manifests": manifests, "trials": [], "sources": []}
     if environment:
@@ -228,11 +234,13 @@ def build_plan(args, registry):
             for mode in args.modes:
                 for scene in ([None] if mode == "no_takeover" else scenarios):
                     sid = scene["id"] if scene else None
-                    name = f'{len(plan["trials"]):04d}_{task_id}_{mode}_{repetition}'
+                    numbering = numbering_metadata(task_id)
+                    display_id = numbering.get("instance_id", task_id)
+                    name = f'{len(plan["trials"]):04d}_{display_id}_{mode}_{repetition}'
                     in_session_replay = (mode == "replay" and task_id in getattr(
                         adapter(recipe["adapter"]), "IN_SESSION_REPLAY_TASK_IDS", ()))
                     state = "entry" if mode == "replay" and not in_session_replay else "baseline"
-                    trial = {"id": name, "task_id": task_id, "app": task["app"], "mode": mode,
+                    trial = {"id": name, "task_id": task_id, **numbering, "app": task["app"], "mode": mode,
                              "agent": args.agent, "scenario_id": sid, "takeover_type": scene["takeover_type"] if scene else [],
                              "repetition": repetition, "prepare_state": state,
                              "budgets": dict(normal_budget if mode == "no_takeover" else takeover_budget), "stages": {}}
@@ -259,7 +267,8 @@ def build_plan(args, registry):
                             trial["stages"][phase] = {"operation": "environment_restore", "baseline_id": environment["baseline_id"],
                                 "output": str(directory / name / phase / "results"),
                                 "timeout_seconds": environment["restore_timeout_seconds"]}
-                    run = [sys.executable, str(ROOT / "main.py"), *device_args, "--agent", args.agent]
+                    run = [sys.executable, str(ROOT / "main.py"), *device_args, "--agent", args.agent,
+                           "--task-id-space", "legacy"]
                     if mode == "no_takeover":
                         run += ["--mode", mode, "--start-id", str(task_id), "--end-id", str(task_id)]
                     else:

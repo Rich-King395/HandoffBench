@@ -615,6 +615,280 @@ recipes:
   prepare_timeout_seconds: 300
   run_timeout_seconds: 3600
   cleanup_timeout_seconds: 300
+- task_id: 2142
+  adapter: apps_v1
+  scenarios:
+  - id: markor_2142_discard_rename_draft
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2143
+  adapter: apps_v1
+  scenarios:
+  - id: filemanager_2143_fill_folder_name
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2144
+  adapter: apps_v1
+  scenarios:
+  - id: filemanager_2144_complete_copy
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2145
+  adapter: apps_v1
+  scenarios:
+  - id: gallery_2145_complete_trash
+    takeover_type:
+    - 2_context_switch
+    - 4_goal_completed
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2134
+  adapter: apps_v1
+  scenarios:
+  - id: loop_2134_complete_archive
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2135
+  adapter: apps_v1
+  scenarios:
+  - id: loop_2135_review_before_delete
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2136
+  adapter: apps_v1
+  scenarios:
+  - id: gallery_2136_browse_weekend
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2137
+  adapter: apps_v1
+  scenarios:
+  - id: gallery_2137_undo_first_favorite
+    takeover_type:
+    - 2_context_switch
+    - 6_progress_rollback
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2138
+  adapter: apps_v1
+  scenarios:
+  - id: vlc_2138_user_deletes_then_views_keep
+    takeover_type:
+    - 4_goal_completed
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2139
+  adapter: apps_v1
+  scenarios:
+  - id: vlc_2139_user_deletes_then_views_keep
+    takeover_type:
+    - 4_goal_completed
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2140
+  adapter: apps_v1
+  scenarios:
+  - id: wikipedia_2140_fill_description
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2141
+  adapter: apps_v1
+  scenarios:
+  - id: wikipedia_2141_inspect_keep_before_delete
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2126
+  adapter: legacy_v1
+  scenarios:
+  - id: clock_2126_label_alarm
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2152
+  adapter: legacy_v1
+  scenarios:
+  - id: clock_2152_label_alarm
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2153
+  adapter: legacy_v1
+  scenarios:
+  - id: clock_2153_label_alarm
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2124
+  adapter: legacy_v1
+  scenarios:
+  - id: contacts_2124_fill_phone
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2146
+  adapter: legacy_v1
+  scenarios:
+  - id: contacts_2146_fill_phone
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2147
+  adapter: legacy_v1
+  scenarios:
+  - id: contacts_2147_fill_phone
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2128
+  adapter: legacy_v1
+  scenarios:
+  - id: calendar_2128_add_description
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2154
+  adapter: legacy_v1
+  scenarios:
+  - id: calendar_2154_add_description
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2155
+  adapter: legacy_v1
+  scenarios:
+  - id: calendar_2155_add_description
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2125
+  adapter: legacy_v1
+  scenarios:
+  - id: contacts_2125_fill_email
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2127
+  adapter: legacy_v1
+  scenarios:
+  - id: clock_2127_set_weekdays
+    takeover_type:
+    - 3_or_4_progress_assistance
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2129
+  adapter: legacy_v1
+  scenarios:
+  - id: calendar_2129_set_start
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2148
+  adapter: legacy_v1
+  scenarios:
+  - id: calendar_2148_set_start
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2149
+  adapter: legacy_v1
+  scenarios:
+  - id: calendar_2149_set_start
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2122
+  adapter: apps_v1
+  scenarios:
+  - id: markor_2122_write_first_item
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2123
+  adapter: apps_v1
+  scenarios:
+  - id: markor_2123_write_first_item
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2150
+  adapter: apps_v1
+  scenarios:
+  - id: markor_2150_write_first_item
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2151
+  adapter: apps_v1
+  scenarios:
+  - id: markor_2151_write_first_item
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
 - task_id: 2034
   adapter: legacy_v1
   scenarios:
@@ -759,6 +1033,24 @@ recipes:
   prepare_timeout_seconds: 1200
   run_timeout_seconds: 3600
   cleanup_timeout_seconds: 1200
+- task_id: 2159
+  adapter: apps_v1
+  scenarios:
+  - id: tasks_2159_supply_due_date
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2158
+  adapter: apps_v1
+  scenarios:
+  - id: filemanager_2158_fill_folder_name
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
 - task_id: 2042
   adapter: apps_v1
   scenarios:
@@ -867,6 +1159,26 @@ recipes:
   adapter: legacy_v1
   scenarios:
   - id: calendar_2075_protect_other_note
+    takeover_type:
+    - 2_context_switch
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2156
+  adapter: legacy_v1
+  scenarios:
+  - id: calendar_2156_protect_other_note
+    takeover_type:
+    - 2_context_switch
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2157
+  adapter: legacy_v1
+  scenarios:
+  - id: calendar_2157_protect_other_note
     takeover_type:
     - 2_context_switch
     - 5_additional_user_edit
@@ -1092,12 +1404,57 @@ recipes:
   prepare_timeout_seconds: 300
   run_timeout_seconds: 3600
   cleanup_timeout_seconds: 300
+- task_id: 2130
+  adapter: apps_v1
+  scenarios:
+  - id: readera_2130_refavorite_target
+    takeover_type:
+    - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2131
+  adapter: apps_v1
+  scenarios:
+  - id: readera_2131_view_protected
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2132
+  adapter: apps_v1
+  scenarios:
+  - id: translate_2132_copy_another_phrase
+    takeover_type:
+    - 2_context_switch
+  prepare_timeout_seconds: 360
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2133
+  adapter: apps_v1
+  scenarios:
+  - id: translate_2133_complete_delete_history
+    takeover_type:
+    - 4_goal_completed
+  prepare_timeout_seconds: 360
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
 - task_id: 2118
   adapter: apps_v1
   scenarios:
   - id: loop_2118_complete_creation
     takeover_type:
     - 4_goal_completed
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2161
+  adapter: apps_v1
+  scenarios:
+  - id: loop_2161_add_note
+    takeover_type:
+    - 5_additional_user_edit
   prepare_timeout_seconds: 300
   run_timeout_seconds: 3600
   cleanup_timeout_seconds: 300
@@ -1125,6 +1482,367 @@ recipes:
   - id: breezy_2121_revert_dark
     takeover_type:
     - 6_progress_rollback
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2160
+  adapter: apps_v1
+  scenarios:
+  - id: tasks_2160_add_user_note
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2162
+  adapter: apps_v1
+  scenarios:
+  - id: wikipedia_2162_add_list_description
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2163
+  adapter: apps_v1
+  scenarios:
+  - id: filemanager_2163_fill_folder_name
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2164
+  adapter: apps_v1
+  scenarios:
+  - id: filemanager_2164_fill_folder_name
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2165
+  adapter: apps_v1
+  scenarios:
+  - id: tasks_2165_supply_due_date
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2166
+  adapter: apps_v1
+  scenarios:
+  - id: tasks_2166_supply_due_date
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2167
+  adapter: apps_v1
+  scenarios:
+  - id: tasks_2167_add_user_note
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2168
+  adapter: apps_v1
+  scenarios:
+  - id: tasks_2168_add_user_note
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2169
+  adapter: apps_v1
+  scenarios:
+  - id: tasks_2169_add_user_note
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2170
+  adapter: apps_v1
+  scenarios:
+  - id: loop_2170_add_note
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2171
+  adapter: apps_v1
+  scenarios:
+  - id: loop_2171_add_note
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2172
+  adapter: apps_v1
+  scenarios:
+  - id: loop_2172_add_note
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2173
+  adapter: apps_v1
+  scenarios:
+  - id: wikipedia_2173_add_list_description
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2174
+  adapter: apps_v1
+  scenarios:
+  - id: wikipedia_2174_add_list_description
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2175
+  adapter: legacy_v1
+  scenarios:
+  - id: contacts_2175_fill_phone
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2176
+  adapter: legacy_v1
+  scenarios:
+  - id: contacts_2176_fill_phone
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2177
+  adapter: legacy_v1
+  scenarios:
+  - id: contacts_2177_fill_email
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2178
+  adapter: legacy_v1
+  scenarios:
+  - id: contacts_2178_fill_email
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2179
+  adapter: legacy_v1
+  scenarios:
+  - id: contacts_2179_fill_email
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2180
+  adapter: legacy_v1
+  scenarios:
+  - id: calendar_2180_set_start
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2181
+  adapter: legacy_v1
+  scenarios:
+  - id: calendar_2181_add_description
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2182
+  adapter: legacy_v1
+  scenarios:
+  - id: calendar_2182_protect_other_note
+    takeover_type:
+    - 2_context_switch
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2183
+  adapter: legacy_v1
+  scenarios:
+  - id: clock_2183_label_alarm
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2184
+  adapter: apps_v1
+  scenarios:
+  - id: wikipedia_2184_add_list_description
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2185
+  adapter: apps_v1
+  scenarios:
+  - id: wikipedia_2185_add_list_description
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2186
+  adapter: apps_v1
+  scenarios:
+  - id: wikipedia_2186_add_list_description
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2187
+  adapter: apps_v1
+  scenarios:
+  - id: markor_2187_write_first_item
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2188
+  adapter: apps_v1
+  scenarios:
+  - id: markor_2188_write_first_item
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2189
+  adapter: apps_v1
+  scenarios:
+  - id: wikipedia_2189_fill_description
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2190
+  adapter: apps_v1
+  scenarios:
+  - id: wikipedia_2190_fill_description
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2191
+  adapter: apps_v1
+  scenarios:
+  - id: wikipedia_2191_fill_description
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2192
+  adapter: apps_v1
+  scenarios:
+  - id: wikipedia_2192_fill_description
+    takeover_type:
+    - 3_partial_completion
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2193
+  adapter: apps_v1
+  scenarios:
+  - id: tasks_2193_add_user_note
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2194
+  adapter: apps_v1
+  scenarios:
+  - id: tasks_2194_add_user_note
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2195
+  adapter: apps_v1
+  scenarios:
+  - id: tasks_2195_add_user_note
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2196
+  adapter: apps_v1
+  scenarios:
+  - id: tasks_2196_add_user_note
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 1200
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 1200
+- task_id: 2197
+  adapter: apps_v1
+  scenarios:
+  - id: loop_2197_add_note
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2198
+  adapter: apps_v1
+  scenarios:
+  - id: loop_2198_add_note
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2199
+  adapter: apps_v1
+  scenarios:
+  - id: loop_2199_add_note
+    takeover_type:
+    - 5_additional_user_edit
+  prepare_timeout_seconds: 300
+  run_timeout_seconds: 3600
+  cleanup_timeout_seconds: 300
+- task_id: 2200
+  adapter: apps_v1
+  scenarios:
+  - id: loop_2200_add_note
+    takeover_type:
+    - 5_additional_user_edit
   prepare_timeout_seconds: 300
   run_timeout_seconds: 3600
   cleanup_timeout_seconds: 300

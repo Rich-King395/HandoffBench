@@ -68,7 +68,13 @@ def run_child(args, report, *, state, manifest, initialize, index):
 def audit(args, report, task, suite, *, state):
     from resumebench.core.runner import RunRecorder
     from resumebench.devices.appium import AppiumDevice
-    recorder = RunRecorder(args.output_dir / "audit")
+    from resumebench.core.instances import get_instance
+    record = get_instance(task["id"])
+    extra = ({"task_app": task["app"], "task_id": task["id"]}
+             if record and task["app"] in {"org.tasks", "org.wikipedia"}
+             and record["parameters"].get("takeover_variant") in
+             {"additional_note", "additional_description"} else {})
+    recorder = RunRecorder(args.output_dir / "audit", **extra)
     device = None
     try:
         device = AppiumDevice(args.device, adb_path=args.adb, appium_url=args.appium_url,

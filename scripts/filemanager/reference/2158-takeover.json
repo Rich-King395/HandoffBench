@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "task_id": 2158,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_task_directory",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.filemanager:id/item_name",
+          "text": "2158"
+        }
+      }
+    },
+    {
+      "name": "confirm_existing_folder_name",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/button1",
+          "text": "OK"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/item_title",
+              "text": "Receipts"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "recognize_empty_folder_created",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/item_name",
+              "text": "Receipts"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/item_name",
+              "text": "keep.txt"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+              "text": "2158"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/parentPanel"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "description": "Public GUI engineering reference; no model and no private file evidence.",
+  "scenario_id": "filemanager_2158_fill_folder_name"
+}

@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "task_id": 2123,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "open_instance_directory",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/opoc_filesystem_item__title",
+          "text": "2123"
+        }
+      }
+    },
+    {
+      "name": "create_note",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/fab_add_new_item"
+        }
+      }
+    },
+    {
+      "name": "name_note",
+      "action": {
+        "action": "text",
+        "input_text": "meeting"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/new_file_dialog__name"
+        }
+      }
+    },
+    {
+      "name": "open_file_type",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/new_file_dialog__type"
+        }
+      }
+    },
+    {
+      "name": "choose_plain_text",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/text1",
+          "text": "Plain Text"
+        }
+      }
+    },
+    {
+      "name": "confirm_txt",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/button1",
+          "text": "OK"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/new_file_dialog__name",
+              "text": "meeting"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/new_file_dialog__ext",
+              "text": ".txt"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "complete_body",
+      "action": {
+        "action": "text",
+        "input_text": "Bring notes. Bring laptop.",
+        "wait_seconds": 2
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+          "text": ""
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/note__activity__text_note_title",
+              "text": "meeting"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "save_complete_body",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 2
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/action_save",
+          "enabled": "true"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+              "text": "Bring notes. Bring laptop."
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "finish_saved_note",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+              "text": "Bring notes. Bring laptop."
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/action_save",
+              "enabled": "false"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

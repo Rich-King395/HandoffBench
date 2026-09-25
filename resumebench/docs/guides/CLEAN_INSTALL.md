@@ -27,9 +27,9 @@ cp -n .env.example .env
 ## 2. 验证源码与配置
 
 ```bash
-.venv/bin/python main.py --help
-.venv/bin/python main.py --mode no_takeover --validate-only
-.venv/bin/python main.py --mode takeover --scenario clock_2001_label_alarm --validate-only
+.venv/bin/python main.py --task-id-space legacy --help
+.venv/bin/python main.py --task-id-space legacy --mode no_takeover --validate-only
+.venv/bin/python main.py --task-id-space legacy --mode takeover --scenario clock_2001_label_alarm --validate-only
 .venv/bin/python -m unittest discover -s tests -t . -p 'test_resumebench_*.py'
 ```
 
@@ -77,7 +77,7 @@ curl --fail http://127.0.0.1:4723/status
 ```bash
 .runtime/appium-venv/bin/python scripts/manage_resumebench_environment.py --help
 .runtime/appium-venv/bin/python scripts/manage_resumebench_environment.py create --help
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --help
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy --help
 ```
 
 当前五个分区是66本地、16在线、16浏览器／播客、12阅读／翻译、12习惯／天气实例。现有 manifest 名称及精确任务范围见[根 README](../../../README.md)和[批测指南](BATCH.md)。这些 manifest 绑定本机 AVD、快照和环境状态，不随源码提供；没有一键重建全部18 App基线的脚本，也没有一份基线准入全库 `--all`。

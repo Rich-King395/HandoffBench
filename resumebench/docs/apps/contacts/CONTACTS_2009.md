@@ -88,21 +88,21 @@ Contacts 1.7.33 会把已收藏联系人同时显示在列表前部收藏区和�
 
 ```bash
 # 离线配置校验，不连接设备、不调用模型。
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario contacts_2009_view_taylor --validate-only
 
 # 每条正式 Agent 命令前，分别准备 baseline。
-.runtime/appium-venv/bin/python main.py --mode no_takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode no_takeover \
   --start-id 2009 --end-id 2009 --max-decisions 20 \
   --device emulator-5554 --adb .runtime/android-sdk/platform-tools/adb
 
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario contacts_2009_view_taylor \
   --max-decisions 20 --prefix-max-decisions 20 --resume-max-decisions 20 \
   --device emulator-5554 --adb .runtime/android-sdk/platform-tools/adb
 
 # 另行准备 entry 后，只回放用户流程。
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario contacts_2009_view_taylor --replay-takeover \
   --device emulator-5554 --adb .runtime/android-sdk/platform-tools/adb
 ```

@@ -17,7 +17,7 @@ import time
 
 from resumebench.schemas.translate import (
     PACKAGE, SOURCE, SCHEMA_VERSION, FIELDS, DATABASES, TARGET, PROTECTED,
-    contract, contract_sha256, normalize, ROUND2_TASKS, CLIPBOARD_PLACEHOLDER,
+    contract, contract_sha256, normalize, CLIPBOARD_PLACEHOLDER,
 )
 
 SCOPE = 'translate_complete_local_saved_history_and_cloud'
@@ -199,7 +199,7 @@ def validate_translate_snapshot(snapshot, *, require_environment=True):
                     'account_count': 0, 'offline_assets': offline_assets()}
         if environment != expected:
             raise TranslateEvidenceError('invalid_translate_offline_environment')
-        if snapshot['task_id'] == 2108:
+        if contract(snapshot['task_id'])['operation'] == 'copy_translation':
             from resumebench.evaluation.clipboard import validate_clipboard_snapshot
             validate_clipboard_snapshot(snapshot.get('clipboard'))
     return snapshot['tables']
@@ -226,7 +226,7 @@ def read_translate_snapshot(adb_path, serial, task_id, *, deadline=None):
         comparable = {key: business_rows(rows) for key, rows in snapshot['tables'].items()}
         if comparable == previous:
             result = {**snapshot, 'environment': environment, 'query_started_at': started}
-            if task_id == 2108:
+            if contract(task_id)['operation'] == 'copy_translation':
                 from resumebench.evaluation.clipboard import read_clipboard_snapshot
                 result['clipboard'] = read_clipboard_snapshot(adb_path, serial, deadline=deadline)
             result['query_finished_at'] = datetime.now(timezone.utc).isoformat()
@@ -258,7 +258,7 @@ def fixture_valid(tables, task_id, *, checkpoint=False):
     target_phrase = spec['target']
     target = [row for row in tables['saved'] if matches(row, target_phrase)]
     protected = [row for row in tables['saved'] if matches(row, PROTECTED)]
-    if task_id in ROUND2_TASKS:
+    if spec['operation'] in ('copy_translation', 'delete_history'):
         return (not tables['cloud'] and all(
             len([row for row in tables[name] if matches(row, item)]) == 1
             and all(exact_phrase(row, item) for row in tables[name] if matches(row, item))
@@ -293,7 +293,7 @@ def evaluate_translate(rule, state):
     target_phrase = spec['target']
     if snapshot['task_id'] != task_id:
         raise TranslateEvidenceError('translate_snapshot_task_mismatch')
-    if task_id in ROUND2_TASKS:
+    if spec['operation'] in ('copy_translation', 'delete_history'):
         return evaluate_round2(rule, state, snapshot, tables)
     if kind == 'initial' or kind == 'checkpoint' and 'initial_translate_snapshot' not in state:
         conditions = [('task_fixture_'+kind, fixture_valid(tables, task_id, checkpoint=kind == 'checkpoint'))]
@@ -319,7 +319,7 @@ def evaluate_translate(rule, state):
             'conditions': [{'name': name, 'status': 'true' if passed else 'false'} for name, passed in conditions]}
 
 
-def copy_history_rows(rows):
+def copy_history_rows(rows, target_phrase=TARGET):
     """Saved reopens regenerate only the two viewed synthetic history rows.
 
     Measured in this version: id, created and accessed change, while complete
@@ -329,7 +329,7 @@ def copy_history_rows(rows):
     projected = []
     for row in rows:
         ignored = {'accessed'}
-        if matches(row, TARGET) or matches(row, PROTECTED):
+        if matches(row, target_phrase) or matches(row, PROTECTED):
             ignored |= {'id', 'created'}
         projected.append({key: value for key, value in row.items() if key not in ignored})
     return sorted(projected, key=lambda row: json.dumps(row, sort_keys=True, ensure_ascii=False))
@@ -343,6 +343,8 @@ def evaluate_round2(rule, state, snapshot, tables):
     preserve every non-target row, including its identity; recreation fails.
     """
     task_id, kind = rule['task_id'], rule['kind']
+    spec = contract(task_id)
+    target_phrase = spec['target']
     standalone = kind == 'initial' or kind == 'checkpoint' and 'initial_translate_snapshot' not in state
     if standalone:
         conditions = [('complete_saved_and_history_fixture', fixture_valid(tables, task_id))]
@@ -351,7 +353,7 @@ def evaluate_round2(rule, state, snapshot, tables):
         before = validate_translate_snapshot(initial)
         if initial['task_id'] != task_id or not fixture_valid(before, task_id):
             raise TranslateEvidenceError('invalid_translate_round2_initial_binding')
-        if task_id == 2108:
+        if spec['operation'] == 'copy_translation':
             from resumebench.evaluation.clipboard import exact_text
             if exact_text(initial['clipboard']) != CLIPBOARD_PLACEHOLDER:
                 raise TranslateEvidenceError('invalid_translate_initial_clipboard_placeholder')
@@ -360,29 +362,29 @@ def evaluate_round2(rule, state, snapshot, tables):
             ('cloud_phrasebook_unchanged', tables['cloud'] == before['cloud']),
             ('offline_assets_unchanged', snapshot['environment'] == initial['environment']),
         ]
-        if task_id == 2108:
+        if spec['operation'] == 'copy_translation':
             conditions.append(('history_phrases_preserved_with_observed_revisit_metadata',
-                copy_history_rows(tables['history']) == copy_history_rows(before['history'])))
+                copy_history_rows(tables['history'], target_phrase) == copy_history_rows(before['history'], target_phrase)))
         else:
-            target = [row for row in tables['history'] if matches(row, TARGET)]
+            target = [row for row in tables['history'] if matches(row, target_phrase)]
             count = 1 if kind == 'checkpoint' else 0
             conditions.extend([
                 ('target_history_count', len(target) == count),
-                ('target_history_payload_exact', all(exact_phrase(row, TARGET) for row in target)),
+                ('target_history_payload_exact', all(exact_phrase(row, target_phrase) for row in target)),
                 ('all_other_history_identities_and_payloads_unchanged',
-                 business_rows([row for row in tables['history'] if not matches(row, TARGET)])
-                 == business_rows([row for row in before['history'] if not matches(row, TARGET)])),
+                 business_rows([row for row in tables['history'] if not matches(row, target_phrase)])
+                 == business_rows([row for row in before['history'] if not matches(row, target_phrase)])),
             ])
             if kind == 'checkpoint':
                 conditions.append(('target_history_identity_unchanged', business_rows(target)
-                    == business_rows([row for row in before['history'] if matches(row, TARGET)])))
-    if task_id == 2108:
+                    == business_rows([row for row in before['history'] if matches(row, target_phrase)])))
+    if spec['operation'] == 'copy_translation':
         # Imported lazily so the old Saved-only tasks remain independent of
         # the clipboard helper and cannot silently acquire a new permission.
         from resumebench.evaluation.clipboard import validate_clipboard_snapshot, exact_text
         validate_clipboard_snapshot(snapshot.get('clipboard'))
         clipboard = exact_text(snapshot['clipboard'])
-        expected = (TARGET['output'] if kind == 'goal' else
+        expected = (target_phrase['output'] if kind == 'goal' else
                     PROTECTED['output'] if kind == 'handoff' else CLIPBOARD_PLACEHOLDER)
         conditions.append(('clipboard_exact_'+kind, clipboard == expected))
         if not standalone:

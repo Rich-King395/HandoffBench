@@ -83,20 +83,20 @@ Agent 需要重新完成新号码与新邮箱，保存原 aggregate/raw 联系�
 离线配置检查不连接设备、不调用模型：
 
 ```bash
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario contacts_2004_fill_email --validate-only
 ```
 
 准备好对应状态后可分别运行正常模式、接管模式或独立回放：
 
 ```bash
-.runtime/appium-venv/bin/python main.py --mode no_takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode no_takeover \
   --start-id 2004 --end-id 2004 --max-decisions 20 --device emulator-5554
 
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario contacts_2004_fill_email --max-decisions 20 --device emulator-5554
 
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario contacts_2004_fill_email --replay-takeover --device emulator-5554
 ```
 

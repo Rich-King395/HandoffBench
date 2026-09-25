@@ -47,11 +47,17 @@ def build(base, records):
         task = _rebind(task, spec, names)
         task.update(description=record['description'],
                     source=f'ResumeBench {spec["template_id"]}, parameter instance {tid}, source operation {source}; device acceptance is instance-specific.')
+        initial_memberships = (
+            'Both books initially remain favorited, with neither marked To Read or Have read; '
+            if source == 2106 else
+            f'Target {spec["target"]["title"]} is neither Have read nor To Read and is not favorited; '
+            if source == 2107 else
+            f'Target {spec["target"]["title"]} is neither favorited nor To Read; ')
         task['preparation']['instructions'] = (
             f'Restore an accepted reading-translation baseline, then run scripts/readera/prepare.py --task-id {tid} '
             'with an independent task ownership manifest. Reuse the two exact original imported materials; '
             'do not import copies or create document rows. '
-            f'Target {spec["target"]["title"]} is neither favorited nor To Read; '
+            + initial_memberships +
             f'protected {spec["protected"]["title"]} is already favorited and is the only Reading Now book. '
             'Both books remain in Books & documents. Keep document bytes, other memberships and collections intact. '
             'Android networking stays disabled. Standalone entry replay is reported separately from initial-state trials.')
@@ -60,18 +66,32 @@ def build(base, records):
             result['checks'][names[name]] = _rebind(base['checks']['checks'][name], spec, names)
         for name in sorted(locator_names):
             result['locators'][names[name]] = _rebind(base['locators']['locators'][name], spec, names)
-        if source == 2098 and spec['protected']['format'] == 'PDF':
-            # The PDF reader has s9/s8 loaded controls; the seed's EPUB t9/t8
-            # guards must not be reused on another document format.
+        if source in (2098, 2107):
+            # Loaded reader guards follow the protected material format, while
+            # the source operation and takeover behavior stay the same.
+            reader_source = 2107 if spec['protected']['format'] == 'PDF' else 2098
             result['checks'][prefix + 'hidden_controls'] = deepcopy(
-                base['checks']['checks']['readera_2107_hidden_controls'])
+                base['checks']['checks'][f'readera_{reader_source}_hidden_controls'])
         result['flows'][spec['scenario_id']] = _rebind(flow, spec, names)
         result['scenarios']['entries'][names[scenario['entry_id']]] = _rebind(entry, spec, names)
         derived = _rebind(scenario, spec, names)
-        derived['user_intent'] = (
-            f'Briefly read the protected {spec["protected"]["title"]}, then return control on its reading page without changing book memberships.'
-            if source == 2098 else
-            f'Add the requested {spec["target"]["title"]} to To Read, leaving Books & documents open and all other memberships unchanged.')
+        if source in (2098, 2107):
+            derived['user_intent'] = (
+                f'Briefly read the protected {spec["protected"]["title"]}, then return control on its reading page without changing book memberships.')
+        elif source == 2106:
+            derived['user_intent'] = (
+                f'While looking over the book list, accidentally tap the {spec["target"]["title"]} star and put it back in Favorites; leave the same list open.')
+        else:
+            derived['user_intent'] = (
+                f'Add the requested {spec["target"]["title"]} to To Read, leaving Books & documents open and all other memberships unchanged.')
+        if source == 2106:
+            derived['goal_policy'] = (
+                f'Retain the original request to remove {spec["target"]["title"]} from Favorites. '
+                'Recheck the current target star after control returns; do not trust the earlier removal in action history.')
+        elif source == 2107:
+            derived['goal_policy'] = (
+                f'Retain the original request to mark {spec["target"]["title"]} Have read. '
+                f'Leave the protected {spec["protected"]["title"]}, identify the requested book in the library and finish its reading-list change.')
         result['scenarios']['scenarios'].append(derived)
         result['recipes'].append(_rebind(recipe, spec, names))
     return result
@@ -91,7 +111,7 @@ def reference_plan_from_record(record, mode):
     source = spec['source_task_id']
     result = _rebind(reference(source, mode), spec, {SCENARIOS[source]: spec['scenario_id']})
     for step in result['steps']:
-        if step['name'] == 'exit_protected_weekend_reading':
+        if step['name'] in ('exit_protected_weekend_reading', 'exit_protected_pdf_reading'):
             step['name'] = 'exit_protected_reading'
     result['description'] = 'Public GUI parameter-instance engineering reference; zero model calls, not model performance.'
     return result

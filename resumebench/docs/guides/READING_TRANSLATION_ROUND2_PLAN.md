@@ -58,7 +58,7 @@ prepare显式部署有摘要绑定的剪贴板助手，并只写固定合成初�
 本轮四任务已通过设备工程验收，可使用以下命令对新四任务开展真实模型实验；命令中的Qwen可改为已接入的其他Agent：
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2106 2107 2108 2109 \
   --agent qwen \
   --device emulator-5558 \

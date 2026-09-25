@@ -17,7 +17,7 @@ from resumebench.evaluation.checks import Checker
 from tests.apps.loop.test_resumebench_loop_evidence import prepared, habit, verdict, encoded
 from tests.apps.loop.test_resumebench_loop_configuration import state, EDIT_ACTIVITY
 
-RECORDS = {row['task_id']: row for row in instance_records()}
+RECORDS = {row['task_id']: row for row in instance_records() if row['source_task_id'] in (2102, 2103)}
 ROOT = Path(__file__).resolve().parents[3]
 
 

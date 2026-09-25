@@ -61,7 +61,12 @@ class AppBatchLifecycleTests(unittest.TestCase):
     def test_snapshot_only_tasks_explicitly_refuse_local_cleanup(self):
         # VLC subtitle selection plus registered reading, translation, habit
         # and weather tasks require whole-environment restoration.
-        expected = frozenset({2030, *range(2098, 2122)})
+        # Read the declared App tasks independently of lifecycle's ID sets so
+        # later parameter batches do not leave a stale numeric whitelist here.
+        tasks = json.loads((PROJECT_ROOT / "resumebench/configs/tasks.json").read_text())["tasks"]
+        snapshot_apps = {"org.readera", "com.google.android.apps.translate",
+                         "org.isoron.uhabits", "org.breezyweather"}
+        expected = frozenset({2030, *(t["id"] for t in tasks if t["app"] in snapshot_apps)})
         self.assertEqual(lifecycle.SNAPSHOT_ONLY_TASK_IDS, expected)
         for task in lifecycle.SNAPSHOT_ONLY_TASK_IDS:
             with self.subTest(task=task), self.assertRaisesRegex(lifecycle.LifecycleError, "--environment-baseline"):

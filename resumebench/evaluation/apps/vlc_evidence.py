@@ -27,6 +27,7 @@ import xml.etree.ElementTree as ET
 
 from resumebench.evaluation.apps.file_evidence import FilesReader, _tree
 from resumebench.evaluation.apps.vlc_instances import playback_instance_files, playback_parameters, player_description
+from resumebench.schemas.vlc import deletion_instance_files
 
 SOURCE, PACKAGE = "android_vlc", "org.videolan.vlc"
 DATABASE = "/data/data/org.videolan.vlc/app_db/vlc_media.db"
@@ -62,6 +63,9 @@ FILE_SPECS = {
 }
 PLAYBACK_TASKS = frozenset({2025, *playback_instance_files()})
 FILE_SPECS.update(playback_instance_files())
+DELETION_TASKS = frozenset({2028, *deletion_instance_files()})
+COLLECTION_TASKS = DELETION_TASKS | {2029}
+FILE_SPECS.update(deletion_instance_files())
 # No credentials, lyrics, descriptions, network URLs or playback-speed cache.
 COLUMNS = {
     "Playlist": ("id_playlist", "name", "creation_date", "is_favorite"),
@@ -631,7 +635,7 @@ def evaluate_vlc(rule, state):
     """Return true/false; missing or malformed private/current-UI evidence is an error."""
     validate_vlc_rule(rule)
     snapshot = validate_vlc_snapshot(state.get("vlc_snapshot") if isinstance(state, dict) else None, rule["task_id"])
-    if rule["task_id"] in {2028, 2029}:
+    if rule["task_id"] in COLLECTION_TASKS:
         from resumebench.evaluation.apps.vlc_collections import evaluate_collections
         return evaluate_collections(rule, state, snapshot)
     if rule["task_id"] == 2030:

@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "task_id": 2164,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "open_task_directory",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.filemanager:id/item_name",
+          "text": "2164"
+        }
+      }
+    },
+    {
+      "name": "open_create_item",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.filemanager:id/items_fab"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+              "text": "2164"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "name_reports",
+      "action": {
+        "action": "text",
+        "input_text": "Recipes"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.filemanager:id/item_title"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/dialog_radio_directory",
+              "checked": "true"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "confirm_existing_folder_name",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/button1",
+          "text": "OK"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/item_title",
+              "text": "Recipes"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "recognize_empty_folder_created",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/item_name",
+              "text": "Recipes"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/item_name",
+              "text": "keep.txt"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+              "text": "2164"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/parentPanel"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "description": "Public GUI engineering reference; no model and no private file evidence."
+}

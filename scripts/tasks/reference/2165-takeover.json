@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "task_id": 2165,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "create_task",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/fab",
+          "content-desc": "Create new task"
+        }
+      }
+    },
+    {
+      "name": "enter_title",
+      "action": {
+        "action": "text",
+        "input_text": "ResumeBench request library card"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/title",
+          "class": "android.widget.EditText"
+        }
+      }
+    },
+    {
+      "name": "dismiss_keyboard_or_keep_handoff",
+      "action": {
+        "action": "back"
+      },
+      "wait_if_visible": {
+        "equals": {
+          "text": "ResumeBench 2165"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.tasks:id/title",
+              "class": "android.widget.EditText",
+              "text": "ResumeBench request library card"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Save",
+              "class": "android.widget.ImageButton"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "text": "Priority"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "set_high_priority",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.RadioButton",
+          "index": "4"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.view.View"
+          },
+          "descendant": {
+            "equals": {
+              "text": "Priority"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "save_task",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "Save",
+          "class": "android.widget.ImageButton"
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ],
+  "scenario_id": "tasks_2165_supply_due_date"
+}

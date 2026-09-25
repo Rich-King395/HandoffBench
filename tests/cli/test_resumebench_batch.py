@@ -105,7 +105,7 @@ class BatchTests(unittest.TestCase):
         self.addCleanup(self.process.stop)
 
     def plan(self, *extra):
-        return batch.build_plan(batch.parser().parse_args(self.base + list(extra)))
+        return batch.build_plan(batch.parser().parse_args(["--task-id-space", "legacy"] + self.base + list(extra)))
 
     def execute(self, *extra, change=None):
         plan, contexts = self.plan(*extra)
@@ -131,7 +131,7 @@ class BatchTests(unittest.TestCase):
                 for flag in ("--validate-only", "--dry-run"):
                     output = io.StringIO()
                     with self.subTest(provider=provider, flag=flag), redirect_stdout(output):
-                        self.assertEqual(batch.main(self.base + ["--agent", provider, flag]), 0)
+                        self.assertEqual(batch.main(["--task-id-space", "legacy"] + self.base + ["--agent", provider, flag]), 0)
                     value = json.loads(output.getvalue())
                     self.assertEqual(value["agent"], provider)
         self.assertFalse((self.directory / "batch").exists())
@@ -150,7 +150,7 @@ class BatchTests(unittest.TestCase):
             self.assertNotIn("--reset-test-alarm", trial["stages"]["run"]["argv"])
 
     def test_default_output_name_keeps_provider_modes_task_count_and_original_batch_id(self):
-        args = batch.parser().parse_args(self.base[:-2] + [
+        args = batch.parser().parse_args(["--task-id-space", "legacy"] + self.base[:-2] + [
             "--agent", "ui_voyager", "--modes", "replay", "takeover", "no_takeover", "--repetitions", "3"])
         with patch.object(Path, "mkdir", side_effect=AssertionError("Planning created a directory")):
             plan, _ = batch.build_plan(args)
@@ -170,14 +170,14 @@ class BatchTests(unittest.TestCase):
             for flag in ("--validate-only", "--dry-run"):
                 output = io.StringIO()
                 with self.subTest(flag=flag), redirect_stdout(output):
-                    self.assertEqual(batch.main(self.base[:-2] + ["--modes", "no_takeover", flag]), 0)
+                    self.assertEqual(batch.main(["--task-id-space", "legacy"] + self.base[:-2] + ["--modes", "no_takeover", flag]), 0)
                 value = json.loads(output.getvalue())
                 if flag == "--dry-run":
                     self.assertEqual(Path(value["directory"]).parent, ROOT / "results")
                     self.assertTrue(Path(value["directory"]).name.startswith("qwen_no_takeover_1tasks_"))
 
     def test_default_replay_directory_identifies_a_model_free_experiment(self):
-        args = batch.parser().parse_args(self.base[:-2] + ["--agent", "deepseek", "--modes", "replay"])
+        args = batch.parser().parse_args(["--task-id-space", "legacy"] + self.base[:-2] + ["--agent", "deepseek", "--modes", "replay"])
         plan, _ = batch.build_plan(args)
         self.assertEqual(Path(plan["directory"]), ROOT / "results" / f'no_model_replay_1tasks_{plan["batch_id"]}')
         self.assertEqual(plan["agent"], "deepseek")

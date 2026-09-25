@@ -132,6 +132,15 @@ class PrivateAppIntegrationTests(unittest.TestCase):
         spec = SOURCES[source]
         return getattr(self.modules[spec["module"]], spec["reader"])
 
+    def test_fixture_audit_without_active_task_metadata_can_bind_initial_tasks(self):
+        device = AppDevice("android_tasks")
+        recorder = RunRecorder(Path(self.temp.name) / "standalone_audit")
+        state = recorder.capture(device, actor="evaluator", phase="preflight")
+        evidence = recorder.verification_evidence(device, Checker(configuration("android_tasks")),
+                                                   ["home"], state, phase="preflight")
+        self.assertEqual(evidence["tasks_snapshot"]["value"], "initial")
+        self.assertEqual(recorder.initial_evidence["tasks_snapshot"], evidence["tasks_snapshot"])
+
     def test_version_gate_and_same_package_ui_reference(self):
         for source, spec in SOURCES.items():
             for version in range(1, 7):

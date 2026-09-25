@@ -22,7 +22,7 @@ if str(ROOT) not in sys.path:
 
 from resumebench.devices.appium import AppiumDevice
 from resumebench.evaluation.apps.wikipedia_evidence import (
-    PACKAGE, TASKS, SAVE_TASKS, task_article_title,
+    PACKAGE, TASKS, SAVE_TASKS, task_article_title, operation_source, metadata_parameters,
     business_inventory, evaluate_wikipedia, read_wikipedia_snapshot,
 )
 from scripts.wikipedia.fixture import prepare_wikipedia_fixture
@@ -306,16 +306,16 @@ class WikipediaPreparer:
 
     def open_list_dialog(self):
         self.click('list_overflow')
-        key = 'edit_menu' if self.task_id == 2031 else 'delete_menu'
+        key = 'edit_menu' if operation_source(self.task_id) == 2031 else 'delete_menu'
         self.wait(lambda tree: self.unique(tree, key), 'owned_list_menu', activity=LIST_ACTIVITY)
         self.click(key)
-        if self.task_id == 2031:
+        if operation_source(self.task_id) == 2031:
             from resumebench.evaluation.apps.wikipedia_evidence import METADATA_INITIAL_DESCRIPTION
-            return self.wait(lambda tree: self.unique(tree, 'edit_title', text=TASKS[2031]['source'])
-                             and self.unique(tree, 'edit_description', text=METADATA_INITIAL_DESCRIPTION)
+            return self.wait(lambda tree: self.unique(tree, 'edit_title', text=TASKS[self.task_id]['source'])
+                             and self.unique(tree, 'edit_description', text=metadata_parameters(self.task_id)['initial_description'])
                              and self.unique(tree, 'confirm_ok'), 'edit_original_list', activity=LIST_ACTIVITY)
         return self.wait(lambda tree: self.unique(tree, 'confirm_message',
-                         text='Are you sure you want to delete '+TASKS[2032]['source']+'?')
+                         text='Are you sure you want to delete '+TASKS[self.task_id]['source']+'?')
                          and self.unique(tree, 'confirm_ok'), 'delete_original_list', activity=LIST_ACTIVITY)
 
     def prepare_appearance(self, state):
@@ -397,7 +397,7 @@ class WikipediaPreparer:
         elif state == 'entry':
             if self.task_id in SAVE_TASKS:
                 captured = self.open_article_search()
-            elif self.task_id in (2031, 2032):
+            elif operation_source(self.task_id) in (2031, 2032):
                 captured = self.open_list_dialog()
             else:
                 self.click('article_row_title', text=task_article_title(self.task_id))

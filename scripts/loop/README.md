@@ -32,7 +32,7 @@
 从项目根目录运行 Loop 两项的两模式模型实验，共4次trial：
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2102 2103 --agent qwen \
   --device emulator-5558 --appium-url http://127.0.0.1:4727 \
   --environment-baseline .runtime/environment-baselines/habit-weather-v1-cold.json \
@@ -92,3 +92,56 @@
 | 2119 | 2103 重命名习惯 | 将原 `Evening Walk` 改为 `Walk 20 Minutes`，完整原设置与历史保持；用户丢弃未保存的改名草稿，在原详情交还，Agent 再次完成改名 |
 
 每个实例使用独立任务 ID、场景 ID、参数摘要、ownership manifest 和两模式参考路径。私有数据库快照也绑定参数摘要，旧任务或另一个实例的证据不能交叉使用。2118 初态禁止目标已存在，已完成的创建要求恢复快照；2119 仅允许在全部其他字段及历史未变时，将已归属的目标名称恢复成 `Evening Walk`。准备入口动态读取已正式注册的实例，无需按 ID 范围猜测。
+
+## 归档／删除参数实例：2134–2135
+
+2134 复用2110归档模板，目标为 `Morning Stretch`（Question：`Did you stretch this morning?`）。用户在单选入口提前完成归档，交还活动列表；Agent 通过显示已归档习惯及 `Unarchive` 菜单核验完成。新场景 `loop_2134_complete_archive` 标记为 `4_goal_completed`。
+
+2135 复用2111删除模板，目标为受控 `Practice Spanish`（Question：`Did you practice Spanish today?`）。用户取消删除确认，查看同一习惯的统计详情后交还；Agent 重新打开删除确认并完成删除。新场景 `loop_2135_review_before_delete` 标记为 `2_context_switch`：确认取消没有持久化业务变化或已填写草稿，不能据此声称进展回退。旧2111场景及其历史标签保持原样。
+
+准备器从已接受快照保留原 `Evening Walk`、`Water Plants` 和所有其他记录，在试验外追加一个独立目标及两条固定打卡历史。目标 ID 为实例 ID，UUID 由任务与参数摘要派生；每实例 manifest 绑定原快照、准备后全量业务状态和目标身份。已有同名目标、ID／UUID／历史 ID 冲突均拒绝，现有字段和历史不会被覆盖。已有 manifest 下已归档、已删除或保护项变化都要求恢复快照，不能重建目标。新试验仍须先由生命周期加载不可变快照，再以独立 manifest 准备。
+
+两个实例复用现有选择、确认框、取证和参考执行逻辑。归档目标只允许 `archived: 0→1`；删除目标只允许删除其对象及对应历史，其余完整业务数据必须相等。普通／接管参考分别为2134的8／6步、2135的5／7步（均含done）。设备工程验收由本批统一执行，参考路径和离线测试本身不代表设备验收或模型成绩。
+
+## 2161：创建习惯时补充Notes
+
+2026-09-25新增参数实例，复用2102的 `loop.create_habit.v1` 操作目标，接管行为改为“补充或修改其他信息”。任务创建唯一每日Yes/No习惯 `Read After Lunch`，Question为 `Did you read after lunch today?`，Reminder Off，不打卡。普通模式不要求预设用户Notes。
+
+- 固定入口：Create habit表单中名称已填，Question和Notes为空，尚未保存。接管只填写习惯Notes `Keep a book beside the chair.`，交还同一个未保存草稿；Question仍为空，原所有习惯和打卡记录不变。
+- 恢复要求：Agent填写原请求的Question并保存一次，保留界面中的Notes。两模式共享公开“保留用户已填写Notes”条款，不向Agent提前提供私有文字。
+- 数据字段为 `Habits.description`；不是打卡记录 `Repetitions.notes`。新变体 `additional_note` 严格绑定独立参数哈希。只有有效接管才激活 `loop_2161_user_note`；最终SQLite取证必须证明目标唯一、原要求满足、Notes准确保存以及所有旧对象和历史保持。接管前／无接管不要求未知用户文字。
+- 正式参数记录在 `resumebench/configs/instances.json`；`additional_note.py`只维护该变体的派生配置。离线测试使用 `tests/fixtures/recorded_inputs/loop/additional_note_instances.json` 的维护副本，并与本批公开XML及来源记录一起归档；正式运行不读取该测试副本。`reference/2161-{no_takeover,takeover}.json`是两条维护的公开动作参考，均7次决策；参考不填用户Notes。
+
+2161已在 `habit-weather-v5`（5558／4727）完成5/5无模型设备验收：普通／接管完整参考各一次，均7次决策（接管前3、恢复4），新增流程独立重放3/3 VALID，全部首次通过；模型调用0次。原始证据：`artifacts/resumebench-takeover-balance-batch2-20260925/loop-acceptance-v1/summary.json`。该manifest由v4完整恢复核验推广，只新增2161准入且复用不可变快照；不覆盖v4。终态封存留现场，无末尾reset。测试夹具保存本次公开入口和交还XML，不依赖历史artifacts运行。全批状态以根目录CAPABILITIES与接管均衡第二批指南为准。
+
+
+## 第三批Notes参数实例：2170–2172
+
+2026-09-25：三例已正式注册，设备工程验收6/6首次通过；复用2161的 `additional_note` 行为及2102的 `loop.create_habit.v1` 操作模板。每例普通／接管完整无模型参考各一次，共6条；独立接管重放0次，真实GUI Agent调用0次。全批范围和状态见[第三批指南](../../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH3.md)。本批已建立新准入 `habit-weather-v6`（18例，5558／4727），旧v5的15例范围保留；公共晋级与本批三例任务验收均已通过。
+
+| 实例 | 新习惯名称 | 请求的Question | 用户补充Notes |
+| --- | --- | --- | --- |
+| 2170 | Practice Guitar | Did you practice guitar today? | Keep the guitar by the chair. |
+| 2171 | Stretch After Work | Did you stretch after work today? | Place the mat beside the desk. |
+| 2172 | Plan Tomorrow | Did you plan for tomorrow? | Keep a notebook on the desk. |
+
+三例均要求唯一每日Yes/No习惯、Reminder Off，不打卡；固定入口仍为名称已填、Question和Notes为空的新建草稿。用户仅补Notes，Agent随后填写原要求的Question并保存一次，保护全部原习惯及完整打卡历史。用户Notes只在有效接管后成为私有保留判据，普通模式不要求产生该文字。
+
+继续复用 `prepare.py`、`instance_config.py`、`additional_note.py`、原取证与授权机制；只新增正式参数和 `reference/<task_id>-<mode>.json` 中2170–2172对应的六份参考文件。三例已通过参考均为普通7／接管7次决策（接管前3＋恢复4）。这是无模型工程验收，不代表模型成绩。
+
+本批Loop证据：`artifacts/resumebench-takeover-balance-batch3-20260925/loop-reference-v1/summary.json`。全批24条有效参考的跨版本汇总保留本组6条成功证据；另一分区2165参考可见性修复后的定向续验不影响Loop已验证路径，也未重复执行这些成功参考。失败及source复用说明见第三批指南。
+
+## 第五批Notes参数实例：2197–2200
+
+2026-09-25：四例已注册，复用2161及2170–2172的成熟 `additional_note` 路径和2102的 `loop.create_habit.v1` 模板。新 `habit-weather-v7` 在旧v6的18例基础上准入本组四例，共22例，公共环境晋级已通过；本组两模式完整参考设备工程验收8/8通过，4次接管均VALID且恢复成功，真实模型未测，见[第五批指南](../../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH5.md)。旧v6准入范围及历史证据保持。
+
+| 实例／场景 | 新习惯名称 | 请求的Question | 用户补充Notes |
+| --- | --- | --- | --- |
+| 2197／`loop_2197_add_note` | Drink Water | Did you drink water today? | Keep a glass beside the kettle. |
+| 2198／`loop_2198_add_note` | Tidy Desk | Did you tidy your desk today? | Clear a small space before dinner. |
+| 2199／`loop_2199_add_note` | Practice Drawing | Did you practice drawing today? | Keep pencils in the top drawer. |
+| 2200／`loop_2200_add_note` | Write Journal | Did you write in your journal today? | Leave the journal by the lamp. |
+
+四例均创建唯一每日Yes/No习惯、Reminder Off，不打卡。固定入口为名称已填、Question和Notes为空且未保存的创建表单；用户仅补Notes并交还同一草稿，Agent填写原请求的Question并保存一次。Notes属于习惯字段 `Habits.description`，不是打卡记录 `Repetitions.notes`；保护全部原习惯、设置和完整打卡历史。仅有效接管激活对应Notes保留判据，普通模式不要求产生脚本中的用户文字。
+
+本组只新增参数记录及八份 `reference/<task_id>-<mode>.json`，沿用既有参数器、准备器、取证和参考生成逻辑。普通／接管参考均7次决策，含done；接管前3次、恢复4次，共享20次总预算。8条完整参考均已独立恢复、准备并完成设备工程验收，4次接管均VALID且恢复成功；独立接管重放0次，模型调用0次。原始证据：`artifacts/resumebench-takeover-balance-batch5-20260925/loop-reference-v1/summary.json`；全批28条参考聚合审计：`artifacts/resumebench-takeover-balance-batch5-20260925/acceptance-summary.json`。

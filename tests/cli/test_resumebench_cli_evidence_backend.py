@@ -47,7 +47,7 @@ class CliEvidenceBackendTests(unittest.TestCase):
                         "maps_units_initial": {"maps_preferences"}, "maps_units_goal": {"maps_preferences"}}
 
     def args(self, **overrides):
-        values = dict(mode="no_takeover", tasks_config=None, takeover_config=None, scenario=None,
+        values = dict(task_id_space="legacy", mode="no_takeover", tasks_config=None, takeover_config=None, scenario=None,
                       max_decisions=None, prefix_max_decisions=None, resume_max_decisions=None,
                       validate_only=False, check_device=True, replay_takeover=False,
                       adb="/synthetic/adb", output_dir=self.output, appium_url="http://synthetic-appium.invalid:4723",

@@ -21,3 +21,5 @@
 - 每页附 `.activity.json`；`delete_activity.txt` 来自真实确认框期间的 Android activity 栈，绑定当前 resumed ShowHabitActivity 的 habit/3。
 
 原始来源：`artifacts/resumebench-loop-breezy-round2-20260924/calibration/screens/`。这里只复制稳定公开 XML 和身份取证文本作为离线回归夹具；正式执行不依赖 artifacts。两类 fixture 的旧文件原样保留。
+
+2026-09-25 Notes-only新增输入已统一放入 [recorded_inputs/loop](../../../fixtures/recorded_inputs/loop/README.md)，与对应参数副本一起维护。旧夹具保留原位置。

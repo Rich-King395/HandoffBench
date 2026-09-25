@@ -454,7 +454,7 @@ def main(argv=None):
         if args.task_id == 2030:
             from scripts.vlc.prepare_subtitles import VlcSubtitlePreparer
             worker = VlcSubtitlePreparer(device, args.task_id, directory, report, checker=checker)
-        elif args.task_id in {2028, 2029}:
+        elif args.task_id in vlc.COLLECTION_TASKS:
             from scripts.vlc.prepare_collections import VlcCollectionPreparer
             worker = VlcCollectionPreparer(device, args.task_id, directory, report, checker=checker)
         else:

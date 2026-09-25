@@ -25,6 +25,7 @@ if str(ROOT) not in sys.path:
 from scripts import run_resumebench_batch as batch
 from resumebench.batch import planning
 from resumebench.environments.journal import atomic_write_json
+from resumebench.core.numbering import NUMBERING_PATH, NUMBERING_VERSION, instance_id, resolve_task_ids
 
 SCOPE = "environment_qualification"
 
@@ -34,6 +35,8 @@ def parser():
     selection = result.add_mutually_exclusive_group(required=True)
     selection.add_argument("--tasks", type=batch.positive, nargs="+")
     selection.add_argument("--all", dest="all_tasks", action="store_true")
+    result.add_argument("--task-id-space", choices=("public", "legacy"), default="public",
+                        help="Task selection uses public instance numbers by default; legacy selects stable task IDs")
     result.add_argument("--baseline", "--environment-baseline", dest="baseline", type=Path, required=True)
     result.add_argument("--modes", choices=("baseline", "replay"), nargs="+", default=["baseline"])
     result.add_argument("--repetitions", type=batch.positive, default=1)
@@ -51,7 +54,9 @@ def parser():
 
 def build_plan(args):
     """Reuse frozen batch contracts; remove every baseline Agent command."""
-    argv = (["--all"] if args.all_tasks else ["--tasks", *map(str, args.tasks)]) + [
+    task_ids = [] if args.all_tasks else resolve_task_ids(args.tasks, args.task_id_space)
+    argv = (["--all"] if args.all_tasks else ["--tasks", *map(str, task_ids)]) + [
+        "--task-id-space", args.task_id_space if args.all_tasks else "legacy",
         "--device", args.device, "--adb", str(args.adb), "--appium-url", args.appium_url,
         "--environment-baseline", str(args.baseline), "--tasks-config", str(args.tasks_config),
         "--environment-verification", "full",
@@ -69,8 +74,12 @@ def build_plan(args):
     # Qualification proves restoration itself. Keep that diagnostic policy
     # separate from normal experiments, which only restore before each trial.
     plan["environment"].update(reset_policy="before_and_after_trial", verification_level="full")
-    plan.update(scope=SCOPE, model_calls=0, agent=None, evaluation_status="not_evaluated")
+    plan.update(scope=SCOPE, model_calls=0, agent=None, evaluation_status="not_evaluated",
+                task_id_space="legacy", selection_id_space=args.task_id_space, numbering_version=NUMBERING_VERSION)
+    plan["instance_ids"] = [instance_id(tid) for tid in plan["task_ids"]]
     for trial in plan["trials"]:
+        trial["instance_id"] = instance_id(trial["task_id"])
+        trial["numbering_version"] = NUMBERING_VERSION
         trial["environment"].update(reset_policy="before_and_after_trial", verification_level="full")
         trial["stages"]["environment_reset"] = {
             "operation": "environment_restore", "baseline_id": plan["environment"]["baseline_id"],
@@ -85,9 +94,11 @@ def build_plan(args):
             command = trial["stages"]["run"]["argv"]
             offset = command.index("--agent")
             del command[offset:offset + 2]
-    own_path = str(Path(__file__).resolve())
-    plan["sources"] = [entry for entry in plan["sources"] if entry["path"] != own_path]
-    plan["sources"].append({"path": own_path, "sha256": hashlib.sha256(Path(own_path).read_bytes()).hexdigest()})
+    existing_sources = {entry["path"] for entry in plan["sources"]}
+    for source_path in (Path(__file__).resolve(), NUMBERING_PATH):
+        own_path = str(source_path.resolve())
+        if own_path not in existing_sources:
+            plan["sources"].append({"path": own_path, "sha256": hashlib.sha256(source_path.read_bytes()).hexdigest()})
     validate_execution_plan(plan)
     return plan, contexts
 
@@ -142,7 +153,11 @@ def run_plan(plan, contexts, *, executor=None, environment_factory=None):
     summary = {"schema_version": 1, "scope": SCOPE, "model_calls": 0, "agent_decisions": 0,
                "task_success": None, "recovery_success": None, "evaluation_status": "not_evaluated",
                "started_at": batch.now(), "status": "RUNNING", "environment": environment,
-               "trials": [{"id": trial["id"], "task_id": trial["task_id"], "app": trial["app"],
+               "numbering_version": plan.get("numbering_version"), "task_id_space": "legacy",
+               "selection_id_space": plan.get("selection_id_space", "legacy"),
+               "trials": [{"id": trial["id"], "task_id": trial["task_id"],
+                           "instance_id": trial.get("instance_id"), "app": trial["app"],
+                           "numbering_version": trial.get("numbering_version", plan.get("numbering_version")),
                            "mode": trial["qualification_mode"], "scenario_id": trial["scenario_id"],
                            "repetition": trial["repetition"], "status": "NOT_RUN", "stages": {},
                            "task_success": None, "recovery_success": None, "model_calls": 0,
@@ -157,10 +172,11 @@ def run_plan(plan, contexts, *, executor=None, environment_factory=None):
                     "Engineering qualification only; no model calls or Agent task scores.", "",
                     f'Completed: {counts["complete"]}/{counts["planned"]}; verified resets: '
                     f'{counts["resets_verified"]}/{counts["reset_attempts"]}.', "",
-                    "| Task | Mode | Scenario | Status | Failure |", "| --- | --- | --- | --- | --- |"]
+                    "| Instance | Legacy task | Mode | Scenario | Status | Failure |",
+                    "| --- | --- | --- | --- | --- | --- |"]
             for item in summary["trials"]:
                 error = item.get("error", {}).get("message", "").replace("|", "\\|").replace("\n", " ")
-                rows.append(f'| {item["task_id"]} | {item["mode"]} | {item["scenario_id"] or ""} | {item["status"]} | {error} |')
+                rows.append(f'| {item["instance_id"] if item["instance_id"] is not None else ""} | {item["task_id"]} | {item["mode"]} | {item["scenario_id"] or ""} | {item["status"]} | {error} |')
             (directory / "report.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
         except Exception as exc:
             raise batch.EvidencePersistenceError("Cannot persist qualification evidence; preserve the device scene") from exc
@@ -302,7 +318,11 @@ def main(argv=None):
         plan, contexts = build_plan(args)
         if args.validate_only or args.dry_run:
             result = plan if args.dry_run else {"scope": SCOPE, "configuration": "valid", "model_calls": 0,
-                                               "device_checked": False, "cases": len(plan["trials"])}
+                                               "device_checked": False, "cases": len(plan["trials"]),
+                                               "task_ids": plan["task_ids"],
+                                               "instance_ids": plan.get("instance_ids"),
+                                               "numbering_version": plan.get("numbering_version"), "task_id_space": "legacy",
+                                               "selection_id_space": args.task_id_space}
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
         code, summary = run_plan(plan, contexts)

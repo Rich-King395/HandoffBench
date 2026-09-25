@@ -67,20 +67,20 @@ Provider 只用于私有初态和终态评分。接管触发、导航、填写�
 
 ```bash
 # 离线校验，不使用设备或 Agent。
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario calendar_2010_protect_review_note --validate-only
 
 # 每次从独立准备的 baseline 开始正常任务。
-.runtime/appium-venv/bin/python main.py --mode no_takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode no_takeover \
   --start-id 2010 --end-id 2010 --max-decisions 20 --device emulator-5554
 
 # 重新准备 baseline，再运行接管模式。
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario calendar_2010_protect_review_note --max-decisions 20 --prefix-max-decisions 20 \
   --resume-max-decisions 20 --device emulator-5554
 
 # 独立准备 entry 后，只重放八步用户流程，0 Agent 调用。
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario calendar_2010_protect_review_note --replay-takeover --device emulator-5554
 ```
 

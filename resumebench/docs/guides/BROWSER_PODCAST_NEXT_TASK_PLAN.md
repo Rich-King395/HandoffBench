@@ -74,7 +74,7 @@ Chrome当前官方Android帮助列出编辑书签和移动到文件夹，但官�
 本批四例使用专用`emulator-5558`／Appium4727与新`browser-podcast-v4.json`。确认设备未运行其它实验后，正常两模式批测可使用：
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2090 2091 2092 2093 \
   --agent qwen \
   --device emulator-5558 \

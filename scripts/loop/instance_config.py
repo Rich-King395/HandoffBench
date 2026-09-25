@@ -52,14 +52,25 @@ def build(base, records):
         derived = _rebind(task, spec, names)
         derived.update(description=record['description'],
             source=f'ResumeBench {spec["template_id"]}, parameter instance {tid}, source operation {source}; device acceptance is instance-specific.')
-        derived['preparation']['instructions'] = (
-            f'Restore an accepted habit-weather baseline, then run scripts/loop/prepare.py --task-id {tid} '
-            'with its independent task ownership manifest. Preserve the original Water Plants, Evening Walk '
-            'with its complete two-check-in history, and every other habit. '
-            + (f'The target {spec["target"]["name"]} must be absent. ' if source == 2102 else
-               f'The original Evening Walk identity must remain; {spec["target"]["new_name"]} must be absent. ')
-            + 'Start on the Habits list. Never claim a preexisting created habit by name, clear app data, '
-            'or rewrite check-in records. Entry checkpoint runs are replay-only.')
+        if source in (2110, 2111):
+            instructions = (
+                f'Restore an accepted habit-weather baseline, then run scripts/loop/prepare.py --task-id {tid} '
+                'with --seed-owned-habits and a fresh independent task ownership manifest. '
+                f'The preparer creates the absent controlled {spec["target"]["name"]} fixture with two check-ins '
+                'and binds its exact identity and complete history. Preserve all original habits and check-ins, '
+                'including Evening Walk and Water Plants. Start on the unselected Habits list. '
+                'Never claim a preexisting same-name target or reconstruct a completed target; restore the snapshot '
+                'before each new trial. Entry checkpoint runs are replay-only.')
+        else:
+            instructions = (
+                f'Restore an accepted habit-weather baseline, then run scripts/loop/prepare.py --task-id {tid} '
+                'with its independent task ownership manifest. Preserve the original Water Plants, Evening Walk '
+                'with its complete two-check-in history, and every other habit. '
+                + (f'The target {spec["target"]["name"]} must be absent. ' if source == 2102 else
+                   f'The original Evening Walk identity must remain; {spec["target"]["new_name"]} must be absent. ')
+                + 'Start on the Habits list. Never claim a preexisting created habit by name, clear app data, '
+                'or rewrite check-in records. Entry checkpoint runs are replay-only.')
+        derived['preparation']['instructions'] = instructions
         result['tasks'].append(derived)
         for name in sorted(check_names):
             result['checks'][names[name]] = _rebind(base['checks']['checks'][name], spec, names)
@@ -71,8 +82,16 @@ def build(base, records):
         if source == 2102:
             derived['user_intent'] = (f'Review the filled daily {spec["target"]["name"]} habit, '
                 'save it yourself, and return control on its details without checking it in.')
+        derived_recipe = _rebind(recipe, spec, names)
+        if source == 2111:
+            # Canceling a confirmation changes the page, not persisted task progress.
+            derived['tags'] = ['2_context_switch', 'task_specific']
+            derived_recipe['scenarios'][0]['takeover_type'] = ['2_context_switch']
         result['scenarios']['scenarios'].append(derived)
-        result['recipes'].append(_rebind(recipe, spec, names))
+        result['recipes'].append(derived_recipe)
+        if spec.get('takeover_variant') == 'additional_note':
+            from scripts.loop.additional_note import extend_fragment
+            extend_fragment(result, spec)
     return result
 
 
@@ -88,7 +107,11 @@ def reference_plan_from_record(record, mode):
     from scripts.loop.configuration import reference
     spec = spec_from_record(record)
     source = spec['source_task_id']
-    result = _rebind(reference(source, mode), spec, {SCENARIOS[source]: spec['scenario_id']})
+    source_mode = 'no_takeover' if spec.get('takeover_variant') == 'additional_note' else mode
+    result = _rebind(reference(source, source_mode), spec, {SCENARIOS[source]: spec['scenario_id']})
+    if spec.get('takeover_variant') == 'additional_note' and mode == 'takeover':
+        from scripts.loop.additional_note import reference as note_reference
+        result = note_reference(spec, result)
     result['description'] = 'Public GUI parameter-instance engineering reference; zero model calls, not model performance.'
     return result
 

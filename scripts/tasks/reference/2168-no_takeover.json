@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "task_id": 2168,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "inspect_first_original_task",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/title",
+          "class": "android.widget.TextView",
+          "text": "ResumeBench return history books"
+        }
+      }
+    },
+    {
+      "name": "return_to_owned_list",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "complete_original_1",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/completeBox"
+        },
+        "ancestor": {
+          "equals": {
+            "resource-id": "org.tasks:id/rowBody"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "org.tasks:id/title",
+              "text": "ResumeBench return history books"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "complete_original_2",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/completeBox"
+        },
+        "ancestor": {
+          "equals": {
+            "resource-id": "org.tasks:id/rowBody"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "org.tasks:id/title",
+              "text": "ResumeBench pack water bottle"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ]
+}

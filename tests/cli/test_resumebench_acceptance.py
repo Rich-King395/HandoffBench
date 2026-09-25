@@ -12,6 +12,7 @@ from unittest.mock import Mock, patch
 
 from scripts import run_resumebench_acceptance as acceptance
 from scripts import run_resumebench_batch as batch
+from resumebench.core.numbering import NUMBERING_PATH, NUMBERING_VERSION, instance_id
 
 
 def dummy_plan(directory, *, trials=1):
@@ -39,15 +40,16 @@ def restore_receipt():
 
 class AcceptancePlanningTests(unittest.TestCase):
     def test_defaults_are_explicit_model_free_kinds_and_three_replays(self):
-        args = acceptance.parser().parse_args(["--tasks", "2042", "--device", "emulator-test",
+        args = acceptance.parser().parse_args(["--tasks", str(instance_id(2042)), "--device", "emulator-test",
                     "--baseline", "/tmp/baseline.json", "--output", "/tmp/acceptance"])
+        self.assertEqual(args.task_id_space, "public")
         self.assertEqual(args.kinds, ["reference", "replay"])
         self.assertEqual(args.replay_repetitions, 3)
 
     def test_plan_replaces_all_model_commands_and_freezes_reference_files(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            args = acceptance.parser().parse_args(["--tasks", "2042", "--device", "emulator-test",
+            args = acceptance.parser().parse_args(["--tasks", str(instance_id(2042)), "--device", "emulator-test",
                     "--baseline", str(root / "baseline.json"), "--output", str(root / "output")])
             captured = []
             def plan(formal):
@@ -76,6 +78,27 @@ class AcceptancePlanningTests(unittest.TestCase):
                 else: self.assertIn("--replay-takeover", argv)
             self.assertFalse(args.output.exists())
             self.assertEqual(captured[0].on_task_error, "stop")
+            self.assertEqual(captured[0].tasks, [2042])
+            self.assertEqual(captured[0].task_id_space, "legacy")
+            self.assertEqual(result["task_id_space"], "legacy")
+            self.assertEqual(result["selection_id_space"], "public")
+            self.assertEqual(result["numbering_version"], NUMBERING_VERSION)
+            self.assertTrue(all(t["instance_id"] == instance_id(2042) for t in result["trials"]))
+            self.assertIn(str(NUMBERING_PATH.resolve()), {source["path"] for source in result["sources"]})
+
+    def test_legacy_ids_require_an_explicit_selection_space(self):
+        common = ["--device", "emulator-test", "--baseline", "/tmp/baseline.json",
+                  "--output", "/tmp/acceptance"]
+        with patch.object(batch, "build_plan") as build:
+            with self.assertRaisesRegex(ValueError, "public instance"):
+                acceptance.build_plan(acceptance.parser().parse_args(["--tasks", "2042", *common]))
+            build.assert_not_called()
+        args = acceptance.parser().parse_args(["--tasks", "157", "--task-id-space", "legacy", *common])
+        with patch.object(batch, "build_plan", side_effect=RuntimeError("captured")) as build:
+            with self.assertRaisesRegex(RuntimeError, "captured"):
+                acceptance.build_plan(args)
+        self.assertEqual(build.call_args.args[0].tasks, [157])
+        self.assertEqual(build.call_args.args[0].task_id_space, "legacy")
 
     def test_missing_or_different_scenario_reference_is_rejected(self):
         context = {"recipe": {"adapter": "apps_v1"}}
@@ -87,7 +110,7 @@ class AcceptancePlanningTests(unittest.TestCase):
                 acceptance.reference_path(context, {"task_id": 9999, "mode": "no_takeover", "scenario_id": None})
 
     def test_duplicate_kinds_rejected_before_any_batch_planning(self):
-        args = acceptance.parser().parse_args(["--tasks", "2042", "--device", "emulator-test",
+        args = acceptance.parser().parse_args(["--tasks", str(instance_id(2042)), "--device", "emulator-test",
                     "--baseline", "/tmp/baseline.json", "--output", "/tmp/acceptance",
                     "--kinds", "replay", "replay"])
         with patch.object(batch, "build_plan") as build:
@@ -100,7 +123,7 @@ class AcceptancePlanningTests(unittest.TestCase):
             plan = {"task_ids": [2042], "trials": [{"kind": "reference"}, {"kind": "replay"}]}
             with patch.object(acceptance, "build_plan", return_value=(plan, {})), \
                  patch.object(acceptance, "run_plan") as run, redirect_stdout(io.StringIO()):
-                code = acceptance.main(["--tasks", "2042", "--device", "emulator-test",
+                code = acceptance.main(["--tasks", str(instance_id(2042)), "--device", "emulator-test",
                         "--baseline", str(Path(directory) / "baseline.json"), "--output", str(out), "--validate-only"])
             self.assertEqual(code, 0)
             run.assert_not_called()
@@ -225,11 +248,15 @@ class AcceptanceReferenceVerificationTests(unittest.TestCase):
 
 
 class AcceptanceLifecycleTests(unittest.TestCase):
-    def run_mocked(self, *, failure=None):
+    def run_mocked(self, *, failure=None, numbering=None):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         out = Path(temporary.name) / "out"
         plan = dummy_plan(out, trials=2)
+        if numbering is not None:
+            plan["numbering_version"] = numbering["version"]
+            for trial in plan["trials"]:
+                trial.update(instance_id=numbering["instance_id"], numbering_version=numbering["version"])
         manager = Mock()
         manager.assert_manifest = Mock()
         manager.restore.return_value = restore_receipt()
@@ -244,7 +271,8 @@ class AcceptanceLifecycleTests(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("{}")
             return path, {}
-        with patch.object(batch, "device_lock", return_value=nullcontext(41)) as lock, \
+        with patch.object(acceptance, "instance_id", side_effect=AssertionError("Do not reinterpret frozen plans")), \
+             patch.object(batch, "device_lock", return_value=nullcontext(41)) as lock, \
              patch.object(batch, "create_environment", return_value=manager), \
              patch.object(batch, "verify_sources"), \
              patch.object(batch, "execute_stage", side_effect=(batch.SourceIntegrityError("changed")
@@ -265,6 +293,16 @@ class AcceptanceLifecycleTests(unittest.TestCase):
         self.assertEqual(manager.restore.call_count, 2)
         self.assertEqual(manager.seal_result.call_count, 2)
         self.assertEqual(execute.call_count, 4)
+
+    def test_summary_uses_frozen_numbering_and_does_not_label_old_plans(self):
+        for numbering in (None, {"version": 7, "instance_id": 99}):
+            with self.subTest(numbering=numbering):
+                code, summary, _, _ = self.run_mocked(numbering=numbering)
+                self.assertEqual(code, 0)
+                self.assertEqual(summary["numbering_version"], numbering["version"] if numbering else None)
+                for trial in summary["trials"]:
+                    self.assertEqual(trial["instance_id"], numbering["instance_id"] if numbering else None)
+                    self.assertEqual(trial["numbering_version"], numbering["version"] if numbering else None)
 
     def test_ordinary_reference_failure_is_sealed_and_stops_without_retry(self):
         code, summary, manager, execute = self.run_mocked(failure="goal")

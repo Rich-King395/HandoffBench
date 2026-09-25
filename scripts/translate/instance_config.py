@@ -13,10 +13,16 @@ def instance_records():
     records = []
     for tid, source, text, translated in (
             (2116, 2100, 'The bus is late.', 'El autobús llega tarde.'),
-            (2117, 2101, 'The shop is open.', 'La tienda está abierta.')):
+            (2117, 2101, 'The shop is open.', 'La tienda está abierta.'),
+            (2132, 2108, 'The bus is late.', 'El autobús llega tarde.'),
+            (2133, 2109, 'The shop is open.', 'La tienda está abierta.')):
         scenario = SCENARIOS[source].replace(str(source), str(tid), 1)
-        operation = (f'translate "{text}" from English to Spanish offline and save the translation once in Saved.'
-                     if source == 2100 else f'remove the English-to-Spanish saved phrase "{text}" from Saved.')
+        operation = {
+            2100: f'translate "{text}" from English to Spanish offline and save the translation once in Saved.',
+            2101: f'remove the English-to-Spanish saved phrase "{text}" from Saved.',
+            2108: f'find the saved English-to-Spanish phrase "{text}" and copy its Spanish translation "{translated}" to the system clipboard.',
+            2109: f'delete only the English-to-Spanish phrase "{text}" from local translation History. Keep this same phrase in Saved.',
+        }[source]
         records.append({'task_id': tid, 'source_task_id': source, 'template_id': TEMPLATES[source],
                         'app': PACKAGE, 'scenario_id': scenario,
                         'source_scenario_id': SCENARIOS[source],
@@ -34,7 +40,10 @@ def _render(value, record):
                     f'--task-id {source}': f'--task-id {tid}',
                     TARGET['input']: params['source_text'],
                     TARGET['output']: params['translated_text'],
-                    'requested train phrase': 'requested phrase'}
+                    'requested train phrase': 'requested phrase',
+                    'the train phrase': 'the requested phrase',
+                    'the train translation': 'the requested Spanish translation',
+                    'the train and window phrases': 'the target and window phrases'}
     pattern = '|'.join(re.escape(key) for key in sorted(replacements, key=len, reverse=True))
     def transform(item):
         if isinstance(item, dict):

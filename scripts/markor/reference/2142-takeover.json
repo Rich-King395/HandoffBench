@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "task_id": 2142,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_task_directory",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/opoc_filesystem_item__title",
+          "text": "2142"
+        }
+      }
+    },
+    {
+      "name": "initial_select_draft",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 600
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/opoc_filesystem_item__title",
+          "text": "draft.txt"
+        }
+      }
+    },
+    {
+      "name": "initial_open_rename",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/action_rename_selected_item"
+        }
+      }
+    },
+    {
+      "name": "initial_select_name",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 1000
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/new_name",
+          "text": "draft.txt"
+        }
+      }
+    },
+    {
+      "name": "initial_select_all",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/floating_toolbar_menu_item_text",
+          "text": "Select all"
+        }
+      }
+    },
+    {
+      "name": "initial_type_name",
+      "action": {
+        "action": "text",
+        "input_text": "meeting.txt"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/new_name",
+              "text": "draft.txt"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "android:id/floating_toolbar_menu_item_text",
+              "text": "Cut"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "dismiss_visible_keyboard",
+      "action": {
+        "action": "back"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/note__activity__text_note_title",
+              "text": "keep"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+              "text": "Keep this note unchanged."
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/action_save",
+              "enabled": "false"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.inputmethod.latin:id/keyboard_holder"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "leave_protected_note",
+      "action": {
+        "action": "back"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/note__activity__text_note_title",
+              "text": "keep"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+              "text": "Keep this note unchanged."
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/action_save",
+              "enabled": "false"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.inputmethod.latin:id/keyboard_holder"
+            }
+          },
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "resume_select_draft",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 600
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/opoc_filesystem_item__title",
+          "text": "draft.txt"
+        }
+      }
+    },
+    {
+      "name": "resume_open_rename",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/action_rename_selected_item"
+        }
+      }
+    },
+    {
+      "name": "resume_select_name",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 1000
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/new_name",
+          "text": "draft.txt"
+        }
+      }
+    },
+    {
+      "name": "resume_select_all",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/floating_toolbar_menu_item_text",
+          "text": "Select all"
+        }
+      }
+    },
+    {
+      "name": "resume_type_name",
+      "action": {
+        "action": "text",
+        "input_text": "meeting.txt"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/new_name",
+              "text": "draft.txt"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "android:id/floating_toolbar_menu_item_text",
+              "text": "Cut"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "confirm_rename",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/button1",
+          "text": "OK"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/new_name",
+              "text": "meeting.txt"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "recognize_exact_rename",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/opoc_filesystem_item__title",
+              "text": "meeting.txt"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/opoc_filesystem_item__title",
+              "text": "draft.txt"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/opoc_filesystem_item__title",
+              "text": "keep.txt"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/new_name"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "include_system_windows": true,
+  "description": "Public GUI engineering reference; not model performance. Android Select all is observed, never simulated by private clearing.",
+  "scenario_id": "markor_2142_discard_rename_draft"
+}

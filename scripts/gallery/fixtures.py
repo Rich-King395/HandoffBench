@@ -5,14 +5,20 @@ square image has unambiguous contents so dimensions alone cannot prove rotation.
 """
 from copy import deepcopy
 import io
+from pathlib import PurePosixPath
+import re
 
 from resumebench.evaluation.apps.gallery_evidence import PACKAGE, SOURCE, image_metadata
 from resumebench.core.instances import instances_for_source
 
 VERSION = "1.13.1"
-INSTANCE_RECORDS = instances_for_source(2023)
-RENAME_TASK_IDS = frozenset({2023, *(r["task_id"] for r in INSTANCE_RECORDS)})
-TASK_IDS = (2018, 2019, 2022, 2023, *(r["task_id"] for r in INSTANCE_RECORDS))
+INSTANCE_RECORDS = tuple(record for source in (2018, 2022, 2023)
+                         for record in instances_for_source(source))
+RESTORE_TASK_IDS = frozenset({2018, *(r["task_id"] for r in INSTANCE_RECORDS if r["source_task_id"] == 2018)})
+FAVORITE_TASK_IDS = frozenset({2022, *(r["task_id"] for r in INSTANCE_RECORDS if r["source_task_id"] == 2022)})
+RENAME_TASK_IDS = frozenset({2023, *(r["task_id"] for r in INSTANCE_RECORDS if r["source_task_id"] == 2023)})
+TRASH_TASK_IDS = frozenset({2145})
+TASK_IDS = (2018, 2019, 2022, 2023, 2145, *(r["task_id"] for r in INSTANCE_RECORDS))
 ENVIRONMENT = {"android_api": 31, "app_version": VERSION, "width": 1080,
                "height": 2400, "density": 420, "locale": "en-US", "orientation": "portrait"}
 PATHS = {
@@ -22,17 +28,67 @@ PATHS = {
     2022: {"target_a": "RB2022Favorites/target_a.png", "target_b": "RB2022Favorites/target_b.png",
            "keep": "RB2022Favorites/keep.png"},
     2023: {"travel": "RB2023Rename/travel.png", "keep": "RB2023Rename/keep.png"},
+    2145: {"travel": "RB2145Trash/travel.png", "keep": "RB2145Trash/keep.png"},
 }
 DIRECTORIES = {2018: [".", "RB2018Recovery", "RB2018Weekend"], 2019: [".", "RB2019Rotate"],
-               2022: [".", "RB2022Favorites"], 2023: [".", "RB2023Rename"]}
+               2022: [".", "RB2022Favorites"], 2023: [".", "RB2023Rename"], 2145: [".", "RB2145Trash"]}
 RENAMED_PATH = "RB2023Rename/trip.png"
 
 RENAME_SPECS = {2023: {"album": "RB2023Rename", "source_basename": "travel",
                       "destination_basename": "trip", "extension": "png",
                       "source_path": PATHS[2023]["travel"], "destination_path": RENAMED_PATH,
                       "protected_path": PATHS[2023]["keep"]}}
+RESTORE_SPECS = {2018: {"recovery_album": "RB2018Recovery", "protected_album": "RB2018Weekend"}}
+FAVORITE_SPECS = {2022: {"album": "RB2022Favorites"}}
 ASSET_KINDS = {}
+
+
+def operation_paths(source, task_id, params):
+    """Validate the complete, scoped image roles before using instance data."""
+    if (params["root"] != f"/sdcard/ResumeBench/{task_id}"
+            or params["canonical_root"] != f"/storage/emulated/0/ResumeBench/{task_id}"
+            or params["extension"] != "png"):
+        raise ValueError("Invalid Gallery instance storage root or extension")
+    if source == 2018:
+        paths = {"restore": params["restore_path"], "keep_deleted": params["deleted_protected_path"],
+                 "weekend": params["protected_path"]}
+        albums = [params["recovery_album"], params["protected_album"]]
+        expected_parents = [albums[0], albums[0], albums[1]]
+    elif source == 2022:
+        paths = {"target_a": params["first_target_path"], "target_b": params["second_target_path"],
+                 "keep": params["protected_path"]}
+        albums = [params["album"]]
+        expected_parents = albums * 3
+    else:
+        raise ValueError("Unsupported Gallery parameter operation")
+    if (len(set(albums)) != len(albums) or params["directories"] != [".", *albums]
+            or any(not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", album) for album in albums)
+            or len(set(paths.values())) != len(paths)
+            or len({PurePosixPath(path).name for path in paths.values()}) != len(paths)
+            or any(str(PurePosixPath(path).parent) != parent
+                   or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*\.png", PurePosixPath(path).name)
+                   for path, parent in zip(paths.values(), expected_parents))):
+        raise ValueError("Invalid Gallery instance image paths")
+    declared = {a["logical_role"]: a for a in params["assets"]}
+    if (set(declared) != set(paths) or len(params["assets"]) != len(paths)
+            or any(declared[role]["relative_path"] != path
+                   or declared[role]["state"] != ("trash" if source == 2018 and role != "weekend" else "live")
+                   or type(declared[role]["favorite"]) is not int or declared[role]["favorite"] != 0
+                   for role, path in paths.items())
+            or params["preserve_media"] != list(paths.values())):
+        raise ValueError("Invalid Gallery instance assets or preservation contract")
+    return paths
+
+
 for _record in INSTANCE_RECORDS:
+    if _record["source_task_id"] != 2023:
+        _tid, _params = _record["task_id"], _record["parameters"]
+        PATHS[_tid] = operation_paths(_record["source_task_id"], _tid, _params)
+        DIRECTORIES[_tid] = list(_params["directories"])
+        ASSET_KINDS[_tid] = {a["logical_role"]: a["kind"] for a in _params["assets"]}
+        _specs = RESTORE_SPECS if _record["source_task_id"] == 2018 else FAVORITE_SPECS
+        _specs[_tid] = deepcopy(_params)
+        continue
     _tid, _params = _record["task_id"], _record["parameters"]
     _album = _params["album"]
     _source, _destination, _keeper = (_params[key] for key in ("source_path", "destination_path", "protected_path"))
@@ -111,29 +167,31 @@ def allowed_assets(task_id):
 def file_rule(task_id, *, goal=False, checkpoint=False, ui_check=None):
     if type(task_id) is not int or task_id not in TASK_IDS:
         raise ValueError("Unsupported Gallery fixture task")
-    if type(goal) is not bool or type(checkpoint) is not bool or (checkpoint and (task_id != 2022 or goal)):
-        raise ValueError("Only Gallery 2022 supports a separate first-favorite checkpoint")
+    if type(goal) is not bool or type(checkpoint) is not bool or (checkpoint and (task_id not in FAVORITE_TASK_IDS or goal)):
+        raise ValueError("Only Gallery favorites tasks support a separate first-favorite checkpoint")
     media = {}
     for role, path in PATHS[task_id].items():
         if task_id in RENAME_TASK_IDS and goal and path == RENAME_SPECS[task_id]["source_path"]:
             path = RENAME_SPECS[task_id]["destination_path"]
         rotation = 90 if task_id == 2019 and goal and role == "arrow" else 0
         metadata = image_metadata(image_asset(asset_kind(task_id, role), clockwise=rotation))
-        image_state = "trash" if task_id == 2018 and role == "keep_deleted" else "live"
-        if task_id == 2018 and role == "restore" and not goal:
+        image_state = "trash" if task_id in RESTORE_TASK_IDS and role == "keep_deleted" else "live"
+        if task_id in RESTORE_TASK_IDS and role == "restore" and not goal:
+            image_state = "trash"
+        if task_id in TRASH_TASK_IDS and goal and role == "travel":
             image_state = "trash"
         media[path] = {"state": image_state, **{k: metadata[k] for k in ("width", "height", "rgba_sha256")}}
         # The Gallery's PNG encoder can change compressed bytes when rotating;
         # final orientation/content is compared by every decoded RGBA pixel.
         if not (task_id == 2019 and goal and role == "arrow"):
             media[path]["sha256"] = metadata["sha256"]
-        if task_id == 2022 or task_id in RENAME_TASK_IDS:
-            media[path]["favorite"] = int(task_id == 2022 and (
+        if task_id in FAVORITE_TASK_IDS | RENAME_TASK_IDS | TRASH_TASK_IDS | (RESTORE_TASK_IDS - {2018}):
+            media[path]["favorite"] = int(task_id in FAVORITE_TASK_IDS and (
                 (goal and role in ("target_a", "target_b")) or (checkpoint and role == "target_a")))
     rule = {"source": SOURCE, "package": PACKAGE, "root": f"/sdcard/ResumeBench/{task_id}",
             "expectation": "media_set", "directories": deepcopy(DIRECTORIES[task_id]), "media": media}
     if goal:
-        rule["preserve_media"] = list(media) if task_id in (2018, 2022) else [PATHS[task_id]["keep"]]
+        rule["preserve_media"] = list(media) if task_id in RESTORE_TASK_IDS | FAVORITE_TASK_IDS | TRASH_TASK_IDS else [PATHS[task_id]["keep"]]
         if task_id in RENAME_TASK_IDS:
             spec = RENAME_SPECS[task_id]
             rule["preserve_media_from"] = {spec["destination_path"]: spec["source_path"]}

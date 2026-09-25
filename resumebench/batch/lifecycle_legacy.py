@@ -18,7 +18,7 @@ import sys
 from resumebench.core.instances import instances_for_source, source_task_id, get_instance, INSTANCE_PATH
 
 ROOT = Path(__file__).resolve().parents[2]
-INSTANCE_IDS = frozenset(row["task_id"] for source in (157, 2008, 2009, 2010)
+INSTANCE_IDS = frozenset(row["task_id"] for source in (157, 2001, 2002, 2003, 2004, 2005, 2006, 2008, 2009, 2010)
                         for row in instances_for_source(source))
 TASK_IDS = frozenset((157, *range(2001, 2012))) | INSTANCE_IDS
 SCOPE = "batch_legacy_fixture_not_agent_evaluation"
@@ -27,7 +27,7 @@ ROLLBACK = {2004: "contacts_2004_discard_update", 2006: "calendar_2006_discard_r
 APPS = {157: "maps", 2001: "clock", 2002: "contacts", 2003: "calendar",
         2004: "contacts", 2005: "clock", 2006: "calendar", 2007: "maps",
         2008: "clock", 2009: "contacts", 2010: "calendar", 2011: "maps"}
-APPS.update({tid: {157: "maps", 2008: "clock", 2009: "contacts", 2010: "calendar"}[source_task_id(tid)] for tid in INSTANCE_IDS})
+APPS.update({tid: APPS[source_task_id(tid)] for tid in INSTANCE_IDS})
 
 
 class LifecycleError(ValueError):
@@ -127,23 +127,23 @@ def helper_arguments(args, owner, output):
     if task_id in INSTANCE_IDS:
         argv += ["--task-id", str(task_id)]
     operation = source_task_id(task_id)
-    if task_id == 2001 and reused:
+    if operation == 2001 and reused:
         argv += ["--remove-test-alarm"]
-    elif task_id == 2002 and reused:
+    elif operation == 2002 and reused:
         argv += ["--remove-test-contact"]
-    elif task_id == 2003:
+    elif operation == 2003:
         if args.phase == "prepare":
             argv += ["--seed-local-calendar"]
         if reused:
             argv += ["--remove-test-event"]
-    elif task_id == 2004:
+    elif operation == 2004:
         if args.phase == "prepare":
             argv += ["--seed-test-contact"]
         if reused:
             argv += ["--reset-test-contact"]
     elif operation in (2005, 2008) and reused:
         argv += ["--reset-test-alarm"]
-    elif task_id == 2006:
+    elif operation == 2006:
         if args.phase == "prepare":
             argv += ["--seed-local-calendar", "--seed-test-event"]
         if reused:
@@ -215,7 +215,7 @@ def _clean_inventory(task_id, child, state):
         inventory = inspect_contact_list(state)
         if inventory.get("count") != 0:
             raise LifecycleError("Contacts cleanup is not the empty baseline")
-        if task_id == 2004 and child.get("final_provider_fixture", {}).get("kind") != "empty":
+        if operation == 2004 and child.get("final_provider_fixture", {}).get("kind") != "empty":
             raise LifecycleError("Contacts edit cleanup left provider rows")
         if operation == 2009 and child.get("final_provider_fixture") != {"objects": {}, "bindings": {}}:
             raise LifecycleError("Favorite duo cleanup left provider objects")
@@ -247,7 +247,7 @@ def verify_stage(path, report, code, *, task, suite, state="baseline", phase="pr
         raise LifecycleError("Underlying helper receipt changed after collection")
     child = _read(child_path)
     _helper_report_checks(task["id"], child, desired)
-    if task["id"] == 2002:
+    if source_task_id(task["id"]) == 2002:
         contacts = _read(_contained(report.get("final_contacts_provider", ""), path.parent))
         if contacts.get("status") != "ok" or any(contacts.get(name) != 0 for name in ("contact_count", "raw_contact_count", "data_count")):
             raise LifecycleError("Creation-task lifecycle did not leave all Contacts provider tables empty")
@@ -337,7 +337,7 @@ def main(argv=None):
         if helper_code != 0:
             raise LifecycleError("Underlying fixture helper failed; retain its logs and do not retry")
         _helper_report_checks(args.task_id, child, stage["helper_state"])
-        if args.task_id == 2002:
+        if source_task_id(args.task_id) == 2002:
             from resumebench.evaluation.apps.contacts_provider import read_contacts_snapshot
             contacts = read_contacts_snapshot(args.adb, args.device)
             contacts_path = output / "final_contacts_provider.json"

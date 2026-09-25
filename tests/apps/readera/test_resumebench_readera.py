@@ -46,7 +46,7 @@ def completed(initial):
     current = deepcopy(initial)
     spec = contract(initial['task_id'])
     target = next(row for row in current['tables']['docs'] if row['doc_uri'] == spec['target']['uri'])
-    target[spec['operation_field']] = 1790154439973
+    target[spec['operation_field']] = 0 if spec.get('source_task_id', initial['task_id']) == 2106 else 1790154439973
     return current
 
 

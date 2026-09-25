@@ -36,16 +36,16 @@ source .runtime/appium-venv/bin/activate
 export ADB_PATH="$PWD/.runtime/android-sdk/platform-tools/adb"
 
 # 完全离线：不读取密钥，不连接设备或调用模型。
-python main.py --mode no_takeover --agent deepseek --validate-only
-python main.py --mode takeover --agent deepseek \
+python main.py --task-id-space legacy --mode no_takeover --agent deepseek --validate-only
+python main.py --task-id-space legacy --mode takeover --agent deepseek \
   --scenario maps_157_inspect_place --validate-only
 
 # 填好密钥、启动 Appium，并准备 Maps 157 初态后：
-python main.py --mode no_takeover --agent deepseek --device emulator-5554 \
+python main.py --task-id-space legacy --mode no_takeover --agent deepseek --device emulator-5554 \
   --start-id 157 --end-id 157 --max-decisions 20
 
 # 再次独立准备相同任务初态后，运行接管模式：
-python main.py --mode takeover --agent deepseek --device emulator-5554 \
+python main.py --task-id-space legacy --mode takeover --agent deepseek --device emulator-5554 \
   --scenario maps_157_inspect_place --max-decisions 20
 ```
 
@@ -54,7 +54,7 @@ python main.py --mode takeover --agent deepseek --device emulator-5554 \
 外部批测同样支持 `--agent deepseek`，例如在已准备好 Appium 和设备时运行已登记的 Clock 2008 recipe：
 
 ```bash
-python scripts/run_resumebench_batch.py --tasks 2008 --device emulator-5554 \
+python scripts/run_resumebench_batch.py --task-id-space legacy --tasks 2008 --device emulator-5554 \
   --modes no_takeover takeover --agent deepseek
 ```
 

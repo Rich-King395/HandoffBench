@@ -47,7 +47,7 @@ ROUND2_TARGET_HISTORY = (
 
 
 def task_ids():
-    records = [row for source in (2102, 2103) for row in instances_for_source(source)]
+    records = [row for source in TASKS for row in instances_for_source(source)]
     return (*TASKS, *(spec_from_record(row)['task_id'] for row in records))
 
 
@@ -57,35 +57,57 @@ def spec_from_record(record):
     if not isinstance(record, dict) or set(record) != fields:
         raise ValueError('invalid_loop_instance_record')
     tid, source = record['task_id'], record['source_task_id']
-    if (type(tid) is not int or tid <= 2117 or type(source) is not int or source not in (2102, 2103)
+    parameters = record['parameters']
+    note_variant = (isinstance(parameters, dict)
+                    and parameters.get('takeover_variant') == 'additional_note')
+    if (type(tid) is not int or tid <= 2117 or type(source) is not int or source not in TASKS
             or record['app'] != PACKAGE or record['template_id'] != TEMPLATES[source]
             or record['source_scenario_id'] != SCENARIOS[source]
-            or record['scenario_id'] != f'loop_{tid}_' + ('complete_creation' if source == 2102 else 'discard_rename')
+            or record['scenario_id'] != f'loop_{tid}_' + ('add_note' if note_variant else
+                {2102: 'complete_creation', 2103: 'discard_rename',
+                 2110: 'complete_archive', 2111: 'review_before_delete'}[source])
+            or (note_variant and source != 2102)
             or not isinstance(record['description'], str) or not record['description'].strip()):
         raise ValueError('invalid_loop_instance_identity')
-    parameters = record['parameters']
+    expected_parameters = {'target', 'environment', 'proposed_scenario_id'}
+    if note_variant:
+        expected_parameters |= {'takeover_variant', 'user_added_note'}
     if (not isinstance(parameters, dict)
-            or set(parameters) != {'target', 'environment', 'proposed_scenario_id'}
+            or set(parameters) != expected_parameters
             or parameters.get('environment') != ENVIRONMENT
             or any(type(parameters['environment'][key]) is not type(value) for key, value in ENVIRONMENT.items())
             or parameters.get('proposed_scenario_id') != record['scenario_id']):
         raise ValueError('invalid_loop_instance_parameters')
+    if note_variant and (not isinstance(parameters['user_added_note'], str)
+            or not re.fullmatch(r'[A-Za-z][A-Za-z0-9 .,!?-]{0,119}', parameters['user_added_note'])
+            or parameters['user_added_note'] != parameters['user_added_note'].strip()):
+        raise ValueError('invalid_loop_added_note')
     target = parameters['target']
-    expected = {'name', 'question'} if source == 2102 else {'name', 'question', 'new_name'}
+    expected = {'name', 'question', 'new_name'} if source == 2103 else {'name', 'question'}
     if (not isinstance(target, dict) or set(target) != expected
             or any(not isinstance(value, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9 ?-]{0,99}', value)
                    or value != value.strip() for value in target.values())):
         raise ValueError('invalid_loop_instance_target')
-    if source == 2102:
+    if source in (2102, 2110, 2111):
         if target['name'] in {'Water Plants', 'Evening Walk', 'ResumeBench Read Daily', 'Read 10 Minutes'}:
-            raise ValueError('loop_creation_instance_must_use_new_target')
+            raise ValueError('loop_instance_must_use_new_target')
     elif (target['name'] != TARGETS[source]['name'] or target['question'] != TARGETS[source]['question']
             or target['new_name'] in {'Water Plants', 'Evening Walk', 'ResumeBench Read Daily', 'Walk 15 Minutes'}):
         raise ValueError('loop_rename_instance_must_preserve_original_target')
-    return {'task_id': tid, 'source_task_id': source, 'package': PACKAGE, 'source': SOURCE,
+    result = {'task_id': tid, 'source_task_id': source, 'package': PACKAGE, 'source': SOURCE,
             'scenario_id': record['scenario_id'], 'template_id': record['template_id'],
             'parameters_sha256': semantic_digest(parameters), 'target': deepcopy(target),
             'protected': deepcopy(PROTECTED)}
+    if note_variant:
+        result.update(takeover_variant='additional_note',
+                      user_added_note=parameters['user_added_note'],
+                      user_effect_id=f'loop_{tid}_user_note')
+    if source in (2110, 2111):
+        result['target_identity'] = {'id': tid, 'uuid': semantic_digest(
+            {'task_id': tid, 'parameters': parameters})[:32]}
+        result['target_history'] = [dict(row, id=tid * 10 + index, habit=tid)
+            for index, row in enumerate(ROUND2_TARGET_HISTORY)]
+    return result
 
 
 def contract(task_id):

@@ -147,6 +147,34 @@ def execute_takeover(*, device, checker, flow, recorder):
                 return matching[0], state
             time.sleep(min(0.5, max(0, limit - time.monotonic())))
 
+    def settle_after_action(name, configured):
+        seconds = configured.get("settle_seconds", 0)
+        if not seconds:
+            return
+        started = time.monotonic()
+        limit = min(deadline, started + configured.get("timeout_seconds", 15))
+        record = {"state": name, "requested_seconds": seconds, "completed": False}
+        recorder.event("flow_settle_start", dict(record), actor="evaluator", phase="takeover")
+        try:
+            # Do not consume the remaining deadline when it cannot accommodate
+            # the complete declared wait and a subsequent fresh observation.
+            if started + seconds >= deadline:
+                raise TimeoutError(f"State {name} settle exceeds the remaining flow deadline")
+            until = started + seconds
+            while True:
+                now = time.monotonic()
+                if now >= deadline or now > limit:
+                    raise TimeoutError(f"State {name} settle exceeded its deadline")
+                remaining = until - now
+                if remaining <= 0:
+                    break
+                time.sleep(min(remaining, max(0, limit - now)))
+            guard_time()
+            record["completed"] = True
+        finally:
+            record["elapsed_seconds"] = round(time.monotonic() - started, 6)
+            recorder.event("flow_settle_end", record, actor="evaluator", phase="takeover")
+
     recorder.event("takeover_start", {"backend": "appium_uiautomator2"}, actor="takeover", phase="takeover")
     try:
         initial = recorder.capture(device, actor="evaluator", phase="takeover", deadline=deadline)
@@ -180,6 +208,7 @@ def execute_takeover(*, device, checker, flow, recorder):
             record["completed"] = True
             recorder.event("flow_action_end", record, actor="takeover", phase="takeover")
             transitions += 1
+            settle_after_action(current, configured)
             following = configured["next"]
             if isinstance(following, list):
                 current, initial = await_successor(following, configured)

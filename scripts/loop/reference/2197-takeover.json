@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "task_id": 2197,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "add_habit",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "resource-id": "org.isoron.uhabits:id/actionCreateHabit"
+        }
+      }
+    },
+    {
+      "name": "choose_yes_no",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "class": "android.widget.TextView",
+          "text": "Yes or No"
+        }
+      }
+    },
+    {
+      "name": "enter_name",
+      "action": {
+        "action": "text",
+        "input_text": "Drink Water"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "resource-id": "org.isoron.uhabits:id/nameInput"
+        }
+      }
+    },
+    {
+      "name": "enter_question",
+      "action": {
+        "action": "text",
+        "input_text": "Did you drink water today?"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "resource-id": "org.isoron.uhabits:id/questionInput"
+        }
+      }
+    },
+    {
+      "name": "save_created_habit",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "resource-id": "org.isoron.uhabits:id/buttonSave"
+        }
+      }
+    },
+    {
+      "name": "open_created_habit",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.isoron.uhabits",
+          "class": "android.widget.TextView",
+          "text": "Drink Water"
+        }
+      }
+    },
+    {
+      "name": "verify_persisted_ui_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.isoron.uhabits",
+              "class": "android.widget.TextView",
+              "text": "Drink Water"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.isoron.uhabits",
+              "resource-id": "org.isoron.uhabits:id/questionLabel",
+              "text": "Did you drink water today?"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.isoron.uhabits",
+              "resource-id": "org.isoron.uhabits:id/frequencyLabel",
+              "text": "Every day"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.isoron.uhabits",
+              "resource-id": "org.isoron.uhabits:id/reminderLabel",
+              "text": "Off"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "description": "Public GUI parameter-instance engineering reference; zero model calls, not model performance.",
+  "scenario_id": "loop_2197_add_note"
+}

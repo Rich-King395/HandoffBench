@@ -37,7 +37,7 @@
 - `drag` 步骤必须同时有源 `selector` 和目标 `destination`，两者均为上述公开 XML selector。源点取当前中心，目标可用 step 顶层的 `destination_anchor: [fx, fy]` 指定控件内相对落点，省略时为中心。两个 selector 从同一份公开 XML 解析；同一节点、两个原中心相同、换算后起终点相同、缺失或歧义、越界时停止，不写固定像素，也不把两次长按／滑动拼作一次拖动。输出仍是公开 `drag` 四坐标，Appium 以一次持续触摸请求完成按住、移动、松开，计一次决策、一个 GUI 动作。
 - 可选 `guards: [{"selector": {...}, "count": 1}]` 检查预期页面/控件数量；不满足或目标歧义就停止，不重新规划或重试动作。
 - selector 可在共同的非空 `equals` 之外声明 `any_of: [selector, ...]`，明确列出1–8种已标定结构。候选节点必须满足共同条件及至少一个分支；同一节点只计一次，多个不同匹配仍会报歧义，不按分支顺序任取一个。递归深度仍最多4层。2059用它区分商品ListView布局与没有商品ListView的直接卡片布局，避免列表外重复节点被误计为第二个商品。
-- 带非空 `guards` 的 `swipe` 步骤可声明 `wait_if_visible: {...}` 公共 XML selector。先检查页面 guard，再检查该唯一目标是否完整落在屏幕及所有祖先视口内：可见时返回一次显式 `wait`，否则执行该步上划或下划。两种分支都消费一次决策、只推进一个步骤；不存在隐式循环或跳步。目标多义、几何无效时停止。2059 参考明确列出4个这样的步骤，最多滚动4次；普通／接管分别10／11次决策，仍受20次总预算限制。未声明此字段的旧参考行为不变；商业模型的动作协议不变。
+- 带非空 `guards` 的 `swipe` 或 `back` 步骤可声明 `wait_if_visible: {...}` 公共 XML selector。先检查页面 guard，再检查该唯一目标是否完整落在屏幕及所有祖先视口内：可见时返回一次显式 `wait`，否则执行该步原动作（滚动或返回）。两种分支都消费一次决策、只推进一个步骤；不存在隐式循环或跳步。目标多义、几何无效时停止。2059 参考明确列出4个这样的步骤，最多滚动4次；普通／接管分别10／11次决策，仍受20次总预算限制。未声明此字段的旧参考行为不变；商业模型的动作协议不变。
 - 参考路径可使用公开 XML；这是已知路径的确定性验收，不能用其步骤或成绩替代截图模型的能力成绩。
 
 拖动步骤示例（控件名称为说明语法的占位示例，实际运行须标定）：
@@ -60,7 +60,9 @@
 
 ## 命令与结果
 
-当前维护的计划覆盖 Tasks 2016/2017 与 Gallery 2018/2019，每任务各有 `no_takeover`、`takeover` 两个 JSON，分别位于 [scripts/tasks/reference](../../../scripts/tasks/reference) 和 [scripts/gallery/reference](../../../scripts/gallery/reference)。准备命令见 [Tasks 说明](../apps/tasks/TASKS_2016_2017.md)与 [Gallery 说明](../apps/gallery/GALLERY_2018_2019.md)。
+本批2122–2129的两模式参考路径位于`scripts/markor/reference/`、`scripts/contacts/reference/`、`scripts/clock/reference/`和`scripts/calendar/reference/`；设备工程验收进行中，真实模型未测，场景与运行约定见[本批指南](LOCAL_CREATE_EDIT_INSTANCES.md)。2125明确使用下述公开多窗口XML选项，其余本批参考保持默认观察范围；不据此声称商业GUI Agent已通过。
+
+早期参考路径示例包括 Tasks 2016/2017 与 Gallery 2018/2019，每任务各有 `no_takeover`、`takeover` 两个 JSON，分别位于 [scripts/tasks/reference](../../../scripts/tasks/reference) 和 [scripts/gallery/reference](../../../scripts/gallery/reference)。准备命令见 [Tasks 说明](../apps/tasks/TASKS_2016_2017.md)与 [Gallery 说明](../apps/gallery/GALLERY_2018_2019.md)。
 
 VLC 2024/2025 与 Wikipedia 2026/2027 的两模式路径分别维护在 [scripts/vlc/reference](../../../scripts/vlc/reference) 和 [scripts/wikipedia/reference](../../../scripts/wikipedia/reference)，准备说明见相应 [VLC](../apps/vlc/VLC.md) 和 [Wikipedia](../apps/wikipedia/WIKIPEDIA.md) 文档。
 
@@ -82,3 +84,5 @@ Tasks2020/2021与Gallery2022/2023的参考路径也维护于相同App目录，�
 输出默认放在 `artifacts/reference-validation/` 的独立运行目录。`config.json` 元数据和 `result.json` 顶层均标识 `scope: reference_validation_not_model_evaluation`、`model_calls: 0`。结果内沿用 runner 的任务/恢复布尔值与 actor 命名，但它们表达参考路径验收，不纳入模型成功率。真实模型结果汇总应只接受 `agent_evaluation` 范围。
 
 退出 0 要求所有参考步骤消耗完、正式任务判据通过、会话关闭成功；接管计划还要求 `VALID` 与恢复判据通过。会话关闭不等于测试数据复位；复位仍由 App 准备器完成并单独保存业务证据。错误和失败保留原轨迹，修订参考计划另开运行目录。
+
+2165／2166的Tasks创建接管参考使用带页面guard的`back + wait_if_visible`：仅依据当前公开XML中本实例列表名的完整可见性，选择返回收起键盘或显式等待一次。短标题可能让接管在输入标题后提前触发，此时交还已隐藏键盘，不能再盲目Back而放弃草稿。两分支均消耗一次决策，既不查询接管状态／私有证据，也不改变商业Agent动作接口；旧参考JSON及历史成绩不改写。

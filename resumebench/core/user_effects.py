@@ -1,4 +1,4 @@
-"""Narrow, private authorization of a validated user's Calendar note edit.
+"""Narrow, private authorization of a validated user edit.
 
 The declaration is an expected change, not proof of persisted data. The final
 Calendar snapshot must still prove it. No effect is activated from mode, a
@@ -32,6 +32,15 @@ def validate_user_effects(scenario, task, flow, checker):
         raise UserEffectConfigError("user_effects must be a nonempty object")
     rules = checker.config["checks"]
     goal = rules[task["rule_key"]]
+    if goal.get("source") == "android_loop":
+        from resumebench.evaluation.apps.loop import validate_loop_user_effects
+        return validate_loop_user_effects(scenario, task, flow, checker)
+    if goal.get("source") == "android_tasks":
+        from resumebench.evaluation.apps.tasks_evidence import validate_tasks_user_effects
+        return validate_tasks_user_effects(scenario, task, flow, checker)
+    if goal.get("source") == "android_wikipedia":
+        from resumebench.evaluation.apps.wikipedia_evidence import validate_wikipedia_user_effects
+        return validate_wikipedia_user_effects(scenario, task, flow, checker)
     if (goal.get("source") != "android_calendar" or goal.get("expectation") != "event_transition"
             or goal.get("package") != task["app"]):
         raise UserEffectConfigError("user_effects requires the task's Calendar event-transition goal")

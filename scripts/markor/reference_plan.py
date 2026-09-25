@@ -9,6 +9,9 @@ from scripts.file_fixture import instance_file_spec
 
 
 def build(record, mode):
+    if record["source_task_id"] == 2012:
+        from scripts.markor.create_instance_config import reference_plan
+        return reference_plan(record, mode)
     instance_file_spec(record, source_task_id=2013)
     if mode not in {"no_takeover", "takeover"}:
         raise ValueError("Reference mode must be no_takeover or takeover")

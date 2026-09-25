@@ -469,6 +469,62 @@ class OnlinePromotionTests(unittest.TestCase):
         self.assertEqual(promote.call_args.kwargs["source"], self.source)
         self.assertEqual(json.loads(stream.getvalue())["scope"], "baseline_profile_promotion_not_task_acceptance")
 
+    def test_reading_translation_v3_to_v4_preserves_payload_and_old_scope(self):
+        directory = self.root / "source-reading-translation-v3"
+        directory.mkdir()
+        self.source = baseline_file(directory, profile="reading_translation_offline_v3")
+        self.original = baseline.load_baseline(self.source)
+        self.backend.identity.return_value = self.original["identity"]
+        self.backend.restore.return_value["baseline_id"] = self.original["baseline_id"]
+        self.payloads.return_value = self.original["snapshot_files"]
+        before = self.source.read_bytes()
+        output = self.root / "reading-translation-v4.json"
+        value = self.promote(profile="reading_translation_offline_v4", baseline_id="reading-translation-v4", output=output)
+        expected = [2098, 2099, 2100, 2101, 2106, 2107, 2108, 2109, 2114, 2115, 2116, 2117, 2130, 2131, 2132, 2133]
+        self.assertEqual(value["allowed_task_ids"], expected)
+        self.assertEqual(self.source.read_bytes(), before)
+        baseline.load_baseline(output, task_ids=expected)
+        for tid in (2130, 2131, 2132, 2133):
+            with self.assertRaises(baseline.BaselineError):
+                baseline.load_baseline(self.source, task_ids=[tid])
+        for key in ("snapshot_name", "snapshot_files", "avd_dir", "identity", "environment", "app_versions", "verification"):
+            self.assertEqual(value[key], self.original[key])
+        self.assertEqual(output.stat().st_mode & 0o777, 0o444)
+        self.backend.restore.assert_called_once()
+        self.backend.console.assert_not_called()
+        receipt = json.loads((self.root / "reading-translation-v4.promotion/result.json").read_text())
+        self.assertEqual(receipt["new_task_ids"], [2130, 2131, 2132, 2133])
+        self.assertEqual(receipt["restore"]["verification_level"], "full")
+        self.assertTrue(receipt["passed"])
+        self.assertFalse(receipt["snapshot_saved"])
+        self.assertFalse(receipt["task_acceptance_performed"])
+
+    def test_reading_translation_v4_rejects_unrelated_skipped_and_same_profiles(self):
+        for profile in ("online_v3", "browser_podcast_v4", "catalog_v6", "habit_weather_v3",
+                        "reading_translation_offline_v1", "reading_translation_offline_v2", "reading_translation_offline_v4"):
+            directory = self.root / ("wrong-reading-v4-source-" + profile)
+            directory.mkdir()
+            self.source = baseline_file(directory, profile=profile)
+            self.original = baseline.load_baseline(self.source)
+            with self.subTest(profile=profile), self.assertRaises(baseline.BaselineError):
+                self.promote(profile="reading_translation_offline_v4", baseline_id="reading-translation-v4")
+        self.backend.restore.assert_not_called()
+        self.backend_constructor.assert_not_called()
+        self.assertFalse(self.output.exists())
+        self.assertFalse(self.output.with_suffix(".promotion").exists())
+
+    def test_reading_translation_v4_cli_passes_profile_and_holds_device_lock(self):
+        arguments = ["promote", "--baseline", str(self.source), "--device", self.original["device_serial"],
+                     "--profile", "reading_translation_offline_v4", "--baseline-id", "reading-translation-v4",
+                     "--output", str(self.output)]
+        with patch.object(cli, "promote_baseline", return_value={"baseline_id": "reading-translation-v4"}) as promote, \
+                patch.object(batch, "device_lock", return_value=nullcontext(31)), redirect_stdout(io.StringIO()) as stream:
+            self.assertEqual(cli.main(arguments), 0)
+        self.assertEqual(promote.call_args.kwargs["profile"], "reading_translation_offline_v4")
+        self.assertEqual(promote.call_args.kwargs["lock_fd"], 31)
+        self.assertEqual(promote.call_args.kwargs["source"], self.source)
+        self.assertEqual(json.loads(stream.getvalue())["scope"], "baseline_profile_promotion_not_task_acceptance")
+
     def test_habit_weather_v1_to_v2_reuses_cold_payload_without_adopting_task_results(self):
         directory = self.root / "source-habit-weather-v1"
         directory.mkdir()
@@ -574,6 +630,145 @@ class OnlinePromotionTests(unittest.TestCase):
         self.assertEqual(promote.call_args.kwargs["lock_fd"], 31)
         self.assertEqual(promote.call_args.kwargs["source"], self.source)
         self.assertEqual(json.loads(stream.getvalue())["scope"], "baseline_profile_promotion_not_task_acceptance")
+
+    def test_catalog_v5_to_v6_reuses_payload_without_claiming_instance_acceptance(self):
+        directory = self.root / "source-catalog-v5"
+        directory.mkdir()
+        self.source = baseline_file(directory, profile="catalog_v5")
+        self.original = baseline.load_baseline(self.source)
+        self.backend.identity.return_value = self.original["identity"]
+        self.backend.restore.return_value["baseline_id"] = self.original["baseline_id"]
+        self.payloads.return_value = self.original["snapshot_files"]
+        before = self.source.read_bytes()
+        output = self.root / "catalog-v6.json"
+        value = self.promote(profile="catalog_v6", baseline_id="catalog-v6", output=output)
+        self.assertEqual(value["allowed_task_ids"], list(baseline.CATALOG_V6_TASK_IDS))
+        self.assertEqual(self.source.read_bytes(), before)
+        baseline.load_baseline(output, task_ids=list(range(2122, 2130)))
+        for task_id in range(2122, 2130):
+            with self.subTest(task_id=task_id), self.assertRaises(baseline.BaselineError):
+                baseline.load_baseline(self.source, task_ids=[task_id])
+        for key in ("snapshot_name", "snapshot_files", "avd_dir", "identity", "environment", "app_versions", "verification"):
+            self.assertEqual(value[key], self.original[key])
+        self.assertEqual(output.stat().st_mode & 0o777, 0o444)
+        self.backend.restore.assert_called_once()
+        self.backend.console.assert_not_called()
+        receipt = json.loads((self.root / "catalog-v6.promotion/result.json").read_text())
+        self.assertEqual(receipt["new_task_ids"], list(range(2122, 2130)))
+        self.assertEqual(receipt["restore"]["verification_level"], "full")
+        self.assertTrue(receipt["passed"])
+        self.assertFalse(receipt["snapshot_saved"])
+        self.assertFalse(receipt["task_acceptance_performed"])
+
+    def test_catalog_v6_rejects_skipped_same_and_unrelated_source_profiles(self):
+        for profile in ("catalog_v4", "catalog_v6", "online_v3", "browser_podcast_v4", "habit_weather_v3"):
+            directory = self.root / ("wrong-catalog-v6-source-" + profile)
+            directory.mkdir()
+            self.source = baseline_file(directory, profile=profile)
+            self.original = baseline.load_baseline(self.source)
+            with self.subTest(profile=profile), self.assertRaises(baseline.BaselineError):
+                self.promote(profile="catalog_v6", baseline_id="catalog-v6")
+        self.backend.restore.assert_not_called()
+        self.backend_constructor.assert_not_called()
+        self.assertFalse(self.output.exists())
+
+    def assert_parameter_batch_profile_promotion(self, source_profile, target_profile, new_ids, total):
+        directory = self.root / ("source-" + source_profile)
+        directory.mkdir()
+        self.source = baseline_file(directory, profile=source_profile)
+        self.original = baseline.load_baseline(self.source)
+        self.backend.identity.return_value = self.original["identity"]
+        self.backend.restore.return_value["baseline_id"] = self.original["baseline_id"]
+        self.payloads.return_value = self.original["snapshot_files"]
+        before = self.source.read_bytes()
+        baseline_id = target_profile.replace("_", "-")
+        output = self.root / (baseline_id + ".json")
+        value = self.promote(profile=target_profile, baseline_id=baseline_id, output=output)
+        self.assertEqual(value["allowed_task_ids"], sorted([*self.original["allowed_task_ids"], *new_ids]))
+        self.assertEqual(len(value["allowed_task_ids"]), total)
+        self.assertEqual(value, baseline.load_baseline(output, task_ids=new_ids))
+        self.assertEqual(self.source.read_bytes(), before)
+        for tid in new_ids:
+            with self.subTest(old_profile_task=tid), self.assertRaises(baseline.BaselineError):
+                baseline.load_baseline(self.source, task_ids=[tid])
+        for key in ("snapshot_name", "snapshot_files", "avd_dir", "identity", "environment", "app_versions", "verification"):
+            self.assertEqual(value[key], self.original[key])
+        self.assertEqual(output.stat().st_mode & 0o777, 0o444)
+        self.backend.restore.assert_called_once()
+        self.backend.console.assert_not_called()
+        receipt = json.loads((self.root / (baseline_id + ".promotion") / "result.json").read_text())
+        self.assertEqual(receipt["new_task_ids"], new_ids)
+        self.assertEqual(receipt["source_profile"], source_profile)
+        self.assertEqual(receipt["target_profile"], target_profile)
+        self.assertEqual(receipt["restore"]["verification_level"], "full")
+        self.assertTrue(receipt["passed"])
+        self.assertFalse(receipt["snapshot_saved"])
+        self.assertFalse(receipt["task_acceptance_performed"])
+
+    def test_catalog_v8_to_v9_preserves_snapshot_and_old_admission(self):
+        self.assert_parameter_batch_profile_promotion("catalog_v8", "catalog_v9", list(range(2146, 2158)), 96)
+
+    def test_catalog_v7_to_v8_reuses_payload_for_four_new_operations(self):
+        self.assert_parameter_batch_profile_promotion('catalog_v7', 'catalog_v8', list(range(2142,2146)), 84)
+
+    def test_catalog_v6_to_v7_reuses_payload_and_only_expands_six_instance_ids(self):
+        self.assert_parameter_batch_profile_promotion("catalog_v6", "catalog_v7", list(range(2136, 2142)), 80)
+
+    def test_habit_weather_v3_to_v4_reuses_payload_and_only_expands_two_instance_ids(self):
+        self.assert_parameter_batch_profile_promotion("habit_weather_v3", "habit_weather_v4", [2134, 2135], 14)
+
+    def test_balance_batch5_catalog_promotes_v12_to_v13_without_resaving_snapshot(self):
+        self.assert_parameter_batch_profile_promotion(
+            "catalog_v12", "catalog_v13", list(range(2187,2197)), 131)
+
+    def test_balance_batch5_habit_weather_promotes_v6_to_v7_without_resaving_snapshot(self):
+        self.assert_parameter_batch_profile_promotion(
+            "habit_weather_v6", "habit_weather_v7", list(range(2197,2201)), 22)
+
+    def test_balance_batch4_catalog_promotes_v11_to_v12_without_resaving_snapshot(self):
+        self.assert_parameter_batch_profile_promotion('catalog_v11', 'catalog_v12', list(range(2175,2187)), 121)
+
+    def test_balance_batch3_catalog_promotes_v10_to_v11_without_resaving_snapshot(self):
+        self.assert_parameter_batch_profile_promotion(
+            'catalog_v10', 'catalog_v11', [2163,2164,2165,2166,2167,2168,2169,2173,2174], 109)
+
+    def test_balance_batch3_habit_weather_promotes_v5_to_v6_without_resaving_snapshot(self):
+        self.assert_parameter_batch_profile_promotion('habit_weather_v5', 'habit_weather_v6', [2170,2171,2172], 18)
+
+    def test_parameter_batch_profiles_reject_skipped_same_and_cross_family_promotion(self):
+        pairs = (("catalog_v13", ("catalog_v11", "catalog_v13", "habit_weather_v7", "online_v3")),
+                 ("habit_weather_v7", ("habit_weather_v5", "habit_weather_v7", "catalog_v13", "reading_translation_offline_v4")),
+                 ("catalog_v12", ("catalog_v10", "catalog_v12", "habit_weather_v6", "online_v3")),
+                 ("catalog_v11", ("catalog_v9", "catalog_v11", "habit_weather_v5", "online_v3")),
+                 ("habit_weather_v6", ("habit_weather_v4", "habit_weather_v6", "catalog_v10", "reading_translation_offline_v4")),
+                 ("catalog_v9", ("catalog_v7", "catalog_v9", "habit_weather_v4", "online_v3")),
+                 ("catalog_v8", ("catalog_v6", "catalog_v8", "habit_weather_v4", "online_v3")),
+                 ("catalog_v7", ("catalog_v5", "catalog_v7", "habit_weather_v3", "online_v3")),
+                 ("habit_weather_v4", ("habit_weather_v2", "habit_weather_v4", "catalog_v6", "reading_translation_offline_v4")))
+        for target, sources in pairs:
+            for source in sources:
+                directory = self.root / (target + "-from-" + source)
+                directory.mkdir()
+                self.source = baseline_file(directory, profile=source)
+                self.original = baseline.load_baseline(self.source)
+                with self.subTest(source=source, target=target), self.assertRaises(baseline.BaselineError):
+                    self.promote(profile=target, baseline_id=target.replace("_", "-"))
+        self.backend.restore.assert_not_called()
+        self.backend_constructor.assert_not_called()
+        self.assertFalse(self.output.exists())
+        self.assertFalse(self.output.with_suffix(".promotion").exists())
+
+    def test_parameter_batch_promotion_cli_passes_new_profiles_and_device_lock(self):
+        for profile in ("catalog_v7", "catalog_v8", "catalog_v9", "habit_weather_v4", "catalog_v11", "catalog_v12", "habit_weather_v6", "catalog_v13", "habit_weather_v7"):
+            arguments = ["promote", "--baseline", str(self.source), "--device", self.original["device_serial"],
+                         "--profile", profile, "--baseline-id", profile.replace("_", "-"), "--output", str(self.output)]
+            with self.subTest(profile=profile), patch.object(cli, "promote_baseline", return_value={"baseline_id": profile}) as promote, \
+                    patch.object(batch, "device_lock", return_value=nullcontext(31)), redirect_stdout(io.StringIO()) as stream:
+                self.assertEqual(cli.main(arguments), 0)
+            self.assertEqual(promote.call_args.kwargs["profile"], profile)
+            self.assertEqual(promote.call_args.kwargs["lock_fd"], 31)
+            self.assertEqual(promote.call_args.kwargs["source"], self.source)
+            self.assertEqual(json.loads(stream.getvalue())["scope"], "baseline_profile_promotion_not_task_acceptance")
 
     def test_promote_cli_holds_device_lock_and_requires_explicit_new_profile(self):
         arguments = ["promote", "--baseline", str(self.source), "--device", self.original["device_serial"],

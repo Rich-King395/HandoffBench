@@ -1,12 +1,20 @@
 # ResumeBench 配置与执行契约 v2
 
-2026-09-21 更新。本文件描述当前实现。正式接管方案为 **Appium UiAutomator2 按控件定位的声明式流程**，替代此前的像素坐标动作列表。唯一正式根入口为 `main.py --mode no_takeover|takeover`，`--mode` 显式必填，共用运行循环为 [runner.py](../../core/runner.py)。省略模式会报参数错误。原始实例为157、2001–2003，第一轮为2004–2007，第二轮为2008–2011，Markor 与文件管理为2012–2015；Calendar 2006、Contacts 2004、Markor 2013、文件管理2014另有进展回退场景。Tasks.org 与 Fossify Gallery 的两批扩展为2016–2023，实际任务和场景注册以 tasks.json、scenarios.yaml 为准。注册、离线通过、真实设备工程验收和模型评测分别记录，不相互替代；新增 App 不改变既有任务目标、普通模式初态与原场景。
+编号约定：面向用户的命令默认使用固定公共 `instance_id`（当前1–201）；本契约及配置中的 `task_id`、scene/fixture/reference/baseline标识仍是稳定内部 ID。边界解析规则与旧命令兼容见[实例编号说明](INSTANCE_NUMBERING.md)。
+
+2026-09-25 更新。本文件描述当前实现。正式接管方案为 **Appium UiAutomator2 按控件定位的声明式流程**，替代此前的像素坐标动作列表。唯一正式根入口为 `main.py --mode no_takeover|takeover`，`--mode` 显式必填，共用运行循环为 [runner.py](../../core/runner.py)。省略模式会报参数错误。原始实例为157、2001–2003，第一轮为2004–2007，第二轮为2008–2011，Markor 与文件管理为2012–2015；Calendar 2006、Contacts 2004、Markor 2013、文件管理2014另有进展回退场景。Tasks.org 与 Fossify Gallery 的两批扩展为2016–2023，实际任务和场景注册以 tasks.json、scenarios.yaml 为准。注册、离线通过、真实设备工程验收和模型评测分别记录，不相互替代；新增 App 不改变既有任务目标、普通模式初态与原场景。
 
 固定入口、任务专属用户动机、接管期间 Agent 信息隔离及交还后的恢复协议保持一致。声明式流程仍表达预先设计的用户行为；执行器根据页面检查推进已声明的状态，不自行规划接管任务。
 
 Tasks/Gallery第二批新增2020–2023，覆盖既有待办编辑、列表迁移、图片收藏集合和图片重命名，当时注册规模为8个App／24个任务／28个场景；当前验收状态见第二批报告（本地归档：`artifacts/resumebench-tasks-gallery-round2-20260919/REPORT.md`）。
 
-VLC 2024–2025 与 Wikipedia 2026–2027 首批注册时为10个App／28个任务／32个场景；当前含 Amazon / YouTube，已为12个App／58个任务实例／62个场景。各任务准备、目标和验证范围见 [VLC](../apps/vlc/VLC.md)、[Wikipedia](../apps/wikipedia/WIKIPEDIA.md)及根目录[能力清单](../../../CAPABILITIES.md)。
+VLC 2024–2025 与 Wikipedia 2026–2027 首批注册时为10个App／28个任务／32个场景；后续加入 Amazon / YouTube 的历史阶段为12个App／58个任务实例／62个场景。截至该批注册18 App／70模板／146实例／150接管，参数76条；2122–2129设备工程验收合计40条通过（中断前20＋续验20），真实模型未测，见[本批指南](LOCAL_CREATE_EDIT_INSTANCES.md)。各任务准备、目标和验证范围见 [VLC](../apps/vlc/VLC.md)、[Wikipedia](../apps/wikipedia/WIKIPEDIA.md)及根目录[能力清单](../../../CAPABILITIES.md)。
+
+此前2142–2145为四个新模板种子，已注册，设备工程验收已通过，真实模型未测，见[简单操作模板指南](SIMPLE_OPERATION_TEMPLATES.md)。catalog-v8准入84个本地实例，其余分区16＋16＋16＋14；全库全部场景两模式计划296次，first策略292次。此前2134–2141完整参考16/16已通过，旧catalog-v7仍为80例、habit-weather-v4仍为14例。历史2130–2133参数实例与轻量验收见[操作参数实例指南](READING_TRANSLATION_OPERATION_INSTANCES.md)。
+
+2142以同一文件原正文和精确目录证明改名，丢弃的未提交名字不能算已保存；2143必须新增准确的空Reports目录；2144必须同时保留Inbox源文件与Archive副本且字节相同；2145必须保留可恢复的回收站PNG及受保护live图片，单看源路径消失不足以成功。四者继续采用固定入口、声明式接管、公开观察隔离与共享20次决策。
+
+当前注册总量为18 App／70操作模板／201任务实例／205接管场景／131条参数记录。第五批2187–2200新增14个成熟参数实例（部分完成6、附加修改8），复用Markor2012、Wikipedia2031、Tasks2017、Loop2102四个已有模板；28条两模式完整参考全部通过设备工程验收（28/28），14次接管均VALID且恢复成功，真实模型未测，见[接管分布第五批](TAKEOVER_BALANCE_BATCH5.md)。本批未改变运行时、参数器、准备器或判据；原187任务、191场景及117条参数记录逐对象与顺序保持。历史第四批2175–2186的24条两模式完整参考均已通过，见[第四批](TAKEOVER_BALANCE_BATCH4.md)；此前2163–2174的24条两模式参考已通过（2165参考修复后定向续验），见[第三批](TAKEOVER_BALANCE_BATCH3.md)。
 
 ## 1. 配置文件、版本与依赖
 
@@ -256,7 +264,9 @@ flows 根结构为 `{version:2, locators_file, flows:{id:flow}}`。每个 flow �
 | `change_check` | 可选变化证据，本版支持 thumbnail_scroll |
 | `preserve_fields` | 可选的私有 UI 字段初终端点比较，要求声明字段保持精确文本值 |
 
-非终止状态为 `{check, action, next, timeout_seconds?}`；终止状态为 `{check, terminal:true, timeout_seconds?}`，不能再含 action 或 next。`next` 可为单个状态名字符串，也可为不重复、非空的状态名列表。列表表示根据可见证据在已声明的候选后继中选择一个，不表示顺序执行所有候选。所有引用必须有效，所有状态须从 initial_state 可达，所有路径必须无环并到达终止状态；有可选退出边的循环仍被拒绝。允许多个终止状态，但它们的 check 都须等于 after_check。已有字符串 next 的流程继续按原状态链执行。定位器与完整 flow 可以供多个场景引用。
+非终止状态为 `{check, action, next, timeout_seconds?, settle_seconds?}`；终止状态为 `{check, terminal:true, timeout_seconds?}`，不能再含 action、next 或 settle_seconds。`next` 可为单个状态名字符串，也可为不重复、非空的状态名列表。列表表示根据可见证据在已声明的候选后继中选择一个，不表示顺序执行所有候选。所有引用必须有效，所有状态须从 initial_state 可达，所有路径必须无环并到达终止状态；有可选退出边的循环仍被拒绝。允许多个终止状态，但它们的 check 都须等于 after_check。已有字符串 next 的流程继续按原状态链执行。定位器与完整 flow 可以供多个场景引用。
+
+`settle_seconds`仅用于已实测的动作后异步界面更新：有限数字0–10秒，不能超过该状态等待上限（缺省15秒）或全流程上限。动作成功且已记录后，执行器在剩余全流程deadline内等待，再重新抓取公开界面选择／检查后继；不沿用动作前截图，不重试点击。等待起止记为evaluator私有事件，既不算GUI动作，也不消耗Agent决策；时间不足则使接管失败。未配置或为0时不增加等待。目前2162及其参数实例2173／2174、2184–2186打开目标清单和保存简介后的状态显式配置4秒；最终UI及私有业务检查不因等待而放宽。
 
 当前只要任一 `next` 采用列表（即使列表仅一项），该流程便不能同时配置 `change_check` 或 `preserve_fields`。这两类端点证据仍仅支持固定状态链；配置加载时直接拒绝不支持的组合，不等执行到被跳过的状态后再推断证据。
 
@@ -358,7 +368,7 @@ DeepSeek v1 的 `normalized_1000` 历史结果及 48 次定位对照（本地归
 
 之前 Qwen v3 要求图片绝对像素，Clock 实测发现模型混用归一化与像素的迹象。其既有结果和源码保留于 Clock v3 报告（本地归档：`artifacts/resumebench-clock-20260918T110534Z/REPORT.md`），不能与 Qwen v4 的单个模式拼接为同版本配对。当前正式 Qwen 适配器明确选择归一化协议，旧实验按其归档版本解释。
 
-Agent 的 tap/text/swipe/drag/back/home 等计 GUI 动作；wait、done、无效输出计决策但不计 GUI 动作。Agent text 内部可能有聚焦和输入两条 ADB 命令，仍计一个逻辑动作；drag 内部包含按下、保持、移动和松开，也只计一个逻辑动作。普通 Agent 动作缺省等待 3 秒，可由其动作显式 wait_seconds 覆盖。接管流程使用上述状态检查等待，不使用固定动作后 sleep。
+Agent 的 tap/text/swipe/drag/back/home 等计 GUI 动作；wait、done、无效输出计决策但不计 GUI 动作。Agent text 内部可能有聚焦和输入两条 ADB 命令，仍计一个逻辑动作；drag 内部包含按下、保持、移动和松开，也只计一个逻辑动作。普通 Agent 动作缺省等待 3 秒，可由其动作显式 wait_seconds 覆盖。接管流程默认使用上述状态检查等待；已标定的异步界面可显式配置上述有界settle_seconds，等待后仍须重新取证和通过状态检查。
 
 ## 6. 结果、独立重放与日志
 

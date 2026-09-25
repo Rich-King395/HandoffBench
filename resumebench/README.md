@@ -2,17 +2,19 @@
 
 本目录实现 ResumeBench 的任务执行、用户接管、设备通信、评分和模型适配。新用户从[根 README](../README.md)和[干净安装指南](docs/guides/CLEAN_INSTALL.md)开始；正式根入口是 [main.py](../main.py)。
 
-当前注册 **18 App、66 个操作模板、122 个任务实例、126 个接管场景**。Qwen、DeepSeek、UI-Voyager 已接入；具体设备验收和模型结果按 [CAPABILITIES.md](../CAPABILITIES.md) 中的版本与范围理解，不从注册或接入状态推导全库成绩。
+当前注册 **18 App、70 个操作模板、201 个任务实例、205 个接管场景**。Qwen、DeepSeek、UI-Voyager 已接入；具体设备验收和模型结果按 [CAPABILITIES.md](../CAPABILITIES.md) 中的版本与范围理解，不从注册或接入状态推导全库成绩。
 
 ## 执行入口
+
+正式 CLI 默认使用固定实例编号 **1–201**；例如 `--tasks 1 2` 选择 Maps 与 Clock。准备器、配置中的 `task_id` 和历史结果保留稳定 ID；旧编号命令添加 `--task-id-space legacy`。[编号约定与完整映射](docs/guides/INSTANCE_NUMBERING.md)。
 
 所有命令从仓库根目录执行，使用已安装根 `requirements.txt` 的 Python：
 
 ```bash
-python main.py --help
-python main.py --mode no_takeover --validate-only
-python main.py --mode takeover --scenario clock_2001_label_alarm --validate-only
-python scripts/run_resumebench_batch.py --help
+python main.py --task-id-space legacy --help
+python main.py --task-id-space legacy --mode no_takeover --validate-only
+python main.py --task-id-space legacy --mode takeover --scenario clock_2001_label_alarm --validate-only
+python scripts/run_resumebench_batch.py --task-id-space legacy --help
 python scripts/manage_resumebench_environment.py --help
 ```
 
@@ -24,17 +26,18 @@ python scripts/manage_resumebench_environment.py --help
 
 | 文件 | 职责 |
 | --- | --- |
+| [configs/instance_ids.json](configs/instance_ids.json) | 固定公共实例编号与稳定 task_id 的一一映射 |
 | [configs/tasks.json](configs/tasks.json) | 公开任务目标、App、环境、初态与成功判据引用 |
 | [configs/scenarios.yaml](configs/scenarios.yaml) | 任务专属接管的固定入口、流程与恢复要求 |
 | [configs/flows.yaml](configs/flows.yaml) | 声明式用户操作及状态等待 |
 | [configs/locators.yaml](configs/locators.yaml) | Appium 控件定位器 |
 | [configs/checks.yaml](configs/checks.yaml) | 初态、入口、交还、目标成功与恢复判据 |
 | [configs/recipes.yaml](configs/recipes.yaml) | 批测准备、归属、恢复及场景选择 |
-| [configs/instances.json](configs/instances.json) | 56 条参数实例声明及其源模板、参数和任务身份 |
+| [configs/instances.json](configs/instances.json) | 131 条参数实例声明及其源模板、参数和任务身份 |
 | [configs/suite_bindings.json](configs/suite_bindings.json) | 参数声明与派生配置的语义绑定，加载时检测失配 |
 | [schemas/](schemas/) | 私有业务证据的固定结构和白名单；不是任务注册文件格式的总定义 |
 
-参数实例不会在运行时自动注入配置。新增或修改实例后，用 [build_instance_suite.py](../scripts/build_instance_suite.py) 生成候选配置，核对参数副本、六份运行配置及绑定文件，再进行该实例的独立验收。参数变化不自动继承源模板的设备或模型成绩。
+参数实例不会在运行时自动注入配置。新增或修改实例后，用 [build_instance_suite.py](../scripts/build_instance_suite.py) 生成候选配置，核对参数副本、六份运行配置及绑定文件，再按[轻量验收](docs/guides/TASK_ACCEPTANCE.md#已有模板的轻量扩展)执行：成熟模板每例两模式完整无模型参考各一次，按实际改动补验，不机械重复独立重放和整套回归。参数变化不自动继承源模板的设备或模型成绩。
 
 ## Python 模块
 
@@ -58,7 +61,7 @@ python scripts/manage_resumebench_environment.py --help
 | --- | --- |
 | App 初态、fixture、恢复与确定性参考计划 | [scripts/README.md](../scripts/README.md) 及 `scripts/<app>/` |
 | 批测与五个环境分区 | [BATCH.md](docs/guides/BATCH.md)、[ENVIRONMENT_RESET.md](docs/guides/ENVIRONMENT_RESET.md) |
-| 任务与参数实例验收 | [TASK_ACCEPTANCE.md](docs/guides/TASK_ACCEPTANCE.md)、[REFERENCE.md](docs/guides/REFERENCE.md) |
+| 任务与参数实例验收 | [TASK_ACCEPTANCE.md](docs/guides/TASK_ACCEPTANCE.md)、[REFERENCE.md](docs/guides/REFERENCE.md)、[ReadEra／Translate新参数实例](docs/guides/READING_TRANSLATION_OPERATION_INSTANCES.md)、[四个简单操作模板](docs/guides/SIMPLE_OPERATION_TEMPLATES.md)、[接管分布首批12参数实例](docs/guides/TAKEOVER_BALANCE_BATCH1.md)、[第三批12成熟参数实例](docs/guides/TAKEOVER_BALANCE_BATCH3.md)、[第四批12成熟参数实例](docs/guides/TAKEOVER_BALANCE_BATCH4.md)、[第五批14成熟参数实例](docs/guides/TAKEOVER_BALANCE_BATCH5.md) |
 | 模型适配 | [DeepSeek](docs/agents/DEEPSEEK.md)、[UI-Voyager](docs/agents/UI_VOYAGER.md) |
 | App 专属任务说明 | [docs/apps/](docs/apps/) |
 | 后续简单任务扩展 | [EXPANSION_PLAN.md](docs/guides/EXPANSION_PLAN.md) |
@@ -67,4 +70,10 @@ python scripts/manage_resumebench_environment.py --help
 
 任何 App、任务、接管、模型或验收状态变化，都须同步[能力清单](../CAPABILITIES.md)和受影响的 README 摘要。新任务优先采用单 App、单一主要目标、短流程；维护约定见 [AGENTS.md](../AGENTS.md)和[贡献说明](../CONTRIBUTING.md)。
 
-当前批测按66个本地、16个在线、16个浏览器／播客、12个阅读／翻译、12个习惯／天气实例分区；全量两模式每轮计划248次（122普通＋126接管）。各分区的本地 manifest、AVD 和快照不随源码分发，新机器需要独立重建与核验。历史原始实验保存在维护者的本地归档中，源码发布不包含这些运行产物。
+当前批测按131个本地、16个在线、16个浏览器／播客、16个阅读／翻译、22个习惯／天气实例分区；全量两模式每轮计划406次（201普通＋205接管），两轮812次，`--scenario-policy first`为402次。新增2187–2200十四个成熟参数实例已注册，设备工程参考验收28/28通过，真实模型未测。两组共28条普通／接管完整无模型参考全部通过，14个接管均VALID且任务、恢复成功；实际4–9次决策（含done），遵守共享20次预算。28个独立恢复代次、28份封存及3252份唯一证据文件已核验；接管期间Agent事件0、模型API调用0、独立重放0、末尾reset 0。Markor增加2例、Wikipedia增加4例、Tasks.org增加4例、Loop增加4例，复用4个源操作模板；当前18 App／70模板／201实例／205场景、131条参数记录。部分完成增加6例、附加修改增加8例，两类均达到40个带标签场景。catalog-v13与habit-weather-v7公共环境晋级均已通过，分别准入131个本地实例和22个习惯／天气实例；35份旧manifest保持，80项基线定向离线测试通过。公共基线晋级与任务参考验收分别记录，见[第五批指南](docs/guides/TAKEOVER_BALANCE_BATCH5.md)。
+
+历史批2175–2186十二个成熟参数实例已注册，设备工程参考验收24/24通过，真实模型未测；Contacts5例、Calendar3例、Clock1例、Wikipedia3例，复用7个源操作模板。reference-v2的24条完整两模式无模型参考均通过，12个有效接管均恢复成功，模型调用与独立重放均为0。新catalog-v12公共环境晋级已通过、准入121例，34份旧基线保持；基线通过不等于新任务参考通过，见[第四批指南](docs/guides/TAKEOVER_BALANCE_BATCH4.md)。
+
+历史批2163–2174十二个成熟参数实例已注册并通过设备工程验收，真实模型未测；复用File Manager、Tasks.org、Loop与Wikipedia已有参数流程。最终采纳24条两模式完整参考；25次实际尝试包含2165的一次参考Back失败，修正一处公开UI路径条件后定向续验13/13通过，原失败及来源版本保留，并非首轮全过。12个接管均VALID且恢复成功，独立重放0、模型API调用0、末尾reset 0。新catalog-v11／habit-weather-v6分别准入109／18例，晋级已通过，旧163个任务配置及32份旧基线保持；见[第三批指南](docs/guides/TAKEOVER_BALANCE_BATCH3.md)。
+
+历史批2158–2162设备工程验收已通过（10条标准参考＋1条额外入口参考＋12次独立重放），真实模型未测；新catalog-v10／habit-weather-v5公共环境晋级通过，见[第二批指南](docs/guides/TAKEOVER_BALANCE_BATCH2.md)。此前2146–2157为12个成熟参数实例，已注册，设备工程验收24/24通过、真实模型未测；catalog-v9公共环境晋级已通过、承接本地96例并复用原不可变快照，旧v8仍为84例，见[本批指南](docs/guides/TAKEOVER_BALANCE_BATCH1.md)。此前2142–2145四个新模板种子已通过设备工程验收，历史证据见[简单操作模板指南](docs/guides/SIMPLE_OPERATION_TEMPLATES.md)。此前2134–2141的16/16完整参考已通过，habit-weather-v4承接14例。阅读／翻译使用已完成公共环境晋级的 `reading-translation-v4`，准入2098–2101、2106–2109、2114–2117、2130–2133；两App各4模板／8实例／8场景，新增2130–2133设备工程验收单批8/8通过。各分区的本地 manifest、AVD 和快照不随源码分发，新机器需要独立重建与核验。历史原始实验保存在维护者的本地归档中，源码发布不包含这些运行产物。

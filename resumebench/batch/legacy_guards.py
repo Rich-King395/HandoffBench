@@ -48,7 +48,7 @@ def _calendar_guard(task_id, inventory, previous):
         _fail("Calendar container identity changed since preparation")
     # Creation task 2003 starts without an event; its existing strict helper
     # proves the one allowed title/time/description and exact deletion predicate.
-    if task_id == 2003:
+    if source_task_id(task_id) == 2003:
         return
     owned_ids = {row.get("_id") for row in old.get("events", [])}
     if any(row.get("_id") not in owned_ids for row in events):
@@ -80,7 +80,7 @@ def guard_initial(task_id, inventory):
             _fail("A fresh batch cannot adopt an existing test alarm; supply its original batch owner manifest")
         # The helper proves every visible row, all original values, and the
         # task-specific allowed target states. Clock has no persisted ID proof.
-    elif task_id == 2002:
+    elif operation == 2002:
         from resumebench.evaluation.apps.contacts_provider import read_contacts_snapshot
         inventory = read_contacts_snapshot(context["adb"], context["device"])
         if inventory.get("status") != "ok":
@@ -90,7 +90,7 @@ def guard_initial(task_id, inventory):
             _fail("A fresh Contacts creation trial requires completely empty provider storage")
         # For cleanup, the existing helper additionally verifies the exact
         # saved synthetic contact and refuses unrelated/partial contacts.
-    elif task_id == 2004:
+    elif operation == 2004:
         if previous is None:
             if inventory.get("kind") != "empty":
                 _fail("A fresh batch cannot adopt an existing Contacts edit fixture")

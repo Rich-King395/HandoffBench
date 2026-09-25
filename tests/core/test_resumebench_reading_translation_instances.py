@@ -16,11 +16,12 @@ from resumebench.core.runner import RunRecorder, run_task
 from resumebench.paths import CONFIG_DIR
 from tests.core.test_resumebench_runner import FakeAgent, FakeChecker, FakeDevice
 
-SOURCES = {2114: 2098, 2115: 2099, 2116: 2100, 2117: 2101}
+SOURCES = {2114: 2098, 2115: 2099, 2116: 2100, 2117: 2101,
+           2130: 2106, 2131: 2107, 2132: 2108, 2133: 2109}
 
 
 def app_for(task_id):
-    return ('readera', 'org.readera') if task_id in (2114, 2115) else ('translate', 'com.google.android.apps.translate')
+    return ('readera', 'org.readera') if SOURCES[task_id] in (2098, 2099, 2106, 2107) else ('translate', 'com.google.android.apps.translate')
 
 
 class ReadingTranslationInstanceIntegrationTests(unittest.TestCase):
@@ -28,7 +29,7 @@ class ReadingTranslationInstanceIntegrationTests(unittest.TestCase):
     def setUpClass(cls):
         cls.records = {tid: instances.get_instance(tid) for tid in SOURCES}
         if any(record is None for record in cls.records.values()):
-            raise AssertionError('All four reading/translation parameter instances must be formally registered')
+            raise AssertionError('Selected reading/translation parameter instances must be formally registered')
         cls.normal = load_suite(CONFIG_DIR / 'tasks.json', mode='no_takeover')
         cls.takeover = load_suite(CONFIG_DIR / 'tasks.json', mode='takeover',
             scenario_id=cls.records[2114]['scenario_id'], include_all_scenarios=True)

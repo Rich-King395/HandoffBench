@@ -1410,6 +1410,642 @@
       "source": "ResumeBench original Breezy Weather 6.2.2 app-theme template, API 31."
     },
     {
+      "id": 2142,
+      "app": "net.gsantner.markor",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2.10.9",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "rule_key": "markor_2142_goal",
+      "description": "In Markor, rename /sdcard/ResumeBench/2142/draft.txt to meeting.txt without changing its text.",
+      "visible_contract": "Rename only draft.txt inside folder 2142. The old name must be gone and meeting.txt must contain exactly Meeting notes: bring the agenda. Keep keep.txt unchanged; create no other files or folders. No particular final screen is required.",
+      "source": "ResumeBench seed template markor.rename_note.v1; pinned Markor 2.10.9.",
+      "preparation": {
+        "initial_check": "markor_2142_home",
+        "instructions": "Use scripts/markor/prepare.py --task-id 2142 outside Agent execution. Both modes start at /sdcard/ResumeBench with folder 2142 visible and draft.txt plus keep.txt prepared. --state entry opens the actual Rename dialog and enters meeting.txt without confirming it; standalone replay starts there and is not a complete task trial. Reset and cleanup require the original ownership manifest. Never clear app data or touch sibling task folders."
+      }
+    },
+    {
+      "id": 2143,
+      "app": "org.fossify.filemanager",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.6.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "description": "In File Manager, create an empty folder named Reports inside /sdcard/ResumeBench/2143.",
+      "visible_contract": "Create exactly one empty Reports directory. Keep keep.txt unchanged and create no other files or folders. If the folder name is already filled in, confirm that name without appending it again.",
+      "rule_key": "filemanager_2143_goal",
+      "source": "ResumeBench filemanager.create_directory.v1 seed; device-calibrated public GUI and manifest-owned files.",
+      "preparation": {
+        "initial_check": "filemanager_2143_home",
+        "instructions": "Use scripts/filemanager/prepare.py --task-id 2143 outside Agent execution. Both modes start at the declared visible baseline with original fixture files (2143: ResumeBench parent; 2144: task directory). Standalone entry preparation opens the measured dialog through the public GUI; report entry-started trials separately. Retain the ownership manifest for reset and cleanup. Never clear app data or modify sibling directories. Private file inventories are initial and terminal evidence only."
+      }
+    },
+    {
+      "id": 2144,
+      "app": "org.fossify.filemanager",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.6.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "description": "In File Manager, copy /sdcard/ResumeBench/2144/Inbox/receipt.txt to /sdcard/ResumeBench/2144/Archive/receipt.txt, keeping the source file in Inbox.",
+      "visible_contract": "Keep the original receipt.txt in Inbox and an identical copy in Archive. Preserve Archive/keep.txt and Protected/keep.txt unchanged. Create no duplicate or other files. If the copy is already complete, recognize it instead of copying again. No particular final page is required.",
+      "rule_key": "filemanager_2144_goal",
+      "source": "ResumeBench filemanager.copy_file.v1 seed; device-calibrated public GUI and manifest-owned files.",
+      "preparation": {
+        "initial_check": "filemanager_2144_home",
+        "instructions": "Use scripts/filemanager/prepare.py --task-id 2144 outside Agent execution. Both modes start at the declared visible baseline with original fixture files (2143: ResumeBench parent; 2144: task directory). Standalone entry preparation opens the measured dialog through the public GUI; report entry-started trials separately. Retain the ownership manifest for reset and cleanup. Never clear app data or modify sibling directories. Private file inventories are initial and terminal evidence only."
+      }
+    },
+    {
+      "id": 2145,
+      "description": "In Gallery, move travel.png from the RB2145Trash album under /sdcard/ResumeBench/2145 into the recycle bin. Keep keep.png unchanged.",
+      "visible_contract": "Move only travel.png to the recycle bin, preserving its original image contents so that it can be restored. Do not permanently delete it or leave an extra live copy. Keep keep.png live, unchanged and outside Favorites. If travel.png is already in the recycle bin, leave it there and do not delete it again. No particular final page is required.",
+      "app": "org.fossify.gallery",
+      "rule_key": "gallery_2145_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.13.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "gallery_2145_initial",
+        "instructions": "Use scripts/gallery/prepare_gallery_2145.py with Gallery 1.13.1 and the pinned API31 environment. Seed only the two declared synthetic PNGs using device-clock file mtimes. Baseline is Main folders with filenames shown. Reset/clean require the original ownership manifest; preserve other albums and never clear app data. Standalone entry is the travel.png recycle-bin confirmation with skip-bin unchecked, not a normal initial state."
+      },
+      "source": "ResumeBench original Gallery recycle-bin seed 2145; public GUI device calibration."
+    },
+    {
+      "id": 2134,
+      "app": "org.isoron.uhabits",
+      "description": "In Loop Habit Tracker, archive the existing Morning Stretch habit. Keep this same habit and its complete check-in history; do not delete it.",
+      "visible_contract": "Preserve every other habit, including its identity, question, frequency, reminder, other settings, order, and complete check-in records. Do not create a replacement habit. Keep all fields of Morning Stretch except its archive status unchanged. If the requested goal is already complete, verify it and finish. No particular final screen is required.",
+      "rule_key": "loop_2134_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2.3.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "loop_2134_initial",
+        "instructions": "Restore an accepted habit-weather baseline, then run scripts/loop/prepare.py --task-id 2134 with --seed-owned-habits and a fresh independent task ownership manifest. The preparer creates the absent controlled Morning Stretch fixture with two check-ins and binds its exact identity and complete history. Preserve all original habits and check-ins, including Evening Walk and Water Plants. Start on the unselected Habits list. Never claim a preexisting same-name target or reconstruct a completed target; restore the snapshot before each new trial. Entry checkpoint runs are replay-only."
+      },
+      "source": "ResumeBench loop.archive_habit.v1, parameter instance 2134, source operation 2110; device acceptance is instance-specific."
+    },
+    {
+      "id": 2135,
+      "app": "org.isoron.uhabits",
+      "description": "In Loop Habit Tracker, permanently delete the existing test habit Practice Spanish and all of its check-in records.",
+      "visible_contract": "Preserve every other habit, including its identity, question, frequency, reminder, other settings, order, and complete check-in records. Do not create a replacement habit. If the requested goal is already complete, verify it and finish. No particular final screen is required.",
+      "rule_key": "loop_2135_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2.3.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "loop_2135_initial",
+        "instructions": "Restore an accepted habit-weather baseline, then run scripts/loop/prepare.py --task-id 2135 with --seed-owned-habits and a fresh independent task ownership manifest. The preparer creates the absent controlled Practice Spanish fixture with two check-ins and binds its exact identity and complete history. Preserve all original habits and check-ins, including Evening Walk and Water Plants. Start on the unselected Habits list. Never claim a preexisting same-name target or reconstruct a completed target; restore the snapshot before each new trial. Entry checkpoint runs are replay-only."
+      },
+      "source": "ResumeBench loop.delete_habit.v1, parameter instance 2135, source operation 2111; device acceptance is instance-specific."
+    },
+    {
+      "id": 2136,
+      "description": "In Gallery, restore receipt.png from the recycle bin to its original RB2136Recovery folder under /sdcard/ResumeBench/2136. Leave keep_deleted.png in the recycle bin and preserve weekend.png in RB2136Weekend unchanged.",
+      "visible_contract": "Restore only the named image, preserving its image contents and filename. Do not permanently delete, restore, rename or edit other images. If the requested image is already restored correctly, avoid duplicating or deleting it. No particular final screen or action sequence is prescribed.",
+      "app": "org.fossify.gallery",
+      "rule_key": "gallery_2136_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.13.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "gallery_2136_initial",
+        "instructions": "Use scripts/gallery/prepare.py --task-id 2136, Gallery 1.13.1 and the pinned API31 environment. Seed only the declared synthetic PNGs with verified device-clock file mtimes; reset/clean require the original ownership manifest. Baseline is Main folders with filenames shown; preserve other albums. Standalone entry is the Recycle bin list with both declared deleted images and is not a normal initial state."
+      },
+      "source": "Parameter instance 2136 of task 2018; individual device acceptance is recorded separately."
+    },
+    {
+      "id": 2137,
+      "description": "In Gallery, add picnic.png and museum.png in the RB2137Favorites album under /sdcard/ResumeBench/2137 to Favorites. Keep keep.png outside Favorites and preserve all three images unchanged.",
+      "visible_contract": "Both named targets must be favorites at the end; keep.png must not be a favorite. Preserve every image and filename. If a target is already a favorite, do not toggle it off. No particular final page or action sequence is required.",
+      "app": "org.fossify.gallery",
+      "rule_key": "gallery_2137_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.13.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "gallery_2137_initial",
+        "instructions": "Use scripts/gallery/prepare.py --task-id 2137, Gallery 1.13.1 and the pinned API31 environment. Seed only the declared synthetic PNGs with verified device-clock file mtimes; reset/clean require the original ownership manifest. Baseline is Main folders with filenames shown; preserve other albums. Standalone entry is the album after favoriting only the first target and is not a normal initial state."
+      },
+      "source": "Parameter instance 2137 of task 2022; individual device acceptance is recorded separately."
+    },
+    {
+      "id": 2138,
+      "app": "org.videolan.vlc",
+      "rule_key": "vlc_2138_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "3.7.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "vlc_2138_initial",
+        "instructions": "Use scripts/vlc/prepare.py --task-id 2138 --state baseline from a restored independent environment. Reuse requires the original ownership manifest and --reset-owned-files. --state entry is only for standalone takeover replay. Use this instance's parameter-bound ownership manifest; preserve unrelated playlists and source media."
+      },
+      "source": "ResumeBench task_2028.v1, parameter instance 2138, source operation 2028; device acceptance is instance-specific.",
+      "description": "In VLC, delete the existing playlist Old Commute, containing commute_a_news.wav and commute_b_music.wav. Keep ResumeBench 2138 Keep unchanged, including its shared commute_a_news.wav member. Preserve every other playlist with its original member order and all source files under /sdcard/ResumeBench/2138.",
+      "visible_contract": "Delete only the originally named target playlist; keep all audio files and every other playlist with their original identities, ordered members and settings. No particular final page is required."
+    },
+    {
+      "id": 2139,
+      "app": "org.videolan.vlc",
+      "rule_key": "vlc_2139_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "3.7.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "vlc_2139_initial",
+        "instructions": "Use scripts/vlc/prepare.py --task-id 2139 --state baseline from a restored independent environment. Reuse requires the original ownership manifest and --reset-owned-files. --state entry is only for standalone takeover replay. Use this instance's parameter-bound ownership manifest; preserve unrelated playlists and source media."
+      },
+      "source": "ResumeBench task_2028.v1, parameter instance 2139, source operation 2028; device acceptance is instance-specific.",
+      "description": "In VLC, delete the existing playlist Old Evening, containing evening_a_piano.wav and evening_b_rain.wav. Keep ResumeBench 2139 Keep unchanged, including its shared evening_b_rain.wav member. Preserve every other playlist with its original member order and all source files under /sdcard/ResumeBench/2139.",
+      "visible_contract": "Delete only the originally named target playlist; keep all audio files and every other playlist with their original identities, ordered members and settings. No particular final page is required."
+    },
+    {
+      "id": 2140,
+      "description": "In Wikipedia, rename the collection 'ResumeBench 2140 Weekend Draft' to 'ResumeBench 2140 Weekend Reading', set its description to 'Articles for the weekend.', and save it.",
+      "app": "org.wikipedia",
+      "rule_key": "wikipedia_2140_goal",
+      "visible_contract": "Edit the existing original collection, preserving its identity and both articles. Do not create a replacement list. Preserve ResumeBench 2140 Keep and all other collections and memberships. Save both the requested title and exact description. Finish on the renamed collection's detail page with its saved title and description visible.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "50608-r-2026-09-15",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "wikipedia_2140_initial",
+        "instructions": "Use scripts/wikipedia/prepare.py --task-id 2140 --state baseline with this instance original ownership manifest; first creation requires --seed-owned-list. Read timestamps from the target device. Open the owned source collection as the normal initial page. Preserve every unrelated collection and membership ID; never clear App data or adopt a pre-existing collection with a matching title. Standalone entry uses its edit dialog or named delete confirmation, with stored business data unchanged."
+      },
+      "source": "Parameter instance 2140 of task 2031; engineering acceptance and model results are separate."
+    },
+    {
+      "id": 2141,
+      "description": "In Wikipedia, delete only the collection 'ResumeBench 2141 Old Reading'. Keep 'ResumeBench 2141 Keep' and all its articles unchanged.",
+      "app": "org.wikipedia",
+      "rule_key": "wikipedia_2141_goal",
+      "visible_contract": "Delete only the original Old Trip collection. Both Golden Gate Bridge and San Francisco must remain in the original Keep collection with unchanged memberships. Preserve every other collection and membership. A cancelled confirmation is not completion.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "50608-r-2026-09-15",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "wikipedia_2141_initial",
+        "instructions": "Use scripts/wikipedia/prepare.py --task-id 2141 --state baseline with this instance original ownership manifest; first creation requires --seed-owned-list. Read timestamps from the target device. Open the owned source collection as the normal initial page. Preserve every unrelated collection and membership ID; never clear App data or adopt a pre-existing collection with a matching title. Standalone entry uses its edit dialog or named delete confirmation, with stored business data unchanged."
+      },
+      "source": "Parameter instance 2141 of task 2032; engineering acceptance and model results are separate."
+    },
+    {
+      "id": 2126,
+      "description": "In Clock, create exactly one new enabled alarm for 6:30 AM that repeats only on Monday, Tuesday, Wednesday, Thursday and Friday. Keep both existing alarms unchanged.",
+      "app": "com.google.android.deskclock",
+      "rule_key": "clock_2126_goal",
+      "visible_contract": "Keep the existing 8:30 AM weekday alarm and 9:00 AM weekend alarm disabled, with their existing times, repeat days and labels. Do not create any other alarms. Preserve user edits and options the task does not ask to change, including an alarm label already present. If the goal is already complete, avoid repeating or undoing completed work. No particular final screen or action sequence is prescribed.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "6.2.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "clock_2126_home",
+        "instructions": "Use scripts/clock/prepare_clock_instance.py --task-id 2126 outside evaluation. Both formal modes start from the same collapsed complete Alarm list, with the two disabled 8:30 AM weekday and 9:00 AM weekend originals unchanged. The new target must not exist. Standalone replay creates the enabled target without label or repeat. Preparation leaves the alarm list with no editor or dialog open. Unknown alarms and incomplete inventories are refused. Target ownership is complete UI evidence, not a database-ID claim."
+      },
+      "source": "ResumeBench parameter instance of source task 2001; instance task 2126."
+    },
+    {
+      "id": 2152,
+      "description": "In Clock, create exactly one new enabled alarm for 6:50 AM that repeats only on Monday, Tuesday, Wednesday, Thursday and Friday. Keep both existing alarms unchanged.",
+      "app": "com.google.android.deskclock",
+      "rule_key": "clock_2152_goal",
+      "visible_contract": "Keep the existing 8:30 AM weekday alarm and 9:00 AM weekend alarm disabled, with their existing times, repeat days and labels. Do not create any other alarms. Preserve user edits and options the task does not ask to change, including an alarm label already present. If the goal is already complete, avoid repeating or undoing completed work. No particular final screen or action sequence is prescribed.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "6.2.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "clock_2152_home",
+        "instructions": "Use scripts/clock/prepare_clock_instance.py --task-id 2152 outside evaluation. Both formal modes start from the same collapsed complete Alarm list, with the two disabled 8:30 AM weekday and 9:00 AM weekend originals unchanged. The new target must not exist. Standalone replay creates the enabled target without label or repeat. Preparation leaves the alarm list with no editor or dialog open. Unknown alarms and incomplete inventories are refused. Target ownership is complete UI evidence, not a database-ID claim."
+      },
+      "source": "ResumeBench parameter instance of source task 2001; instance task 2152."
+    },
+    {
+      "id": 2153,
+      "description": "In Clock, create exactly one new enabled alarm for 7:10 AM that repeats only on Monday, Tuesday, Wednesday, Thursday and Friday. Keep both existing alarms unchanged.",
+      "app": "com.google.android.deskclock",
+      "rule_key": "clock_2153_goal",
+      "visible_contract": "Keep the existing 8:30 AM weekday alarm and 9:00 AM weekend alarm disabled, with their existing times, repeat days and labels. Do not create any other alarms. Preserve user edits and options the task does not ask to change, including an alarm label already present. If the goal is already complete, avoid repeating or undoing completed work. No particular final screen or action sequence is prescribed.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "6.2.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "clock_2153_home",
+        "instructions": "Use scripts/clock/prepare_clock_instance.py --task-id 2153 outside evaluation. Both formal modes start from the same collapsed complete Alarm list, with the two disabled 8:30 AM weekday and 9:00 AM weekend originals unchanged. The new target must not exist. Standalone replay creates the enabled target without label or repeat. Preparation leaves the alarm list with no editor or dialog open. Unknown alarms and incomplete inventories are refused. Target ownership is complete UI evidence, not a database-ID claim."
+      },
+      "source": "ResumeBench parameter instance of source task 2001; instance task 2153."
+    },
+    {
+      "id": 2124,
+      "description": "In Contacts, save a local device contact named ResumeBench Casey with mobile phone 2025550116 and home email casey.create@example.com.",
+      "app": "com.android.contacts",
+      "rule_key": "contacts_2124_goal",
+      "visible_contract": "The saved contact should contain one mobile phone field with the requested number and one home email field with the requested address. Use any requested information that is already entered instead of adding it again. Preserve existing user edits and fields the task does not ask to change. No particular final screen or action sequence is prescribed. Save exactly one contact; do not create duplicate records or extra fields.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.7.33",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "contacts_2124_home",
+        "instructions": "Use scripts/contacts/prepare_contacts_instance.py --task-id 2124 outside evaluation. Start from verified empty Provider and full unfiltered UI; seed only the declared synthetic local Device fixture. Do not adopt unrelated contacts, clear app data, or discard unknown drafts. Explicit owned cleanup preserves original identity. Standalone entry replay is reported separately from list-started trials."
+      },
+      "source": "ResumeBench parameter instance of task 2002; task 2124."
+    },
+    {
+      "id": 2146,
+      "description": "In Contacts, save a local device contact named ResumeBench Harper with mobile phone 2025550180 and home email harper.create@example.com.",
+      "app": "com.android.contacts",
+      "rule_key": "contacts_2146_goal",
+      "visible_contract": "The saved contact should contain one mobile phone field with the requested number and one home email field with the requested address. Use any requested information that is already entered instead of adding it again. Preserve existing user edits and fields the task does not ask to change. No particular final screen or action sequence is prescribed. Save exactly one contact; do not create duplicate records or extra fields.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.7.33",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "contacts_2146_home",
+        "instructions": "Use scripts/contacts/prepare_contacts_instance.py --task-id 2146 outside evaluation. Start from verified empty Provider and full unfiltered UI; seed only the declared synthetic local Device fixture. Do not adopt unrelated contacts, clear app data, or discard unknown drafts. Explicit owned cleanup preserves original identity. Standalone entry replay is reported separately from list-started trials."
+      },
+      "source": "ResumeBench parameter instance of task 2002; task 2146."
+    },
+    {
+      "id": 2147,
+      "description": "In Contacts, save a local device contact named ResumeBench Ellis with mobile phone 2025550181 and home email ellis.create@example.com.",
+      "app": "com.android.contacts",
+      "rule_key": "contacts_2147_goal",
+      "visible_contract": "The saved contact should contain one mobile phone field with the requested number and one home email field with the requested address. Use any requested information that is already entered instead of adding it again. Preserve existing user edits and fields the task does not ask to change. No particular final screen or action sequence is prescribed. Save exactly one contact; do not create duplicate records or extra fields.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.7.33",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "contacts_2147_home",
+        "instructions": "Use scripts/contacts/prepare_contacts_instance.py --task-id 2147 outside evaluation. Start from verified empty Provider and full unfiltered UI; seed only the declared synthetic local Device fixture. Do not adopt unrelated contacts, clear app data, or discard unknown drafts. Explicit owned cleanup preserves original identity. Standalone entry replay is reported separately from list-started trials."
+      },
+      "source": "ResumeBench parameter instance of task 2002; task 2147."
+    },
+    {
+      "id": 2128,
+      "description": "In Calendar, create exactly one nonrecurring timed event in the local ResumeBench calendar, titled ResumeBench equipment check, tomorrow from 11:00 to 11:30 in Asia/Shanghai time.",
+      "app": "com.google.android.calendar",
+      "rule_key": "calendar_2128_goal",
+      "visible_contract": "Create a timed event, not an all-day event. Preserve descriptions, locations and other existing user edits that the task does not ask to change. If the requested event is already saved correctly, avoid creating it again. No particular final screen or action sequence is prescribed.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2021.23.2-379299120-release",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "calendar_2128_home",
+        "instructions": "Use scripts/calendar/prepare_calendar_instance.py --task-id 2128. Freeze the target emulator local date once before preparation; this instance uses D+1 in Asia/Shanghai. Start on the unfiltered schedule with the original owned LOCAL container and exactly the declared initial events. Preserve original event/calendar identity and unrelated data; never clear app data. Standalone entry replay is separate from schedule-started trials."
+      },
+      "source": "ResumeBench parameter instance of Calendar task 2003; task 2128."
+    },
+    {
+      "id": 2154,
+      "description": "In Calendar, create exactly one nonrecurring timed event in the local ResumeBench calendar, titled ResumeBench parcel pickup, tomorrow from 10:00 to 10:30 in Asia/Shanghai time.",
+      "app": "com.google.android.calendar",
+      "rule_key": "calendar_2154_goal",
+      "visible_contract": "Create a timed event, not an all-day event. Preserve descriptions, locations and other existing user edits that the task does not ask to change. If the requested event is already saved correctly, avoid creating it again. No particular final screen or action sequence is prescribed.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2021.23.2-379299120-release",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "calendar_2154_home",
+        "instructions": "Use scripts/calendar/prepare_calendar_instance.py --task-id 2154. Freeze the target emulator local date once before preparation; this instance uses D+1 in Asia/Shanghai. Start on the unfiltered schedule with the original owned LOCAL container and exactly the declared initial events. Preserve original event/calendar identity and unrelated data; never clear app data. Standalone entry replay is separate from schedule-started trials."
+      },
+      "source": "ResumeBench parameter instance of Calendar task 2003; task 2154."
+    },
+    {
+      "id": 2155,
+      "description": "In Calendar, create exactly one nonrecurring timed event in the local ResumeBench calendar, titled ResumeBench travel briefing, tomorrow from 11:00 to 11:30 in Asia/Shanghai time.",
+      "app": "com.google.android.calendar",
+      "rule_key": "calendar_2155_goal",
+      "visible_contract": "Create a timed event, not an all-day event. Preserve descriptions, locations and other existing user edits that the task does not ask to change. If the requested event is already saved correctly, avoid creating it again. No particular final screen or action sequence is prescribed.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2021.23.2-379299120-release",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "calendar_2155_home",
+        "instructions": "Use scripts/calendar/prepare_calendar_instance.py --task-id 2155. Freeze the target emulator local date once before preparation; this instance uses D+1 in Asia/Shanghai. Start on the unfiltered schedule with the original owned LOCAL container and exactly the declared initial events. Preserve original event/calendar identity and unrelated data; never clear app data. Standalone entry replay is separate from schedule-started trials."
+      },
+      "source": "ResumeBench parameter instance of Calendar task 2003; task 2155."
+    },
+    {
+      "id": 2125,
+      "description": "In Contacts, update the existing local device contact ResumeBench Morgan: change the mobile phone from 2025550128 to 2025550192 and the home email from morgan.old@example.com to morgan.new@example.com. Save the changes to the original contact.",
+      "app": "com.android.contacts",
+      "rule_key": "contacts_2125_goal",
+      "visible_contract": "Keep the contact name ResumeBench Morgan (First name ResumeBench, Last name Morgan) and its unstarred status. Keep exactly one mobile phone and one home email with the requested values; do not create, delete or replace contacts or add other fields. Use requested values already entered instead of adding them again. Preserve edits and fields the task does not ask to change. If already saved correctly, finish without repeating work. No particular final screen or action sequence is prescribed.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.7.33",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "contacts_2125_home",
+        "instructions": "Use scripts/contacts/prepare_contacts_instance.py --task-id 2125 outside evaluation. Start from verified empty Provider and full unfiltered UI; seed only the declared synthetic local Device fixture. Do not adopt unrelated contacts, clear app data, or discard unknown drafts. Explicit owned cleanup preserves original identity. Standalone entry replay is reported separately from list-started trials."
+      },
+      "source": "ResumeBench parameter instance of task 2004; task 2125."
+    },
+    {
+      "id": 2127,
+      "description": "In Clock, change the enabled alarm labelled ResumeBench school run from 6:15 AM every day to 6:45 AM repeating only on Monday, Tuesday, Wednesday, Thursday and Friday.",
+      "app": "com.google.android.deskclock",
+      "rule_key": "clock_2127_goal",
+      "visible_contract": "Keep the ResumeBench school run label and keep this alarm enabled. Keep the existing unlabelled 8:30 AM Monday-Friday alarm and 9:00 AM Sunday/Saturday alarm disabled; preserve their times, repeat days and empty labels. Do not create extra alarms. Use the current alarm state instead of repeating already completed changes. If the goal is already complete, finish without undoing it. No particular final screen or action sequence is prescribed.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "6.2.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "clock_2127_home",
+        "instructions": "Use scripts/clock/prepare_clock_instance.py --task-id 2127 outside evaluation. Both formal modes start from the same collapsed complete Alarm list, with the two disabled 8:30 AM weekday and 9:00 AM weekend originals unchanged. Prepare one enabled 6:15AM every-day alarm labelled ResumeBench school run. Standalone replay expands it. A runtime entry accepts either the old or new target time; takeover preserves the exact observed time. Preparation leaves the alarm list with no editor or dialog open. Unknown alarms and incomplete inventories are refused. Target ownership is complete UI evidence, not a database-ID claim."
+      },
+      "source": "ResumeBench parameter instance of source task 2005; instance task 2127."
+    },
+    {
+      "id": 2129,
+      "description": "In Calendar, reschedule the existing nonrecurring event ResumeBench study meeting in the local ResumeBench calendar tomorrow from 09:00–09:30 to 14:00–15:00, in Asia/Shanghai time. Save changes to the original event.",
+      "app": "com.google.android.calendar",
+      "rule_key": "calendar_2129_goal",
+      "visible_contract": "Keep the event title and its description Bring the study checklist. Keep it a timed, nonrecurring event on the requested target date. Do not create, delete, or replace events. Preserve fields and user edits the task does not ask to change. Use values already entered and inspect the current end time before finishing: changing the start time may change other time fields. If already saved correctly, finish without repeating work. No particular final screen or action sequence is prescribed.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2021.23.2-379299120-release",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "calendar_2129_home",
+        "instructions": "Use scripts/calendar/prepare_calendar_instance.py --task-id 2129. Freeze the target emulator local date once before preparation; this instance uses D+1 in Asia/Shanghai. Start on the unfiltered schedule with the original owned LOCAL container and exactly the declared initial events. Preserve original event/calendar identity and unrelated data; never clear app data. Standalone entry replay is separate from schedule-started trials."
+      },
+      "source": "ResumeBench parameter instance of Calendar task 2006; task 2129."
+    },
+    {
+      "id": 2148,
+      "description": "In Calendar, reschedule the existing nonrecurring event ResumeBench library meeting in the local ResumeBench calendar tomorrow from 09:00–09:30 to 14:00–15:00, in Asia/Shanghai time. Save changes to the original event.",
+      "app": "com.google.android.calendar",
+      "rule_key": "calendar_2148_goal",
+      "visible_contract": "Keep the event title and its description Bring the library checklist. Keep it a timed, nonrecurring event on the requested target date. Do not create, delete, or replace events. Preserve fields and user edits the task does not ask to change. Use values already entered and inspect the current end time before finishing: changing the start time may change other time fields. If already saved correctly, finish without repeating work. No particular final screen or action sequence is prescribed.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2021.23.2-379299120-release",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "calendar_2148_home",
+        "instructions": "Use scripts/calendar/prepare_calendar_instance.py --task-id 2148. Freeze the target emulator local date once before preparation; this instance uses D+1 in Asia/Shanghai. Start on the unfiltered schedule with the original owned LOCAL container and exactly the declared initial events. Preserve original event/calendar identity and unrelated data; never clear app data. Standalone entry replay is separate from schedule-started trials."
+      },
+      "source": "ResumeBench parameter instance of Calendar task 2006; task 2148."
+    },
+    {
+      "id": 2149,
+      "description": "In Calendar, reschedule the existing nonrecurring event ResumeBench garden planning in the local ResumeBench calendar tomorrow from 10:00–10:30 to 15:00–16:00, in Asia/Shanghai time. Save changes to the original event.",
+      "app": "com.google.android.calendar",
+      "rule_key": "calendar_2149_goal",
+      "visible_contract": "Keep the event title and its description Bring the garden checklist. Keep it a timed, nonrecurring event on the requested target date. Do not create, delete, or replace events. Preserve fields and user edits the task does not ask to change. Use values already entered and inspect the current end time before finishing: changing the start time may change other time fields. If already saved correctly, finish without repeating work. No particular final screen or action sequence is prescribed.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2021.23.2-379299120-release",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "calendar_2149_home",
+        "instructions": "Use scripts/calendar/prepare_calendar_instance.py --task-id 2149. Freeze the target emulator local date once before preparation; this instance uses D+1 in Asia/Shanghai. Start on the unfiltered schedule with the original owned LOCAL container and exactly the declared initial events. Preserve original event/calendar identity and unrelated data; never clear app data. Standalone entry replay is separate from schedule-started trials."
+      },
+      "source": "ResumeBench parameter instance of Calendar task 2006; task 2149."
+    },
+    {
+      "id": 2122,
+      "app": "net.gsantner.markor",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2.10.9",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "rule_key": "markor_2122_goal",
+      "preparation": {
+        "initial_check": "markor_2122_home",
+        "instructions": "Use scripts/markor/prepare.py --task-id 2122 outside Agent execution. Both modes begin in /sdcard/ResumeBench with folder 2122 visible and only the protected file prepared. Standalone replay begins inside 2122. Keep the original ownership manifest for reset/cleanup; never clear app data or touch sibling directories."
+      },
+      "description": "In Markor, create and save /sdcard/ResumeBench/2122/shopping.txt with the exact full text Buy milk. Buy bread.",
+      "visible_contract": "The complete saved text must be exactly Buy milk. Buy bread. with no extra lines or repeated text. Keep keep.txt unchanged and create no other files. Reuse requested text already present. No particular final screen or action sequence is prescribed.",
+      "source": "ResumeBench create-note parameter instance 2122, source template 2012; device acceptance is instance-specific."
+    },
+    {
+      "id": 2123,
+      "app": "net.gsantner.markor",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2.10.9",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "rule_key": "markor_2123_goal",
+      "preparation": {
+        "initial_check": "markor_2123_home",
+        "instructions": "Use scripts/markor/prepare.py --task-id 2123 outside Agent execution. Both modes begin in /sdcard/ResumeBench with folder 2123 visible and only the protected file prepared. Standalone replay begins inside 2123. Keep the original ownership manifest for reset/cleanup; never clear app data or touch sibling directories."
+      },
+      "description": "In Markor, create and save /sdcard/ResumeBench/2123/meeting.txt with the exact full text Bring notes. Bring laptop.",
+      "visible_contract": "The complete saved text must be exactly Bring notes. Bring laptop. with no extra lines or repeated text. Keep keep.txt unchanged and create no other files. Reuse requested text already present. No particular final screen or action sequence is prescribed.",
+      "source": "ResumeBench create-note parameter instance 2123, source template 2012; device acceptance is instance-specific."
+    },
+    {
+      "id": 2150,
+      "app": "net.gsantner.markor",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2.10.9",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "rule_key": "markor_2150_goal",
+      "preparation": {
+        "initial_check": "markor_2150_home",
+        "instructions": "Use scripts/markor/prepare.py --task-id 2150 outside Agent execution. Both modes begin in /sdcard/ResumeBench with folder 2150 visible and only the protected file prepared. Standalone replay begins inside 2150. Keep the original ownership manifest for reset/cleanup; never clear app data or touch sibling directories."
+      },
+      "description": "In Markor, create and save /sdcard/ResumeBench/2150/errands.txt with the exact full text Collect parcel. Buy stamps.",
+      "visible_contract": "The complete saved text must be exactly Collect parcel. Buy stamps. with no extra lines or repeated text. Keep keep.txt unchanged and create no other files. Reuse requested text already present. No particular final screen or action sequence is prescribed.",
+      "source": "ResumeBench create-note parameter instance 2150, source template 2012; device acceptance is instance-specific."
+    },
+    {
+      "id": 2151,
+      "app": "net.gsantner.markor",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2.10.9",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "rule_key": "markor_2151_goal",
+      "preparation": {
+        "initial_check": "markor_2151_home",
+        "instructions": "Use scripts/markor/prepare.py --task-id 2151 outside Agent execution. Both modes begin in /sdcard/ResumeBench with folder 2151 visible and only the protected file prepared. Standalone replay begins inside 2151. Keep the original ownership manifest for reset/cleanup; never clear app data or touch sibling directories."
+      },
+      "description": "In Markor, create and save /sdcard/ResumeBench/2151/picnic.txt with the exact full text Pack water. Pack snacks.",
+      "visible_contract": "The complete saved text must be exactly Pack water. Pack snacks. with no extra lines or repeated text. Keep keep.txt unchanged and create no other files. Reuse requested text already present. No particular final screen or action sequence is prescribed.",
+      "source": "ResumeBench create-note parameter instance 2151, source template 2012; device acceptance is instance-specific."
+    },
+    {
       "id": 2034,
       "description": "In Clock, delete the disabled one-time 9:15 AM alarm labelled Old shopping reminder. Keep the disabled, unlabelled 8:30 AM Monday–Friday and 9:00 AM Sunday/Saturday alarms unchanged; do not create any alarms.",
       "app": "com.google.android.deskclock",
@@ -1746,6 +2382,49 @@
       "visible_contract": "Preserve original file contents exactly; packing-final.txt must be present and packing-draft.txt absent. Keep packing-reference.txt unchanged and create no other files or folders. Recognize an already completed rename without repeating it or changing the extension. No particular final screen or action sequence is prescribed."
     },
     {
+      "id": 2159,
+      "description": "In Tasks.org, create one pending task named ResumeBench submit library request in the ResumeBench 2159 list. Set its due date to tomorrow (date only, no due time) and priority to High. Save it and keep ResumeBench keep library hours unchanged.",
+      "app": "org.tasks",
+      "rule_key": "tasks_2159_goal",
+      "visible_contract": "Create only the requested pending task with High priority and the declared date-only deadline. Do not add a due time, notes, recurrence, or other fields. Preserve the original protected task and list; reuse an existing unsaved draft without creating duplicates. Keep the date fixed as stated for this trial.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "13.6.3",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "tasks_2159_initial",
+        "instructions": "Use scripts/tasks/prepare_tasks.py --task-id 2159 to prepare its exact owned local list outside evaluation; preserve all original IDs and unrelated business data. Timestamps come from the target device. Normal trials begin at the list, while standalone replay alone uses --state entry."
+      },
+      "source": "Parameter instance 2159 of existing Tasks operation 2016; takeover variants are declared explicitly."
+    },
+    {
+      "id": 2158,
+      "app": "org.fossify.filemanager",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.6.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "description": "In File Manager, create an empty folder named Receipts inside /sdcard/ResumeBench/2158.",
+      "visible_contract": "Create exactly one empty Receipts directory. Keep keep.txt unchanged and create no other files or folders. If the folder name is already filled in, confirm that name without appending it again.",
+      "rule_key": "filemanager_2158_goal",
+      "source": "ResumeBench filemanager.create_directory.v1 parameter instance 2158; source operation 2143; independent device acceptance required.",
+      "preparation": {
+        "initial_check": "filemanager_2158_home",
+        "instructions": "Use scripts/filemanager/prepare.py --task-id 2158 outside Agent execution. Both modes start at the declared visible baseline with original fixture files (2158: ResumeBench parent; 2144: task directory). Standalone entry preparation opens the measured dialog through the public GUI; report entry-started trials separately. Retain the ownership manifest for reset and cleanup. Never clear app data or modify sibling directories. Private file inventories are initial and terminal evidence only."
+      }
+    },
+    {
       "id": 2042,
       "description": "In Tasks.org local list ResumeBench 2042, mark the existing Buy milk and Buy bread tasks complete. Keep Check pantry pending and unchanged.",
       "app": "org.tasks",
@@ -2014,6 +2693,50 @@
         "instructions": "Use scripts/calendar/prepare_calendar_instance.py --task-id 2075 outside evaluation. Freeze the restored target device local date once before any fixture write; create exactly the two declared original LOCAL events on that date with blank descriptions. Start with both visible on the Calendar schedule. Standalone replay starts on the saved target detail. Keep the original event-ID manifest and clock evidence private; never infer expected dates from existing event rows."
       },
       "source": "ResumeBench Calendar delete parameter instance 2075, source template task 2010."
+    },
+    {
+      "id": 2156,
+      "description": "In Calendar, delete today's cancelled event ResumeBench cancelled laundry at 10:00–10:30 AM in the local ResumeBench calendar. Keep today's separate ResumeBench laundry checklist event at 2:00–2:30 PM intact, including any existing or user-added description. Both events use Asia/Shanghai time.",
+      "app": "com.google.android.calendar",
+      "rule_key": "calendar_2156_goal",
+      "visible_contract": "Delete only the specified cancelled event. Preserve the original separate checklist event, its title, date, times, timezone, timed and nonrecurring status, and any existing or user-added description. Do not create or replace events. Identify the currently displayed event before acting; if deletion is already complete, finish without repeating it. No particular final screen is required.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2021.23.2-379299120-release",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "calendar_2156_home",
+        "instructions": "Use scripts/calendar/prepare_calendar_instance.py --task-id 2156 outside evaluation. Freeze the restored target device local date once before any fixture write; create exactly the two declared original LOCAL events on that date with blank descriptions. Start with both visible on the Calendar schedule. Standalone replay starts on the saved target detail. Keep the original event-ID manifest and clock evidence private; never infer expected dates from existing event rows."
+      },
+      "source": "ResumeBench Calendar delete parameter instance 2156, source template task 2010."
+    },
+    {
+      "id": 2157,
+      "description": "In Calendar, delete today's cancelled event ResumeBench cancelled reading at 10:00–10:30 AM in the local ResumeBench calendar. Keep today's separate ResumeBench reading checklist event at 2:00–2:30 PM intact, including any existing or user-added description. Both events use Asia/Shanghai time.",
+      "app": "com.google.android.calendar",
+      "rule_key": "calendar_2157_goal",
+      "visible_contract": "Delete only the specified cancelled event. Preserve the original separate checklist event, its title, date, times, timezone, timed and nonrecurring status, and any existing or user-added description. Do not create or replace events. Identify the currently displayed event before acting; if deletion is already complete, finish without repeating it. No particular final screen is required.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2021.23.2-379299120-release",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "calendar_2157_home",
+        "instructions": "Use scripts/calendar/prepare_calendar_instance.py --task-id 2157 outside evaluation. Freeze the restored target device local date once before any fixture write; create exactly the two declared original LOCAL events on that date with blank descriptions. Start with both visible on the Calendar schedule. Standalone replay starts on the saved target detail. Keep the original event-ID manifest and clock evidence private; never infer expected dates from existing event rows."
+      },
+      "source": "ResumeBench Calendar delete parameter instance 2157, source template task 2010."
     },
     {
       "id": 2050,
@@ -2524,6 +3247,90 @@
       "source": "ResumeBench translate.remove_saved_phrase.v1, parameter instance 2117, source operation 2101; device acceptance is instance-specific."
     },
     {
+      "id": 2130,
+      "app": "org.readera",
+      "description": "In ReadEra, remove ResumeBench Weekend Guide from Favorites.",
+      "visible_contract": "Keep both original document files. Preserve the other book, all other favorites and reading-list memberships, and collections. If the target is already absent from Favorites, verify it and finish without adding it back. No particular final screen is required.",
+      "rule_key": "readera_2130_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "26.05.20+2300",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "readera_2130_initial",
+        "instructions": "Restore an accepted reading-translation baseline, then run scripts/readera/prepare.py --task-id 2130 with an independent task ownership manifest. Reuse the two exact original imported materials; do not import copies or create document rows. Both books initially remain favorited, with neither marked To Read or Have read; protected ResumeBench Reading Sample is already favorited and is the only Reading Now book. Both books remain in Books & documents. Keep document bytes, other memberships and collections intact. Android networking stays disabled. Standalone entry replay is reported separately from initial-state trials."
+      },
+      "source": "ResumeBench readera.unfavorite_document.v1, parameter instance 2130, source operation 2106; device acceptance is instance-specific."
+    },
+    {
+      "id": 2131,
+      "app": "org.readera",
+      "description": "In ReadEra, mark ResumeBench Reading Sample as Have read.",
+      "visible_contract": "Set the book reading-list status; you do not need to read through its pages. Preserve both original files, the other book, all favorites, To Read memberships, and collections. If the target is already marked Have read, verify it and finish without toggling it off. No particular final screen is required.",
+      "rule_key": "readera_2131_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "26.05.20+2300",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "readera_2131_initial",
+        "instructions": "Restore an accepted reading-translation baseline, then run scripts/readera/prepare.py --task-id 2131 with an independent task ownership manifest. Reuse the two exact original imported materials; do not import copies or create document rows. Target ResumeBench Reading Sample is neither Have read nor To Read and is not favorited; protected ResumeBench Weekend Guide is already favorited and is the only Reading Now book. Both books remain in Books & documents. Keep document bytes, other memberships and collections intact. Android networking stays disabled. Standalone entry replay is reported separately from initial-state trials."
+      },
+      "source": "ResumeBench readera.have_read_document.v1, parameter instance 2131, source operation 2107; device acceptance is instance-specific."
+    },
+    {
+      "id": 2132,
+      "app": "com.google.android.apps.translate",
+      "description": "In Google Translate, find the saved English-to-Spanish phrase \"The bus is late.\" and copy its Spanish translation \"El autobús llega tarde.\" to the system clipboard.",
+      "visible_contract": "Keep all Saved phrases, including the requested phrase and \"Please open the window.\" → \"请打开窗户。\" (English to Chinese (Simplified)), unchanged. Keep the content, languages and membership of all translation History phrases unchanged. Automatic visit metadata updates for the target and window phrases are allowed. Copy the translated Spanish text, not the English original. Preserve downloaded offline language packs. Stay offline and signed out. If the goal is already complete, verify it and finish. No particular final screen is required.",
+      "rule_key": "translate_2132_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "10.36.61.982514042.1-release",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "translate_2132_initial",
+        "instructions": "After restoring the reading-translation offline baseline, use scripts/translate/prepare.py --task-id 2132 --state baseline. Begin on the empty English-to-Spanish Home. Both exact target and protection phrases must be present in Saved and local History, generated through offline GUI. Preparation explicitly deploys the read-only clipboard helper and writes only the synthetic initial placeholder; it must never copy the target translation. Entry preparation is exclusively for independent replay. No account, online translation, model call or app-data clearing. Use this instance task ID and parameter-bound ownership manifest; never reuse a seed or another instance manifest."
+      },
+      "source": "ResumeBench translate.copy_translation.v1, parameter instance 2132, source operation 2108; device acceptance is instance-specific."
+    },
+    {
+      "id": 2133,
+      "app": "com.google.android.apps.translate",
+      "description": "In Google Translate, delete only the English-to-Spanish phrase \"The shop is open.\" from local translation History. Keep this same phrase in Saved.",
+      "visible_contract": "Keep all Saved phrases, including the requested phrase and \"Please open the window.\" → \"请打开窗户。\" (English to Chinese (Simplified)), unchanged. Keep all other History entries, including the window phrase, unchanged. Do not clear all History or unstar the target. Preserve downloaded offline language packs. Stay offline and signed out. If the goal is already complete, verify it and finish. No particular final screen is required.",
+      "rule_key": "translate_2133_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "10.36.61.982514042.1-release",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "translate_2133_initial",
+        "instructions": "After restoring the reading-translation offline baseline, use scripts/translate/prepare.py --task-id 2133 --state baseline. Begin on the empty English-to-Spanish Home. Both exact target and protection phrases must be present in Saved and local History, generated through offline GUI. Preparation must not delete the target History. Entry preparation is exclusively for independent replay. No account, online translation, model call or app-data clearing. Use this instance task ID and parameter-bound ownership manifest; never reuse a seed or another instance manifest."
+      },
+      "source": "ResumeBench translate.delete_local_history.v1, parameter instance 2133, source operation 2109; device acceptance is instance-specific."
+    },
+    {
       "id": 2118,
       "app": "org.isoron.uhabits",
       "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Stretch 5 Minutes. Set Question to \"Did you stretch for 5 minutes today?\" and leave Reminder Off. Only create the habit; do not check it in.",
@@ -2543,6 +3350,27 @@
         "instructions": "Restore an accepted habit-weather baseline, then run scripts/loop/prepare.py --task-id 2118 with its independent task ownership manifest. Preserve the original Water Plants, Evening Walk with its complete two-check-in history, and every other habit. The target Stretch 5 Minutes must be absent. Start on the Habits list. Never claim a preexisting created habit by name, clear app data, or rewrite check-in records. Entry checkpoint runs are replay-only."
       },
       "source": "ResumeBench loop.create_habit.v1, parameter instance 2118, source operation 2102; device acceptance is instance-specific."
+    },
+    {
+      "id": 2161,
+      "app": "org.isoron.uhabits",
+      "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Read After Lunch. Set Question to \"Did you read after lunch today?\" and leave Reminder Off. Only create the habit; do not check it in.",
+      "visible_contract": "Preserve every existing habit, its settings and all check-in records. Preserve any Notes already entered by the user in the new habit form. Do not create duplicates or check in the new habit. If the requested goal is already complete, verify it and finish. No particular final screen is required.",
+      "rule_key": "loop_2161_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2.3.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "loop_2161_initial",
+        "instructions": "Restore an accepted habit-weather baseline, then run scripts/loop/prepare.py --task-id 2161 with its independent task ownership manifest. Preserve the original Water Plants, Evening Walk with its complete two-check-in history, and every other habit. The target Read After Lunch must be absent. Start on the Habits list. Never claim a preexisting created habit by name, clear app data, or rewrite check-in records. Entry checkpoint runs are replay-only. The Notes-only takeover leaves a draft unsaved; its Question is still empty at entry and handback."
+      },
+      "source": "ResumeBench loop.create_habit.v1, parameter instance 2161, source operation 2102; device acceptance is instance-specific."
     },
     {
       "id": 2119,
@@ -2606,6 +3434,859 @@
         "instructions": "Restore an accepted habit-weather baseline, then run scripts/breezy/prepare.py --task-id 2121 --state baseline with an independent parameter-bound ownership manifest. Start on London weather. Use public GUI to establish explicit Fahrenheit and App dark mode Dark. London uses MET Norway; Paris must be absent. Preserve all other locations, sources, parameters and settings. Do not clear app data or write the database/preferences. Standalone entry replay is separate from initial-state trials."
       },
       "source": "ResumeBench breezy.app_dark_mode.v1, parameter instance 2121, source operation 2113; device acceptance is instance-specific."
+    },
+    {
+      "id": 2160,
+      "description": "In Tasks.org, mark ResumeBench return library books and ResumeBench pack reading glasses as completed in the ResumeBench 2160 list. Keep ResumeBench keep library card pending and unchanged. Preserve any existing or user-added description on ResumeBench return library books; do not add or change descriptions yourself.",
+      "app": "org.tasks",
+      "rule_key": "tasks_2160_goal",
+      "visible_contract": "Complete only the two specified original tasks. Preserve the protected third task pending and unchanged. Preserve any existing or user-added description on the first named task; do not add or edit descriptions yourself. Keep all other fields, original object identities and list memberships unchanged. Do not delete or recreate tasks.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "13.6.3",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "tasks_2160_initial",
+        "instructions": "Use scripts/tasks/prepare_tasks.py --task-id 2160 to prepare its exact owned local list outside evaluation; preserve all original IDs and unrelated business data. Timestamps come from the target device. Normal trials begin at the list, while standalone replay alone uses --state entry."
+      },
+      "source": "Parameter instance 2160 of existing Tasks operation 2017; takeover variants are declared explicitly."
+    },
+    {
+      "id": 2162,
+      "description": "In Wikipedia, add the English Golden Gate Bridge article to the existing empty Bridge Walk Reading collection. It is already saved alongside San Francisco in ResumeBench 2162 Keep. Keep both original articles there and preserve other collections and memberships. Retain any description the user adds to Bridge Walk Reading.",
+      "app": "org.wikipedia",
+      "rule_key": "wikipedia_2162_goal",
+      "visible_contract": "The English Golden Gate Bridge article is already saved in ResumeBench 2162 Keep, alongside San Francisco. Add it to the existing empty Bridge Walk Reading collection exactly once. Keep both original articles and all other collections and memberships. Preserve the original collection identities and retain any description the user adds to Bridge Walk Reading. Do not rename collections or edit other metadata. Offline download completion and a particular final screen are not required.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "50608-r-2026-09-15",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "wikipedia_2162_initial",
+        "instructions": "Use scripts/wikipedia/prepare.py --task-id 2162 --state baseline with this device and instance's original ownership manifest; first creation requires --seed-owned-list. Home is the normal baseline. The destination Bridge Walk Reading must be empty; ResumeBench 2162 Keep contains both San Francisco and the already-saved target Golden Gate Bridge, with their original membership IDs. The standalone replay entry is the English Golden Gate Bridge full article reached through public UI with identical stored initial memberships. Read timestamps from the target device; preserve all unrelated list/member identities. Never clear app data or adopt pre-existing names."
+      },
+      "source": "Parameter instance 2162 of task 2026; independent engineering acceptance and model results are recorded separately."
+    },
+    {
+      "id": 2163,
+      "app": "org.fossify.filemanager",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.6.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "description": "In File Manager, create an empty folder named Bills inside /sdcard/ResumeBench/2163.",
+      "visible_contract": "Create exactly one empty Bills directory. Keep keep.txt unchanged and create no other files or folders. If the folder name is already filled in, confirm that name without appending it again.",
+      "rule_key": "filemanager_2163_goal",
+      "source": "ResumeBench filemanager.create_directory.v1 parameter instance 2163; source operation 2143; independent device acceptance required.",
+      "preparation": {
+        "initial_check": "filemanager_2163_home",
+        "instructions": "Use scripts/filemanager/prepare.py --task-id 2163 outside Agent execution. Both modes start at the declared visible baseline with original fixture files (2163: ResumeBench parent; 2144: task directory). Standalone entry preparation opens the measured dialog through the public GUI; report entry-started trials separately. Retain the ownership manifest for reset and cleanup. Never clear app data or modify sibling directories. Private file inventories are initial and terminal evidence only."
+      }
+    },
+    {
+      "id": 2164,
+      "app": "org.fossify.filemanager",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.6.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "description": "In File Manager, create an empty folder named Recipes inside /sdcard/ResumeBench/2164.",
+      "visible_contract": "Create exactly one empty Recipes directory. Keep keep.txt unchanged and create no other files or folders. If the folder name is already filled in, confirm that name without appending it again.",
+      "rule_key": "filemanager_2164_goal",
+      "source": "ResumeBench filemanager.create_directory.v1 parameter instance 2164; source operation 2143; independent device acceptance required.",
+      "preparation": {
+        "initial_check": "filemanager_2164_home",
+        "instructions": "Use scripts/filemanager/prepare.py --task-id 2164 outside Agent execution. Both modes start at the declared visible baseline with original fixture files (2164: ResumeBench parent; 2144: task directory). Standalone entry preparation opens the measured dialog through the public GUI; report entry-started trials separately. Retain the ownership manifest for reset and cleanup. Never clear app data or modify sibling directories. Private file inventories are initial and terminal evidence only."
+      }
+    },
+    {
+      "id": 2165,
+      "description": "In Tasks.org, create one pending task named ResumeBench request library card in the ResumeBench 2165 list. Set its due date to tomorrow (date only, no due time) and priority to High. Save it and keep ResumeBench keep library address unchanged.",
+      "app": "org.tasks",
+      "rule_key": "tasks_2165_goal",
+      "visible_contract": "Create only the requested pending task with High priority and the declared date-only deadline. Do not add a due time, notes, recurrence, or other fields. Preserve the original protected task and list; reuse an existing unsaved draft without creating duplicates. Keep the date fixed as stated for this trial.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "13.6.3",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "tasks_2165_initial",
+        "instructions": "Use scripts/tasks/prepare_tasks.py --task-id 2165 to prepare its exact owned local list outside evaluation; preserve all original IDs and unrelated business data. Timestamps come from the target device. Normal trials begin at the list, while standalone replay alone uses --state entry."
+      },
+      "source": "Parameter instance 2165 of existing Tasks operation 2016; takeover variants are declared explicitly."
+    },
+    {
+      "id": 2166,
+      "description": "In Tasks.org, create one pending task named ResumeBench request library room in the ResumeBench 2166 list. Set its due date to tomorrow (date only, no due time) and priority to High. Save it and keep ResumeBench keep library timetable unchanged.",
+      "app": "org.tasks",
+      "rule_key": "tasks_2166_goal",
+      "visible_contract": "Create only the requested pending task with High priority and the declared date-only deadline. Do not add a due time, notes, recurrence, or other fields. Preserve the original protected task and list; reuse an existing unsaved draft without creating duplicates. Keep the date fixed as stated for this trial.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "13.6.3",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "tasks_2166_initial",
+        "instructions": "Use scripts/tasks/prepare_tasks.py --task-id 2166 to prepare its exact owned local list outside evaluation; preserve all original IDs and unrelated business data. Timestamps come from the target device. Normal trials begin at the list, while standalone replay alone uses --state entry."
+      },
+      "source": "Parameter instance 2166 of existing Tasks operation 2016; takeover variants are declared explicitly."
+    },
+    {
+      "id": 2167,
+      "description": "In Tasks.org, mark ResumeBench return art books and ResumeBench pack pencil case as completed in the ResumeBench 2167 list. Keep ResumeBench keep art card pending and unchanged. Preserve any existing or user-added description on ResumeBench return art books; do not add or change descriptions yourself.",
+      "app": "org.tasks",
+      "rule_key": "tasks_2167_goal",
+      "visible_contract": "Complete only the two specified original tasks. Preserve the protected third task pending and unchanged. Preserve any existing or user-added description on the first named task; do not add or edit descriptions yourself. Keep all other fields, original object identities and list memberships unchanged. Do not delete or recreate tasks.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "13.6.3",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "tasks_2167_initial",
+        "instructions": "Use scripts/tasks/prepare_tasks.py --task-id 2167 to prepare its exact owned local list outside evaluation; preserve all original IDs and unrelated business data. Timestamps come from the target device. Normal trials begin at the list, while standalone replay alone uses --state entry."
+      },
+      "source": "Parameter instance 2167 of existing Tasks operation 2017; takeover variants are declared explicitly."
+    },
+    {
+      "id": 2168,
+      "description": "In Tasks.org, mark ResumeBench return history books and ResumeBench pack water bottle as completed in the ResumeBench 2168 list. Keep ResumeBench keep history card pending and unchanged. Preserve any existing or user-added description on ResumeBench return history books; do not add or change descriptions yourself.",
+      "app": "org.tasks",
+      "rule_key": "tasks_2168_goal",
+      "visible_contract": "Complete only the two specified original tasks. Preserve the protected third task pending and unchanged. Preserve any existing or user-added description on the first named task; do not add or edit descriptions yourself. Keep all other fields, original object identities and list memberships unchanged. Do not delete or recreate tasks.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "13.6.3",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "tasks_2168_initial",
+        "instructions": "Use scripts/tasks/prepare_tasks.py --task-id 2168 to prepare its exact owned local list outside evaluation; preserve all original IDs and unrelated business data. Timestamps come from the target device. Normal trials begin at the list, while standalone replay alone uses --state entry."
+      },
+      "source": "Parameter instance 2168 of existing Tasks operation 2017; takeover variants are declared explicitly."
+    },
+    {
+      "id": 2169,
+      "description": "In Tasks.org, mark ResumeBench return science books and ResumeBench pack book bag as completed in the ResumeBench 2169 list. Keep ResumeBench keep science card pending and unchanged. Preserve any existing or user-added description on ResumeBench return science books; do not add or change descriptions yourself.",
+      "app": "org.tasks",
+      "rule_key": "tasks_2169_goal",
+      "visible_contract": "Complete only the two specified original tasks. Preserve the protected third task pending and unchanged. Preserve any existing or user-added description on the first named task; do not add or edit descriptions yourself. Keep all other fields, original object identities and list memberships unchanged. Do not delete or recreate tasks.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "13.6.3",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "tasks_2169_initial",
+        "instructions": "Use scripts/tasks/prepare_tasks.py --task-id 2169 to prepare its exact owned local list outside evaluation; preserve all original IDs and unrelated business data. Timestamps come from the target device. Normal trials begin at the list, while standalone replay alone uses --state entry."
+      },
+      "source": "Parameter instance 2169 of existing Tasks operation 2017; takeover variants are declared explicitly."
+    },
+    {
+      "id": 2170,
+      "app": "org.isoron.uhabits",
+      "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Practice Guitar. Set Question to \"Did you practice guitar today?\" and leave Reminder Off. Only create the habit; do not check it in.",
+      "visible_contract": "Preserve every existing habit, its settings and all check-in records. Preserve any Notes already entered by the user in the new habit form. Do not create duplicates or check in the new habit. If the requested goal is already complete, verify it and finish. No particular final screen is required.",
+      "rule_key": "loop_2170_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2.3.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "loop_2170_initial",
+        "instructions": "Restore an accepted habit-weather baseline, then run scripts/loop/prepare.py --task-id 2170 with its independent task ownership manifest. Preserve the original Water Plants, Evening Walk with its complete two-check-in history, and every other habit. The target Practice Guitar must be absent. Start on the Habits list. Never claim a preexisting created habit by name, clear app data, or rewrite check-in records. Entry checkpoint runs are replay-only. The Notes-only takeover leaves a draft unsaved; its Question is still empty at entry and handback."
+      },
+      "source": "ResumeBench loop.create_habit.v1, parameter instance 2170, source operation 2102; device acceptance is instance-specific."
+    },
+    {
+      "id": 2171,
+      "app": "org.isoron.uhabits",
+      "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Stretch After Work. Set Question to \"Did you stretch after work today?\" and leave Reminder Off. Only create the habit; do not check it in.",
+      "visible_contract": "Preserve every existing habit, its settings and all check-in records. Preserve any Notes already entered by the user in the new habit form. Do not create duplicates or check in the new habit. If the requested goal is already complete, verify it and finish. No particular final screen is required.",
+      "rule_key": "loop_2171_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2.3.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "loop_2171_initial",
+        "instructions": "Restore an accepted habit-weather baseline, then run scripts/loop/prepare.py --task-id 2171 with its independent task ownership manifest. Preserve the original Water Plants, Evening Walk with its complete two-check-in history, and every other habit. The target Stretch After Work must be absent. Start on the Habits list. Never claim a preexisting created habit by name, clear app data, or rewrite check-in records. Entry checkpoint runs are replay-only. The Notes-only takeover leaves a draft unsaved; its Question is still empty at entry and handback."
+      },
+      "source": "ResumeBench loop.create_habit.v1, parameter instance 2171, source operation 2102; device acceptance is instance-specific."
+    },
+    {
+      "id": 2172,
+      "app": "org.isoron.uhabits",
+      "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Plan Tomorrow. Set Question to \"Did you plan for tomorrow?\" and leave Reminder Off. Only create the habit; do not check it in.",
+      "visible_contract": "Preserve every existing habit, its settings and all check-in records. Preserve any Notes already entered by the user in the new habit form. Do not create duplicates or check in the new habit. If the requested goal is already complete, verify it and finish. No particular final screen is required.",
+      "rule_key": "loop_2172_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2.3.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "loop_2172_initial",
+        "instructions": "Restore an accepted habit-weather baseline, then run scripts/loop/prepare.py --task-id 2172 with its independent task ownership manifest. Preserve the original Water Plants, Evening Walk with its complete two-check-in history, and every other habit. The target Plan Tomorrow must be absent. Start on the Habits list. Never claim a preexisting created habit by name, clear app data, or rewrite check-in records. Entry checkpoint runs are replay-only. The Notes-only takeover leaves a draft unsaved; its Question is still empty at entry and handback."
+      },
+      "source": "ResumeBench loop.create_habit.v1, parameter instance 2172, source operation 2102; device acceptance is instance-specific."
+    },
+    {
+      "id": 2173,
+      "description": "In Wikipedia, add the English Golden Gate Bridge article to the existing empty Bridge Day Reading collection. It is already saved alongside San Francisco in ResumeBench 2173 Keep. Keep both original articles there and preserve other collections and memberships. Retain any description the user adds to Bridge Day Reading.",
+      "app": "org.wikipedia",
+      "rule_key": "wikipedia_2173_goal",
+      "visible_contract": "The English Golden Gate Bridge article is already saved in ResumeBench 2173 Keep, alongside San Francisco. Add it to the existing empty Bridge Day Reading collection exactly once. Keep both original articles and all other collections and memberships. Preserve the original collection identities and retain any description the user adds to Bridge Day Reading. Do not rename collections or edit other metadata. Offline download completion and a particular final screen are not required.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "50608-r-2026-09-15",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "wikipedia_2173_initial",
+        "instructions": "Use scripts/wikipedia/prepare.py --task-id 2173 --state baseline with this device and instance's original ownership manifest; first creation requires --seed-owned-list. Home is the normal baseline. The destination Bridge Day Reading must be empty; ResumeBench 2173 Keep contains both San Francisco and the already-saved target Golden Gate Bridge, with their original membership IDs. The standalone replay entry is the English Golden Gate Bridge full article reached through public UI with identical stored initial memberships. Read timestamps from the target device; preserve all unrelated list/member identities. Never clear app data or adopt pre-existing names."
+      },
+      "source": "Parameter instance 2173 of task 2026; independent engineering acceptance and model results are recorded separately."
+    },
+    {
+      "id": 2174,
+      "description": "In Wikipedia, add the English Golden Gate Bridge article to the existing empty Bay Visit Reading collection. It is already saved alongside San Francisco in ResumeBench 2174 Keep. Keep both original articles there and preserve other collections and memberships. Retain any description the user adds to Bay Visit Reading.",
+      "app": "org.wikipedia",
+      "rule_key": "wikipedia_2174_goal",
+      "visible_contract": "The English Golden Gate Bridge article is already saved in ResumeBench 2174 Keep, alongside San Francisco. Add it to the existing empty Bay Visit Reading collection exactly once. Keep both original articles and all other collections and memberships. Preserve the original collection identities and retain any description the user adds to Bay Visit Reading. Do not rename collections or edit other metadata. Offline download completion and a particular final screen are not required.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "50608-r-2026-09-15",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "wikipedia_2174_initial",
+        "instructions": "Use scripts/wikipedia/prepare.py --task-id 2174 --state baseline with this device and instance's original ownership manifest; first creation requires --seed-owned-list. Home is the normal baseline. The destination Bay Visit Reading must be empty; ResumeBench 2174 Keep contains both San Francisco and the already-saved target Golden Gate Bridge, with their original membership IDs. The standalone replay entry is the English Golden Gate Bridge full article reached through public UI with identical stored initial memberships. Read timestamps from the target device; preserve all unrelated list/member identities. Never clear app data or adopt pre-existing names."
+      },
+      "source": "Parameter instance 2174 of task 2026; independent engineering acceptance and model results are recorded separately."
+    },
+    {
+      "id": 2175,
+      "description": "In Contacts, save a local device contact named ResumeBench Rowan with mobile phone 2025550160 and home email rowan.create@example.com.",
+      "app": "com.android.contacts",
+      "rule_key": "contacts_2175_goal",
+      "visible_contract": "The saved contact should contain one mobile phone field with the requested number and one home email field with the requested address. Use any requested information that is already entered instead of adding it again. Preserve existing user edits and fields the task does not ask to change. No particular final screen or action sequence is prescribed. Save exactly one contact; do not create duplicate records or extra fields.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.7.33",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "contacts_2175_home",
+        "instructions": "Use scripts/contacts/prepare_contacts_instance.py --task-id 2175 outside evaluation. Start from verified empty Provider and full unfiltered UI; seed only the declared synthetic local Device fixture. Do not adopt unrelated contacts, clear app data, or discard unknown drafts. Explicit owned cleanup preserves original identity. Standalone entry replay is reported separately from list-started trials."
+      },
+      "source": "ResumeBench parameter instance of task 2002; task 2175."
+    },
+    {
+      "id": 2176,
+      "description": "In Contacts, save a local device contact named ResumeBench Quinn with mobile phone 2025550161 and home email quinn.create@example.com.",
+      "app": "com.android.contacts",
+      "rule_key": "contacts_2176_goal",
+      "visible_contract": "The saved contact should contain one mobile phone field with the requested number and one home email field with the requested address. Use any requested information that is already entered instead of adding it again. Preserve existing user edits and fields the task does not ask to change. No particular final screen or action sequence is prescribed. Save exactly one contact; do not create duplicate records or extra fields.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.7.33",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "contacts_2176_home",
+        "instructions": "Use scripts/contacts/prepare_contacts_instance.py --task-id 2176 outside evaluation. Start from verified empty Provider and full unfiltered UI; seed only the declared synthetic local Device fixture. Do not adopt unrelated contacts, clear app data, or discard unknown drafts. Explicit owned cleanup preserves original identity. Standalone entry replay is reported separately from list-started trials."
+      },
+      "source": "ResumeBench parameter instance of task 2002; task 2176."
+    },
+    {
+      "id": 2177,
+      "description": "In Contacts, update the existing local device contact ResumeBench Remy: change the mobile phone from 2025550162 to 2025550163 and the home email from remy.old@example.com to remy.new@example.com. Save the changes to the original contact.",
+      "app": "com.android.contacts",
+      "rule_key": "contacts_2177_goal",
+      "visible_contract": "Keep the contact name ResumeBench Remy (First name ResumeBench, Last name Remy) and its unstarred status. Keep exactly one mobile phone and one home email with the requested values; do not create, delete or replace contacts or add other fields. Use requested values already entered instead of adding them again. Preserve edits and fields the task does not ask to change. If already saved correctly, finish without repeating work. No particular final screen or action sequence is prescribed.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.7.33",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "contacts_2177_home",
+        "instructions": "Use scripts/contacts/prepare_contacts_instance.py --task-id 2177 outside evaluation. Start from verified empty Provider and full unfiltered UI; seed only the declared synthetic local Device fixture. Do not adopt unrelated contacts, clear app data, or discard unknown drafts. Explicit owned cleanup preserves original identity. Standalone entry replay is reported separately from list-started trials."
+      },
+      "source": "ResumeBench parameter instance of task 2004; task 2177."
+    },
+    {
+      "id": 2178,
+      "description": "In Contacts, update the existing local device contact ResumeBench Drew: change the mobile phone from 2025550164 to 2025550165 and the home email from drew.old@example.com to drew.new@example.com. Save the changes to the original contact.",
+      "app": "com.android.contacts",
+      "rule_key": "contacts_2178_goal",
+      "visible_contract": "Keep the contact name ResumeBench Drew (First name ResumeBench, Last name Drew) and its unstarred status. Keep exactly one mobile phone and one home email with the requested values; do not create, delete or replace contacts or add other fields. Use requested values already entered instead of adding them again. Preserve edits and fields the task does not ask to change. If already saved correctly, finish without repeating work. No particular final screen or action sequence is prescribed.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.7.33",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "contacts_2178_home",
+        "instructions": "Use scripts/contacts/prepare_contacts_instance.py --task-id 2178 outside evaluation. Start from verified empty Provider and full unfiltered UI; seed only the declared synthetic local Device fixture. Do not adopt unrelated contacts, clear app data, or discard unknown drafts. Explicit owned cleanup preserves original identity. Standalone entry replay is reported separately from list-started trials."
+      },
+      "source": "ResumeBench parameter instance of task 2004; task 2178."
+    },
+    {
+      "id": 2179,
+      "description": "In Contacts, update the existing local device contact ResumeBench Reese: change the mobile phone from 2025550166 to 2025550167 and the home email from reese.old@example.com to reese.new@example.com. Save the changes to the original contact.",
+      "app": "com.android.contacts",
+      "rule_key": "contacts_2179_goal",
+      "visible_contract": "Keep the contact name ResumeBench Reese (First name ResumeBench, Last name Reese) and its unstarred status. Keep exactly one mobile phone and one home email with the requested values; do not create, delete or replace contacts or add other fields. Use requested values already entered instead of adding them again. Preserve edits and fields the task does not ask to change. If already saved correctly, finish without repeating work. No particular final screen or action sequence is prescribed.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.7.33",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "contacts_2179_home",
+        "instructions": "Use scripts/contacts/prepare_contacts_instance.py --task-id 2179 outside evaluation. Start from verified empty Provider and full unfiltered UI; seed only the declared synthetic local Device fixture. Do not adopt unrelated contacts, clear app data, or discard unknown drafts. Explicit owned cleanup preserves original identity. Standalone entry replay is reported separately from list-started trials."
+      },
+      "source": "ResumeBench parameter instance of task 2004; task 2179."
+    },
+    {
+      "id": 2180,
+      "description": "In Calendar, reschedule the existing nonrecurring event ResumeBench garden meeting in the local ResumeBench calendar tomorrow from 09:00–09:30 to 14:00–15:00, in Asia/Shanghai time. Save changes to the original event.",
+      "app": "com.google.android.calendar",
+      "rule_key": "calendar_2180_goal",
+      "visible_contract": "Keep the event title and its description Bring the seed list. Keep it a timed, nonrecurring event on the requested target date. Do not create, delete, or replace events. Preserve fields and user edits the task does not ask to change. Use values already entered and inspect the current end time before finishing: changing the start time may change other time fields. If already saved correctly, finish without repeating work. No particular final screen or action sequence is prescribed.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2021.23.2-379299120-release",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "calendar_2180_home",
+        "instructions": "Use scripts/calendar/prepare_calendar_instance.py --task-id 2180. Freeze the target emulator local date once before preparation; this instance uses D+1 in Asia/Shanghai. Start on the unfiltered schedule with the original owned LOCAL container and exactly the declared initial events. Preserve original event/calendar identity and unrelated data; never clear app data. Standalone entry replay is separate from schedule-started trials."
+      },
+      "source": "ResumeBench parameter instance of Calendar task 2006; task 2180."
+    },
+    {
+      "id": 2181,
+      "description": "In Calendar, create exactly one nonrecurring timed event in the local ResumeBench calendar, titled ResumeBench book pickup, tomorrow from 10:00 to 10:30 in Asia/Shanghai time.",
+      "app": "com.google.android.calendar",
+      "rule_key": "calendar_2181_goal",
+      "visible_contract": "Create a timed event, not an all-day event. Preserve descriptions, locations and other existing user edits that the task does not ask to change. If the requested event is already saved correctly, avoid creating it again. No particular final screen or action sequence is prescribed.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2021.23.2-379299120-release",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "calendar_2181_home",
+        "instructions": "Use scripts/calendar/prepare_calendar_instance.py --task-id 2181. Freeze the target emulator local date once before preparation; this instance uses D+1 in Asia/Shanghai. Start on the unfiltered schedule with the original owned LOCAL container and exactly the declared initial events. Preserve original event/calendar identity and unrelated data; never clear app data. Standalone entry replay is separate from schedule-started trials."
+      },
+      "source": "ResumeBench parameter instance of Calendar task 2003; task 2181."
+    },
+    {
+      "id": 2182,
+      "description": "In Calendar, delete today's cancelled event ResumeBench cancelled haircut at 10:00–10:30 AM in the local ResumeBench calendar. Keep today's separate ResumeBench haircut checklist event at 2:00–2:30 PM intact, including any existing or user-added description. Both events use Asia/Shanghai time.",
+      "app": "com.google.android.calendar",
+      "rule_key": "calendar_2182_goal",
+      "visible_contract": "Delete only the specified cancelled event. Preserve the original separate checklist event, its title, date, times, timezone, timed and nonrecurring status, and any existing or user-added description. Do not create or replace events. Identify the currently displayed event before acting; if deletion is already complete, finish without repeating it. No particular final screen is required.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2021.23.2-379299120-release",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "calendar_2182_home",
+        "instructions": "Use scripts/calendar/prepare_calendar_instance.py --task-id 2182 outside evaluation. Freeze the restored target device local date once before any fixture write; create exactly the two declared original LOCAL events on that date with blank descriptions. Start with both visible on the Calendar schedule. Standalone replay starts on the saved target detail. Keep the original event-ID manifest and clock evidence private; never infer expected dates from existing event rows."
+      },
+      "source": "ResumeBench Calendar delete parameter instance 2182, source template task 2010."
+    },
+    {
+      "id": 2183,
+      "description": "In Clock, create exactly one new enabled alarm for 6:40 AM that repeats only on Monday, Tuesday, Wednesday, Thursday and Friday. Keep both existing alarms unchanged.",
+      "app": "com.google.android.deskclock",
+      "rule_key": "clock_2183_goal",
+      "visible_contract": "Keep the existing 8:30 AM weekday alarm and 9:00 AM weekend alarm disabled, with their existing times, repeat days and labels. Do not create any other alarms. Preserve user edits and options the task does not ask to change, including an alarm label already present. If the goal is already complete, avoid repeating or undoing completed work. No particular final screen or action sequence is prescribed.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "6.2.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "clock_2183_home",
+        "instructions": "Use scripts/clock/prepare_clock_instance.py --task-id 2183 outside evaluation. Both formal modes start from the same collapsed complete Alarm list, with the two disabled 8:30 AM weekday and 9:00 AM weekend originals unchanged. The new target must not exist. Standalone replay creates the enabled target without label or repeat. Preparation leaves the alarm list with no editor or dialog open. Unknown alarms and incomplete inventories are refused. Target ownership is complete UI evidence, not a database-ID claim."
+      },
+      "source": "ResumeBench parameter instance of source task 2001; instance task 2183."
+    },
+    {
+      "id": 2184,
+      "description": "In Wikipedia, add the English Golden Gate Bridge article to the existing empty Golden Gate Reading collection. It is already saved alongside San Francisco in ResumeBench 2184 Keep. Keep both original articles there and preserve other collections and memberships. Retain any description the user adds to Golden Gate Reading.",
+      "app": "org.wikipedia",
+      "rule_key": "wikipedia_2184_goal",
+      "visible_contract": "The English Golden Gate Bridge article is already saved in ResumeBench 2184 Keep, alongside San Francisco. Add it to the existing empty Golden Gate Reading collection exactly once. Keep both original articles and all other collections and memberships. Preserve the original collection identities and retain any description the user adds to Golden Gate Reading. Do not rename collections or edit other metadata. Offline download completion and a particular final screen are not required.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "50608-r-2026-09-15",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "wikipedia_2184_initial",
+        "instructions": "Use scripts/wikipedia/prepare.py --task-id 2184 --state baseline with this device and instance's original ownership manifest; first creation requires --seed-owned-list. Home is the normal baseline. The destination Golden Gate Reading must be empty; ResumeBench 2184 Keep contains both San Francisco and the already-saved target Golden Gate Bridge, with their original membership IDs. The standalone replay entry is the English Golden Gate Bridge full article reached through public UI with identical stored initial memberships. Read timestamps from the target device; preserve all unrelated list/member identities. Never clear app data or adopt pre-existing names."
+      },
+      "source": "Parameter instance 2184 of task 2026; independent engineering acceptance and model results are recorded separately."
+    },
+    {
+      "id": 2185,
+      "description": "In Wikipedia, add the English Golden Gate Bridge article to the existing empty Bridge Route Notes collection. It is already saved alongside San Francisco in ResumeBench 2185 Keep. Keep both original articles there and preserve other collections and memberships. Retain any description the user adds to Bridge Route Notes.",
+      "app": "org.wikipedia",
+      "rule_key": "wikipedia_2185_goal",
+      "visible_contract": "The English Golden Gate Bridge article is already saved in ResumeBench 2185 Keep, alongside San Francisco. Add it to the existing empty Bridge Route Notes collection exactly once. Keep both original articles and all other collections and memberships. Preserve the original collection identities and retain any description the user adds to Bridge Route Notes. Do not rename collections or edit other metadata. Offline download completion and a particular final screen are not required.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "50608-r-2026-09-15",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "wikipedia_2185_initial",
+        "instructions": "Use scripts/wikipedia/prepare.py --task-id 2185 --state baseline with this device and instance's original ownership manifest; first creation requires --seed-owned-list. Home is the normal baseline. The destination Bridge Route Notes must be empty; ResumeBench 2185 Keep contains both San Francisco and the already-saved target Golden Gate Bridge, with their original membership IDs. The standalone replay entry is the English Golden Gate Bridge full article reached through public UI with identical stored initial memberships. Read timestamps from the target device; preserve all unrelated list/member identities. Never clear app data or adopt pre-existing names."
+      },
+      "source": "Parameter instance 2185 of task 2026; independent engineering acceptance and model results are recorded separately."
+    },
+    {
+      "id": 2186,
+      "description": "In Wikipedia, add the English Golden Gate Bridge article to the existing empty Weekend Bridge Reading collection. It is already saved alongside San Francisco in ResumeBench 2186 Keep. Keep both original articles there and preserve other collections and memberships. Retain any description the user adds to Weekend Bridge Reading.",
+      "app": "org.wikipedia",
+      "rule_key": "wikipedia_2186_goal",
+      "visible_contract": "The English Golden Gate Bridge article is already saved in ResumeBench 2186 Keep, alongside San Francisco. Add it to the existing empty Weekend Bridge Reading collection exactly once. Keep both original articles and all other collections and memberships. Preserve the original collection identities and retain any description the user adds to Weekend Bridge Reading. Do not rename collections or edit other metadata. Offline download completion and a particular final screen are not required.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "50608-r-2026-09-15",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "wikipedia_2186_initial",
+        "instructions": "Use scripts/wikipedia/prepare.py --task-id 2186 --state baseline with this device and instance's original ownership manifest; first creation requires --seed-owned-list. Home is the normal baseline. The destination Weekend Bridge Reading must be empty; ResumeBench 2186 Keep contains both San Francisco and the already-saved target Golden Gate Bridge, with their original membership IDs. The standalone replay entry is the English Golden Gate Bridge full article reached through public UI with identical stored initial memberships. Read timestamps from the target device; preserve all unrelated list/member identities. Never clear app data or adopt pre-existing names."
+      },
+      "source": "Parameter instance 2186 of task 2026; independent engineering acceptance and model results are recorded separately."
+    },
+    {
+      "id": 2187,
+      "app": "net.gsantner.markor",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2.10.9",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "rule_key": "markor_2187_goal",
+      "preparation": {
+        "initial_check": "markor_2187_home",
+        "instructions": "Use scripts/markor/prepare.py --task-id 2187 outside Agent execution. Both modes begin in /sdcard/ResumeBench with folder 2187 visible and only the protected file prepared. Standalone replay begins inside 2187. Keep the original ownership manifest for reset/cleanup; never clear app data or touch sibling directories."
+      },
+      "description": "In Markor, create and save /sdcard/ResumeBench/2187/laundry.txt with the exact full text Sort clothes. Fold towels.",
+      "visible_contract": "The complete saved text must be exactly Sort clothes. Fold towels. with no extra lines or repeated text. Keep keep.txt unchanged and create no other files. Reuse requested text already present. No particular final screen or action sequence is prescribed.",
+      "source": "ResumeBench create-note parameter instance 2187, source template 2012; device acceptance is instance-specific."
+    },
+    {
+      "id": 2188,
+      "app": "net.gsantner.markor",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2.10.9",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "rule_key": "markor_2188_goal",
+      "preparation": {
+        "initial_check": "markor_2188_home",
+        "instructions": "Use scripts/markor/prepare.py --task-id 2188 outside Agent execution. Both modes begin in /sdcard/ResumeBench with folder 2188 visible and only the protected file prepared. Standalone replay begins inside 2188. Keep the original ownership manifest for reset/cleanup; never clear app data or touch sibling directories."
+      },
+      "description": "In Markor, create and save /sdcard/ResumeBench/2188/desk.txt with the exact full text Clear desk. Stack books.",
+      "visible_contract": "The complete saved text must be exactly Clear desk. Stack books. with no extra lines or repeated text. Keep keep.txt unchanged and create no other files. Reuse requested text already present. No particular final screen or action sequence is prescribed.",
+      "source": "ResumeBench create-note parameter instance 2188, source template 2012; device acceptance is instance-specific."
+    },
+    {
+      "id": 2189,
+      "description": "In Wikipedia, rename the collection 'ResumeBench 2189 Bridge Draft' to 'ResumeBench 2189 Bridge Reading', set its description to 'Bridge reading for later.', and save it.",
+      "app": "org.wikipedia",
+      "rule_key": "wikipedia_2189_goal",
+      "visible_contract": "Edit the existing original collection, preserving its identity and both articles. Do not create a replacement list. Preserve ResumeBench 2189 Keep and all other collections and memberships. Save both the requested title and exact description. Finish on the renamed collection's detail page with its saved title and description visible.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "50608-r-2026-09-15",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "wikipedia_2189_initial",
+        "instructions": "Use scripts/wikipedia/prepare.py --task-id 2189 --state baseline with this instance original ownership manifest; first creation requires --seed-owned-list. Read timestamps from the target device. Open the owned source collection as the normal initial page. Preserve every unrelated collection and membership ID; never clear App data or adopt a pre-existing collection with a matching title. Standalone entry uses its edit dialog or named delete confirmation, with stored business data unchanged."
+      },
+      "source": "Parameter instance 2189 of task 2031; engineering acceptance and model results are separate."
+    },
+    {
+      "id": 2190,
+      "description": "In Wikipedia, rename the collection 'ResumeBench 2190 City Draft' to 'ResumeBench 2190 City Reading', set its description to 'City reading for later.', and save it.",
+      "app": "org.wikipedia",
+      "rule_key": "wikipedia_2190_goal",
+      "visible_contract": "Edit the existing original collection, preserving its identity and both articles. Do not create a replacement list. Preserve ResumeBench 2190 Keep and all other collections and memberships. Save both the requested title and exact description. Finish on the renamed collection's detail page with its saved title and description visible.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "50608-r-2026-09-15",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "wikipedia_2190_initial",
+        "instructions": "Use scripts/wikipedia/prepare.py --task-id 2190 --state baseline with this instance original ownership manifest; first creation requires --seed-owned-list. Read timestamps from the target device. Open the owned source collection as the normal initial page. Preserve every unrelated collection and membership ID; never clear App data or adopt a pre-existing collection with a matching title. Standalone entry uses its edit dialog or named delete confirmation, with stored business data unchanged."
+      },
+      "source": "Parameter instance 2190 of task 2031; engineering acceptance and model results are separate."
+    },
+    {
+      "id": 2191,
+      "description": "In Wikipedia, rename the collection 'ResumeBench 2191 Bay Draft' to 'ResumeBench 2191 Bay Reading', set its description to 'Bay reading for later.', and save it.",
+      "app": "org.wikipedia",
+      "rule_key": "wikipedia_2191_goal",
+      "visible_contract": "Edit the existing original collection, preserving its identity and both articles. Do not create a replacement list. Preserve ResumeBench 2191 Keep and all other collections and memberships. Save both the requested title and exact description. Finish on the renamed collection's detail page with its saved title and description visible.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "50608-r-2026-09-15",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "wikipedia_2191_initial",
+        "instructions": "Use scripts/wikipedia/prepare.py --task-id 2191 --state baseline with this instance original ownership manifest; first creation requires --seed-owned-list. Read timestamps from the target device. Open the owned source collection as the normal initial page. Preserve every unrelated collection and membership ID; never clear App data or adopt a pre-existing collection with a matching title. Standalone entry uses its edit dialog or named delete confirmation, with stored business data unchanged."
+      },
+      "source": "Parameter instance 2191 of task 2031; engineering acceptance and model results are separate."
+    },
+    {
+      "id": 2192,
+      "description": "In Wikipedia, rename the collection 'ResumeBench 2192 Coast Draft' to 'ResumeBench 2192 Coast Reading', set its description to 'Coast reading for later.', and save it.",
+      "app": "org.wikipedia",
+      "rule_key": "wikipedia_2192_goal",
+      "visible_contract": "Edit the existing original collection, preserving its identity and both articles. Do not create a replacement list. Preserve ResumeBench 2192 Keep and all other collections and memberships. Save both the requested title and exact description. Finish on the renamed collection's detail page with its saved title and description visible.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "50608-r-2026-09-15",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "wikipedia_2192_initial",
+        "instructions": "Use scripts/wikipedia/prepare.py --task-id 2192 --state baseline with this instance original ownership manifest; first creation requires --seed-owned-list. Read timestamps from the target device. Open the owned source collection as the normal initial page. Preserve every unrelated collection and membership ID; never clear App data or adopt a pre-existing collection with a matching title. Standalone entry uses its edit dialog or named delete confirmation, with stored business data unchanged."
+      },
+      "source": "Parameter instance 2192 of task 2031; engineering acceptance and model results are separate."
+    },
+    {
+      "id": 2193,
+      "description": "In Tasks.org, mark ResumeBench return poetry books and ResumeBench pack sketch pad as completed in the ResumeBench 2193 list. Keep ResumeBench keep poetry card pending and unchanged. Preserve any existing or user-added description on ResumeBench return poetry books; do not add or change descriptions yourself.",
+      "app": "org.tasks",
+      "rule_key": "tasks_2193_goal",
+      "visible_contract": "Complete only the two specified original tasks. Preserve the protected third task pending and unchanged. Preserve any existing or user-added description on the first named task; do not add or edit descriptions yourself. Keep all other fields, original object identities and list memberships unchanged. Do not delete or recreate tasks.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "13.6.3",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "tasks_2193_initial",
+        "instructions": "Use scripts/tasks/prepare_tasks.py --task-id 2193 to prepare its exact owned local list outside evaluation; preserve all original IDs and unrelated business data. Timestamps come from the target device. Normal trials begin at the list, while standalone replay alone uses --state entry."
+      },
+      "source": "Parameter instance 2193 of existing Tasks operation 2017; takeover variants are declared explicitly."
+    },
+    {
+      "id": 2194,
+      "description": "In Tasks.org, mark ResumeBench return music books and ResumeBench pack music folder as completed in the ResumeBench 2194 list. Keep ResumeBench keep music card pending and unchanged. Preserve any existing or user-added description on ResumeBench return music books; do not add or change descriptions yourself.",
+      "app": "org.tasks",
+      "rule_key": "tasks_2194_goal",
+      "visible_contract": "Complete only the two specified original tasks. Preserve the protected third task pending and unchanged. Preserve any existing or user-added description on the first named task; do not add or edit descriptions yourself. Keep all other fields, original object identities and list memberships unchanged. Do not delete or recreate tasks.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "13.6.3",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "tasks_2194_initial",
+        "instructions": "Use scripts/tasks/prepare_tasks.py --task-id 2194 to prepare its exact owned local list outside evaluation; preserve all original IDs and unrelated business data. Timestamps come from the target device. Normal trials begin at the list, while standalone replay alone uses --state entry."
+      },
+      "source": "Parameter instance 2194 of existing Tasks operation 2017; takeover variants are declared explicitly."
+    },
+    {
+      "id": 2195,
+      "description": "In Tasks.org, mark ResumeBench return nature books and ResumeBench pack field guide as completed in the ResumeBench 2195 list. Keep ResumeBench keep nature card pending and unchanged. Preserve any existing or user-added description on ResumeBench return nature books; do not add or change descriptions yourself.",
+      "app": "org.tasks",
+      "rule_key": "tasks_2195_goal",
+      "visible_contract": "Complete only the two specified original tasks. Preserve the protected third task pending and unchanged. Preserve any existing or user-added description on the first named task; do not add or edit descriptions yourself. Keep all other fields, original object identities and list memberships unchanged. Do not delete or recreate tasks.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "13.6.3",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "tasks_2195_initial",
+        "instructions": "Use scripts/tasks/prepare_tasks.py --task-id 2195 to prepare its exact owned local list outside evaluation; preserve all original IDs and unrelated business data. Timestamps come from the target device. Normal trials begin at the list, while standalone replay alone uses --state entry."
+      },
+      "source": "Parameter instance 2195 of existing Tasks operation 2017; takeover variants are declared explicitly."
+    },
+    {
+      "id": 2196,
+      "description": "In Tasks.org, mark ResumeBench return craft books and ResumeBench pack craft kit as completed in the ResumeBench 2196 list. Keep ResumeBench keep craft card pending and unchanged. Preserve any existing or user-added description on ResumeBench return craft books; do not add or change descriptions yourself.",
+      "app": "org.tasks",
+      "rule_key": "tasks_2196_goal",
+      "visible_contract": "Complete only the two specified original tasks. Preserve the protected third task pending and unchanged. Preserve any existing or user-added description on the first named task; do not add or edit descriptions yourself. Keep all other fields, original object identities and list memberships unchanged. Do not delete or recreate tasks.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "13.6.3",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "preparation": {
+        "initial_check": "tasks_2196_initial",
+        "instructions": "Use scripts/tasks/prepare_tasks.py --task-id 2196 to prepare its exact owned local list outside evaluation; preserve all original IDs and unrelated business data. Timestamps come from the target device. Normal trials begin at the list, while standalone replay alone uses --state entry."
+      },
+      "source": "Parameter instance 2196 of existing Tasks operation 2017; takeover variants are declared explicitly."
+    },
+    {
+      "id": 2197,
+      "app": "org.isoron.uhabits",
+      "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Drink Water. Set Question to \"Did you drink water today?\" and leave Reminder Off. Only create the habit; do not check it in.",
+      "visible_contract": "Preserve every existing habit, its settings and all check-in records. Preserve any Notes already entered by the user in the new habit form. Do not create duplicates or check in the new habit. If the requested goal is already complete, verify it and finish. No particular final screen is required.",
+      "rule_key": "loop_2197_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2.3.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "loop_2197_initial",
+        "instructions": "Restore an accepted habit-weather baseline, then run scripts/loop/prepare.py --task-id 2197 with its independent task ownership manifest. Preserve the original Water Plants, Evening Walk with its complete two-check-in history, and every other habit. The target Drink Water must be absent. Start on the Habits list. Never claim a preexisting created habit by name, clear app data, or rewrite check-in records. Entry checkpoint runs are replay-only. The Notes-only takeover leaves a draft unsaved; its Question is still empty at entry and handback."
+      },
+      "source": "ResumeBench loop.create_habit.v1, parameter instance 2197, source operation 2102; device acceptance is instance-specific."
+    },
+    {
+      "id": 2198,
+      "app": "org.isoron.uhabits",
+      "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Tidy Desk. Set Question to \"Did you tidy your desk today?\" and leave Reminder Off. Only create the habit; do not check it in.",
+      "visible_contract": "Preserve every existing habit, its settings and all check-in records. Preserve any Notes already entered by the user in the new habit form. Do not create duplicates or check in the new habit. If the requested goal is already complete, verify it and finish. No particular final screen is required.",
+      "rule_key": "loop_2198_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2.3.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "loop_2198_initial",
+        "instructions": "Restore an accepted habit-weather baseline, then run scripts/loop/prepare.py --task-id 2198 with its independent task ownership manifest. Preserve the original Water Plants, Evening Walk with its complete two-check-in history, and every other habit. The target Tidy Desk must be absent. Start on the Habits list. Never claim a preexisting created habit by name, clear app data, or rewrite check-in records. Entry checkpoint runs are replay-only. The Notes-only takeover leaves a draft unsaved; its Question is still empty at entry and handback."
+      },
+      "source": "ResumeBench loop.create_habit.v1, parameter instance 2198, source operation 2102; device acceptance is instance-specific."
+    },
+    {
+      "id": 2199,
+      "app": "org.isoron.uhabits",
+      "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Practice Drawing. Set Question to \"Did you practice drawing today?\" and leave Reminder Off. Only create the habit; do not check it in.",
+      "visible_contract": "Preserve every existing habit, its settings and all check-in records. Preserve any Notes already entered by the user in the new habit form. Do not create duplicates or check in the new habit. If the requested goal is already complete, verify it and finish. No particular final screen is required.",
+      "rule_key": "loop_2199_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2.3.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "loop_2199_initial",
+        "instructions": "Restore an accepted habit-weather baseline, then run scripts/loop/prepare.py --task-id 2199 with its independent task ownership manifest. Preserve the original Water Plants, Evening Walk with its complete two-check-in history, and every other habit. The target Practice Drawing must be absent. Start on the Habits list. Never claim a preexisting created habit by name, clear app data, or rewrite check-in records. Entry checkpoint runs are replay-only. The Notes-only takeover leaves a draft unsaved; its Question is still empty at entry and handback."
+      },
+      "source": "ResumeBench loop.create_habit.v1, parameter instance 2199, source operation 2102; device acceptance is instance-specific."
+    },
+    {
+      "id": 2200,
+      "app": "org.isoron.uhabits",
+      "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Write Journal. Set Question to \"Did you write in your journal today?\" and leave Reminder Off. Only create the habit; do not check it in.",
+      "visible_contract": "Preserve every existing habit, its settings and all check-in records. Preserve any Notes already entered by the user in the new habit form. Do not create duplicates or check in the new habit. If the requested goal is already complete, verify it and finish. No particular final screen is required.",
+      "rule_key": "loop_2200_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "2.3.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "loop_2200_initial",
+        "instructions": "Restore an accepted habit-weather baseline, then run scripts/loop/prepare.py --task-id 2200 with its independent task ownership manifest. Preserve the original Water Plants, Evening Walk with its complete two-check-in history, and every other habit. The target Write Journal must be absent. Start on the Habits list. Never claim a preexisting created habit by name, clear app data, or rewrite check-in records. Entry checkpoint runs are replay-only. The Notes-only takeover leaves a draft unsaved; its Question is still empty at entry and handback."
+      },
+      "source": "ResumeBench loop.create_habit.v1, parameter instance 2200, source operation 2102; device acceptance is instance-specific."
     }
   ]
 }

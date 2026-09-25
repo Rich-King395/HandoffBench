@@ -84,5 +84,57 @@ class ParameterInstanceTests(unittest.TestCase):
         self.assertTrue(set(range(2034, 2046)).isdisjoint(profile_contract("catalog_v2")["allowed_task_ids"]))
 
 
+class RemainingParameterInstanceRoutingTests(unittest.TestCase):
+    def test_eight_instances_keep_their_identity_across_suite_prepare_and_references(self):
+        from resumebench.agents.reference import validate_plan
+        from resumebench.core.config import load_suite, _private_app_evidence_binding
+        from resumebench.core.replay_checkpoint import validate_replay_checkpoint
+        from resumebench.paths import CONFIG_DIR
+        expected = {2134: (2110, "loop"), 2135: (2111, "loop"),
+                    2136: (2018, "gallery"), 2137: (2022, "gallery"),
+                    2138: (2028, "vlc"), 2139: (2028, "vlc"),
+                    2140: (2031, "wikipedia"), 2141: (2032, "wikipedia")}
+        normal = load_suite(CONFIG_DIR / "tasks.json", mode="no_takeover")
+        takeover = load_suite(CONFIG_DIR / "tasks.json", mode="takeover",
+            scenario_id=get_instance(2134)["scenario_id"], include_all_scenarios=True)
+        normal_tasks = {row["id"]: row for row in normal["tasks"]}
+        takeover_tasks = {row["id"]: row for row in takeover["tasks"]}
+        for tid, (source, app) in expected.items():
+            with self.subTest(task_id=tid):
+                record, task = get_instance(tid), takeover_tasks[tid]
+                scenario = takeover["all_scenarios"][record["scenario_id"]]
+                self.assertEqual(normal_tasks[tid], task)
+                self.assertEqual(record["source_task_id"], source)
+                self.assertEqual(scenario["task_id"], tid)
+                self.assertEqual(task["app"], record["app"])
+                self.assertEqual(instance_metadata(tid)["template_id"], instance_metadata(source)["template_id"])
+                self.assertEqual(len(instance_metadata(tid)["parameters_sha256"]), 64)
+                self.assertEqual(validate_replay_checkpoint(scenario, task, takeover["checks"]),
+                                 scenario.get("replay_initial_check"))
+                _private_app_evidence_binding(task, takeover["checks"],
+                    [task["preparation"]["initial_check"], task["rule_key"]])
+                _private_app_evidence_binding(task, takeover["checks"], scenario["resume_checks"], resume=True)
+                helper = lifecycle_apps.helper_path(tid)
+                self.assertEqual(helper.parts[-2:], (app, "prepare.py"))
+                self.assertTrue(helper.is_file())
+                for state in ("baseline", "entry"):
+                    argv, actual = lifecycle_apps.helper_command(tid, state=state,
+                        scenario_id=record["scenario_id"], manifest=None, initialize=True,
+                        device="emulator-test", adb="adb", appium_url="http://localhost:1",
+                        tasks_config=CONFIG_DIR / "tasks.json", output=Path("out") / str(tid) / "prepare", python="python")
+                    self.assertEqual(argv[argv.index("--task-id") + 1], str(tid))
+                    self.assertEqual(argv[argv.index("--state") + 1], state)
+                    self.assertEqual(actual, state)
+                    self.assertNotIn("--reset-owned-files", argv)
+                    if app == "loop": self.assertIn("--seed-owned-habits", argv)
+                    if app == "wikipedia": self.assertIn("--seed-owned-list", argv)
+                for mode in ("no_takeover", "takeover"):
+                    plan = json.loads((helper.parent / "reference" / f"{tid}-{mode}.json").read_text())
+                    validate_plan(plan)
+                    self.assertEqual((plan["task_id"], plan["mode"]), (tid, mode))
+                    self.assertEqual(plan.get("scenario_id"), record["scenario_id"] if mode == "takeover" else None)
+                    self.assertLessEqual(len(plan["steps"]), 20)
+
+
 if __name__ == "__main__":
     unittest.main()

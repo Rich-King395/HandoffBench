@@ -9,7 +9,7 @@ from unittest.mock import Mock, patch
 
 from resumebench.schemas.translate import TARGET, PROTECTED, contract, contract_sha256, validate_record
 from resumebench.evaluation.apps.translate import evaluate_translate, matches
-from scripts.translate.configuration import legacy_fragment
+from scripts.translate.configuration import fragment
 from scripts.translate.fixture import FixtureError, manifest_for, reset_sql, validate_ownership
 from scripts.translate.instance_config import build, instance_records, reference_plan_from_record
 from scripts.translate.prepare import TranslatePreparer
@@ -132,7 +132,7 @@ class TranslateInstanceTests(unittest.TestCase):
             worker.save_phrase.assert_called_once_with(contract(2117)['target'])
 
     def test_render_rebinds_exact_ui_private_checks_and_references(self):
-        seed = legacy_fragment()
+        seed = fragment()
         base = {name: {name: seed[name]} for name in ('tasks', 'checks', 'flows', 'locators', 'recipes')}
         base['scenarios'] = {'entries': seed['entries'], 'scenarios': seed['scenarios']}
         frozen = deepcopy(base)

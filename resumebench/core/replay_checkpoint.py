@@ -43,14 +43,23 @@ def _wikipedia_checkpoint(task, checkpoint, initial, goal):
 def _gallery_checkpoint(task, checkpoint, initial, goal):
     """Only the declared intermediate favorite set of Gallery 2022 is replayable."""
     from resumebench.evaluation.apps.gallery_evidence import validate_gallery_rule
-    if task.get("id") != 2022 or task.get("app") != "org.fossify.gallery":
+    from resumebench.core.instances import get_instance, source_task_id
+    task_id = task.get("id")
+    if source_task_id(task_id) != 2022 or task.get("app") != "org.fossify.gallery":
         raise ReplayCheckpointConfigError("Gallery replay checkpoints are limited to favorites task 2022")
     paths = {"RB2022Favorites/target_a.png": (0, 1, 1),
              "RB2022Favorites/target_b.png": (0, 0, 1),
              "RB2022Favorites/keep.png": (0, 0, 0)}
+    record = get_instance(task_id)
+    if record is not None:
+        params = record['parameters']
+        paths = {params['first_target_path']: (0, 1, 1),
+                 params['second_target_path']: (0, 0, 1), params['protected_path']: (0, 0, 0)}
+        if len(paths) != 3:
+            raise ReplayCheckpointConfigError("Gallery replay needs three distinct declared media roles")
     for index, rule in enumerate((initial, checkpoint, goal)):
         if (not isinstance(rule, dict) or rule.get("source") != "fossify_gallery"
-                or rule.get("package") != task["app"] or rule.get("root") != "/sdcard/ResumeBench/2022"):
+                or rule.get("package") != task["app"] or rule.get("root") != f"/sdcard/ResumeBench/{task_id}"):
             raise ReplayCheckpointConfigError("Gallery replay requires the exact task root and package")
         try:
             validate_gallery_rule(rule, "Gallery replay inventory")
@@ -65,7 +74,7 @@ def _gallery_checkpoint(task, checkpoint, initial, goal):
             if (spec.get("favorite") != favorites[index] or spec["state"] != "live"
                     or {k: v for k, v in spec.items() if k != "favorite"}
                     != {k: v for k, v in initial["media"][path].items() if k != "favorite"}):
-                raise ReplayCheckpointConfigError("Gallery replay may only favorite target_a, without changing images or protection")
+                raise ReplayCheckpointConfigError("Gallery replay may only favorite the first declared target, without changing images or protection")
 
 
 def validate_replay_checkpoint(scenario, task, checker):

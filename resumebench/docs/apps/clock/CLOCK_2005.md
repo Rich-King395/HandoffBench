@@ -59,20 +59,20 @@
 
 ```bash
 # 离线检查，无设备或模型调用。
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario clock_2005_set_weekdays --validate-only
 
 # 先独立准备 baseline，再运行无接管任务。
-.runtime/appium-venv/bin/python main.py --mode no_takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode no_takeover \
   --start-id 2005 --end-id 2005 --max-decisions 20 --device emulator-5554
 
 # 再独立准备 baseline，运行带接管任务。
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario clock_2005_set_weekdays --max-decisions 20 --prefix-max-decisions 20 \
   --resume-max-decisions 20 --device emulator-5554
 
 # 另行准备 entry 后，才可做无 Agent 的独立用户流程重放。
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario clock_2005_set_weekdays --replay-takeover --device emulator-5554
 ```
 

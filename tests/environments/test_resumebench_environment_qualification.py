@@ -12,6 +12,7 @@ from scripts import qualify_resumebench_environment as qualification
 from scripts import run_resumebench_batch as batch
 from resumebench.batch import planning
 from resumebench.environments import baseline
+from resumebench.core.numbering import NUMBERING_PATH, NUMBERING_VERSION, instance_id
 from tests.cli.test_resumebench_batch import RecordedFakeExecutor
 from tests.cli.test_resumebench_batch_environment import baseline_file, FakeManager
 from tests.cli import test_resumebench_batch_multi as multi_tests
@@ -23,7 +24,7 @@ class QualificationTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         self.baseline = baseline_file(self.root)
-        self.args = ["--tasks", "2001", "2002", "--baseline", str(self.baseline),
+        self.args = ["--task-id-space", "legacy", "--tasks", "2001", "2002", "--baseline", str(self.baseline),
                      "--device", "emulator-5998", "--output-dir", str(self.root / "qualification")]
         guarded = patch.object(batch.subprocess, "Popen", side_effect=AssertionError("unexpected process/model/device"))
         guarded.start()
@@ -58,9 +59,41 @@ class QualificationTests(unittest.TestCase):
             self.assertIn("--initialize", trial["stages"]["prepare"]["argv"])
         self.assertIn(str(Path(qualification.__file__).resolve()), [entry["path"] for entry in plan["sources"]])
 
+    def test_public_selection_resolves_once_and_freezes_numbering(self):
+        args = qualification.parser().parse_args([
+            "--tasks", str(instance_id(2001)), str(instance_id(2002)),
+            "--baseline", str(self.baseline), "--device", "emulator-5998",
+            "--output-dir", str(self.root / "public")])
+        original = batch.build_plan
+        with patch.object(batch, "build_plan", wraps=original) as build:
+            plan, _ = qualification.build_plan(args)
+        self.assertEqual(build.call_args.args[0].tasks, [2001, 2002])
+        self.assertEqual(build.call_args.args[0].task_id_space, "legacy")
+        self.assertEqual(plan["task_ids"], [2001, 2002])
+        self.assertEqual(plan["task_id_space"], "legacy")
+        self.assertEqual(plan["selection_id_space"], "public")
+        self.assertEqual(plan["numbering_version"], NUMBERING_VERSION)
+        self.assertEqual([trial["instance_id"] for trial in plan["trials"]],
+                         [instance_id(2001), instance_id(2002)])
+        self.assertIn(str(NUMBERING_PATH.resolve()), {source["path"] for source in plan["sources"]})
+        self.assertFalse((self.root / "public").exists())
+
+    def test_all_retains_public_space_for_batch_custom_task_checks(self):
+        for space in ("public", "legacy"):
+            with self.subTest(space=space):
+                args = qualification.parser().parse_args([
+                    "--all", "--task-id-space", space, "--baseline", str(self.baseline),
+                    "--device", "emulator-5998", "--output-dir", str(self.root / "all")])
+                with patch.object(batch, "build_plan", side_effect=batch.BatchError("custom scope")) as build:
+                    with self.assertRaisesRegex(batch.BatchError, "custom scope"):
+                        qualification.build_plan(args)
+                self.assertTrue(build.call_args.args[0].all_tasks)
+                self.assertEqual(build.call_args.args[0].task_id_space, space)
+        self.assertFalse((self.root / "all").exists())
+
     def test_normal_batch_is_light_and_before_only_while_qualification_is_explicit_full(self):
         args = batch.parser().parse_args([
-            "--tasks", "2001", "--environment-baseline", str(self.baseline),
+            "--task-id-space", "legacy", "--tasks", "2001", "--environment-baseline", str(self.baseline),
             "--device", "emulator-5998", "--modes", "no_takeover",
             "--output-dir", str(self.root / "normal")])
         plan, _ = batch.build_plan(args)
@@ -95,7 +128,7 @@ class QualificationTests(unittest.TestCase):
         manifest.update(baseline.profile_contract("catalog_v2"))
         manifest["manifest_sha256"] = baseline.manifest_digest(manifest)
         self.baseline.write_text(json.dumps(manifest))
-        args = ["--tasks", *map(str, baseline.CATALOG_V2_TASK_IDS),
+        args = ["--task-id-space", "legacy", "--tasks", *map(str, baseline.CATALOG_V2_TASK_IDS),
                 "--baseline", str(self.baseline), "--device", "emulator-5998",
                 "--output-dir", str(self.root / "catalog"), "--modes", "baseline", "replay"]
         plan, _ = qualification.build_plan(qualification.parser().parse_args(args))
@@ -108,7 +141,7 @@ class QualificationTests(unittest.TestCase):
         manifest.update(baseline.profile_contract("catalog_v2"))
         manifest["manifest_sha256"] = baseline.manifest_digest(manifest)
         self.baseline.write_text(json.dumps(manifest))
-        common = ["--baseline", str(self.baseline), "--device", "emulator-5998",
+        common = ["--task-id-space", "legacy", "--baseline", str(self.baseline), "--device", "emulator-5998",
                   "--output-dir", str(self.root / "catalog"), "--modes", "baseline", "replay"]
         for selection in (["--all"], ["--tasks", "2034"], ["--tasks", "2045"]):
             with self.subTest(selection=selection), self.assertRaises(batch.BatchError):
@@ -120,7 +153,7 @@ class QualificationTests(unittest.TestCase):
         manifest.update(baseline.profile_contract("catalog_v3"))
         manifest["manifest_sha256"] = baseline.manifest_digest(manifest)
         self.baseline.write_text(json.dumps(manifest))
-        args = ["--tasks", *map(str, baseline.CATALOG_V3_TASK_IDS),
+        args = ["--task-id-space", "legacy", "--tasks", *map(str, baseline.CATALOG_V3_TASK_IDS),
                 "--baseline", str(self.baseline), "--device", "emulator-5998",
                 "--output-dir", str(self.root / "catalog"), "--modes", "baseline", "replay"]
         plan, _ = qualification.build_plan(qualification.parser().parse_args(args))
@@ -134,7 +167,7 @@ class QualificationTests(unittest.TestCase):
         manifest.update(baseline.profile_contract("catalog_v4"))
         manifest["manifest_sha256"] = baseline.manifest_digest(manifest)
         self.baseline.write_text(json.dumps(manifest))
-        args = ["--tasks", *map(str, baseline.CATALOG_V4_TASK_IDS),
+        args = ["--task-id-space", "legacy", "--tasks", *map(str, baseline.CATALOG_V4_TASK_IDS),
                 "--baseline", str(self.baseline), "--device", "emulator-5998",
                 "--output-dir", str(self.root / "catalog"), "--modes", "baseline", "replay"]
         plan, _ = qualification.build_plan(qualification.parser().parse_args(args))
@@ -148,9 +181,9 @@ class QualificationTests(unittest.TestCase):
         manifest.update(baseline.profile_contract("catalog_v1"))
         manifest["manifest_sha256"] = baseline.manifest_digest(manifest)
         self.baseline.write_text(json.dumps(manifest))
-        common = ["--baseline", str(self.baseline), "--device", "emulator-5998",
+        common = ["--task-id-space", "legacy", "--baseline", str(self.baseline), "--device", "emulator-5998",
                   "--output-dir", str(self.root / "catalog"), "--modes", "baseline", "replay"]
-        args = ["--tasks", *map(str, [157, *range(2001, 2028)]), *common]
+        args = ["--task-id-space", "legacy", "--tasks", *map(str, [157, *range(2001, 2028)]), *common]
         plan, _ = qualification.build_plan(qualification.parser().parse_args(args))
         self.assertEqual(sum(t["qualification_mode"] == "baseline" for t in plan["trials"]), 28)
         self.assertEqual(sum(t["qualification_mode"] == "replay" for t in plan["trials"]), 32)
@@ -211,7 +244,8 @@ class QualificationTests(unittest.TestCase):
                 recorded.change = enrich
                 return recorded(stage)
 
-            with patch.object(batch, "verify_sources", side_effect=sources), redirect_stdout(io.StringIO()):
+            with patch.object(qualification, "instance_id", side_effect=AssertionError("Do not reinterpret frozen plans")), \
+                 patch.object(batch, "verify_sources", side_effect=sources), redirect_stdout(io.StringIO()):
                 code, summary = qualification.run_plan(plan, contexts, executor=execute, environment_factory=lambda _: manager)
         return code, summary, manager, events, plan
 
@@ -227,6 +261,9 @@ class QualificationTests(unittest.TestCase):
         self.assertEqual(data["by_mode"]["baseline"], {"planned": 2, "prepared": 2, "complete": 2})
         self.assertNotIn("task_success_rate", data)
         self.assertEqual(summary["status"], "COMPLETE")
+        self.assertEqual(summary["numbering_version"], plan["numbering_version"])
+        self.assertEqual([trial["instance_id"] for trial in summary["trials"]],
+                         [trial["instance_id"] for trial in plan["trials"]])
 
     def test_baseline_and_replay_have_distinct_engineering_counts_no_scores(self):
         code, summary, manager, events, _ = self.execute(modes=("baseline", "replay"))

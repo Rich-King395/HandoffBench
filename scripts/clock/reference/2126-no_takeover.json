@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "task_id": 2126,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "create_alarm",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.deskclock:id/fab"
+        }
+      }
+    },
+    {
+      "name": "switch_to_numeric_input",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/toggle_mode",
+          "content-desc": "Switch to text input mode for the time input."
+        }
+      }
+    },
+    {
+      "name": "set_hour",
+      "action": {
+        "action": "text",
+        "input_text": "6"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/input_hour"
+        }
+      }
+    },
+    {
+      "name": "set_minute",
+      "action": {
+        "action": "text",
+        "input_text": "30"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/input_minute"
+        }
+      }
+    },
+    {
+      "name": "open_meridiem",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/am_pm_spinner"
+        }
+      }
+    },
+    {
+      "name": "select_am",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.CheckedTextView",
+          "text": "AM"
+        }
+      }
+    },
+    {
+      "name": "save_time",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/button1"
+        }
+      }
+    },
+    {
+      "name": "enable_repeat",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.deskclock:id/repeat_onoff",
+          "checked": "false"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.view.ViewGroup",
+            "clickable": "true"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/digital_clock",
+              "text": "6:30 AM"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "disable_saturday",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.deskclock:id/day_button_box",
+          "content-desc": "Saturday",
+          "checked": "true"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.view.ViewGroup",
+            "clickable": "true"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/digital_clock",
+              "text": "6:30 AM"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "disable_sunday",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.deskclock:id/day_button_box",
+          "content-desc": "Sunday",
+          "checked": "true"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.view.ViewGroup",
+            "clickable": "true"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/digital_clock",
+              "text": "6:30 AM"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/digital_clock"
+            }
+          },
+          "count": 3
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.deskclock:id/digital_clock",
+              "text": "6:30 AM"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

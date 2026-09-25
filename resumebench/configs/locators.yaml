@@ -837,6 +837,250 @@ locators:
     by: xpath
     value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
       and @text='London']
+  markor_2142_cancel:
+    by: xpath
+    value: //*[@resource-id="android:id/button2" and @text="CANCEL"]
+  markor_2142_draft:
+    by: xpath
+    value: //*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__title" and
+      @text="draft.txt"]
+  markor_2142_keep:
+    by: xpath
+    value: //*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__title" and
+      @text="keep.txt"]
+  markor_2142_rename:
+    by: xpath
+    value: //*[@resource-id="net.gsantner.markor:id/action_rename_selected_item"]
+  markor_2142_name:
+    by: xpath
+    value: //*[@resource-id="net.gsantner.markor:id/new_name"]
+  filemanager_2143_name:
+    by: id
+    value: org.fossify.filemanager:id/item_title
+  filemanager_2143_add:
+    by: id
+    value: org.fossify.filemanager:id/items_fab
+  filemanager_2144_confirm:
+    by: id
+    value: android:id/button1
+  filemanager_2144_task_crumb:
+    by: xpath
+    value: .//*[@resource-id="org.fossify.filemanager:id/breadcrumb_text" and @text="2144"]
+    within:
+      by: id
+      value: org.fossify.filemanager:id/breadcrumbs
+  filemanager_2144_archive:
+    by: xpath
+    value: .//*[@resource-id="org.fossify.filemanager:id/item_name" and @text="Archive"]
+    within:
+      by: id
+      value: org.fossify.filemanager:id/items_list
+  filemanager_2144_protected:
+    by: xpath
+    value: .//*[@resource-id="org.fossify.filemanager:id/item_name" and @text="Protected"]
+    within:
+      by: id
+      value: org.fossify.filemanager:id/items_list
+  gallery_2145_confirm:
+    by: id
+    value: android:id/button1
+  loop_2134_archive:
+    by: xpath
+    value: //*[@package='org.isoron.uhabits' and @resource-id='org.isoron.uhabits:id/title'
+      and @text='Archive']
+  loop_2134_selection_overflow:
+    by: xpath
+    value: //*[@package='org.isoron.uhabits' and @resource-id='org.isoron.uhabits:id/action_mode_bar']//*[@package='org.isoron.uhabits'
+      and @content-desc='More options']
+  loop_2135_review_before_delete:
+    by: xpath
+    value: //*[@package='org.isoron.uhabits' and @resource-id='android:id/button2'
+      and @text='NO']
+  gallery_2136_weekend_folder:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/dir_name" and @text="RB2136Weekend"]
+  gallery_2136_weekend_image:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="weekend.png"]
+  gallery_2137_a_image:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="picnic.png"]
+  gallery_2137_keep_image:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="keep.png"]
+  gallery_2137_toggle_favorite:
+    by: id
+    value: org.fossify.gallery:id/bottom_favorite
+  vlc_2138_confirm_delete:
+    by: id
+    value: org.videolan.vlc:id/delete_button
+  vlc_2138_open_keep:
+    by: xpath
+    value: //*[@resource-id='org.videolan.vlc:id/title' and @text='ResumeBench 2138
+      Keep']
+  vlc_2139_confirm_delete:
+    by: id
+    value: org.videolan.vlc:id/delete_button
+  vlc_2139_open_keep:
+    by: xpath
+    value: //*[@resource-id='org.videolan.vlc:id/title' and @text='ResumeBench 2139
+      Keep']
+  wikipedia_2141_keep:
+    by: xpath
+    value: //*[@class="android.widget.TextView" and @text="ResumeBench 2141 Keep"]
+  clock_2126_target_label:
+    by: id
+    value: com.google.android.deskclock:id/edit_label
+    within:
+      by: xpath
+      value: //android.view.ViewGroup[@clickable='true'][.//*[@resource-id='com.google.android.deskclock:id/digital_clock'
+        and @text='6:30 AM']]
+  clock_2152_target_label:
+    by: id
+    value: com.google.android.deskclock:id/edit_label
+    within:
+      by: xpath
+      value: //android.view.ViewGroup[@clickable='true'][.//*[@resource-id='com.google.android.deskclock:id/digital_clock'
+        and @text='6:50 AM']]
+  clock_2153_target_label:
+    by: id
+    value: com.google.android.deskclock:id/edit_label
+    within:
+      by: xpath
+      value: //android.view.ViewGroup[@clickable='true'][.//*[@resource-id='com.google.android.deskclock:id/digital_clock'
+        and @text='7:10 AM']]
+  contacts_2124_blank_phone:
+    by: xpath
+    value: //android.widget.EditText[@hint='Phone' and @text='Phone' and @showing-hint='true']
+  contacts_2146_blank_phone:
+    by: xpath
+    value: //android.widget.EditText[@hint='Phone' and @text='Phone' and @showing-hint='true']
+  contacts_2147_blank_phone:
+    by: xpath
+    value: //android.widget.EditText[@hint='Phone' and @text='Phone' and @showing-hint='true']
+  calendar_2128_blank_description:
+    by: xpath
+    value: .//android.widget.EditText[@hint='Add description' and @text='Add description'
+      and @showing-hint='true']
+    within:
+      by: id
+      value: com.google.android.calendar:id/expanded_recycler
+      within:
+        by: id
+        value: com.google.android.calendar:id/coordinator_layout
+  calendar_2154_blank_description:
+    by: xpath
+    value: .//android.widget.EditText[@hint='Add description' and @text='Add description'
+      and @showing-hint='true']
+    within:
+      by: id
+      value: com.google.android.calendar:id/expanded_recycler
+      within:
+        by: id
+        value: com.google.android.calendar:id/coordinator_layout
+  calendar_2155_blank_description:
+    by: xpath
+    value: .//android.widget.EditText[@hint='Add description' and @text='Add description'
+      and @showing-hint='true']
+    within:
+      by: id
+      value: com.google.android.calendar:id/expanded_recycler
+      within:
+        by: id
+        value: com.google.android.calendar:id/coordinator_layout
+  contacts_2125_existing_email:
+    by: xpath
+    value: //*[@class="android.widget.EditText" and @hint="Email" and @showing-hint="false"]
+  clock_2127_saturday:
+    by: xpath
+    value: .//*[@resource-id="com.google.android.deskclock:id/day_button_box" and
+      @content-desc="Saturday" and @checked="true"]
+    within:
+      by: xpath
+      value: //*[@resource-id="com.google.android.deskclock:id/alarm_recycler_view"]/*[.//*[@resource-id="com.google.android.deskclock:id/label"
+        or @resource-id="com.google.android.deskclock:id/edit_label"][@text="ResumeBench
+        school run" and @content-desc="Label ResumeBench school run"]]
+  clock_2127_sunday:
+    by: xpath
+    value: .//*[@resource-id="com.google.android.deskclock:id/day_button_box" and
+      @content-desc="Sunday" and @checked="true"]
+    within:
+      by: xpath
+      value: //*[@resource-id="com.google.android.deskclock:id/alarm_recycler_view"]/*[.//*[@resource-id="com.google.android.deskclock:id/label"
+        or @resource-id="com.google.android.deskclock:id/edit_label"][@text="ResumeBench
+        school run" and @content-desc="Label ResumeBench school run"]]
+  calendar_2129_start_time:
+    by: accessibility_id
+    value: 'Start time: 9:00 AM'
+    within:
+      by: id
+      value: com.google.android.calendar:id/expanded_recycler
+  calendar_2129_pm:
+    by: id
+    value: android:id/pm_label
+    within:
+      by: id
+      value: android:id/timePicker
+  calendar_2129_hour_target:
+    by: accessibility_id
+    value: '2'
+    within:
+      by: id
+      value: android:id/radial_picker
+  calendar_2129_confirm_time:
+    by: id
+    value: android:id/button1
+    within:
+      by: id
+      value: android:id/parentPanel
+  calendar_2148_start_time:
+    by: accessibility_id
+    value: 'Start time: 9:00 AM'
+    within:
+      by: id
+      value: com.google.android.calendar:id/expanded_recycler
+  calendar_2148_pm:
+    by: id
+    value: android:id/pm_label
+    within:
+      by: id
+      value: android:id/timePicker
+  calendar_2148_hour_target:
+    by: accessibility_id
+    value: '2'
+    within:
+      by: id
+      value: android:id/radial_picker
+  calendar_2148_confirm_time:
+    by: id
+    value: android:id/button1
+    within:
+      by: id
+      value: android:id/parentPanel
+  calendar_2149_start_time:
+    by: accessibility_id
+    value: 'Start time: 10:00 AM'
+    within:
+      by: id
+      value: com.google.android.calendar:id/expanded_recycler
+  calendar_2149_pm:
+    by: id
+    value: android:id/pm_label
+    within:
+      by: id
+      value: android:id/timePicker
+  calendar_2149_hour_target:
+    by: accessibility_id
+    value: '3'
+    within:
+      by: id
+      value: android:id/radial_picker
+  calendar_2149_confirm_time:
+    by: id
+    value: android:id/button1
+    within:
+      by: id
+      value: android:id/parentPanel
   clock_2034_target_delete:
     by: id
     value: com.google.android.deskclock:id/delete
@@ -937,6 +1181,15 @@ locators:
     within:
       by: id
       value: org.fossify.filemanager:id/items_list
+  tasks_2159_tomorrow:
+    by: id
+    value: org.tasks:id/tomorrow_button
+  filemanager_2158_name:
+    by: id
+    value: org.fossify.filemanager:id/item_title
+  filemanager_2158_add:
+    by: id
+    value: org.fossify.filemanager:id/items_fab
   tasks_2042_airport_completion:
     by: xpath
     value: //*[@resource-id="org.tasks:id/rowBody"][.//*[@resource-id="org.tasks:id/title"
@@ -1172,6 +1425,82 @@ locators:
     within:
       by: id
       value: com.google.android.calendar:id/coordinator_layout
+  calendar_2156_close_detail:
+    by: id
+    value: com.google.android.calendar:id/cancel
+    within:
+      by: id
+      value: com.google.android.calendar:id/event_info
+      within:
+        by: id
+        value: com.google.android.calendar:id/event_info_overlay_view
+  calendar_2156_open_B:
+    by: accessibility_id
+    value: 'ResumeBench laundry checklist, Response: Not responded, 2:00 PM – 2:30
+      PM'
+  calendar_2156_edit_B:
+    by: id
+    value: com.google.android.calendar:id/info_action_edit_hit
+    within:
+      by: id
+      value: com.google.android.calendar:id/event_info
+      within:
+        by: id
+        value: com.google.android.calendar:id/event_info_overlay_view
+  calendar_2156_blank_description:
+    by: xpath
+    value: .//android.widget.EditText[@hint='Add description' and @text='Add description'
+      and @showing-hint='true']
+    within:
+      by: id
+      value: com.google.android.calendar:id/expanded_recycler
+      within:
+        by: id
+        value: com.google.android.calendar:id/coordinator_layout
+  calendar_2156_save_B:
+    by: id
+    value: com.google.android.calendar:id/save
+    within:
+      by: id
+      value: com.google.android.calendar:id/coordinator_layout
+  calendar_2157_close_detail:
+    by: id
+    value: com.google.android.calendar:id/cancel
+    within:
+      by: id
+      value: com.google.android.calendar:id/event_info
+      within:
+        by: id
+        value: com.google.android.calendar:id/event_info_overlay_view
+  calendar_2157_open_B:
+    by: accessibility_id
+    value: 'ResumeBench reading checklist, Response: Not responded, 2:00 PM – 2:30
+      PM'
+  calendar_2157_edit_B:
+    by: id
+    value: com.google.android.calendar:id/info_action_edit_hit
+    within:
+      by: id
+      value: com.google.android.calendar:id/event_info
+      within:
+        by: id
+        value: com.google.android.calendar:id/event_info_overlay_view
+  calendar_2157_blank_description:
+    by: xpath
+    value: .//android.widget.EditText[@hint='Add description' and @text='Add description'
+      and @showing-hint='true']
+    within:
+      by: id
+      value: com.google.android.calendar:id/expanded_recycler
+      within:
+        by: id
+        value: com.google.android.calendar:id/coordinator_layout
+  calendar_2157_save_B:
+    by: id
+    value: com.google.android.calendar:id/save
+    within:
+      by: id
+      value: com.google.android.calendar:id/coordinator_layout
   vlc_2050_speed_target:
     by: id
     value: org.videolan.vlc:id/button_speed_15
@@ -1358,6 +1687,9 @@ locators:
   youtube_2067_speed_normal:
     by: accessibility_id
     value: '1.0, Normal, '
+  youtube_2068_search_apply_filters:
+    by: id
+    value: com.google.android.youtube:id/apply
   youtube_2068_search_more:
     by: accessibility_id
     value: More options
@@ -1372,9 +1704,6 @@ locators:
     by: xpath
     value: //*[@package='com.google.android.youtube' and @resource-id='com.google.android.youtube:id/title'
       and @text='Search filters']
-  youtube_2068_search_apply_filters:
-    by: id
-    value: com.google.android.youtube:id/apply
   youtube_2069_autoplay_preference:
     by: xpath
     value: //*[@package='com.google.android.youtube' and @resource-id='android:id/title'
@@ -1504,6 +1833,37 @@ locators:
       The shop is open.'']][.//*[@resource-id=''android:id/text2'' and @text=''La
       tienda está abierta.'' and @content-desc=''Language Spanish. Text: La tienda
       está abierta.'']]/android.widget.ImageButton[@resource-id=''com.google.android.apps.translate:id/phrasebook_star_button'']'
+  readera_2130_target_refavorite:
+    by: xpath
+    value: //*[@resource-id='org.readera:id/rz'][.//*[@resource-id='org.readera:id/uk'
+      and @text='ResumeBench Weekend Guide']]//*[@resource-id='org.readera:id/ed'
+      and @content-desc='Add to Favorites']
+  readera_2131_protected_book:
+    by: xpath
+    value: //*[@resource-id='org.readera:id/ui' and @content-desc='Read ResumeBench
+      Weekend Guide']
+  readera_2131_reader_canvas:
+    by: xpath
+    value: //*[@resource-id='org.readera:id/rs']
+  translate_2132_open_saved:
+    by: xpath
+    value: //*[@resource-id='com.google.android.apps.translate:id/phrasebook_button'
+      and @content-desc='Saved' and @enabled='true' and @clickable='true']
+  translate_2132_open_protected:
+    by: xpath
+    value: '//*[@resource-id=''android:id/text1'' and @text=''Please open the window.''
+      and @content-desc=''Language English. Text: Please open the window.'']'
+  translate_2132_copy_translation:
+    by: xpath
+    value: //*[@resource-id='com.google.android.apps.translate:id/copy_text_button'
+      and @content-desc='Copy translated text']
+  translate_2133_target_history_row:
+    by: xpath
+    value: '//android.support.v7.widget.RecyclerView[@resource-id=''com.google.android.apps.translate:id/recycler_view'']/android.view.ViewGroup[@clickable=''true''][./android.widget.TextView[@class=''android.widget.TextView''
+      and @content-desc=''Language English. Text: The shop is open.'' and @resource-id=''com.google.android.apps.translate:id/original_text''
+      and @text=''The shop is open.'']][./android.widget.TextView[@class=''android.widget.TextView''
+      and @content-desc=''Language Spanish. Text: La tienda está abierta.'' and @resource-id=''com.google.android.apps.translate:id/translated_text''
+      and @text=''La tienda está abierta.'']]'
   loop_2118_new_habit:
     by: xpath
     value: //*[@package='org.isoron.uhabits' and @class='android.widget.TextView'
@@ -1511,6 +1871,9 @@ locators:
   loop_2118_save:
     by: id
     value: org.isoron.uhabits:id/buttonSave
+  loop_2161_notes:
+    by: id
+    value: org.isoron.uhabits:id/notesInput
   loop_2119_navigate_up:
     by: accessibility_id
     value: Navigate up
@@ -1540,3 +1903,408 @@ locators:
   breezy_2121_dark:
     by: xpath
     value: //*[@package='org.breezyweather' and @text='Dark']
+  tasks_2160_description:
+    by: xpath
+    value: //*[@class="android.widget.EditText" and @hint="Description"]
+  tasks_2160_save:
+    by: accessibility_id
+    value: Save
+  tasks_2160_first_row:
+    by: xpath
+    value: //*[@resource-id="org.tasks:id/title" and @class="android.widget.TextView"
+      and @text="ResumeBench return library books"]
+  wikipedia_2162_exit_search:
+    by: xpath
+    value: //*[@class="android.widget.ImageButton" and @content-desc="Navigate up"
+      and @clickable="true" and @enabled="true"]
+  wikipedia_2162_exit_protected_list:
+    by: xpath
+    value: //*[@class="android.widget.ImageButton" and @content-desc="Navigate up"
+      and @clickable="true" and @enabled="true"]
+  wikipedia_2162_saved_tab:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/nav_tab_reading_lists"]
+  wikipedia_2162_collections_tab:
+    by: xpath
+    value: //*[@class="android.widget.TextView" and @text="Collections"]
+  wikipedia_2162_destination_row:
+    by: xpath
+    value: //*[@class="android.widget.TextView" and @text="Bridge Walk Reading"]
+  wikipedia_2162_coachmark_ok:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/buttonView" and @text="Got it"]
+  wikipedia_2162_list_overflow:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/item_overflow_menu"]
+  wikipedia_2162_edit_menu:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/title" and @text="Edit name/description"]
+  wikipedia_2162_description_input:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/secondary_text_input" and @class="android.widget.EditText"]
+  wikipedia_2162_save_description:
+    by: xpath
+    value: //*[@resource-id="android:id/button1" and @text="OK"]
+  tasks_2165_tomorrow:
+    by: id
+    value: org.tasks:id/tomorrow_button
+  tasks_2166_tomorrow:
+    by: id
+    value: org.tasks:id/tomorrow_button
+  filemanager_2163_name:
+    by: id
+    value: org.fossify.filemanager:id/item_title
+  filemanager_2163_add:
+    by: id
+    value: org.fossify.filemanager:id/items_fab
+  filemanager_2164_name:
+    by: id
+    value: org.fossify.filemanager:id/item_title
+  filemanager_2164_add:
+    by: id
+    value: org.fossify.filemanager:id/items_fab
+  tasks_2167_description:
+    by: xpath
+    value: //*[@class="android.widget.EditText" and @hint="Description"]
+  tasks_2167_save:
+    by: accessibility_id
+    value: Save
+  tasks_2167_first_row:
+    by: xpath
+    value: //*[@resource-id="org.tasks:id/title" and @class="android.widget.TextView"
+      and @text="ResumeBench return art books"]
+  tasks_2168_description:
+    by: xpath
+    value: //*[@class="android.widget.EditText" and @hint="Description"]
+  tasks_2168_save:
+    by: accessibility_id
+    value: Save
+  tasks_2168_first_row:
+    by: xpath
+    value: //*[@resource-id="org.tasks:id/title" and @class="android.widget.TextView"
+      and @text="ResumeBench return history books"]
+  tasks_2169_description:
+    by: xpath
+    value: //*[@class="android.widget.EditText" and @hint="Description"]
+  tasks_2169_save:
+    by: accessibility_id
+    value: Save
+  tasks_2169_first_row:
+    by: xpath
+    value: //*[@resource-id="org.tasks:id/title" and @class="android.widget.TextView"
+      and @text="ResumeBench return science books"]
+  wikipedia_2173_exit_search:
+    by: xpath
+    value: //*[@class="android.widget.ImageButton" and @content-desc="Navigate up"
+      and @clickable="true" and @enabled="true"]
+  wikipedia_2173_exit_protected_list:
+    by: xpath
+    value: //*[@class="android.widget.ImageButton" and @content-desc="Navigate up"
+      and @clickable="true" and @enabled="true"]
+  wikipedia_2173_saved_tab:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/nav_tab_reading_lists"]
+  wikipedia_2173_collections_tab:
+    by: xpath
+    value: //*[@class="android.widget.TextView" and @text="Collections"]
+  wikipedia_2173_destination_row:
+    by: xpath
+    value: //*[@class="android.widget.TextView" and @text="Bridge Day Reading"]
+  wikipedia_2173_coachmark_ok:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/buttonView" and @text="Got it"]
+  wikipedia_2173_list_overflow:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/item_overflow_menu"]
+  wikipedia_2173_edit_menu:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/title" and @text="Edit name/description"]
+  wikipedia_2173_description_input:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/secondary_text_input" and @class="android.widget.EditText"]
+  wikipedia_2173_save_description:
+    by: xpath
+    value: //*[@resource-id="android:id/button1" and @text="OK"]
+  wikipedia_2174_exit_search:
+    by: xpath
+    value: //*[@class="android.widget.ImageButton" and @content-desc="Navigate up"
+      and @clickable="true" and @enabled="true"]
+  wikipedia_2174_exit_protected_list:
+    by: xpath
+    value: //*[@class="android.widget.ImageButton" and @content-desc="Navigate up"
+      and @clickable="true" and @enabled="true"]
+  wikipedia_2174_saved_tab:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/nav_tab_reading_lists"]
+  wikipedia_2174_collections_tab:
+    by: xpath
+    value: //*[@class="android.widget.TextView" and @text="Collections"]
+  wikipedia_2174_destination_row:
+    by: xpath
+    value: //*[@class="android.widget.TextView" and @text="Bay Visit Reading"]
+  wikipedia_2174_coachmark_ok:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/buttonView" and @text="Got it"]
+  wikipedia_2174_list_overflow:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/item_overflow_menu"]
+  wikipedia_2174_edit_menu:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/title" and @text="Edit name/description"]
+  wikipedia_2174_description_input:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/secondary_text_input" and @class="android.widget.EditText"]
+  wikipedia_2174_save_description:
+    by: xpath
+    value: //*[@resource-id="android:id/button1" and @text="OK"]
+  loop_2170_notes:
+    by: id
+    value: org.isoron.uhabits:id/notesInput
+  loop_2171_notes:
+    by: id
+    value: org.isoron.uhabits:id/notesInput
+  loop_2172_notes:
+    by: id
+    value: org.isoron.uhabits:id/notesInput
+  clock_2183_target_label:
+    by: id
+    value: com.google.android.deskclock:id/edit_label
+    within:
+      by: xpath
+      value: //android.view.ViewGroup[@clickable='true'][.//*[@resource-id='com.google.android.deskclock:id/digital_clock'
+        and @text='6:40 AM']]
+  contacts_2175_blank_phone:
+    by: xpath
+    value: //android.widget.EditText[@hint='Phone' and @text='Phone' and @showing-hint='true']
+  contacts_2176_blank_phone:
+    by: xpath
+    value: //android.widget.EditText[@hint='Phone' and @text='Phone' and @showing-hint='true']
+  calendar_2181_blank_description:
+    by: xpath
+    value: .//android.widget.EditText[@hint='Add description' and @text='Add description'
+      and @showing-hint='true']
+    within:
+      by: id
+      value: com.google.android.calendar:id/expanded_recycler
+      within:
+        by: id
+        value: com.google.android.calendar:id/coordinator_layout
+  contacts_2177_existing_email:
+    by: xpath
+    value: //*[@class="android.widget.EditText" and @hint="Email" and @showing-hint="false"]
+  contacts_2178_existing_email:
+    by: xpath
+    value: //*[@class="android.widget.EditText" and @hint="Email" and @showing-hint="false"]
+  contacts_2179_existing_email:
+    by: xpath
+    value: //*[@class="android.widget.EditText" and @hint="Email" and @showing-hint="false"]
+  calendar_2180_start_time:
+    by: accessibility_id
+    value: 'Start time: 9:00 AM'
+    within:
+      by: id
+      value: com.google.android.calendar:id/expanded_recycler
+  calendar_2180_pm:
+    by: id
+    value: android:id/pm_label
+    within:
+      by: id
+      value: android:id/timePicker
+  calendar_2180_hour_target:
+    by: accessibility_id
+    value: '2'
+    within:
+      by: id
+      value: android:id/radial_picker
+  calendar_2180_confirm_time:
+    by: id
+    value: android:id/button1
+    within:
+      by: id
+      value: android:id/parentPanel
+  calendar_2182_close_detail:
+    by: id
+    value: com.google.android.calendar:id/cancel
+    within:
+      by: id
+      value: com.google.android.calendar:id/event_info
+      within:
+        by: id
+        value: com.google.android.calendar:id/event_info_overlay_view
+  calendar_2182_open_B:
+    by: accessibility_id
+    value: 'ResumeBench haircut checklist, Response: Not responded, 2:00 PM – 2:30
+      PM'
+  calendar_2182_edit_B:
+    by: id
+    value: com.google.android.calendar:id/info_action_edit_hit
+    within:
+      by: id
+      value: com.google.android.calendar:id/event_info
+      within:
+        by: id
+        value: com.google.android.calendar:id/event_info_overlay_view
+  calendar_2182_blank_description:
+    by: xpath
+    value: .//android.widget.EditText[@hint='Add description' and @text='Add description'
+      and @showing-hint='true']
+    within:
+      by: id
+      value: com.google.android.calendar:id/expanded_recycler
+      within:
+        by: id
+        value: com.google.android.calendar:id/coordinator_layout
+  calendar_2182_save_B:
+    by: id
+    value: com.google.android.calendar:id/save
+    within:
+      by: id
+      value: com.google.android.calendar:id/coordinator_layout
+  wikipedia_2184_exit_search:
+    by: xpath
+    value: //*[@class="android.widget.ImageButton" and @content-desc="Navigate up"
+      and @clickable="true" and @enabled="true"]
+  wikipedia_2184_exit_protected_list:
+    by: xpath
+    value: //*[@class="android.widget.ImageButton" and @content-desc="Navigate up"
+      and @clickable="true" and @enabled="true"]
+  wikipedia_2184_saved_tab:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/nav_tab_reading_lists"]
+  wikipedia_2184_collections_tab:
+    by: xpath
+    value: //*[@class="android.widget.TextView" and @text="Collections"]
+  wikipedia_2184_destination_row:
+    by: xpath
+    value: //*[@class="android.widget.TextView" and @text="Golden Gate Reading"]
+  wikipedia_2184_coachmark_ok:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/buttonView" and @text="Got it"]
+  wikipedia_2184_list_overflow:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/item_overflow_menu"]
+  wikipedia_2184_edit_menu:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/title" and @text="Edit name/description"]
+  wikipedia_2184_description_input:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/secondary_text_input" and @class="android.widget.EditText"]
+  wikipedia_2184_save_description:
+    by: xpath
+    value: //*[@resource-id="android:id/button1" and @text="OK"]
+  wikipedia_2185_exit_search:
+    by: xpath
+    value: //*[@class="android.widget.ImageButton" and @content-desc="Navigate up"
+      and @clickable="true" and @enabled="true"]
+  wikipedia_2185_exit_protected_list:
+    by: xpath
+    value: //*[@class="android.widget.ImageButton" and @content-desc="Navigate up"
+      and @clickable="true" and @enabled="true"]
+  wikipedia_2185_saved_tab:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/nav_tab_reading_lists"]
+  wikipedia_2185_collections_tab:
+    by: xpath
+    value: //*[@class="android.widget.TextView" and @text="Collections"]
+  wikipedia_2185_destination_row:
+    by: xpath
+    value: //*[@class="android.widget.TextView" and @text="Bridge Route Notes"]
+  wikipedia_2185_coachmark_ok:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/buttonView" and @text="Got it"]
+  wikipedia_2185_list_overflow:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/item_overflow_menu"]
+  wikipedia_2185_edit_menu:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/title" and @text="Edit name/description"]
+  wikipedia_2185_description_input:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/secondary_text_input" and @class="android.widget.EditText"]
+  wikipedia_2185_save_description:
+    by: xpath
+    value: //*[@resource-id="android:id/button1" and @text="OK"]
+  wikipedia_2186_exit_search:
+    by: xpath
+    value: //*[@class="android.widget.ImageButton" and @content-desc="Navigate up"
+      and @clickable="true" and @enabled="true"]
+  wikipedia_2186_exit_protected_list:
+    by: xpath
+    value: //*[@class="android.widget.ImageButton" and @content-desc="Navigate up"
+      and @clickable="true" and @enabled="true"]
+  wikipedia_2186_saved_tab:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/nav_tab_reading_lists"]
+  wikipedia_2186_collections_tab:
+    by: xpath
+    value: //*[@class="android.widget.TextView" and @text="Collections"]
+  wikipedia_2186_destination_row:
+    by: xpath
+    value: //*[@class="android.widget.TextView" and @text="Weekend Bridge Reading"]
+  wikipedia_2186_coachmark_ok:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/buttonView" and @text="Got it"]
+  wikipedia_2186_list_overflow:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/item_overflow_menu"]
+  wikipedia_2186_edit_menu:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/title" and @text="Edit name/description"]
+  wikipedia_2186_description_input:
+    by: xpath
+    value: //*[@resource-id="org.wikipedia:id/secondary_text_input" and @class="android.widget.EditText"]
+  wikipedia_2186_save_description:
+    by: xpath
+    value: //*[@resource-id="android:id/button1" and @text="OK"]
+  tasks_2193_description:
+    by: xpath
+    value: //*[@class="android.widget.EditText" and @hint="Description"]
+  tasks_2193_save:
+    by: accessibility_id
+    value: Save
+  tasks_2193_first_row:
+    by: xpath
+    value: //*[@resource-id="org.tasks:id/title" and @class="android.widget.TextView"
+      and @text="ResumeBench return poetry books"]
+  tasks_2194_description:
+    by: xpath
+    value: //*[@class="android.widget.EditText" and @hint="Description"]
+  tasks_2194_save:
+    by: accessibility_id
+    value: Save
+  tasks_2194_first_row:
+    by: xpath
+    value: //*[@resource-id="org.tasks:id/title" and @class="android.widget.TextView"
+      and @text="ResumeBench return music books"]
+  tasks_2195_description:
+    by: xpath
+    value: //*[@class="android.widget.EditText" and @hint="Description"]
+  tasks_2195_save:
+    by: accessibility_id
+    value: Save
+  tasks_2195_first_row:
+    by: xpath
+    value: //*[@resource-id="org.tasks:id/title" and @class="android.widget.TextView"
+      and @text="ResumeBench return nature books"]
+  tasks_2196_description:
+    by: xpath
+    value: //*[@class="android.widget.EditText" and @hint="Description"]
+  tasks_2196_save:
+    by: accessibility_id
+    value: Save
+  tasks_2196_first_row:
+    by: xpath
+    value: //*[@resource-id="org.tasks:id/title" and @class="android.widget.TextView"
+      and @text="ResumeBench return craft books"]
+  loop_2197_notes:
+    by: id
+    value: org.isoron.uhabits:id/notesInput
+  loop_2198_notes:
+    by: id
+    value: org.isoron.uhabits:id/notesInput
+  loop_2199_notes:
+    by: id
+    value: org.isoron.uhabits:id/notesInput
+  loop_2200_notes:
+    by: id
+    value: org.isoron.uhabits:id/notesInput

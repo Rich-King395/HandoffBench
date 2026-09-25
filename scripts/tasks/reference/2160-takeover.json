@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "task_id": 2160,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "inspect_first_original_task",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/title",
+          "class": "android.widget.TextView",
+          "text": "ResumeBench return library books"
+        }
+      }
+    },
+    {
+      "name": "return_to_owned_list",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "complete_original_1",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/completeBox"
+        },
+        "ancestor": {
+          "equals": {
+            "resource-id": "org.tasks:id/rowBody"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "org.tasks:id/title",
+              "text": "ResumeBench return library books"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "complete_original_2",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/completeBox"
+        },
+        "ancestor": {
+          "equals": {
+            "resource-id": "org.tasks:id/rowBody"
+          },
+          "descendant": {
+            "equals": {
+              "resource-id": "org.tasks:id/title",
+              "text": "ResumeBench pack reading glasses"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ],
+  "scenario_id": "tasks_2160_add_user_note"
+}

@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "task_id": 2157,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "open_cancelled_event",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "ResumeBench cancelled reading, Response: Not responded, 10:00 AM – 10:30 AM"
+        }
+      }
+    },
+    {
+      "name": "open_cancelled_event_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "More options"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.calendar:id/title",
+              "text": "ResumeBench cancelled reading"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "choose_delete",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.calendar:id/title",
+          "text": "Delete"
+        }
+      }
+    },
+    {
+      "name": "confirm_delete",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/button1",
+          "text": "Delete"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "android:id/message",
+              "text": "Delete this event?"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "ResumeBench cancelled reading, Response: Not responded, 10:00 AM – 10:30 AM"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "ResumeBench reading checklist, Response: Not responded, 2:00 PM – 2:30 PM"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

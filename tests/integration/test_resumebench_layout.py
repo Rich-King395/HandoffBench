@@ -97,7 +97,7 @@ class PackageLayoutTests(unittest.TestCase):
     def test_batch_default_configuration_and_frozen_sources_include_nested_modules(self):
         from scripts import run_resumebench_batch as batch
 
-        args = batch.parser().parse_args(["--tasks", "2008", "--device", "fake-device", "--dry-run"])
+        args = batch.parser().parse_args(["--task-id-space", "legacy", "--tasks", "2008", "--device", "fake-device", "--dry-run"])
         self.assertEqual(args.tasks_config, ROOT / "resumebench/configs/tasks.json")
         self.assertEqual(args.recipes, ROOT / "resumebench/configs/recipes.yaml")
         plan, _contexts = batch.build_plan(args)

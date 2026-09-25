@@ -98,6 +98,19 @@ def _reference(name, names, label):
         raise ConfigError(f"{label}: unknown reference {name!r}")
 
 
+def _additional_edit_variant(task_id, source):
+    from resumebench.core.instances import get_instance
+    allowed = {"android_tasks": (2017, "additional_note"),
+               "android_loop": (2102, "additional_note"),
+               "android_wikipedia": (2026, "additional_description")}
+    expected = allowed.get(source)
+    if expected is None or type(task_id) is not int:
+        return False
+    record = get_instance(task_id)
+    return bool(record and expected and record["source_task_id"] == expected[0]
+                and record["parameters"].get("takeover_variant") == expected[1])
+
+
 def _ui_check_reference(name, checker, label):
     _reference(name, checker.names, label)
     if not checker.required_evidence([name]):
@@ -107,6 +120,14 @@ def _ui_check_reference(name, checker, label):
             and rule.get("kind") in {"initial", "checkpoint"}):
         ui = rule.get("ui_check")
         if ui and ui != name and not checker.required_evidence([ui]):
+            return
+    edit_kinds = {"android_tasks": {"note_entry", "note_handoff"},
+                  "android_wikipedia": {"initial", "user_edit_handoff"}}
+    if (rule.get("kind") in edit_kinds.get(rule.get("source"), set())
+            and _additional_edit_variant(rule.get("task_id"), rule.get("source"))):
+        ui = rule.get("ui_check")
+        if (ui and ui != name and not checker.required_evidence([ui])
+                and checker.config["checks"][ui].get("package") == rule.get("package")):
             return
     boundaries = {"android_chrome": {2082, 2083, 2090, 2091}, "android_antennapod": {2084, 2085, 2092, 2093}, "android_readera": {2098, 2099, 2106, 2107}, "android_translate": {2100, 2101, 2108, 2109}, "android_loop": {2102, 2103, 2110, 2111}, "android_breezy": {2104, 2105, 2112, 2113}}
     if (type(rule.get("task_id")) is int
@@ -236,15 +257,17 @@ def _private_app_evidence_binding(task, checker, names, *, resume=False):
                 raise ConfigError(f"{source} requires its calibrated task, package and environment")
             if initial.get("kind") != "initial" or goal.get("kind") != "goal":
                 raise ConfigError(f"{source} requires initial-kind preflight and goal-kind terminal check")
-            if resume and any(rule.get("kind") != "goal" for rule in selected):
+            if resume and any(rule.get("kind") != "goal" and not (
+                    source == "android_loop" and rule.get("kind") == "goal_after_note"
+                    and _additional_edit_variant(task["id"], source)) for rule in selected):
                 raise ConfigError(f"{source} recovery checks must use the goal kind")
         elif source in {"android_vlc", "android_wikipedia", "android_youtube"}:
             from resumebench.core.instances import instances_for_source
             package, task_ids = ({"android_vlc": ("org.videolan.vlc", {2024, 2025, 2028, 2029, 2030}),
                                   "android_wikipedia": ("org.wikipedia", {2026, 2027, 2031, 2032, 2033}),
                                   "android_youtube": ("com.google.android.youtube", {2056, 2057})}[source])
-            template = {"android_vlc": 2025, "android_wikipedia": 2026, "android_youtube": 2057}[source]
-            task_ids |= {row["task_id"] for row in instances_for_source(template)}
+            templates = {"android_vlc": (2025, 2028), "android_wikipedia": (2026, 2031, 2032), "android_youtube": (2057,)}[source]
+            task_ids |= {row["task_id"] for template in templates for row in instances_for_source(template)}
             if task["app"] != package or task["id"] not in task_ids:
                 raise ConfigError(f"{source} requires its declared package and task identity")
             if initial.get("kind") != "initial" or goal.get("kind") != "goal":
@@ -254,7 +277,9 @@ def _private_app_evidence_binding(task, checker, names, *, resume=False):
         elif source == "android_tasks":
             if initial.get("kind") != "initial" or goal.get("kind") != "goal":
                 raise ConfigError("Tasks requires an initial-kind preflight and goal-kind terminal check")
-            if resume and any(rule.get("kind") != "goal" for rule in selected):
+            if resume and any(rule.get("kind") != "goal" and not (
+                    rule.get("kind") == "note_resume" and _additional_edit_variant(task["id"], source))
+                    for rule in selected):
                 raise ConfigError("Tasks recovery checks must use the goal kind")
         elif source == "fossify_gallery":
             if initial.get("preserve_media") or initial.get("preserve_media_from"):
@@ -431,11 +456,16 @@ def _flows(config, checker, locators):
         for state_name, state in states.items():
             _string(state_name, f"{name} state id")
             label = f"{name}.states.{state_name}"
-            _object(state, {"check", "action", "next", "terminal", "timeout_seconds"}, {"check"}, label)
+            _object(state, {"check", "action", "next", "terminal", "timeout_seconds", "settle_seconds"}, {"check"}, label)
             _ui_check_reference(state["check"], checker, f"{label}.check")
             if "timeout_seconds" in state:
                 _number(state["timeout_seconds"], f"{label}.timeout_seconds",
                         maximum=flow["timeout_seconds"], exclusive=True)
+            if "settle_seconds" in state:
+                _number(state["settle_seconds"], f"{label}.settle_seconds",
+                        maximum=min(10, state.get("timeout_seconds", 15), flow["timeout_seconds"]))
+                if state.get("terminal"):
+                    raise ConfigError(f"{label}: terminal states cannot have settle_seconds")
             if "terminal" in state and type(state["terminal"]) is not bool:
                 raise ConfigError(f"{label}.terminal must be boolean")
             if state.get("terminal", False):
@@ -576,7 +606,7 @@ def _scenarios(config, tasks, checker, flows):
         flow = flows[scenario["flow_id"]]
         flow_checks = [flow["before_check"], flow["after_check"],
                        *(state["check"] for state in flow["states"].values())]
-        if any(checker.config["checks"][check].get("source") in {"android_chrome", "android_antennapod", "android_readera", "android_translate", "android_loop", "android_breezy"}
+        if any(checker.config["checks"][check].get("source") in {"android_tasks", "android_wikipedia", "android_chrome", "android_antennapod", "android_readera", "android_translate", "android_loop", "android_breezy"}
                for check in [entry["check"], *flow_checks]):
             _private_app_evidence_binding(tasks[entry["task_id"]], checker,
                                           [entry["check"], *flow_checks])

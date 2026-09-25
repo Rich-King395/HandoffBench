@@ -14,6 +14,22 @@ from resumebench.paths import CONFIG_DIR
 
 INSTANCE_PATH = CONFIG_DIR / "instances.json"
 TEMPLATES = {
+    2110: ('loop.archive_habit.v1', 'org.isoron.uhabits'),
+    2111: ('loop.delete_habit.v1', 'org.isoron.uhabits'),
+    2018: ('task_2018.v1', 'org.fossify.gallery'),
+    2022: ('task_2022.v1', 'org.fossify.gallery'),
+    2028: ('task_2028.v1', 'org.videolan.vlc'),
+    2031: ('task_2031.v1', 'org.wikipedia'),
+    2032: ('task_2032.v1', 'org.wikipedia'),
+
+    2001: ("task_2001.v1", "com.google.android.deskclock"),
+    2002: ("task_2002.v1", "com.android.contacts"),
+    2003: ("task_2003.v1", "com.google.android.calendar"),
+    2004: ("task_2004.v1", "com.android.contacts"),
+    2005: ("task_2005.v1", "com.google.android.deskclock"),
+    2006: ("task_2006.v1", "com.google.android.calendar"),
+
+    2012: ("task_2012.v1", "net.gsantner.markor"),
     2102: ("loop.create_habit.v1", "org.isoron.uhabits"),
     2103: ("loop.rename_habit.v1", "org.isoron.uhabits"),
     2105: ("breezy.temperature_unit.v1", "org.breezyweather"),
@@ -22,6 +38,10 @@ TEMPLATES = {
     2099: ("readera.to_read_document.v1", "org.readera"),
     2100: ("translate.save_offline_phrase.v1", "com.google.android.apps.translate"),
     2101: ("translate.remove_saved_phrase.v1", "com.google.android.apps.translate"),
+    2106: ("readera.unfavorite_document.v1", "org.readera"),
+    2107: ("readera.have_read_document.v1", "org.readera"),
+    2108: ("translate.copy_translation.v1", "com.google.android.apps.translate"),
+    2109: ("translate.delete_local_history.v1", "com.google.android.apps.translate"),
     157: ("maps.plan_driving_route.v1", "com.google.android.apps.maps"),
     2010: ("calendar.delete_event_preserve_other.v1", "com.google.android.calendar"),
     2025: ("vlc.playback_speed.v1", "org.videolan.vlc"),
@@ -30,6 +50,8 @@ TEMPLATES = {
     2009: ("contacts.favorite_existing_contact.v1", "com.android.contacts"),
     2013: ("markor.append_note.v1", "net.gsantner.markor"),
     2015: ("filemanager.rename_file.v1", "org.fossify.filemanager"),
+    2143: ("filemanager.create_directory.v1", "org.fossify.filemanager"),
+    2016: ("task_2016.v1", "org.tasks"),
     2017: ("tasks.complete_existing_items.v1", "org.tasks"),
     2023: ("gallery.rename_image.v1", "org.fossify.gallery"),
     2055: ("amazon.search_sort.v1", "com.amazon.mShop.android.shopping"),
@@ -48,6 +70,22 @@ TEMPLATES = {
     2093: ("antennapod.remove_queue_episode.v1", "de.danoeh.antennapod"),
 }
 TEMPLATE_SCENARIOS = {
+    2110: 'loop_2110_complete_archive',
+    2111: 'loop_2111_cancel_delete',
+    2018: 'gallery_2018_browse_weekend',
+    2022: 'gallery_2022_undo_first_favorite',
+    2028: 'vlc_2028_user_deletes_then_views_keep',
+    2031: 'wikipedia_2031_fill_description',
+    2032: 'wikipedia_2032_inspect_keep_before_delete',
+
+    2001: "clock_2001_label_alarm",
+    2002: "contacts_2002_fill_phone",
+    2003: "calendar_2003_add_description",
+    2004: "contacts_2004_fill_email",
+    2005: "clock_2005_set_weekdays",
+    2006: "calendar_2006_set_start",
+
+    2012: "markor_2012_write_first_item",
     2102: "loop_2102_complete_creation",
     2103: "loop_2103_discard_rename",
     2105: "breezy_2105_revert_fahrenheit",
@@ -56,6 +94,10 @@ TEMPLATE_SCENARIOS = {
     2099: "readera_2099_complete_to_read",
     2100: "translate_2100_unsave_completed_phrase",
     2101: "translate_2101_complete_remove_phrase",
+    2106: "readera_2106_refavorite_sample",
+    2107: "readera_2107_view_sample",
+    2108: "translate_2108_copy_another_phrase",
+    2109: "translate_2109_complete_delete_history",
     157: "maps_157_inspect_place",
     2010: "calendar_2010_protect_review_note",
     2025: "vlc_2025_finish_playback_settings",
@@ -64,6 +106,8 @@ TEMPLATE_SCENARIOS = {
     2009: "contacts_2009_view_taylor",
     2013: "markor_2013_browse_weekend",
     2015: "filemanager_2015_finish_rename",
+    2143: "filemanager_2143_fill_folder_name",
+    2016: "tasks_2016_supply_due_date",
     2017: "tasks_2017_reopen_completed_item",
     2023: "gallery_2023_finish_rename",
     2055: "amazon_2055_revert_sort",
@@ -84,6 +128,10 @@ TEMPLATE_SCENARIOS = {
 # Stable report identities for original seeds. Only entries also declared in
 # TEMPLATES with a maintained renderer and fixture contract authorize children.
 SEED_TEMPLATE_IDS = {
+    2142: "markor.rename_note.v1",
+    2143: "filemanager.create_directory.v1",
+    2144: "filemanager.copy_file.v1",
+    2145: "gallery.trash_image.v1",
     2110: "loop.archive_habit.v1",
     2111: "loop.delete_habit.v1",
     2112: "breezy.remove_city.v1",
@@ -167,7 +215,7 @@ def load_instances(path=None):
             raise InstanceError("Instance parameters must be a nonempty object")
         if params.get("proposed_scenario_id") != row["scenario_id"]:
             raise InstanceError("Parameter/scenario identity mismatch")
-        if source in (2013, 2015, 2023, 2025) and params.get("root") != f"/sdcard/ResumeBench/{tid}":
+        if source in (2012, 2013, 2015, 2143, 2018, 2022, 2023, 2025, 2028) and params.get("root") != f"/sdcard/ResumeBench/{tid}":
             raise InstanceError("Instance storage must use its own exact task root")
         scenarios.add(row["scenario_id"])
         result[tid] = deepcopy(row)

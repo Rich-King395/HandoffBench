@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "task_id": 2155,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "create",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.calendar:id/floating_action_button"
+        }
+      }
+    },
+    {
+      "name": "title",
+      "action": {
+        "action": "text",
+        "input_text": "ResumeBench travel briefing"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.calendar:id/title",
+          "class": "android.widget.EditText"
+        }
+      }
+    },
+    {
+      "name": "start_date",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.calendar"
+        },
+        "prefixes": {
+          "content-desc": "Start date: "
+        }
+      }
+    },
+    {
+      "name": "tomorrow",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "21 September 2026"
+        }
+      }
+    },
+    {
+      "name": "date_confirm",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/button1"
+        }
+      }
+    },
+    {
+      "name": "open_start",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.calendar"
+        },
+        "prefixes": {
+          "content-desc": "Start time: "
+        }
+      }
+    },
+    {
+      "name": "start_period",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/am_label"
+        }
+      }
+    },
+    {
+      "name": "start_hour",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "11",
+          "class": "android.widget.RadialTimePickerView$RadialPickerTouchHelper"
+        }
+      }
+    },
+    {
+      "name": "start_minute",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "0",
+          "class": "android.widget.RadialTimePickerView$RadialPickerTouchHelper"
+        }
+      }
+    },
+    {
+      "name": "start_confirm",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/button1"
+        }
+      }
+    },
+    {
+      "name": "open_end",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.calendar"
+        },
+        "prefixes": {
+          "content-desc": "End time: "
+        }
+      }
+    },
+    {
+      "name": "end_period",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/am_label"
+        }
+      }
+    },
+    {
+      "name": "end_hour",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "11",
+          "class": "android.widget.RadialTimePickerView$RadialPickerTouchHelper"
+        }
+      }
+    },
+    {
+      "name": "end_minute",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "30",
+          "class": "android.widget.RadialTimePickerView$RadialPickerTouchHelper"
+        }
+      }
+    },
+    {
+      "name": "end_confirm",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/button1"
+        }
+      }
+    },
+    {
+      "name": "save",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.calendar:id/save"
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ],
+  "description": "Engineering reference bound to device local date 2026-09-20; regenerate before using another date.",
+  "scenario_id": "calendar_2155_add_description"
+}

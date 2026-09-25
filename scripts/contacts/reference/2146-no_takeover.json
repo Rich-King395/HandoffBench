@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "task_id": 2146,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "create",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.android.contacts:id/floating_action_button"
+        }
+      }
+    },
+    {
+      "name": "keep_local_device",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.android.contacts:id/left_button",
+          "text": "CANCEL"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.contacts:id/text",
+              "text": "Take a minute to add an account that will back up your contacts to Google."
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "write_given_name",
+      "action": {
+        "action": "text",
+        "input_text": "ResumeBench"
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.EditText",
+          "hint": "First name",
+          "showing-hint": "true"
+        }
+      }
+    },
+    {
+      "name": "hide_keyboard_given_name",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "write_family_name",
+      "action": {
+        "action": "text",
+        "input_text": "Harper"
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.EditText",
+          "hint": "Last name",
+          "showing-hint": "true"
+        }
+      }
+    },
+    {
+      "name": "hide_keyboard_family_name",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "write_phone",
+      "action": {
+        "action": "text",
+        "input_text": "2025550180"
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.EditText",
+          "hint": "Phone",
+          "showing-hint": "true"
+        }
+      }
+    },
+    {
+      "name": "hide_keyboard_phone",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "write_email",
+      "action": {
+        "action": "text",
+        "input_text": "harper.create@example.com"
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.EditText",
+          "hint": "Email",
+          "showing-hint": "true"
+        }
+      }
+    },
+    {
+      "name": "hide_keyboard_email",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "save",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.android.contacts:id/editor_menu_save_button"
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.contacts:id/large_title",
+              "text": "ResumeBench Harper"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

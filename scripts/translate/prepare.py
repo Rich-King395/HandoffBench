@@ -533,7 +533,7 @@ class TranslatePreparer:
         panel must settle or fail; it must never receive a second click.
         ``protected_only`` is for the separate GUI missing-history probe.
         """
-        if self.task_id != 2109 or type(protected_only) is not bool:
+        if self.source_task_id != 2109 or type(protected_only) is not bool:
             raise FixtureError('translate_history_entry_requires_task_2109')
         from scripts.translate.configuration import HISTORY_OPEN, history_conditions
         self.home()
@@ -544,7 +544,7 @@ class TranslatePreparer:
         languages = (attrs('language_button_a', 'English'), attrs('language_button_b', 'Spanish'))
         header = {'class': 'android.widget.TextView', 'text': 'History'}
         editor = attrs('original_text', 'Translate text', **{'class': 'android.widget.EditText', 'showing-hint': 'true'})
-        expected = history_conditions(not protected_only)
+        expected = history_conditions(not protected_only, self.target)
         detail = self.report['history_navigation'] = {
             'editor_attempts': 0, 'history_attempts': 0, 'toast_observed': False,
             'protected_only': protected_only, 'max_history_attempts': 2,
@@ -615,7 +615,7 @@ class TranslatePreparer:
         manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else None
         if manifest is not None and seed_owned_phrases:
             raise FixtureError('translate_seed_refuses_existing_manifest')
-        if self.task_id == 2108:
+        if self.source_task_id == 2108:
             from resumebench.evaluation.clipboard import ensure_clipboard_helper
             helper = ensure_clipboard_helper(self.device.adb_path, self.device.serial, deadline=self.deadline)
             self.report['operations'].append({'op': 'ensure_readonly_clipboard_helper', **helper})
@@ -625,7 +625,7 @@ class TranslatePreparer:
         if len(protected) > 1 or any(not exact_phrase(row, PROTECTED) for row in protected):
             raise FixtureError('translate_protected_phrase_ambiguous_or_modified')
         protected_history = [row for row in before['tables']['history'] if matches(row, PROTECTED)]
-        if self.task_id in (2108, 2109) and (len(protected_history) > 1
+        if self.source_task_id in (2108, 2109) and (len(protected_history) > 1
                 or any(not exact_phrase(row, PROTECTED) for row in protected_history)):
             raise FixtureError('translate_protected_history_ambiguous_or_modified')
         self.reset_owned(before)
@@ -637,7 +637,7 @@ class TranslatePreparer:
         self.home()
         self.set_language('source', 'English')
         self.set_language('target', 'Spanish')
-        if self.task_id in (2108, 2109) and protected and not protected_history:
+        if self.source_task_id in (2108, 2109) and protected and not protected_history:
             self.rebuild_missing_protected_history()
         if self.source_task_id in (2101, 2108, 2109):
             self.save_phrase(self.target)
@@ -645,7 +645,7 @@ class TranslatePreparer:
         captured = self.wait('baseline_home', attrs('enter_text_label', 'Translate text'),
                             attrs('language_button_a', 'English'), attrs('language_button_b', 'Spanish'),
                             attrs('selected_account_disc', **{'content-desc': 'Sign in'}), absent=(attrs('original_text'),))
-        if self.task_id == 2108:
+        if self.source_task_id == 2108:
             from resumebench.evaluation.clipboard import set_fixture_clipboard
             set_fixture_clipboard(self.device.adb_path, self.device.serial, CLIPBOARD_PLACEHOLDER,
                                   deadline=self.deadline)
@@ -664,12 +664,12 @@ class TranslatePreparer:
         if effective == 'entry':
             if self.source_task_id == 2100:
                 captured = self.save_phrase(self.target)
-            elif self.task_id == 2109:
+            elif self.source_task_id == 2109:
                 captured = self.open_history_entry()
             else:
                 self.reconnect_saved_entry_session()
                 captured = self.open_saved_entry()
-                if self.task_id == 2108:
+                if self.source_task_id == 2108:
                     self.click({'resource-id': 'android:id/text1', 'text': self.target['input'],
                                 'content-desc': 'Language English. Text: '+self.target['input']})
                     captured = self.wait('target_copy_entry', attrs('original_text', self.target['input']),

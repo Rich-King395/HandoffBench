@@ -24,7 +24,8 @@ if str(ROOT) not in sys.path:
 from resumebench.evaluation.checks import Checker
 from resumebench.evaluation.apps.gallery_evidence import PACKAGE, read_gallery_snapshot
 from scripts.gallery.files import prepare_gallery_files
-from scripts.gallery.fixtures import DIRECTORIES, ENVIRONMENT, PATHS, TASK_IDS, RENAME_TASK_IDS, RENAME_SPECS, file_rule
+from scripts.gallery.fixtures import (DIRECTORIES, ENVIRONMENT, PATHS, TASK_IDS, RENAME_TASK_IDS,
+    RENAME_SPECS, RESTORE_TASK_IDS, RESTORE_SPECS, FAVORITE_TASK_IDS, FAVORITE_SPECS, TRASH_TASK_IDS, file_rule)
 
 PREFIX = PACKAGE + ":id/"
 MAIN = PACKAGE + "/" + PACKAGE + ".activities.MainActivity"
@@ -102,9 +103,11 @@ def viewer_rule(name):
         condition("no_rename_dialog", "rename_item_holder", count=0)])
 
 
-def favorites_album_rule(favorites):
+def favorites_album_rule(favorites, task_id=2022):
     """Bind each visible favorite badge to its own named image row."""
-    rule = album_rule("RB2022Favorites", ["target_a.png", "target_b.png", "keep.png"])
+    if task_id not in FAVORITE_TASK_IDS:
+        raise PreparationError("Unsupported Gallery favorites task")
+    rule = album_rule(FAVORITE_SPECS[task_id]["album"], [Path(path).name for path in PATHS[task_id].values()])
     for name, favorite in favorites.items():
         row = condition("favorite_row_" + name, "media_item_holder")
         row["descendants"] = [condition("named_image", "medium_name", text=name),
@@ -156,12 +159,14 @@ class GalleryPreparer:
         report.update(actions=[], captures=[], checks=[], filename_visibility=[])
         self.albums = {album: [Path(path).name for path in PATHS[task_id].values() if Path(path).parent.name == album]
                        for album in DIRECTORIES[task_id] if album != "."}
-        home_albums = ("RB2018Weekend", "Recycle bin") if task_id == 2018 else tuple(self.albums)
+        home_albums = (RESTORE_SPECS[task_id]["protected_album"], "Recycle bin") if task_id in RESTORE_TASK_IDS else tuple(self.albums)
+        recycle_names = ([Path(PATHS[task_id][role]).name for role in ("restore", "keep_deleted")]
+                         if task_id in RESTORE_TASK_IDS else [])
         rules = {"main": main_rule(), "baseline": main_rule(home_albums), "initial_media": file_rule(task_id)}
         rules["seed_media"] = file_rule(task_id)
         for spec in rules["seed_media"]["media"].values():
             spec["state"] = "live"
-        for album, names in {**self.albums, **({"Recycle bin": ["restore.png", "keep_deleted.png"]} if task_id == 2018 else {})}.items():
+        for album, names in {**self.albums, **({"Recycle bin": recycle_names} if recycle_names else {})}.items():
             rules["main_" + album] = main_rule([album])
             for visibility in ("visible", "hidden", "either"):
                 rules["album_" + album + "_" + visibility] = album_rule(album, names, visibility=visibility)
@@ -169,9 +174,11 @@ class GalleryPreparer:
                      *(Path(path).name for path in PATHS[task_id].values())}:
             rules["viewer_" + name] = viewer_rule(name)
             rules["delete_" + name] = delete_rule(name)
-        if task_id == 2022:
-            rules["favorites_empty"] = favorites_album_rule({"target_a.png": 0, "target_b.png": 0, "keep.png": 0})
-            rules["favorites_checkpoint"] = favorites_album_rule({"target_a.png": 1, "target_b.png": 0, "keep.png": 0})
+        if task_id in FAVORITE_TASK_IDS:
+            rules["favorites_empty"] = favorites_album_rule(
+                {Path(path).name: 0 for path in PATHS[task_id].values()}, task_id)
+            rules["favorites_checkpoint"] = favorites_album_rule(
+                {Path(path).name: int(role == "target_a") for role, path in PATHS[task_id].items()}, task_id)
             rules["checkpoint_media"] = file_rule(task_id, checkpoint=True)
         elif task_id in RENAME_TASK_IDS:
             rules["rename_menu"] = rename_menu_rule()
@@ -260,27 +267,38 @@ class GalleryPreparer:
             self.open_album(album)
             captured = self.action({"op": "back"}, before="album_" + album + "_visible", after="main")
         self.evidence("seed_media", captured, "seed_gallery_evidence")
-        if self.task_id == 2018:
-            self.open_album("RB2018Recovery")
-            self.action({"op": "click", "target": image_selector("restore.png")},
-                        before="album_RB2018Recovery_visible", after="viewer_restore.png")
-            for name, after in (("restore.png", "viewer_keep_deleted.png"), ("keep_deleted.png", "baseline")):
+        if self.task_id in RESTORE_TASK_IDS:
+            album = RESTORE_SPECS[self.task_id]["recovery_album"]
+            restore, keep_deleted = (Path(PATHS[self.task_id][role]).name for role in ("restore", "keep_deleted"))
+            self.open_album(album)
+            self.action({"op": "click", "target": image_selector(restore)},
+                        before="album_" + album + "_visible", after="viewer_" + restore)
+            for name, after in ((restore, "viewer_" + keep_deleted), (keep_deleted, "baseline")):
                 self.action({"op": "click", "target": {"by": "id", "value": PREFIX + "bottom_delete"}},
                             before="viewer_" + name, after="delete_" + name)
                 captured = self.action({"op": "click", "target": {"by": "id", "value": "android:id/button1"}},
                                       before="delete_" + name, after=after)
         if state == "entry":
-            if self.task_id == 2018:
+            if self.task_id in RESTORE_TASK_IDS:
                 captured = self.open_album("Recycle bin")
             elif self.task_id == 2019:
                 captured = self.open_album("RB2019Rotate")
-            elif self.task_id == 2022:
-                self.open_album("RB2022Favorites")
-                self.action({"op": "click", "target": image_selector("target_a.png")},
-                            before="favorites_empty", after="viewer_target_a.png")
+            elif self.task_id in FAVORITE_TASK_IDS:
+                name = Path(PATHS[self.task_id]["target_a"]).name
+                viewer = "viewer_" + name
+                self.open_album(FAVORITE_SPECS[self.task_id]["album"])
+                self.action({"op": "click", "target": image_selector(name)},
+                            before="favorites_empty", after=viewer)
                 self.action({"op": "click", "target": {"by": "id", "value": PREFIX + "bottom_favorite"}},
-                            before="viewer_target_a.png", after="viewer_target_a.png")
-                captured = self.action({"op": "back"}, before="viewer_target_a.png", after="favorites_checkpoint")
+                            before=viewer, after=viewer)
+                captured = self.action({"op": "back"}, before=viewer, after="favorites_checkpoint")
+            elif self.task_id in TRASH_TASK_IDS:
+                album, name = "RB2145Trash", "travel.png"
+                self.open_album(album)
+                self.action({"op": "click", "target": image_selector(name)},
+                            before="album_" + album + "_visible", after="viewer_" + name)
+                captured = self.action({"op": "click", "target": {"by": "id", "value": PREFIX + "bottom_delete"}},
+                                       before="viewer_" + name, after="delete_" + name)
             elif self.task_id in RENAME_TASK_IDS:
                 spec = RENAME_SPECS[self.task_id]
                 album, name = spec["album"], Path(spec["source_path"]).name
@@ -294,7 +312,7 @@ class GalleryPreparer:
                     before="rename_menu", after="rename_original")
         else:
             captured = self.wait_page("baseline")
-        is_checkpoint = self.task_id == 2022 and state == "entry"
+        is_checkpoint = self.task_id in FAVORITE_TASK_IDS and state == "entry"
         verified = self.evidence("checkpoint_media" if is_checkpoint else "initial_media", captured, "final_gallery_evidence")
         official_name = f"gallery_{self.task_id}_" + ("replay_initial" if is_checkpoint else "initial" if state == "baseline" else "entry")
         if self.official_checker is not None and self.check(official_name, verified, checker=self.official_checker)["status"] != "true":

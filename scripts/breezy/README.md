@@ -33,7 +33,7 @@
 从项目根目录运行 Breezy 两项的两模式模型实验，共4次trial：
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2104 2105 --agent qwen \
   --device emulator-5558 --appium-url http://127.0.0.1:4727 \
   --environment-baseline .runtime/environment-baselines/habit-weather-v1-cold.json \

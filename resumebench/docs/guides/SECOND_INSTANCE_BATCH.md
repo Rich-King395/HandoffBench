@@ -60,7 +60,7 @@ acceptance-v4（本地归档：`artifacts/resumebench-second-instance-20260921/a
 只检查修订版四实例的 20 条验收计划，不操作设备或调用模型：
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_acceptance.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_acceptance.py --task-id-space legacy \
   --tasks 2052 2053 2046 2047 \
   --tasks-config artifacts/resumebench-second-instance-20260921/candidate-v4-config/tasks.json \
   --recipes artifacts/resumebench-second-instance-20260921/candidate-v4-config/recipes.yaml \

@@ -40,7 +40,7 @@ UI_VOYAGER_MAX_TOKENS=2048
 离线检查命令行和任务契约，不需要下载权重或启动服务：
 
 ```bash
-.runtime/appium-venv/bin/python main.py --mode no_takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode no_takeover \
   --agent ui_voyager --start-id 2001 --end-id 2001 --validate-only
 ```
 
@@ -54,7 +54,7 @@ UI_VOYAGER_MAX_TOKENS=2048
 无接管模式：
 
 ```bash
-.runtime/appium-venv/bin/python main.py \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy \
   --mode no_takeover --agent ui_voyager --device emulator-5554 \
   --adb "$PWD/.runtime/android-sdk/platform-tools/adb" \
   --start-id 2001 --end-id 2001 --max-decisions 20
@@ -63,7 +63,7 @@ UI_VOYAGER_MAX_TOKENS=2048
 再次运行上述准备器后，运行用户接管模式：
 
 ```bash
-.runtime/appium-venv/bin/python main.py \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy \
   --mode takeover --agent ui_voyager --device emulator-5554 \
   --adb "$PWD/.runtime/android-sdk/platform-tools/adb" \
   --scenario clock_2001_label_alarm --max-decisions 20

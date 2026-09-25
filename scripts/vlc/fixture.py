@@ -23,6 +23,7 @@ import time
 import wave
 
 from resumebench.evaluation.apps import vlc_evidence as vlc
+from resumebench.schemas.vlc import deletion_parameters
 
 
 class FixtureError(ValueError):
@@ -46,6 +47,9 @@ def media_assets(task_id=2024):
     elif task_id in vlc.PLAYBACK_TASKS:
         parameters = vlc.playback_parameters(task_id)
         tracks = ((parameters["media_filename"], parameters["frequency_hz"]),)
+    elif task_id in vlc.DELETION_TASKS and task_id != 2028:
+        parameters = deletion_parameters(task_id)
+        tracks = tuple(zip(parameters["members"], parameters["frequencies_hz"]))
     else:
         tracks = tuple(zip(vlc.FILE_SPECS[task_id], (330, 440, 550)))
     duration = 600 if task_id in vlc.PLAYBACK_TASKS else 120

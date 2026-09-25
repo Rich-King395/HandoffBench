@@ -11,6 +11,7 @@ import time
 from resumebench.devices.android import validate_action
 from resumebench.core.budgets import BUDGET_POLICY, MAX_AGENT_DECISIONS, resolve_budgets
 from resumebench.core.instances import get_instance, source_task_id
+from resumebench.core.numbering import numbering_metadata
 from resumebench.core.takeover import checked, check_many, execute_takeover
 
 
@@ -19,7 +20,7 @@ def now():
 
 
 class RunRecorder:
-    def __init__(self, directory, *, task_app=None, task_id=None):
+    def __init__(self, directory, *, task_app=None, task_id=None, prepared_calendar_date=None):
         self.directory = Path(directory).resolve()
         self.directory.mkdir(parents=True, exist_ok=False)
         self.counters = {"observations": 0, "private": 0}
@@ -27,6 +28,8 @@ class RunRecorder:
         self.device_phase = "preflight"
         self.initial_evidence = {}
         self.calendar_fixture_date = None
+        self.tasks_fixture_date = None
+        self.prepared_calendar_date = deepcopy(prepared_calendar_date)
         self.task_app = task_app
         self.task_id = task_id
 
@@ -51,11 +54,31 @@ class RunRecorder:
             if "calendar_device_time" in state:
                 from resumebench.evaluation.apps.calendar_instance_date import freeze_calendar_fixture_date
                 if self.calendar_fixture_date is None:
-                    self.calendar_fixture_date = freeze_calendar_fixture_date(state)
+                    current = freeze_calendar_fixture_date(state)
+                    if self.prepared_calendar_date is not None:
+                        from resumebench.evaluation.apps.calendar_instance_date import _frozen_date
+                        prepared = _frozen_date({"calendar_fixture_date": self.prepared_calendar_date,
+                                                 "serial": state["serial"]})
+                        if prepared.isoformat() != current["date"]:
+                            raise ValueError("Calendar device date changed between preparation and run; prepare a fresh trial")
+                        self.calendar_fixture_date = deepcopy(self.prepared_calendar_date)
+                    else:
+                        self.calendar_fixture_date = current
                 state["calendar_fixture_date"] = deepcopy(self.calendar_fixture_date)
                 (directory / "state.json").write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         else:
             state = device.capture(directory, deadline=deadline)
+        record = get_instance(self.task_id) if type(self.task_id) is int else None
+        variant = record["parameters"].get("takeover_variant") if record else None
+        if actor != "agent" and self.task_app == "org.tasks" and record and record["source_task_id"] == 2016:
+            from resumebench.evaluation.apps.tasks_date import freeze_tasks_fixture_date
+            current = freeze_tasks_fixture_date(device.adb_path, device.serial)
+            if self.tasks_fixture_date is None:
+                self.tasks_fixture_date = current
+            elif current["date"] != self.tasks_fixture_date["date"]:
+                raise ValueError("Tasks device date changed during the trial; prepare a fresh trial")
+            state["tasks_fixture_date"] = deepcopy(self.tasks_fixture_date)
+            (directory / "state.json").write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n")
         # Retain business proof of these Apps' fixed-entry/rollback states in
         # evaluator captures only. UI polling/flow control still uses public
         # controls; the Agent never receives these private inventories.
@@ -65,7 +88,9 @@ class RunRecorder:
                 or (self.task_app == "org.readera" and source_task_id(self.task_id) in {2098, 2099, 2106, 2107})
                 or (self.task_app == "com.google.android.apps.translate" and source_task_id(self.task_id) in {2100, 2101, 2108, 2109})
                 or (self.task_app == "org.isoron.uhabits" and source_task_id(self.task_id) in {2102, 2103, 2110, 2111})
-                or (self.task_app == "org.breezyweather" and source_task_id(self.task_id) in {2104, 2105, 2112, 2113})):
+                or (self.task_app == "org.breezyweather" and source_task_id(self.task_id) in {2104, 2105, 2112, 2113})
+                or (self.task_app == "org.tasks" and source_task_id(self.task_id) == 2017 and variant == "additional_note")
+                or (self.task_app == "org.wikipedia" and source_task_id(self.task_id) == 2026 and variant == "additional_description")):
             if self.task_app == "com.android.chrome":
                 from resumebench.evaluation.apps.chrome import read_chrome_snapshot as read_private
                 key = "chrome_snapshot"
@@ -81,11 +106,20 @@ class RunRecorder:
             elif self.task_app == "org.isoron.uhabits":
                 from resumebench.evaluation.apps.loop import read_loop_snapshot as read_private
                 key = "loop_snapshot"
+            elif self.task_app == "org.tasks":
+                from resumebench.evaluation.apps.tasks_evidence import read_tasks_snapshot as read_private
+                key = "tasks_snapshot"
+            elif self.task_app == "org.wikipedia":
+                from resumebench.evaluation.apps.wikipedia_evidence import read_wikipedia_snapshot as read_private
+                key = "wikipedia_snapshot"
             else:
                 from resumebench.evaluation.apps.breezy import read_breezy_snapshot as read_private
                 key = "breezy_snapshot"
             try:
-                snapshot = read_private(device.adb_path, device.serial, self.task_id, deadline=deadline)
+                if key == "tasks_snapshot":
+                    snapshot = read_private(device.adb_path, device.serial, deadline=deadline)
+                else:
+                    snapshot = read_private(device.adb_path, device.serial, self.task_id, deadline=deadline)
             except Exception as exc:
                 snapshot = {"status": "error", "reason": key + "_capture_exception",
                             "error_type": type(exc).__name__}
@@ -248,6 +282,9 @@ class RunRecorder:
             state[key] = snapshot
             if phase == "preflight":
                 self.initial_evidence[key] = deepcopy(snapshot)
+                if (key == "tasks_snapshot" and type(self.task_id) is int
+                        and get_instance(self.task_id) and get_instance(self.task_id)["parameters"].get("takeover_variant") == "additional_note"):
+                    state["initial_" + key] = deepcopy(snapshot)
             elif key in self.initial_evidence:
                 state["initial_" + key] = deepcopy(self.initial_evidence[key])
         return state
@@ -265,7 +302,7 @@ class RunRecorder:
 def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow=None,
              max_decisions=MAX_AGENT_DECISIONS, prefix_max_decisions=None, resume_max_decisions=None,
              settle_seconds=3, metadata=None, preflight=False, preflight_only=False, takeover_only=False,
-             replay_preparer=None):
+             replay_preparer=None, prepared_calendar_date=None):
     if mode not in {"no_takeover", "takeover"}:
         raise ValueError("Unknown ResumeBench mode")
     if mode == "no_takeover" and (scenario is not None or flow is not None):
@@ -293,7 +330,12 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
     declared_user_effects = validate_user_effects(scenario, task, flow, checker) if scenario else {}
     active_user_effects = {}
 
-    recorder = RunRecorder(run_dir, task_app=task.get("app"), task_id=task["id"])
+    if prepared_calendar_date is not None:
+        from resumebench.batch.calendar_date_binding import requires_prepared_date
+        if not preflight or not requires_prepared_date(task, checker):
+            raise ValueError("Prepared Calendar date requires D+1 Calendar preflight")
+    recorder = RunRecorder(run_dir, task_app=task.get("app"), task_id=task["id"],
+                           prepared_calendar_date=prepared_calendar_date)
     original_callback = getattr(device, "event_callback", None)
     if hasattr(device, "event_callback"):
         def device_event(event):
@@ -314,11 +356,14 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
               "counts": {"decisions": {"task": 0, "prefix": 0, "resume": 0},
                          "agent_gui_actions": 0, "takeover_actions": 0},
               "termination_reason": None, "evaluation_status": "not_evaluated"}
+    numbering = numbering_metadata(task["id"])
+    if numbering:
+        result.update(numbering, task_id_space="legacy")
     config_snapshot = {"task": task, "mode": mode, "scenario": scenario,
                        "flow": flow, "checks": getattr(checker, "config", None),
                        "budgets": budgets, "budget_policy": BUDGET_POLICY, "metadata": metadata or {}}
     recorder.write("config.json", config_snapshot)
-    recorder.event("run_start", {"mode": mode, "task_id": task["id"]}, phase=phase)
+    recorder.event("run_start", {"mode": mode, "task_id": task["id"], **numbering}, phase=phase)
     history = []
     pending_done = False
     goal = task["description"]
@@ -390,6 +435,7 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
                                       else task["preparation"]["initial_check"])
                 initial = recorder.verification_evidence(
                     device, checker, [initial_check_name], initial, phase="preflight")
+                initial_ui = initial
                 # A new session can reload online home pages or replay entries.
                 # Observe until the SAME preflight contract passes; no action,
                 # Agent request, or private-provider checkpoint retry is added.
@@ -435,6 +481,15 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
                 recorder.event("preflight", result["preflight"], phase="preflight")
                 if not acceptable:
                     raise ValueError("Initial page is not ready; follow the task preparation instructions")
+                if task.get("app") == "com.google.android.calendar":
+                    from resumebench.evaluation.apps.calendar_instance_date import goal_with_frozen_calendar_date
+                    public_rule = getattr(checker, "config", {}).get("checks", {}).get(task["rule_key"])
+                    goal = goal_with_frozen_calendar_date(goal, public_rule, recorder.calendar_fixture_date)
+                if recorder.tasks_fixture_date is not None:
+                    from resumebench.evaluation.apps.tasks_date import goal_with_tasks_date
+                    goal = goal_with_tasks_date(goal, recorder.tasks_fixture_date)
+                    config_snapshot["public_goal"] = goal
+                    recorder.write("config.json", config_snapshot)
             except Exception as exc:
                 result["termination_reason"] = "preflight_error"
                 result["error"] = {"type": type(exc).__name__, "message": str(exc)}

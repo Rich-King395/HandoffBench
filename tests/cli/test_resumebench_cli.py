@@ -82,7 +82,7 @@ class CliTests(unittest.TestCase):
         env["PYTHONPATH"] = os.pathsep.join([str(self.directory), str(ROOT)])
         env["RESUMEBENCH_TEST_GUARD_MARKER"] = str(marker)
         completed = subprocess.run(
-            [sys.executable, str(ROOT / "main.py"), *map(str, arguments)],
+            [sys.executable, str(ROOT / "main.py"), "--task-id-space", "legacy", *map(str, arguments)],
             cwd=self.directory,
             env=env,
             text=True,
@@ -96,7 +96,7 @@ class CliTests(unittest.TestCase):
 
     def test_both_mode_configurations_validate_without_device_or_model(self):
         for mode, extra, expected_ids in (
-            ("no_takeover", [], [157, *range(2001, 2122)]),
+            ("no_takeover", [], [task["id"] for task in json.loads((ROOT / "resumebench/configs/tasks.json").read_text())["tasks"]]),
             ("takeover", ["--scenario", "maps_157_inspect_place"], [157]),
             ("takeover", ["--scenario", "clock_2001_label_alarm"], [2001]),
             ("takeover", ["--scenario", "contacts_2002_fill_phone"], [2002]),

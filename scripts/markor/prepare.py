@@ -180,6 +180,16 @@ class MarkorPreparer:
         self.report["final_file_evidence"] = evidence
         if verdict["status"] != "true":
             raise PreparationError("Markor initial file inventory changed or could not be verified after launch")
+        if self.task_id == 2142 and state == "entry":
+            from scripts.markor.rename_config import prepare_entry
+            captured = prepare_entry(self)
+            evidence = read_files_snapshot(self.device.adb_path, self.device.serial,
+                                           f"{PARENT}/{self.task_id}", deadline=self.deadline)
+            verdict = self.checker.check("markor_2142_checkpoint", {**captured, "android_files": evidence})
+            self.report["checks"].append({"name": "unsaved_rename_checkpoint", "result": verdict})
+            self.report["final_file_evidence"] = evidence
+            if verdict["status"] != "true":
+                raise PreparationError("Unsaved rename checkpoint changed original files or is not visible")
         self.report.update(final_check=f"markor_{self.task_id}_" + ("home" if state == "baseline" else "entry"),
                            final_directory=path)
 

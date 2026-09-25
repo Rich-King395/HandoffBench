@@ -122,6 +122,41 @@ class HabitWeatherBaselineTests(unittest.TestCase):
             with self.assertRaises(baseline.BaselineError):
                 baseline.validate_baseline(changed)
 
+    def test_v4_adds_only_archive_delete_instances_without_adopting_prepared_targets(self):
+        previous = baseline.profile_contract("habit_weather_v3")
+        current = baseline.profile_contract("habit_weather_v4")
+        self.assertEqual(len(previous["allowed_task_ids"]), 12)
+        self.assertEqual(current["allowed_task_ids"],
+                         [2102, 2103, 2104, 2105, 2110, 2111, 2112, 2113, 2118, 2119, 2120, 2121, 2134, 2135])
+        for key in ("schema_version", "environment", "app_versions", "verification"):
+            self.assertEqual(current[key], previous[key])
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            value = baseline.load_baseline(baseline_file(root, profile="habit_weather_v4"), task_ids=[2134, 2135])
+            for tid in (2130, 2131, 2132, 2133, 2136, 2137, 2138, 2139, 2140, 2141):
+                with self.subTest(excluded=tid), self.assertRaises(baseline.BaselineError):
+                    baseline.validate_baseline(value, task_ids=[tid])
+            for profile in ("habit_weather_v1", "habit_weather_v2", "habit_weather_v3"):
+                manifest = baseline_file(root, profile=profile)
+                before = manifest.read_bytes()
+                for tid in (2134, 2135):
+                    with self.subTest(profile=profile, tid=tid), self.assertRaises(baseline.BaselineError):
+                        baseline.load_baseline(manifest, task_ids=[tid])
+                self.assertEqual(manifest.read_bytes(), before)
+
+    def test_v4_rejects_changed_scope_or_prepared_habit_even_after_resigning(self):
+        with tempfile.TemporaryDirectory() as folder:
+            value = baseline.load_baseline(baseline_file(Path(folder), profile="habit_weather_v4"))
+        for mutate in (
+                lambda v: v["allowed_task_ids"].remove(2135),
+                lambda v: v["allowed_task_ids"].append(2136),
+                lambda v: v["allowed_task_ids"].reverse(),
+                lambda v: v["verification"]["loop"]["habits"][2].update(name="Morning Stretch"),
+                lambda v: v["verification"]["loop"]["habits"][2].update(completed_records=0)):
+            changed = deepcopy(value); mutate(changed)
+            changed["manifest_sha256"] = baseline.manifest_digest(changed)
+            with self.assertRaises(baseline.BaselineError): baseline.validate_baseline(changed)
+
     def valid_shell(self, controller, overrides=None):
         values = {("settings", "get", "global", k): str(v)
                   for source in (controller.profile_contract["verification"]["network"],

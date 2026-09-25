@@ -1,0 +1,79 @@
+[
+  {
+    "task_id": 2124,
+    "source_task_id": 2002,
+    "template_id": "task_2002.v1",
+    "app": "com.android.contacts",
+    "scenario_id": "contacts_2124_fill_phone",
+    "source_scenario_id": "contacts_2002_fill_phone",
+    "parameters": {
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.7.33",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "account": {
+        "account_name": null,
+        "account_type": null
+      },
+      "contact": {
+        "display_name": "ResumeBench Casey",
+        "given_name": "ResumeBench",
+        "family_name": "Casey",
+        "phone": "2025550116",
+        "email": "casey.create@example.com",
+        "phone_type": 2,
+        "email_type": 1
+      },
+      "proposed_scenario_id": "contacts_2124_fill_phone"
+    },
+    "description": "In Contacts, save a local device contact named ResumeBench Casey with mobile phone 2025550116 and home email casey.create@example.com."
+  },
+  {
+    "task_id": 2125,
+    "source_task_id": 2004,
+    "template_id": "task_2004.v1",
+    "app": "com.android.contacts",
+    "scenario_id": "contacts_2125_fill_email",
+    "source_scenario_id": "contacts_2004_fill_email",
+    "parameters": {
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.7.33",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "account": {
+        "account_name": null,
+        "account_type": null
+      },
+      "contact": {
+        "display_name": "ResumeBench Morgan",
+        "given_name": "ResumeBench",
+        "family_name": "Morgan",
+        "phone": "2025550192",
+        "email": "morgan.new@example.com",
+        "phone_type": 2,
+        "email_type": 1
+      },
+      "proposed_scenario_id": "contacts_2125_fill_email",
+      "initial_contact": {
+        "display_name": "ResumeBench Morgan",
+        "given_name": "ResumeBench",
+        "family_name": "Morgan",
+        "phone": "2025550128",
+        "email": "morgan.old@example.com",
+        "phone_type": 2,
+        "email_type": 1
+      }
+    },
+    "description": "In Contacts, update the existing local device contact ResumeBench Morgan: change the mobile phone from 2025550128 to 2025550192 and the home email from morgan.old@example.com to morgan.new@example.com. Save the changes to the original contact."
+  }
+]

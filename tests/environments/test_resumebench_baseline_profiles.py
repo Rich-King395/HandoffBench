@@ -96,6 +96,114 @@ class BaselineProfileTests(unittest.TestCase):
         new["allowed_task_ids"] = list(baseline.CATALOG_TASK_IDS)
         self.assert_rejected(new)
 
+    def test_catalog_v6_adds_only_eight_instances_without_changing_public_state(self):
+        old, new = self.manifest("catalog_v5"), self.manifest("catalog_v6")
+        self.assertEqual(len(old["allowed_task_ids"]), 66)
+        self.assertEqual(len(new["allowed_task_ids"]), 74)
+        self.assertEqual(set(new["allowed_task_ids"]) - set(old["allowed_task_ids"]), set(range(2122, 2130)))
+        for key in ("environment", "app_versions", "verification", "snapshot_name", "snapshot_files"):
+            self.assertEqual(new[key], old[key])
+        expected = {2122: "net.gsantner.markor", 2123: "net.gsantner.markor",
+                    2124: "com.android.contacts", 2125: "com.android.contacts",
+                    2126: "com.google.android.deskclock", 2127: "com.google.android.deskclock",
+                    2128: "com.google.android.calendar", 2129: "com.google.android.calendar"}
+        self.assertEqual({tid: baseline.CATALOG_V6_PACKAGES[tid] for tid in expected}, expected)
+        self.assertEqual(baseline.validate_baseline(new, task_ids=list(expected)), new)
+        for task_id in expected:
+            with self.subTest(task=task_id), self.assertRaises(baseline.BaselineError):
+                baseline.validate_baseline(old, task_ids=[task_id])
+        old["allowed_task_ids"] = new["allowed_task_ids"]
+        self.assert_rejected(old)
+
+    def test_catalog_v6_rejects_partial_extra_and_cross_app_scope(self):
+        for scope in ([*baseline.CATALOG_V5_TASK_IDS, 2122], [*baseline.CATALOG_V6_TASK_IDS, 2130],
+                      [*baseline.CATALOG_V6_TASK_IDS[:-1], 2118]):
+            value = self.manifest("catalog_v6")
+            value["allowed_task_ids"] = scope
+            with self.subTest(scope=scope):
+                self.assert_rejected(value)
+
+    def test_catalog_v8_only_adds_four_seed_operations_with_same_public_state(self):
+        old, new = self.manifest('catalog_v7'), self.manifest('catalog_v8')
+        self.assertEqual(len(new['allowed_task_ids']), 84)
+        self.assertEqual(set(new['allowed_task_ids'])-set(old['allowed_task_ids']), set(range(2142,2146)))
+        for key in ('environment', 'app_versions', 'verification', 'snapshot_name', 'snapshot_files'):
+            self.assertEqual(old[key], new[key])
+        self.assertEqual(baseline.validate_baseline(new, task_ids=list(range(2142,2146))), new)
+        for tid in range(2142,2146):
+            with self.subTest(task=tid), self.assertRaises(baseline.BaselineError):
+                baseline.validate_baseline(old, task_ids=[tid])
+        old['allowed_task_ids']=new['allowed_task_ids']
+        self.assert_rejected(old)
+        for scope in ([*baseline.CATALOG_V7_TASK_IDS, 2142], [*new['allowed_task_ids'], 2146]):
+            modified=self.manifest('catalog_v8');modified['allowed_task_ids']=scope
+            self.assert_rejected(modified)
+
+    def test_catalog_v7_admits_only_six_media_reading_instances_with_same_public_state(self):
+        old, new = self.manifest("catalog_v6"), self.manifest("catalog_v7")
+        expected = {2136: "org.fossify.gallery", 2137: "org.fossify.gallery",
+                    2138: "org.videolan.vlc", 2139: "org.videolan.vlc",
+                    2140: "org.wikipedia", 2141: "org.wikipedia"}
+        self.assertEqual(len(old["allowed_task_ids"]), 74)
+        self.assertEqual(len(new["allowed_task_ids"]), 80)
+        self.assertEqual(new["allowed_task_ids"], sorted([*old["allowed_task_ids"], *expected]))
+        self.assertEqual(baseline.CATALOG_V7_PACKAGES, {**baseline.CATALOG_V6_PACKAGES, **expected})
+        for key in ("schema_version", "environment", "app_versions", "verification", "snapshot_name", "snapshot_files"):
+            self.assertEqual(new[key], old[key])
+        self.assertEqual(baseline.validate_baseline(new, task_ids=list(expected)), new)
+        for profile in ("catalog_v1", "catalog_v2", "catalog_v3", "catalog_v4", "catalog_v5", "catalog_v6"):
+            previous = self.manifest(profile)
+            for tid in expected:
+                with self.subTest(profile=profile, task=tid), self.assertRaises(baseline.BaselineError):
+                    baseline.validate_baseline(previous, task_ids=[tid])
+        old["allowed_task_ids"] = new["allowed_task_ids"]
+        self.assert_rejected(old)
+        for tid in (2130, 2131, 2132, 2133, 2134, 2135, 2142):
+            with self.subTest(excluded=tid), self.assertRaises(baseline.BaselineError):
+                baseline.validate_baseline(new, task_ids=[tid])
+
+    def test_catalog_v7_rejects_partial_extra_cross_app_and_reordered_scope(self):
+        canonical = self.manifest("catalog_v7")["allowed_task_ids"]
+        for scope in ([*baseline.CATALOG_V6_TASK_IDS, 2136], [*canonical, 2142],
+                      [*canonical[:-1], 2134], list(reversed(canonical))):
+            value = self.manifest("catalog_v7")
+            value["allowed_task_ids"] = scope
+            with self.subTest(scope=scope): self.assert_rejected(value)
+
+    def test_balance_parameter_profiles_expand_only_new_instances_and_preserve_public_state(self):
+        cases = (
+            ('catalog_v12', 'catalog_v13', 121, 131, list(range(2187,2197)), 2197),
+            ('habit_weather_v6', 'habit_weather_v7', 18, 22, list(range(2197,2201)), 2187),
+            ('catalog_v11', 'catalog_v12', 109, 121, list(range(2175,2187)), 2170),
+            ('catalog_v10', 'catalog_v11', 100, 109, [2163,2164,2165,2166,2167,2168,2169,2173,2174], 2170),
+            ('habit_weather_v5', 'habit_weather_v6', 15, 18, [2170,2171,2172], 2163),
+        )
+        for old_profile, new_profile, old_count, new_count, added, foreign in cases:
+            with self.subTest(profile=new_profile):
+                old, new = self.manifest(old_profile), self.manifest(new_profile)
+                self.assertEqual(len(old['allowed_task_ids']), old_count)
+                self.assertEqual(len(new['allowed_task_ids']), new_count)
+                self.assertEqual(new['allowed_task_ids'], sorted([*old['allowed_task_ids'], *added]))
+                for key in ('schema_version', 'environment', 'app_versions', 'verification',
+                            'identity', 'snapshot_name', 'snapshot_files'):
+                    self.assertEqual(new[key], old[key])
+                self.assertEqual(baseline.validate_baseline(new, task_ids=added), new)
+                for task_id in added:
+                    with self.subTest(old_profile_task=task_id), self.assertRaises(baseline.BaselineError):
+                        baseline.validate_baseline(old, task_ids=[task_id])
+                with self.assertRaises(baseline.BaselineError):
+                    baseline.validate_baseline(new, task_ids=[foreign])
+                # A new signature cannot silently rewrite an old profile's scope.
+                enlarged = deepcopy(old)
+                enlarged['allowed_task_ids'] = new['allowed_task_ids']
+                self.assert_rejected(enlarged)
+                for scope in ([*old['allowed_task_ids'], added[0]],
+                              [*new['allowed_task_ids'], 2201],
+                              [*new['allowed_task_ids'][:-1], foreign],
+                              list(reversed(new['allowed_task_ids']))):
+                    changed = deepcopy(new); changed['allowed_task_ids'] = scope
+                    self.assert_rejected(changed)
+
     def test_schema_two_cannot_use_legacy_versions_or_business_contract(self):
         for key in ("app_versions", "verification"):
             value = self.manifest("catalog_v1")
@@ -164,7 +272,14 @@ class BaselineProfileTests(unittest.TestCase):
         for extra, profile in (([], "pilot_v1"), (["--profile", "catalog_v1"], "catalog_v1"),
                                (["--profile", "catalog_v2"], "catalog_v2"),
                                (["--profile", "catalog_v3"], "catalog_v3"),
-                               (["--profile", "catalog_v4"], "catalog_v4")):
+                               (["--profile", "catalog_v4"], "catalog_v4"),
+                               (["--profile", "catalog_v7"], "catalog_v7"),
+                               (["--profile", "habit_weather_v4"], "habit_weather_v4"),
+                               (["--profile", "catalog_v11"], "catalog_v11"),
+                               (["--profile", "catalog_v12"], "catalog_v12"),
+                               (["--profile", "habit_weather_v6"], "habit_weather_v6"),
+                               (["--profile", "catalog_v13"], "catalog_v13"),
+                               (["--profile", "habit_weather_v7"], "habit_weather_v7")):
             with self.subTest(profile=profile), patch.object(cli, "create_baseline", return_value=self.manifest(profile)) as create, \
                     patch.object(batch, "device_lock", return_value=nullcontext(17)), redirect_stdout(io.StringIO()):
                 self.assertEqual(cli.main(arguments + extra), 0)

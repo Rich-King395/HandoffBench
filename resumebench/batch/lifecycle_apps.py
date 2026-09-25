@@ -11,27 +11,28 @@ from pathlib import Path
 from resumebench.core.instances import instances_for_source, source_task_id, get_instance, INSTANCE_PATH
 
 ROOT = Path(__file__).resolve().parents[2]
-INSTANCE_IDS = frozenset(row["task_id"] for source in (2013, 2015, 2017, 2023)
+INSTANCE_IDS = frozenset(row["task_id"] for source in (2012, 2013, 2015, 2143, 2016, 2017, 2018, 2022, 2023)
                         for row in instances_for_source(source))
 CHROME = frozenset((2082, 2083, 2090, 2091)) | frozenset(
     row["task_id"] for source in (2082, 2083, 2090, 2091) for row in instances_for_source(source))
 ANTENNAPOD = frozenset((2084, 2085, 2092, 2093)) | frozenset(
     row["task_id"] for source in (2084, 2085, 2092, 2093) for row in instances_for_source(source))
 READERA = frozenset((2098, 2099, 2106, 2107)) | frozenset(
-    row["task_id"] for source in (2098, 2099) for row in instances_for_source(source))
+    row["task_id"] for source in (2098, 2099, 2106, 2107) for row in instances_for_source(source))
 TRANSLATE = frozenset((2100, 2101, 2108, 2109)) | frozenset(
-    row["task_id"] for source in (2100, 2101) for row in instances_for_source(source))
+    row["task_id"] for source in (2100, 2101, 2108, 2109) for row in instances_for_source(source))
 LOOP = frozenset((2102, 2103, 2110, 2111)) | frozenset(
-    row["task_id"] for source in (2102, 2103) for row in instances_for_source(source))
+    row["task_id"] for source in (2102, 2103, 2110, 2111) for row in instances_for_source(source))
 BREEZY = frozenset((2104, 2105, 2112, 2113)) | frozenset(
     row["task_id"] for source in (2105, 2113) for row in instances_for_source(source))
-TASK_IDS = READERA | TRANSLATE | LOOP | BREEZY | frozenset(range(2012, 2034)) | INSTANCE_IDS | CHROME | ANTENNAPOD | frozenset(row["task_id"] for source in (2025, 2026) for row in instances_for_source(source))
+NEW_FILE_SEEDS = {2142: "markor", 2143: "filemanager", 2144: "filemanager", 2145: "gallery"}
+TASK_IDS = frozenset(NEW_FILE_SEEDS) | READERA | TRANSLATE | LOOP | BREEZY | frozenset(range(2012, 2034)) | INSTANCE_IDS | CHROME | ANTENNAPOD | frozenset(row["task_id"] for source in (2025, 2026, 2028, 2031, 2032) for row in instances_for_source(source))
 SCOPE = "batch_apps_fixture_not_agent_evaluation"
 ROLLBACK = {2013: "markor_2013_undo_tickets", 2014: "filemanager_2014_return_flight_to_inbox"}
-TASKS = frozenset((2016, 2017, 2020, 2021)) | frozenset(row["task_id"] for row in instances_for_source(2017))
-GALLERY = frozenset((2018, 2019, 2022, 2023)) | frozenset(row["task_id"] for row in instances_for_source(2023))
-VLC = frozenset((2024, 2025, 2028, 2029, 2030)) | frozenset(row["task_id"] for row in instances_for_source(2025))
-WIKIPEDIA = frozenset((2026, 2027, 2031, 2032, 2033)) | frozenset(row["task_id"] for row in instances_for_source(2026))
+TASKS = frozenset((2016, 2017, 2020, 2021)) | frozenset(row["task_id"] for source in (2016, 2017) for row in instances_for_source(source))
+GALLERY = frozenset((2018, 2019, 2022, 2023, 2145)) | frozenset(row["task_id"] for source in (2018, 2022, 2023) for row in instances_for_source(source))
+VLC = frozenset((2024, 2025, 2028, 2029, 2030)) | frozenset(row["task_id"] for source in (2025, 2028) for row in instances_for_source(source))
+WIKIPEDIA = frozenset((2026, 2027, 2031, 2032, 2033)) | frozenset(row["task_id"] for source in (2026, 2031, 2032) for row in instances_for_source(source))
 # Disabling a subtitle does not remove VLC's remembered file attachment.
 # This task has a fresh snapshot preparation path, but no safe local cleanup.
 SNAPSHOT_ONLY_TASK_IDS = frozenset((2030,)) | READERA | TRANSLATE | LOOP | BREEZY
@@ -82,8 +83,10 @@ def build_stage(task_id, phase, *, state="baseline", scenario_id=None, manifest=
 def helper_path(task_id, scenario_id=None, state="baseline"):
     if type(task_id) is not int or task_id not in TASK_IDS:
         raise LifecycleError("Unsupported App task")
+    if task_id in NEW_FILE_SEEDS:
+        return ROOT / f"scripts/{NEW_FILE_SEEDS[task_id]}/prepare.py"
     if task_id in INSTANCE_IDS:
-        app = {2013: "markor", 2015: "filemanager", 2017: "tasks", 2023: "gallery"}[source_task_id(task_id)]
+        app = {2012: "markor", 2013: "markor", 2015: "filemanager", 2143: "filemanager", 2016: "tasks", 2017: "tasks", 2018: "gallery", 2022: "gallery", 2023: "gallery"}[source_task_id(task_id)]
         return ROOT / (f"scripts/{app}/prepare_tasks.py" if app == "tasks" else f"scripts/{app}/prepare.py")
     if task_id in (2012, 2013):
         suffix = "_rollback" if state != "baseline" and scenario_id == ROLLBACK.get(task_id) else ""
@@ -114,6 +117,12 @@ def helper_path(task_id, scenario_id=None, state="baseline"):
     raise LifecycleError("Task has no declared App preparation route")
 
 
+def _completed_checkpoint(task_id):
+    record = get_instance(task_id)
+    return source_task_id(task_id) == 2017 and not (
+        record and record["parameters"].get("takeover_variant") == "additional_note")
+
+
 def helper_command(task_id, *, state, scenario_id, manifest, initialize, device, adb,
                    appium_url, tasks_config, output, python):
     """Route entry states without using special checkpoints as normal starts."""
@@ -125,11 +134,11 @@ def helper_command(task_id, *, state, scenario_id, manifest, initialize, device,
         raise LifecycleError("Original fixture manifest required")
     argv = [str(python), str(helper_path(task_id, scenario_id, state)), "--device", device,
             "--adb", str(adb), "--appium-url", appium_url, "--output-dir", str(output)]
-    if task_id in TASKS | VLC | WIKIPEDIA | INSTANCE_IDS | CHROME | ANTENNAPOD | READERA | TRANSLATE | LOOP | BREEZY:
+    if task_id in frozenset(NEW_FILE_SEEDS) | TASKS | VLC | WIKIPEDIA | INSTANCE_IDS | CHROME | ANTENNAPOD | READERA | TRANSLATE | LOOP | BREEZY:
         argv += ["--task-id", str(task_id)]
     if task_id not in TASKS and task_id not in WIKIPEDIA:
         argv += ["--tasks-config", str(tasks_config)]
-    helper_state = "rollback_entry" if rollback else "checkpoint" if source_task_id(task_id) == 2017 and state != "baseline" else state
+    helper_state = "rollback_entry" if rollback else "checkpoint" if _completed_checkpoint(task_id) and state != "baseline" else state
     if not rollback:
         argv += ["--state", helper_state]
     if task_id in READERA | TRANSLATE | LOOP | BREEZY:
@@ -252,7 +261,7 @@ def verify_stage(path, report, code, *, task, suite, state, phase):
     for child in children:
         validate_child(_read_inside(child.get("result"), root), child.get("returncode"), task["id"], child.get("state"))
     expected_state = ("rollback_entry" if effective != "baseline" and expected_scenario == ROLLBACK.get(task["id"])
-                      else "checkpoint" if source_task_id(task["id"]) == 2017 and effective != "baseline" else effective)
+                      else "checkpoint" if _completed_checkpoint(task["id"]) and effective != "baseline" else effective)
     if children[-1]["state"] != expected_state:
         raise LifecycleError("Final child receipt is from a different preparation state")
     if extract_manifest(_read_inside(children[-1]["result"], root)) != extract_manifest(report):

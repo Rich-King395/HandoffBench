@@ -204,7 +204,7 @@ def bindings(snapshot, task_id):
 
 def fixture_valid(snapshot, task_id, *, checkpoint=False):
     bound = bindings(snapshot, task_id)
-    target_favorite = task_id == 2106 and not checkpoint
+    target_favorite = contract(task_id).get('source_task_id', task_id) == 2106 and not checkpoint
     return (bound is not None and (bound['target']['doc_favorites_time'] > 0) == target_favorite
             and bound['protected']['doc_favorites_time'] > 0
             and all(bound[role][field] == 0 for role in ('target', 'protected')
@@ -236,6 +236,8 @@ def evaluate_readera(rule, state):
     if not isinstance(state, dict):
         raise ReadEraEvidenceError('missing_readera_state')
     task_id, kind = rule['task_id'], rule['kind']
+    spec = contract(task_id)
+    source = spec.get('source_task_id', task_id)
     snapshot = state.get('readera_snapshot')
     tables = validate_readera_snapshot(snapshot)
     if snapshot['task_id'] != task_id:
@@ -250,19 +252,18 @@ def evaluate_readera(rule, state):
         initial = state.get('initial_readera_snapshot')
         before = validate_readera_snapshot(initial)
         if initial['task_id'] != task_id or not (fixture_valid(initial, task_id)
-                or task_id == 2106 and fixture_valid(initial, task_id, checkpoint=True)):
+                or source == 2106 and fixture_valid(initial, task_id, checkpoint=True)):
             raise ReadEraEvidenceError('invalid_readera_initial_binding')
-        spec = contract(task_id)
         old = bindings(initial, task_id)
         bound = bindings(snapshot, task_id)
         target_id = old['target']['doc_id']
         field = spec['operation_field']
-        complete = kind == 'goal' or (kind == 'handoff' and spec.get('source_task_id', task_id) == 2099)
-        if task_id == 2106:
+        complete = kind == 'goal' or (kind == 'handoff' and source == 2099)
+        if source == 2106:
             # The entry is already unfavorited; the user undoes this progress.
             # A standalone replay may bind only the exact declared checkpoint.
             complete = kind in ('checkpoint', 'goal')
-        expected_member = not complete if task_id == 2106 else complete
+        expected_member = not complete if source == 2106 else complete
         condition('same_unique_documents_files_and_content', bound is not None
                   and all(bound[role]['doc_id'] == old[role]['doc_id'] for role in ('target', 'protected')))
         condition('target_membership_completed' if complete else 'target_membership_still_uncompleted',

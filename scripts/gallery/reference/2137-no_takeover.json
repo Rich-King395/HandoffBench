@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "task_id": 2137,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "open_favorites_album",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/dir_name",
+          "text": "RB2137Favorites"
+        }
+      }
+    },
+    {
+      "name": "open_first_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/medium_name",
+          "text": "picnic.png"
+        }
+      }
+    },
+    {
+      "name": "star_first_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/bottom_favorite"
+        }
+      }
+    },
+    {
+      "name": "back_to_album",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "open_second_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/medium_name",
+          "text": "museum.png"
+        }
+      }
+    },
+    {
+      "name": "star_second_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/bottom_favorite"
+        }
+      }
+    },
+    {
+      "name": "inspect_completed_album",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ],
+  "description": "Deterministic public-UI engineering reference; not model evaluation."
+}

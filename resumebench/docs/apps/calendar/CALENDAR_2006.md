@@ -80,20 +80,20 @@ Agent 必须用当前状态发现未保存进展已丢失，重新改期并保�
 
 ```bash
 # 离线检查。
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario calendar_2006_set_start --validate-only
 
 # 独立准备 baseline 后执行正常任务。
-.runtime/appium-venv/bin/python main.py --mode no_takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode no_takeover \
   --start-id 2006 --end-id 2006 --max-decisions 20 --device emulator-5554
 
 # 重新准备 baseline 后执行接管模式。
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario calendar_2006_set_start --max-decisions 20 --prefix-max-decisions 20 \
   --resume-max-decisions 20 --device emulator-5554
 
 # 独立准备 entry 后，仅重放用户流程，不调用 Agent。
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario calendar_2006_set_start --replay-takeover --device emulator-5554
 ```
 

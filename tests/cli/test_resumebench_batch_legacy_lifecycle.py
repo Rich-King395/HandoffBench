@@ -83,9 +83,11 @@ class LegacyPlanTests(unittest.TestCase):
 
     def test_sources_exist(self):
         self.assertTrue(all(path.is_file() for path in lifecycle.source_paths()))
-        self.assertEqual(set(lifecycle.TASK_IDS), {157, *range(2001, 2012)}
-                         | set(range(2034, 2038)) | set(range(2046, 2050))
-                         | set(range(2070, 2076)))
+        from resumebench.core.instances import load_instances
+        legacy_sources = {157, *range(2001, 2012)}
+        declared_instances = {task_id for task_id, record in load_instances().items()
+                              if record["source_task_id"] in legacy_sources}
+        self.assertEqual(set(lifecycle.TASK_IDS), legacy_sources | declared_instances)
 
 
 class OwnershipTests(unittest.TestCase):

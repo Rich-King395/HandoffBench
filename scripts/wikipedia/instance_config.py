@@ -40,6 +40,16 @@ def build(base, records):
     result = {'tasks': [], 'scenarios': {'entries': {}, 'scenarios': []},
               'flows': {}, 'locators': {}, 'checks': {}, 'recipes': []}
     for record in records:
+        if record['source_task_id'] in (2031, 2032):
+            from .operation_instance_config import build as build_operation
+            fragment = build_operation(base, [record])
+            for section in ('tasks', 'recipes'):
+                result[section].extend(fragment[section])
+            for section in ('flows', 'checks', 'locators'):
+                result[section].update(fragment[section])
+            result['scenarios']['entries'].update(fragment['scenarios']['entries'])
+            result['scenarios']['scenarios'].extend(fragment['scenarios']['scenarios'])
+            continue
         if (record['source_task_id'] != SOURCE or record['template_id'] != 'wikipedia.save_article.v1'
                 or record['app'] != 'org.wikipedia'):
             raise ValueError('Wrong source template for Wikipedia save-instance builder')
@@ -84,14 +94,26 @@ def build(base, records):
         for key in SHARED_LOCATORS:
             result['locators'][apply(key)] = apply(base['locators']['locators'][key])
         result['recipes'].append(apply(next(row for row in base['recipes']['recipes'] if row['task_id'] == SOURCE)))
+        if params.get('takeover_variant') == 'additional_description':
+            from .additional_description import apply_variant
+            apply_variant(result, record)
     return result
 
 
 def reference_plan(record, mode):
+    if record['source_task_id'] in (2031, 2032):
+        from .operation_instance_config import reference_plan as operation_reference
+        return operation_reference(record, mode)
     if mode not in ('no_takeover', 'takeover'):
         raise ValueError('Unsupported reference mode')
-    plan = json.loads((Path(__file__).parent / 'reference' / f'2026-{mode}.json').read_text())
+    variant = record['parameters'].get('takeover_variant') == 'additional_description'
+    source_mode = 'no_takeover' if variant else mode
+    plan = json.loads((Path(__file__).parent / 'reference' / f'2026-{source_mode}.json').read_text())
     result = transform(plan, record)
+    result['mode'] = mode
+    if variant:
+        from .additional_description import reference_plan as additional_reference
+        result = additional_reference(record, result)
     if mode == 'takeover':
         result['scenario_id'] = record['scenario_id']
     return result

@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "task_id": 2180,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "original_event",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "ResumeBench garden meeting, Response: Not responded, 9:00 AM – 9:30 AM"
+        }
+      }
+    },
+    {
+      "name": "edit_original",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.calendar:id/info_action_edit_hit"
+        }
+      }
+    },
+    {
+      "name": "open_end",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.google.android.calendar"
+        },
+        "prefixes": {
+          "content-desc": "End time: "
+        }
+      }
+    },
+    {
+      "name": "end_period",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/pm_label"
+        }
+      }
+    },
+    {
+      "name": "end_hour",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "3",
+          "class": "android.widget.RadialTimePickerView$RadialPickerTouchHelper"
+        }
+      }
+    },
+    {
+      "name": "end_minute",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "0",
+          "class": "android.widget.RadialTimePickerView$RadialPickerTouchHelper"
+        }
+      }
+    },
+    {
+      "name": "end_confirm",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/button1"
+        }
+      }
+    },
+    {
+      "name": "save",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.calendar:id/save"
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ],
+  "description": "Engineering reference bound to device local date 2026-09-20; regenerate before using another date.",
+  "scenario_id": "calendar_2180_set_start"
+}

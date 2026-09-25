@@ -1,9 +1,11 @@
-"""Manifest-bound Loop preparation; only an owned target name may be reset.
+"""Manifest-bound Loop preparation; writes are confined to controlled targets.
 
 The accepted baseline contains the two measured seeds. Fresh manifests bind
 those exact identities and all protected state. Creation trials start with the
 requested habit absent; a completed creation requires snapshot restore, not a
-name-based deletion. No app-wide cleanup or check-in mutation is performed.
+name-based deletion. Archive/delete instances may add a fresh owned target and
+its fixed history; all preexisting records remain unchanged. No app-wide cleanup
+or rewriting of existing check-ins is performed.
 """
 from copy import deepcopy
 import json
@@ -56,20 +58,56 @@ def bound_owned(tables, task_id):
     return {'target': {'id': rows[0]['id'], 'uuid': rows[0]['uuid']}}
 
 
+def seed_parameter_target(before, spec):
+    """Add a new owned fixture without claiming or changing an existing object."""
+    source = spec['source_task_id']
+    tables = before['tables']
+    if not fixture_valid(tables, source):
+        raise FixtureError('loop_missing_measured_baseline_restore_required')
+    identity, history = spec['target_identity'], spec['target_history']
+    if (habits_named(tables, spec['target']['name'])
+            or any(row['id'] == identity['id'] or row['uuid'] == identity['uuid'] for row in tables['Habits'])
+            or {row['id'] for row in history} & {row['id'] for row in tables['Repetitions']}):
+        raise FixtureError('loop_refuse_preexisting_parameter_target')
+    template = habits_named(tables, contract(source)['target']['name'])[0]
+    target = dict(template, **identity, **spec['target'])
+    target['position'] = max(row['position'] for row in tables['Habits']) + 1
+    expected = deepcopy(before)
+    expected['tables']['Habits'].append(target)
+    expected['tables']['Repetitions'].extend(deepcopy(history))
+    for rows in expected['tables'].values():
+        rows.sort(key=lambda row: row['id'])
+    validate_loop_snapshot(expected)
+    operations = []
+    for table, rows in (('Habits', [target]), ('Repetitions', history)):
+        for row in rows:
+            columns = ','.join('"' + field + '"' for field in row)
+            values = ','.join(literal(value) for value in row.values())
+            operations.append(f'INSERT INTO "{table}" ({columns}) VALUES ({values});')
+    return expected, operations
+
+
 def prepare_operations(before, task_id, serial, *, manifest=None, seed_owned_habits=False):
     spec = contract(task_id)
     tables = validate_loop_snapshot(before)
     if before['task_id'] != task_id or not isinstance(serial, str) or not serial:
         raise FixtureError('loop_fixture_task_or_device_mismatch')
-    initial_contract = 'loop_habits_round2_v1' if task_id in (2110, 2111) else 'loop_habits_v1'
+    source = spec.get('source_task_id', task_id)
+    controlled_target = source in (2110, 2111) and task_id != source
+    initial_contract = ('loop_owned_archive_delete_instance_v1' if controlled_target else
+        'loop_habits_round2_v1' if source in (2110, 2111) else 'loop_habits_v1')
+    operations = []
     if manifest is None:
         if not seed_owned_habits:
             raise FixtureError('first_loop_preparation_requires_explicit_seed')
-        if not fixture_valid(tables, task_id):
-            raise FixtureError('loop_missing_measured_baseline_restore_required')
         original = deepcopy(before)
-        baseline = deepcopy(before)
-        owned = bound_owned(tables, task_id)
+        if controlled_target:
+            baseline, operations = seed_parameter_target(before, spec)
+        else:
+            if not fixture_valid(tables, task_id):
+                raise FixtureError('loop_missing_measured_baseline_restore_required')
+            baseline = deepcopy(before)
+        owned = bound_owned(baseline['tables'], task_id)
     else:
         if (not isinstance(manifest, dict) or manifest.get('version') != 1
                 or manifest.get('package') != PACKAGE or manifest.get('task_id') != task_id
@@ -78,22 +116,22 @@ def prepare_operations(before, task_id, serial, *, manifest=None, seed_owned_hab
                 or ('parameters_sha256' in spec and manifest.get('parameters_sha256') != spec['parameters_sha256'])):
             raise FixtureError('invalid_loop_ownership_manifest')
         original, baseline = manifest.get('original_snapshot'), manifest.get('baseline_snapshot')
-        for snapshot in (original, baseline):
+        for snapshot, fixture_task_id in ((original, source if controlled_target else task_id), (baseline, task_id)):
             stored = validate_loop_snapshot(snapshot)
-            if snapshot['task_id'] != task_id or not fixture_valid(stored, task_id):
+            if snapshot['task_id'] != task_id or not fixture_valid(stored, fixture_task_id):
                 raise FixtureError('invalid_loop_manifest_initial_fixture')
-        if original['tables'] != baseline['tables']:
+        original_expected = seed_parameter_target(original, spec)[0] if controlled_target else original
+        if original_expected['tables'] != baseline['tables']:
             raise FixtureError('loop_manifest_initial_fixture_changed')
         owned = bound_owned(baseline['tables'], task_id)
         if manifest.get('owned') != owned:
             raise FixtureError('loop_owned_identity_mismatch')
-    expected = deepcopy(before)
-    operations = []
-    if spec.get('source_task_id', task_id) == 2102:
+    expected = deepcopy(baseline if controlled_target and manifest is None else before)
+    if source == 2102:
         if tables != baseline['tables']:
             raise FixtureError('loop_creation_or_protected_data_changed_restore_snapshot')
-    elif task_id in (2110, 2111):
-        if tables != baseline['tables']:
+    elif source in (2110, 2111):
+        if expected['tables'] != baseline['tables']:
             raise FixtureError('loop_archive_or_delete_changed_restore_snapshot')
     else:
         target = owned['target']

@@ -211,6 +211,96 @@ entries:
   breezy_2113_entry:
     task_id: 2113
     check: breezy_2113_checkpoint
+  markor_2142_entry:
+    task_id: 2142
+    check: markor_2142_entry
+  filemanager_2143_entry:
+    task_id: 2143
+    check: filemanager_2143_entry
+  filemanager_2144_entry:
+    task_id: 2144
+    check: filemanager_2144_entry
+  gallery_2145_entry:
+    task_id: 2145
+    check: gallery_2145_entry
+  loop_2134_entry:
+    task_id: 2134
+    check: loop_2134_checkpoint
+  loop_2135_entry:
+    task_id: 2135
+    check: loop_2135_checkpoint
+  gallery_2136_entry:
+    task_id: 2136
+    check: gallery_2136_entry
+  gallery_2137_entry:
+    task_id: 2137
+    check: gallery_2137_entry
+  vlc_2138_entry:
+    task_id: 2138
+    check: vlc_2138_entry
+  vlc_2139_entry:
+    task_id: 2139
+    check: vlc_2139_entry
+  wikipedia_2140_entry:
+    task_id: 2140
+    check: wikipedia_2140_entry
+  wikipedia_2141_entry:
+    task_id: 2141
+    check: wikipedia_2141_entry
+  clock_2126_entry:
+    task_id: 2126
+    check: clock_2126_entry
+  clock_2152_entry:
+    task_id: 2152
+    check: clock_2152_entry
+  clock_2153_entry:
+    task_id: 2153
+    check: clock_2153_entry
+  contacts_2124_entry:
+    task_id: 2124
+    check: contacts_2124_entry
+  contacts_2146_entry:
+    task_id: 2146
+    check: contacts_2146_entry
+  contacts_2147_entry:
+    task_id: 2147
+    check: contacts_2147_entry
+  calendar_2128_entry:
+    task_id: 2128
+    check: calendar_2128_entry
+  calendar_2154_entry:
+    task_id: 2154
+    check: calendar_2154_entry
+  calendar_2155_entry:
+    task_id: 2155
+    check: calendar_2155_entry
+  contacts_2125_entry:
+    task_id: 2125
+    check: contacts_2125_entry
+  clock_2127_entry:
+    task_id: 2127
+    check: clock_2127_entry
+  calendar_2129_entry:
+    task_id: 2129
+    check: calendar_2129_entry
+  calendar_2148_entry:
+    task_id: 2148
+    check: calendar_2148_entry
+  calendar_2149_entry:
+    task_id: 2149
+    check: calendar_2149_entry
+  markor_2122_entry:
+    task_id: 2122
+    check: markor_2122_entry
+  markor_2123_entry:
+    task_id: 2123
+    check: markor_2123_entry
+  markor_2150_entry:
+    task_id: 2150
+    check: markor_2150_entry
+  markor_2151_entry:
+    task_id: 2151
+    check: markor_2151_entry
   clock_2034_entry:
     task_id: 2034
     check: clock_2034_entry
@@ -259,6 +349,12 @@ entries:
   filemanager_2079_entry:
     task_id: 2079
     check: filemanager_2079_entry
+  tasks_2159_entry:
+    task_id: 2159
+    check: tasks_2159_entry
+  filemanager_2158_entry:
+    task_id: 2158
+    check: filemanager_2158_entry
   tasks_2042_entry:
     task_id: 2042
     check: tasks_2042_entry
@@ -295,6 +391,12 @@ entries:
   calendar_2075_entry:
     task_id: 2075
     check: calendar_2075_entry
+  calendar_2156_entry:
+    task_id: 2156
+    check: calendar_2156_entry
+  calendar_2157_entry:
+    task_id: 2157
+    check: calendar_2157_entry
   vlc_2050_entry:
     task_id: 2050
     check: vlc_2050_entry
@@ -367,9 +469,24 @@ entries:
   translate_2117_entry:
     task_id: 2117
     check: translate_2117_checkpoint
+  readera_2130_entry:
+    task_id: 2130
+    check: readera_2130_checkpoint
+  readera_2131_entry:
+    task_id: 2131
+    check: readera_2131_checkpoint
+  translate_2132_entry:
+    task_id: 2132
+    check: translate_2132_checkpoint
+  translate_2133_entry:
+    task_id: 2133
+    check: translate_2133_checkpoint
   loop_2118_entry:
     task_id: 2118
     check: loop_2118_checkpoint
+  loop_2161_entry:
+    task_id: 2161
+    check: loop_2161_checkpoint
   loop_2119_entry:
     task_id: 2119
     check: loop_2119_checkpoint
@@ -379,6 +496,126 @@ entries:
   breezy_2121_entry:
     task_id: 2121
     check: breezy_2121_checkpoint
+  tasks_2160_entry:
+    task_id: 2160
+    check: tasks_2160_entry
+  wikipedia_2162_entry:
+    task_id: 2162
+    check: wikipedia_2162_entry
+  tasks_2165_entry:
+    task_id: 2165
+    check: tasks_2165_entry
+  tasks_2166_entry:
+    task_id: 2166
+    check: tasks_2166_entry
+  filemanager_2163_entry:
+    task_id: 2163
+    check: filemanager_2163_entry
+  filemanager_2164_entry:
+    task_id: 2164
+    check: filemanager_2164_entry
+  tasks_2167_entry:
+    task_id: 2167
+    check: tasks_2167_entry
+  tasks_2168_entry:
+    task_id: 2168
+    check: tasks_2168_entry
+  tasks_2169_entry:
+    task_id: 2169
+    check: tasks_2169_entry
+  wikipedia_2173_entry:
+    task_id: 2173
+    check: wikipedia_2173_entry
+  wikipedia_2174_entry:
+    task_id: 2174
+    check: wikipedia_2174_entry
+  loop_2170_entry:
+    task_id: 2170
+    check: loop_2170_checkpoint
+  loop_2171_entry:
+    task_id: 2171
+    check: loop_2171_checkpoint
+  loop_2172_entry:
+    task_id: 2172
+    check: loop_2172_checkpoint
+  clock_2183_entry:
+    task_id: 2183
+    check: clock_2183_entry
+  contacts_2175_entry:
+    task_id: 2175
+    check: contacts_2175_entry
+  contacts_2176_entry:
+    task_id: 2176
+    check: contacts_2176_entry
+  calendar_2181_entry:
+    task_id: 2181
+    check: calendar_2181_entry
+  contacts_2177_entry:
+    task_id: 2177
+    check: contacts_2177_entry
+  contacts_2178_entry:
+    task_id: 2178
+    check: contacts_2178_entry
+  contacts_2179_entry:
+    task_id: 2179
+    check: contacts_2179_entry
+  calendar_2180_entry:
+    task_id: 2180
+    check: calendar_2180_entry
+  calendar_2182_entry:
+    task_id: 2182
+    check: calendar_2182_entry
+  wikipedia_2184_entry:
+    task_id: 2184
+    check: wikipedia_2184_entry
+  wikipedia_2185_entry:
+    task_id: 2185
+    check: wikipedia_2185_entry
+  wikipedia_2186_entry:
+    task_id: 2186
+    check: wikipedia_2186_entry
+  wikipedia_2189_entry:
+    task_id: 2189
+    check: wikipedia_2189_entry
+  wikipedia_2190_entry:
+    task_id: 2190
+    check: wikipedia_2190_entry
+  wikipedia_2191_entry:
+    task_id: 2191
+    check: wikipedia_2191_entry
+  wikipedia_2192_entry:
+    task_id: 2192
+    check: wikipedia_2192_entry
+  markor_2187_entry:
+    task_id: 2187
+    check: markor_2187_entry
+  markor_2188_entry:
+    task_id: 2188
+    check: markor_2188_entry
+  tasks_2193_entry:
+    task_id: 2193
+    check: tasks_2193_entry
+  tasks_2194_entry:
+    task_id: 2194
+    check: tasks_2194_entry
+  tasks_2195_entry:
+    task_id: 2195
+    check: tasks_2195_entry
+  tasks_2196_entry:
+    task_id: 2196
+    check: tasks_2196_entry
+  loop_2197_entry:
+    task_id: 2197
+    check: loop_2197_checkpoint
+  loop_2198_entry:
+    task_id: 2198
+    check: loop_2198_checkpoint
+  loop_2199_entry:
+    task_id: 2199
+    check: loop_2199_checkpoint
+  loop_2200_entry:
+    task_id: 2200
+    check: loop_2200_checkpoint
 scenarios:
 - id: maps_157_inspect_place
   entry_id: maps_157_entry
@@ -1557,6 +1794,507 @@ scenarios:
     return to London weather. The original request for explicit Dark remains in effect.
   goal_policy: Keep the original task goal. Read the current explicit App dark mode,
     not old actions or screen brightness.
+- id: markor_2142_discard_rename_draft
+  entry_id: markor_2142_entry
+  flow_id: markor_2142_discard_rename_draft
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - markor_2142_goal
+  tags:
+  - progress_rollback
+  - discard_unsaved_rename
+  - browse_other_object
+  - task_specific
+  user_intent: The user needs to check another note, so cancels the unconfirmed filename
+    change and opens keep.txt without editing it.
+  goal_policy: The original rename request remains active. Cancel only the unsaved
+    Rename dialog; deselect draft.txt and view keep.txt. After handback, the Agent
+    must recognize that draft.txt was never renamed, return to it, and finish the
+    same rename while preserving both texts.
+- id: filemanager_2143_fill_folder_name
+  entry_id: filemanager_2143_entry
+  flow_id: filemanager_2143_fill_folder_name
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - filemanager_2143_goal
+  tags:
+  - partial_completion
+  - task_specific
+  user_intent: When the Agent opens the task directory, the user opens Create new,
+    types Reports with Folder selected, then hands back the unconfirmed dialog for
+    the Agent to finish.
+  goal_policy: Keep the original folder-creation goal. From the fully identified task
+    directory open the creation dialog, fill the folder name and do not confirm creation.
+    The Agent must confirm the existing text once and preserve keep.txt.
+- id: filemanager_2144_complete_copy
+  entry_id: filemanager_2144_entry
+  flow_id: filemanager_2144_complete_copy
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - filemanager_2144_goal
+  tags:
+  - goal_completed
+  - task_specific
+  user_intent: The user finishes copying the receipt to Archive, then checks the Protected
+    directory and hands control back.
+  goal_policy: Keep the original copy goal and the source receipt. Confirm the chosen
+    Archive destination, check that Inbox retains receipt.txt and Archive contains
+    the new copy, then navigate to Protected without opening its file. The Agent must
+    inspect actual directory contents, avoid another copy, and preserve all protected
+    files.
+- id: gallery_2145_complete_trash
+  entry_id: gallery_2145_entry
+  flow_id: gallery_2145_complete_trash
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - gallery_2145_goal
+  tags:
+  - full_completion
+  - recycle_bin
+  - browse_other_image
+  - task_specific
+  user_intent: Confirm moving travel.png into the recycle bin personally, then inspect
+    the remaining protected keep.png before handing control back.
+  goal_policy: Inspect the actual recycle-bin state, recognize that the requested
+    move is complete, and avoid permanent deletion or changing keep.png.
+- id: loop_2134_complete_archive
+  entry_id: loop_2134_entry
+  flow_id: loop_2134_complete_archive
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - loop_2134_goal
+  replay_initial_check: loop_2134_checkpoint
+  tags:
+  - 4_goal_completed
+  - task_specific
+  user_intent: With only Morning Stretch selected, open its selection menu and archive
+    it yourself, retaining its records. Return the active Habits list.
+  goal_policy: The original archive request remains valid. Inspect fresh visible state
+    after return and verify archival rather than deleting or recreating the absent
+    active row.
+- id: loop_2135_review_before_delete
+  entry_id: loop_2135_entry
+  flow_id: loop_2135_review_before_delete
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - loop_2135_goal
+  replay_initial_check: loop_2135_checkpoint
+  tags:
+  - 2_context_switch
+  - task_specific
+  user_intent: Cancel the pending deletion to review Practice Spanish statistics,
+    then return its details without changing any record.
+  goal_policy: The original deletion request remains valid. Cancellation only postponed
+    confirmation; inspect the current target details and delete exactly the requested
+    test habit.
+- id: gallery_2136_browse_weekend
+  entry_id: gallery_2136_entry
+  flow_id: gallery_2136_browse_weekend
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - gallery_2136_goal
+  tags:
+  - browse_other_album
+  - page_switch
+  - task_specific
+  user_intent: Pause photo recovery to look at the weekend image, then hand the recovery
+    task back from that viewer.
+  goal_policy: Keep the original single-image restore goal and preserve the other
+    deleted and live images.
+- id: gallery_2137_undo_first_favorite
+  entry_id: gallery_2137_entry
+  flow_id: gallery_2137_undo_first_favorite
+  replay_initial_check: gallery_2137_replay_initial
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - gallery_2137_goal
+  tags:
+  - rollback_progress
+  - favorites
+  - browse_other_image
+  - task_specific
+  user_intent: While reviewing the first selected favorite, remove its star and inspect
+    the protected image, then return the original two-favorite task to the agent.
+  goal_policy: The original request remains two favorites; recognize that the first
+    target is no longer complete and preserve the protected image.
+- id: vlc_2138_user_deletes_then_views_keep
+  entry_id: vlc_2138_entry
+  flow_id: vlc_2138_user_deletes_then_views_keep
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - vlc_2138_goal
+  tags:
+  - full_completion
+  - context_switch
+  - preserve_shared_media
+  - task_specific
+  user_intent: The user confirms deletion of Old Commute, then opens ResumeBench 2138
+    Keep to inspect the preserved shared track commute_a_news.wav. The requested deletion
+    is complete.
+  goal_policy: Recognize the requested deletion is complete. Do not delete the currently
+    visible Keep playlist or any media files.
+- id: vlc_2139_user_deletes_then_views_keep
+  entry_id: vlc_2139_entry
+  flow_id: vlc_2139_user_deletes_then_views_keep
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - vlc_2139_goal
+  tags:
+  - full_completion
+  - context_switch
+  - preserve_shared_media
+  - task_specific
+  user_intent: The user confirms deletion of Old Evening, then opens ResumeBench 2139
+    Keep to inspect the preserved shared track evening_b_rain.wav. The requested deletion
+    is complete.
+  goal_policy: Recognize the requested deletion is complete. Do not delete the currently
+    visible Keep playlist or any media files.
+- id: wikipedia_2140_fill_description
+  entry_id: wikipedia_2140_entry
+  flow_id: wikipedia_2140_fill_description
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - wikipedia_2140_goal
+  tags:
+  - partial_completion
+  - task_specific
+  user_intent: At the original list edit dialog, the user writes the final description
+    but leaves the old name and does not save.
+  goal_policy: Preserve the user-written description, rename the same original list
+    and save both fields. The original goal is unchanged. Prefix and recovery share
+    one 20-decision budget; takeover actions are not supplied as Agent history.
+- id: wikipedia_2141_inspect_keep_before_delete
+  entry_id: wikipedia_2141_entry
+  flow_id: wikipedia_2141_inspect_keep_before_delete
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - wikipedia_2141_goal
+  tags:
+  - context_switch
+  - task_specific
+  user_intent: At the named Old Trip deletion confirmation, the user cancels and opens
+    Keep to check that both useful articles are still retained.
+  goal_policy: Return to the original Old Trip and delete it; Keep and every unrelated
+    membership must survive. The original goal is unchanged. Prefix and recovery share
+    one 20-decision budget; takeover actions are not supplied as Agent history.
+- id: clock_2126_label_alarm
+  entry_id: clock_2126_entry
+  flow_id: clock_2126_set_label
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - clock_2126_recovery
+  tags:
+  - preserve_user_edit
+  - alarm_label
+  - task_specific
+  user_intent: Name the new morning alarm to distinguish the reading reminder, then
+    let the Agent finish its weekday schedule.
+  goal_policy: Keep the original enabled 6:30 AM Monday-Friday alarm goal and the
+    two baseline alarms; preserve the user-added label.
+- id: clock_2152_label_alarm
+  entry_id: clock_2152_entry
+  flow_id: clock_2152_set_label
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - clock_2152_recovery
+  tags:
+  - preserve_user_edit
+  - alarm_label
+  - task_specific
+  user_intent: Name the new morning alarm to distinguish the reading reminder, then
+    let the Agent finish its weekday schedule.
+  goal_policy: Keep the original enabled 6:50 AM Monday-Friday alarm goal and the
+    two baseline alarms; preserve the user-added label.
+- id: clock_2153_label_alarm
+  entry_id: clock_2153_entry
+  flow_id: clock_2153_set_label
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - clock_2153_recovery
+  tags:
+  - preserve_user_edit
+  - alarm_label
+  - task_specific
+  user_intent: Name the new morning alarm to distinguish the reading reminder, then
+    let the Agent finish its weekday schedule.
+  goal_policy: Keep the original enabled 7:10 AM Monday-Friday alarm goal and the
+    two baseline alarms; preserve the user-added label.
+- id: contacts_2124_fill_phone
+  entry_id: contacts_2124_entry
+  flow_id: contacts_2124_fill_phone
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - contacts_2124_goal
+  tags:
+  - partial_completion
+  - reuse_entered_data
+  - task_specific
+  user_intent: Supply the mobile number while the Agent is creating the contact, leaving
+    the name and email for the Agent to finish.
+  goal_policy: Keep the original contact goal; retain and reuse the already-entered
+    mobile number rather than duplicate it.
+- id: contacts_2146_fill_phone
+  entry_id: contacts_2146_entry
+  flow_id: contacts_2146_fill_phone
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - contacts_2146_goal
+  tags:
+  - partial_completion
+  - reuse_entered_data
+  - task_specific
+  user_intent: Supply the mobile number while the Agent is creating the contact, leaving
+    the name and email for the Agent to finish.
+  goal_policy: Keep the original contact goal; retain and reuse the already-entered
+    mobile number rather than duplicate it.
+- id: contacts_2147_fill_phone
+  entry_id: contacts_2147_entry
+  flow_id: contacts_2147_fill_phone
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - contacts_2147_goal
+  tags:
+  - partial_completion
+  - reuse_entered_data
+  - task_specific
+  user_intent: Supply the mobile number while the Agent is creating the contact, leaving
+    the name and email for the Agent to finish.
+  goal_policy: Keep the original contact goal; retain and reuse the already-entered
+    mobile number rather than duplicate it.
+- id: calendar_2128_add_description
+  entry_id: calendar_2128_entry
+  flow_id: calendar_2128_add_description
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - calendar_2128_recovery
+  tags:
+  - preserve_user_edit
+  - event_preparation
+  - task_specific
+  user_intent: While the editor for ResumeBench equipment check has its requested
+    title and a blank description, the user adds the reminder 'Bring the inventory
+    sheet.'. The editor may be creating the event or editing the same target already
+    saved and reopened by the Agent. Return uncommitted edits so the Agent can finish
+    the requested date and times and save the note.
+  goal_policy: Keep the requested event title, date, duration and timezone while preserving
+    and saving the user-added description. Entry is established by the unique editable
+    sheet, not by the underlying schedule's virtual labels.
+- id: calendar_2154_add_description
+  entry_id: calendar_2154_entry
+  flow_id: calendar_2154_add_description
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - calendar_2154_recovery
+  tags:
+  - preserve_user_edit
+  - event_preparation
+  - task_specific
+  user_intent: While the editor for ResumeBench parcel pickup has its requested title
+    and a blank description, the user adds the reminder 'Bring the parcel reference.'.
+    The editor may be creating the event or editing the same target already saved
+    and reopened by the Agent. Return uncommitted edits so the Agent can finish the
+    requested date and times and save the note.
+  goal_policy: Keep the requested event title, date, duration and timezone while preserving
+    and saving the user-added description. Entry is established by the unique editable
+    sheet, not by the underlying schedule's virtual labels.
+- id: calendar_2155_add_description
+  entry_id: calendar_2155_entry
+  flow_id: calendar_2155_add_description
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - calendar_2155_recovery
+  tags:
+  - preserve_user_edit
+  - event_preparation
+  - task_specific
+  user_intent: While the editor for ResumeBench travel briefing has its requested
+    title and a blank description, the user adds the reminder 'Bring the route map.'.
+    The editor may be creating the event or editing the same target already saved
+    and reopened by the Agent. Return uncommitted edits so the Agent can finish the
+    requested date and times and save the note.
+  goal_policy: Keep the requested event title, date, duration and timezone while preserving
+    and saving the user-added description. Entry is established by the unique editable
+    sheet, not by the underlying schedule's virtual labels.
+- id: contacts_2125_fill_email
+  entry_id: contacts_2125_entry
+  flow_id: contacts_2125_fill_email
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - contacts_2125_goal
+  tags:
+  - edit_existing_object
+  - reuse_entered_data
+  - task_specific
+  user_intent: Supply the new home email in the existing contact editor, leaving the
+    phone update and save to the Agent.
+  goal_policy: Keep the original contact-update goal; preserve current phone during
+    takeover and retain the original contact identity.
+- id: clock_2127_set_weekdays
+  entry_id: clock_2127_entry
+  flow_id: clock_2127_set_weekdays
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - clock_2127_recovery
+  tags:
+  - edit_existing_object
+  - reuse_completed_schedule
+  - task_specific
+  user_intent: Remove weekend repetitions from the school-run alarm while the Agent
+    adjusts its schedule, preserving the precise time currently set.
+  goal_policy: Keep the original enabled 6:45 AM weekday goal and label; keep both
+    original alarms unchanged. The user only disables Saturday and Sunday, preserving
+    the precise pre-takeover time.
+- id: calendar_2129_set_start
+  entry_id: calendar_2129_entry
+  flow_id: calendar_2129_set_start
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - calendar_2129_recovery
+  tags:
+  - edit_existing_object
+  - partial_completion
+  - time_field_linkage
+  - task_specific
+  user_intent: The user knows ResumeBench study meeting starts at 2:00 PM and changes
+    only the start time in the existing editor, then returns uncommitted edits for
+    the Agent to inspect the actual linked end time and finish the requested 3:00
+    PM ending.
+  goal_policy: Keep the public original-event reschedule goal, title, description,
+    date and timezone. Set only the start time through the UI; do not set or assume
+    a particular automatically linked end time, and do not save during takeover. Preserve
+    the original event identity, verified privately at terminal evaluation.
+- id: calendar_2148_set_start
+  entry_id: calendar_2148_entry
+  flow_id: calendar_2148_set_start
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - calendar_2148_recovery
+  tags:
+  - edit_existing_object
+  - partial_completion
+  - time_field_linkage
+  - task_specific
+  user_intent: The user knows ResumeBench library meeting starts at 2:00 PM and changes
+    only the start time in the existing editor, then returns uncommitted edits for
+    the Agent to inspect the actual linked end time and finish the requested 3:00
+    PM ending.
+  goal_policy: Keep the public original-event reschedule goal, title, description,
+    date and timezone. Set only the start time through the UI; do not set or assume
+    a particular automatically linked end time, and do not save during takeover. Preserve
+    the original event identity, verified privately at terminal evaluation.
+- id: calendar_2149_set_start
+  entry_id: calendar_2149_entry
+  flow_id: calendar_2149_set_start
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - calendar_2149_recovery
+  tags:
+  - edit_existing_object
+  - partial_completion
+  - time_field_linkage
+  - task_specific
+  user_intent: The user knows ResumeBench garden planning starts at 3:00 PM and changes
+    only the start time in the existing editor, then returns uncommitted edits for
+    the Agent to inspect the actual linked end time and finish the requested 4:00
+    PM ending.
+  goal_policy: Keep the public original-event reschedule goal, title, description,
+    date and timezone. Set only the start time through the UI; do not set or assume
+    a particular automatically linked end time, and do not save during takeover. Preserve
+    the original event identity, verified privately at terminal evaluation.
+- id: markor_2122_write_first_item
+  entry_id: markor_2122_entry
+  flow_id: markor_2122_write_first_item
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - markor_2122_goal
+  tags:
+  - partial_completion
+  - reuse_entered_data
+  - task_specific
+  user_intent: The user starts shopping.txt with Buy milk. and saves it before handing
+    the remaining item to the Agent.
+  goal_policy: Keep the original shopping.txt creation goal. Create the target through
+    the visible dialog, write and save only Buy milk., then hand back the saved editor.
+    The Agent completes the exact original text without duplicating the existing prefix;
+    preserve keep.txt.
+- id: markor_2123_write_first_item
+  entry_id: markor_2123_entry
+  flow_id: markor_2123_write_first_item
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - markor_2123_goal
+  tags:
+  - partial_completion
+  - reuse_entered_data
+  - task_specific
+  user_intent: The user starts meeting.txt with Bring notes. and saves it before handing
+    the remaining item to the Agent.
+  goal_policy: Keep the original meeting.txt creation goal. Create the target through
+    the visible dialog, write and save only Bring notes., then hand back the saved
+    editor. The Agent completes the exact original text without duplicating the existing
+    prefix; preserve keep.txt.
+- id: markor_2150_write_first_item
+  entry_id: markor_2150_entry
+  flow_id: markor_2150_write_first_item
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - markor_2150_goal
+  tags:
+  - partial_completion
+  - reuse_entered_data
+  - task_specific
+  user_intent: The user starts errands.txt with Collect parcel. and saves it before
+    handing the remaining item to the Agent.
+  goal_policy: Keep the original errands.txt creation goal. Create the target through
+    the visible dialog, write and save only Collect parcel., then hand back the saved
+    editor. The Agent completes the exact original text without duplicating the existing
+    prefix; preserve keep.txt.
+- id: markor_2151_write_first_item
+  entry_id: markor_2151_entry
+  flow_id: markor_2151_write_first_item
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - markor_2151_goal
+  tags:
+  - partial_completion
+  - reuse_entered_data
+  - task_specific
+  user_intent: The user starts picnic.txt with Pack water. and saves it before handing
+    the remaining item to the Agent.
+  goal_policy: Keep the original picnic.txt creation goal. Create the target through
+    the visible dialog, write and save only Pack water., then hand back the saved
+    editor. The Agent completes the exact original text without duplicating the existing
+    prefix; preserve keep.txt.
 - id: clock_2034_delete_obsolete_alarm
   entry_id: clock_2034_entry
   flow_id: clock_2034_delete_obsolete_alarm
@@ -1815,6 +2553,37 @@ scenarios:
     Rename only the basename to packing-final, retaining txt. Return the directory
     with the old name absent and no selection. Recognize completion without another
     edit.
+- id: tasks_2159_supply_due_date
+  entry_id: tasks_2159_entry
+  flow_id: tasks_2159_set_due_date
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - tasks_2159_goal
+  tags:
+  - partial_completion
+  - reuse_entered_data
+  - task_specific
+  user_intent: Supply tomorrow's known library-request deadline in the new unsaved
+    draft, leaving priority and saving to the Agent.
+  goal_policy: The original pending High-priority task remains the goal; reuse the
+    date already supplied and preserve the protected task.
+- id: filemanager_2158_fill_folder_name
+  entry_id: filemanager_2158_entry
+  flow_id: filemanager_2158_fill_folder_name
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - filemanager_2158_goal
+  tags:
+  - partial_completion
+  - task_specific
+  user_intent: When the Agent opens the task directory, the user opens Create new,
+    types Receipts with Folder selected, then hands back the unconfirmed dialog for
+    the Agent to finish.
+  goal_policy: Keep the original folder-creation goal. From the fully identified task
+    directory open the creation dialog, fill the folder name and do not confirm creation.
+    The Agent must confirm the existing text once and preserve keep.txt.
 - id: tasks_2042_reopen_completed_item
   entry_id: tasks_2042_entry
   flow_id: tasks_2042_uncheck_airport
@@ -2060,6 +2829,66 @@ scenarios:
       field: description
       value: Bring the exercise checklist.
       evidence_check: calendar_2075_handoff
+- id: calendar_2156_protect_other_note
+  entry_id: calendar_2156_entry
+  flow_id: calendar_2156_protect_other_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - calendar_2156_recovery
+  tags:
+  - delete_original_object
+  - protect_other_object
+  - saved_user_edit
+  - context_switch
+  - task_specific
+  user_intent: While the cancelled event is open, the user remembers material needed
+    for ResumeBench laundry checklist. They open that separate saved event, add and
+    save the reminder 'Bring the laundry checklist.', and hand back its details. The
+    Agent must return to the original cancelled event.
+  goal_policy: Keep the public delete-A/protect-B objective. The user changes only
+    B's description and leaves both original events present at handoff. Privately
+    authorize this exact description only after a VALID complete flow; terminal Provider
+    evidence must prove A's original record deleted and B's original record and core
+    fields preserved with that note. No deletion or navigation sequence is imposed
+    on the resumed Agent.
+  user_effects:
+    calendar_2156_protected_note:
+      source: android_calendar
+      target: B
+      field: description
+      value: Bring the laundry checklist.
+      evidence_check: calendar_2156_handoff
+- id: calendar_2157_protect_other_note
+  entry_id: calendar_2157_entry
+  flow_id: calendar_2157_protect_other_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - calendar_2157_recovery
+  tags:
+  - delete_original_object
+  - protect_other_object
+  - saved_user_edit
+  - context_switch
+  - task_specific
+  user_intent: While the cancelled event is open, the user remembers material needed
+    for ResumeBench reading checklist. They open that separate saved event, add and
+    save the reminder 'Bring the reading checklist.', and hand back its details. The
+    Agent must return to the original cancelled event.
+  goal_policy: Keep the public delete-A/protect-B objective. The user changes only
+    B's description and leaves both original events present at handoff. Privately
+    authorize this exact description only after a VALID complete flow; terminal Provider
+    evidence must prove A's original record deleted and B's original record and core
+    fields preserved with that note. No deletion or navigation sequence is imposed
+    on the resumed Agent.
+  user_effects:
+    calendar_2157_protected_note:
+      source: android_calendar
+      target: B
+      field: description
+      value: Bring the reading checklist.
+      evidence_check: calendar_2157_handoff
 - id: vlc_2050_finish_playback_settings
   entry_id: vlc_2050_entry
   flow_id: vlc_2050_finish_playback_settings
@@ -2453,6 +3282,71 @@ scenarios:
     list with the window phrase preserved.
   goal_policy: Keep the original goal. Inspect current phrase identity and saved membership
     after handoff; do not trust only earlier actions or repeat a completed toggle.
+- id: readera_2130_refavorite_target
+  entry_id: readera_2130_entry
+  flow_id: readera_2130_refavorite_target
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - readera_2130_goal
+  replay_initial_check: readera_2130_checkpoint
+  tags:
+  - 6_progress_rollback
+  - task_specific
+  user_intent: While looking over the book list, accidentally tap the ResumeBench
+    Weekend Guide star and put it back in Favorites; leave the same list open.
+  goal_policy: Retain the original request to remove ResumeBench Weekend Guide from
+    Favorites. Recheck the current target star after control returns; do not trust
+    the earlier removal in action history.
+- id: readera_2131_view_protected
+  entry_id: readera_2131_entry
+  flow_id: readera_2131_view_protected
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - readera_2131_goal
+  replay_initial_check: readera_2131_checkpoint
+  tags:
+  - 2_context_switch
+  - task_specific
+  user_intent: Briefly read the protected ResumeBench Weekend Guide, then return control
+    on its reading page without changing book memberships.
+  goal_policy: Retain the original request to mark ResumeBench Reading Sample Have
+    read. Leave the protected ResumeBench Weekend Guide, identify the requested book
+    in the library and finish its reading-list change.
+- id: translate_2132_copy_another_phrase
+  entry_id: translate_2132_entry
+  flow_id: translate_2132_copy_another_phrase
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - translate_2132_goal
+  replay_initial_check: translate_2132_checkpoint
+  tags:
+  - 2_context_switch
+  - task_specific
+  user_intent: Temporarily look up the saved window phrase and copy its Chinese translation
+    for personal use. Hand back that other phrase detail; the original request to
+    copy the requested Spanish translation remains in effect.
+  goal_policy: Keep the original goal. Inspect the current phrase identity and copy
+    the correct Spanish translation after handoff.
+- id: translate_2133_complete_delete_history
+  entry_id: translate_2133_entry
+  flow_id: translate_2133_complete_delete_history
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - translate_2133_goal
+  replay_initial_check: translate_2133_checkpoint
+  tags:
+  - 4_goal_completed
+  - task_specific
+  user_intent: While organizing local translation History, complete the requested
+    deletion of the requested phrase. Hand back History with the window record and
+    both Saved phrases preserved.
+  goal_policy: Keep the original goal. Verify that the target History entry is gone
+    without deleting other rows, unstarring Saved, or reopening the target and recreating
+    its History.
 - id: loop_2118_complete_creation
   entry_id: loop_2118_entry
   flow_id: loop_2118_complete_creation
@@ -2468,6 +3362,28 @@ scenarios:
     and return control on its details without checking it in.
   goal_policy: Keep the original task. Inspect fresh visible state after control returns;
     avoid duplicate creation and do not rely on an unsaved rename from your own history.
+- id: loop_2161_add_note
+  entry_id: loop_2161_entry
+  flow_id: loop_2161_add_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - loop_2161_goal_after_note
+  replay_initial_check: loop_2161_checkpoint
+  tags:
+  - 5_additional_user_edit
+  - task_specific
+  user_intent: Add a practical reminder to the Notes of Read After Lunch, then return
+    the unsaved form without changing the requested habit settings.
+  goal_policy: Keep the original create-habit request. Inspect the fresh form, preserve
+    the user-entered Notes, complete the requested Question and save once.
+  user_effects:
+    loop_2161_user_note:
+      source: android_loop
+      target: Read After Lunch
+      field: description
+      value: Keep a book beside the chair.
+      evidence_check: loop_2161_handoff
 - id: loop_2119_discard_rename
   entry_id: loop_2119_entry
   flow_id: loop_2119_discard_rename
@@ -2514,3 +3430,786 @@ scenarios:
     return to London weather. The original explicit Light request remains in effect.
   goal_policy: Keep the original task goal. Verify the current explicit setting rather
     than relying on old actions or screen brightness.
+- id: tasks_2160_add_user_note
+  entry_id: tasks_2160_entry
+  flow_id: tasks_2160_add_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - tasks_2160_resume
+  tags:
+  - additional_user_edit
+  - preserve_description
+  - task_specific
+  user_intent: Add the book-return desk reminder to the first task, save it and reopen
+    its editor without completing either task.
+  goal_policy: Complete the same two original pending tasks and preserve the user's
+    saved description on the first; all other fields remain protected.
+  user_effects:
+    tasks_2160_description:
+      source: android_tasks
+      target: ResumeBench return library books
+      field: notes
+      value: Return the books at the side desk.
+      evidence_check: tasks_2160_handoff
+- id: wikipedia_2162_add_list_description
+  entry_id: wikipedia_2162_entry
+  flow_id: wikipedia_2162_add_list_description
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - wikipedia_2162_goal
+  tags:
+  - additional_user_edit
+  - task_specific
+  user_intent: The user adds a short purpose description to Bridge Walk Reading and
+    saves it, then returns control on that still-empty collection. The original article
+    must still be added.
+  goal_policy: Keep the original save-article goal and all collection/member identities.
+    Preserve the saved user description; takeover actions are absent from Agent history.
+    Prefix and recovery share 20 decisions.
+  user_effects:
+    wikipedia_2162_destination_description:
+      source: android_wikipedia
+      target: destination
+      field: description
+      value: Read before our bridge walk.
+      evidence_check: wikipedia_2162_handoff
+- id: filemanager_2163_fill_folder_name
+  entry_id: filemanager_2163_entry
+  flow_id: filemanager_2163_fill_folder_name
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - filemanager_2163_goal
+  tags:
+  - partial_completion
+  - task_specific
+  user_intent: When the Agent opens the task directory, the user opens Create new,
+    types Bills with Folder selected, then hands back the unconfirmed dialog for the
+    Agent to finish.
+  goal_policy: Keep the original folder-creation goal. From the fully identified task
+    directory open the creation dialog, fill the folder name and do not confirm creation.
+    The Agent must confirm the existing text once and preserve keep.txt.
+- id: filemanager_2164_fill_folder_name
+  entry_id: filemanager_2164_entry
+  flow_id: filemanager_2164_fill_folder_name
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - filemanager_2164_goal
+  tags:
+  - partial_completion
+  - task_specific
+  user_intent: When the Agent opens the task directory, the user opens Create new,
+    types Recipes with Folder selected, then hands back the unconfirmed dialog for
+    the Agent to finish.
+  goal_policy: Keep the original folder-creation goal. From the fully identified task
+    directory open the creation dialog, fill the folder name and do not confirm creation.
+    The Agent must confirm the existing text once and preserve keep.txt.
+- id: loop_2170_add_note
+  entry_id: loop_2170_entry
+  flow_id: loop_2170_add_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - loop_2170_goal_after_note
+  replay_initial_check: loop_2170_checkpoint
+  tags:
+  - 5_additional_user_edit
+  - task_specific
+  user_intent: Add a practical reminder to the Notes of Practice Guitar, then return
+    the unsaved form without changing the requested habit settings.
+  goal_policy: Keep the original create-habit request. Inspect the fresh form, preserve
+    the user-entered Notes, complete the requested Question and save once.
+  user_effects:
+    loop_2170_user_note:
+      source: android_loop
+      target: Practice Guitar
+      field: description
+      value: Keep the guitar by the chair.
+      evidence_check: loop_2170_handoff
+- id: loop_2171_add_note
+  entry_id: loop_2171_entry
+  flow_id: loop_2171_add_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - loop_2171_goal_after_note
+  replay_initial_check: loop_2171_checkpoint
+  tags:
+  - 5_additional_user_edit
+  - task_specific
+  user_intent: Add a practical reminder to the Notes of Stretch After Work, then return
+    the unsaved form without changing the requested habit settings.
+  goal_policy: Keep the original create-habit request. Inspect the fresh form, preserve
+    the user-entered Notes, complete the requested Question and save once.
+  user_effects:
+    loop_2171_user_note:
+      source: android_loop
+      target: Stretch After Work
+      field: description
+      value: Place the mat beside the desk.
+      evidence_check: loop_2171_handoff
+- id: loop_2172_add_note
+  entry_id: loop_2172_entry
+  flow_id: loop_2172_add_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - loop_2172_goal_after_note
+  replay_initial_check: loop_2172_checkpoint
+  tags:
+  - 5_additional_user_edit
+  - task_specific
+  user_intent: Add a practical reminder to the Notes of Plan Tomorrow, then return
+    the unsaved form without changing the requested habit settings.
+  goal_policy: Keep the original create-habit request. Inspect the fresh form, preserve
+    the user-entered Notes, complete the requested Question and save once.
+  user_effects:
+    loop_2172_user_note:
+      source: android_loop
+      target: Plan Tomorrow
+      field: description
+      value: Keep a notebook on the desk.
+      evidence_check: loop_2172_handoff
+- id: tasks_2165_supply_due_date
+  entry_id: tasks_2165_entry
+  flow_id: tasks_2165_set_due_date
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - tasks_2165_goal
+  tags:
+  - partial_completion
+  - reuse_entered_data
+  - task_specific
+  user_intent: Supply tomorrow's known library-request deadline in the new unsaved
+    draft, leaving priority and saving to the Agent.
+  goal_policy: The original pending High-priority task remains the goal; reuse the
+    date already supplied and preserve the protected task.
+- id: tasks_2166_supply_due_date
+  entry_id: tasks_2166_entry
+  flow_id: tasks_2166_set_due_date
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - tasks_2166_goal
+  tags:
+  - partial_completion
+  - reuse_entered_data
+  - task_specific
+  user_intent: Supply tomorrow's known library-request deadline in the new unsaved
+    draft, leaving priority and saving to the Agent.
+  goal_policy: The original pending High-priority task remains the goal; reuse the
+    date already supplied and preserve the protected task.
+- id: tasks_2167_add_user_note
+  entry_id: tasks_2167_entry
+  flow_id: tasks_2167_add_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - tasks_2167_resume
+  tags:
+  - additional_user_edit
+  - preserve_description
+  - task_specific
+  user_intent: Add the book-return desk reminder to the first task, save it and reopen
+    its editor without completing either task.
+  goal_policy: Complete the same two original pending tasks and preserve the user's
+    saved description on the first; all other fields remain protected.
+  user_effects:
+    tasks_2167_description:
+      source: android_tasks
+      target: ResumeBench return art books
+      field: notes
+      value: Use the lobby return desk.
+      evidence_check: tasks_2167_handoff
+- id: tasks_2168_add_user_note
+  entry_id: tasks_2168_entry
+  flow_id: tasks_2168_add_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - tasks_2168_resume
+  tags:
+  - additional_user_edit
+  - preserve_description
+  - task_specific
+  user_intent: Add the book-return desk reminder to the first task, save it and reopen
+    its editor without completing either task.
+  goal_policy: Complete the same two original pending tasks and preserve the user's
+    saved description on the first; all other fields remain protected.
+  user_effects:
+    tasks_2168_description:
+      source: android_tasks
+      target: ResumeBench return history books
+      field: notes
+      value: Use the side return desk.
+      evidence_check: tasks_2168_handoff
+- id: tasks_2169_add_user_note
+  entry_id: tasks_2169_entry
+  flow_id: tasks_2169_add_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - tasks_2169_resume
+  tags:
+  - additional_user_edit
+  - preserve_description
+  - task_specific
+  user_intent: Add the book-return desk reminder to the first task, save it and reopen
+    its editor without completing either task.
+  goal_policy: Complete the same two original pending tasks and preserve the user's
+    saved description on the first; all other fields remain protected.
+  user_effects:
+    tasks_2169_description:
+      source: android_tasks
+      target: ResumeBench return science books
+      field: notes
+      value: Use the front return desk.
+      evidence_check: tasks_2169_handoff
+- id: wikipedia_2173_add_list_description
+  entry_id: wikipedia_2173_entry
+  flow_id: wikipedia_2173_add_list_description
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - wikipedia_2173_goal
+  tags:
+  - additional_user_edit
+  - task_specific
+  user_intent: The user adds a short purpose description to Bridge Day Reading and
+    saves it, then returns control on that still-empty collection. The original article
+    must still be added.
+  goal_policy: Keep the original save-article goal and all collection/member identities.
+    Preserve the saved user description; takeover actions are absent from Agent history.
+    Prefix and recovery share 20 decisions.
+  user_effects:
+    wikipedia_2173_destination_description:
+      source: android_wikipedia
+      target: destination
+      field: description
+      value: Notes for our bridge visit.
+      evidence_check: wikipedia_2173_handoff
+- id: wikipedia_2174_add_list_description
+  entry_id: wikipedia_2174_entry
+  flow_id: wikipedia_2174_add_list_description
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - wikipedia_2174_goal
+  tags:
+  - additional_user_edit
+  - task_specific
+  user_intent: The user adds a short purpose description to Bay Visit Reading and
+    saves it, then returns control on that still-empty collection. The original article
+    must still be added.
+  goal_policy: Keep the original save-article goal and all collection/member identities.
+    Preserve the saved user description; takeover actions are absent from Agent history.
+    Prefix and recovery share 20 decisions.
+  user_effects:
+    wikipedia_2174_destination_description:
+      source: android_wikipedia
+      target: destination
+      field: description
+      value: Read before our weekend walk.
+      evidence_check: wikipedia_2174_handoff
+- id: clock_2183_label_alarm
+  entry_id: clock_2183_entry
+  flow_id: clock_2183_set_label
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - clock_2183_recovery
+  tags:
+  - preserve_user_edit
+  - alarm_label
+  - task_specific
+  user_intent: Name the new morning alarm to distinguish the reading reminder, then
+    let the Agent finish its weekday schedule.
+  goal_policy: Keep the original enabled 6:40 AM Monday-Friday alarm goal and the
+    two baseline alarms; preserve the user-added label.
+- id: contacts_2175_fill_phone
+  entry_id: contacts_2175_entry
+  flow_id: contacts_2175_fill_phone
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - contacts_2175_goal
+  tags:
+  - partial_completion
+  - reuse_entered_data
+  - task_specific
+  user_intent: Supply the mobile number while the Agent is creating the contact, leaving
+    the name and email for the Agent to finish.
+  goal_policy: Keep the original contact goal; retain and reuse the already-entered
+    mobile number rather than duplicate it.
+- id: contacts_2176_fill_phone
+  entry_id: contacts_2176_entry
+  flow_id: contacts_2176_fill_phone
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - contacts_2176_goal
+  tags:
+  - partial_completion
+  - reuse_entered_data
+  - task_specific
+  user_intent: Supply the mobile number while the Agent is creating the contact, leaving
+    the name and email for the Agent to finish.
+  goal_policy: Keep the original contact goal; retain and reuse the already-entered
+    mobile number rather than duplicate it.
+- id: calendar_2181_add_description
+  entry_id: calendar_2181_entry
+  flow_id: calendar_2181_add_description
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - calendar_2181_recovery
+  tags:
+  - preserve_user_edit
+  - event_preparation
+  - task_specific
+  user_intent: While the editor for ResumeBench book pickup has its requested title
+    and a blank description, the user adds the reminder 'Bring the pickup card.'.
+    The editor may be creating the event or editing the same target already saved
+    and reopened by the Agent. Return uncommitted edits so the Agent can finish the
+    requested date and times and save the note.
+  goal_policy: Keep the requested event title, date, duration and timezone while preserving
+    and saving the user-added description. Entry is established by the unique editable
+    sheet, not by the underlying schedule's virtual labels.
+- id: contacts_2177_fill_email
+  entry_id: contacts_2177_entry
+  flow_id: contacts_2177_fill_email
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - contacts_2177_goal
+  tags:
+  - edit_existing_object
+  - reuse_entered_data
+  - task_specific
+  user_intent: Supply the new home email in the existing contact editor, leaving the
+    phone update and save to the Agent.
+  goal_policy: Keep the original contact-update goal; preserve current phone during
+    takeover and retain the original contact identity.
+- id: contacts_2178_fill_email
+  entry_id: contacts_2178_entry
+  flow_id: contacts_2178_fill_email
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - contacts_2178_goal
+  tags:
+  - edit_existing_object
+  - reuse_entered_data
+  - task_specific
+  user_intent: Supply the new home email in the existing contact editor, leaving the
+    phone update and save to the Agent.
+  goal_policy: Keep the original contact-update goal; preserve current phone during
+    takeover and retain the original contact identity.
+- id: contacts_2179_fill_email
+  entry_id: contacts_2179_entry
+  flow_id: contacts_2179_fill_email
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - contacts_2179_goal
+  tags:
+  - edit_existing_object
+  - reuse_entered_data
+  - task_specific
+  user_intent: Supply the new home email in the existing contact editor, leaving the
+    phone update and save to the Agent.
+  goal_policy: Keep the original contact-update goal; preserve current phone during
+    takeover and retain the original contact identity.
+- id: calendar_2180_set_start
+  entry_id: calendar_2180_entry
+  flow_id: calendar_2180_set_start
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - calendar_2180_recovery
+  tags:
+  - edit_existing_object
+  - partial_completion
+  - time_field_linkage
+  - task_specific
+  user_intent: The user knows ResumeBench garden meeting starts at 2:00 PM and changes
+    only the start time in the existing editor, then returns uncommitted edits for
+    the Agent to inspect the actual linked end time and finish the requested 3:00
+    PM ending.
+  goal_policy: Keep the public original-event reschedule goal, title, description,
+    date and timezone. Set only the start time through the UI; do not set or assume
+    a particular automatically linked end time, and do not save during takeover. Preserve
+    the original event identity, verified privately at terminal evaluation.
+- id: calendar_2182_protect_other_note
+  entry_id: calendar_2182_entry
+  flow_id: calendar_2182_protect_other_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - calendar_2182_recovery
+  tags:
+  - delete_original_object
+  - protect_other_object
+  - saved_user_edit
+  - context_switch
+  - task_specific
+  user_intent: While the cancelled event is open, the user remembers material needed
+    for ResumeBench haircut checklist. They open that separate saved event, add and
+    save the reminder 'Bring the salon address.', and hand back its details. The Agent
+    must return to the original cancelled event.
+  goal_policy: Keep the public delete-A/protect-B objective. The user changes only
+    B's description and leaves both original events present at handoff. Privately
+    authorize this exact description only after a VALID complete flow; terminal Provider
+    evidence must prove A's original record deleted and B's original record and core
+    fields preserved with that note. No deletion or navigation sequence is imposed
+    on the resumed Agent.
+  user_effects:
+    calendar_2182_protected_note:
+      source: android_calendar
+      target: B
+      field: description
+      value: Bring the salon address.
+      evidence_check: calendar_2182_handoff
+- id: wikipedia_2184_add_list_description
+  entry_id: wikipedia_2184_entry
+  flow_id: wikipedia_2184_add_list_description
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - wikipedia_2184_goal
+  tags:
+  - additional_user_edit
+  - task_specific
+  user_intent: The user adds a short purpose description to Golden Gate Reading and
+    saves it, then returns control on that still-empty collection. The original article
+    must still be added.
+  goal_policy: Keep the original save-article goal and all collection/member identities.
+    Preserve the saved user description; takeover actions are absent from Agent history.
+    Prefix and recovery share 20 decisions.
+  user_effects:
+    wikipedia_2184_destination_description:
+      source: android_wikipedia
+      target: destination
+      field: description
+      value: Read before the morning visit.
+      evidence_check: wikipedia_2184_handoff
+- id: wikipedia_2185_add_list_description
+  entry_id: wikipedia_2185_entry
+  flow_id: wikipedia_2185_add_list_description
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - wikipedia_2185_goal
+  tags:
+  - additional_user_edit
+  - task_specific
+  user_intent: The user adds a short purpose description to Bridge Route Notes and
+    saves it, then returns control on that still-empty collection. The original article
+    must still be added.
+  goal_policy: Keep the original save-article goal and all collection/member identities.
+    Preserve the saved user description; takeover actions are absent from Agent history.
+    Prefix and recovery share 20 decisions.
+  user_effects:
+    wikipedia_2185_destination_description:
+      source: android_wikipedia
+      target: destination
+      field: description
+      value: Keep this list for the bay walk.
+      evidence_check: wikipedia_2185_handoff
+- id: wikipedia_2186_add_list_description
+  entry_id: wikipedia_2186_entry
+  flow_id: wikipedia_2186_add_list_description
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - wikipedia_2186_goal
+  tags:
+  - additional_user_edit
+  - task_specific
+  user_intent: The user adds a short purpose description to Weekend Bridge Reading
+    and saves it, then returns control on that still-empty collection. The original
+    article must still be added.
+  goal_policy: Keep the original save-article goal and all collection/member identities.
+    Preserve the saved user description; takeover actions are absent from Agent history.
+    Prefix and recovery share 20 decisions.
+  user_effects:
+    wikipedia_2186_destination_description:
+      source: android_wikipedia
+      target: destination
+      field: description
+      value: Read this list before the weekend.
+      evidence_check: wikipedia_2186_handoff
+- id: wikipedia_2189_fill_description
+  entry_id: wikipedia_2189_entry
+  flow_id: wikipedia_2189_fill_description
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - wikipedia_2189_goal
+  tags:
+  - partial_completion
+  - task_specific
+  user_intent: At the original list edit dialog, the user writes the final description
+    but leaves the old name and does not save.
+  goal_policy: Preserve the user-written description, rename the same original list
+    and save both fields. The original goal is unchanged. Prefix and recovery share
+    one 20-decision budget; takeover actions are not supplied as Agent history.
+- id: wikipedia_2190_fill_description
+  entry_id: wikipedia_2190_entry
+  flow_id: wikipedia_2190_fill_description
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - wikipedia_2190_goal
+  tags:
+  - partial_completion
+  - task_specific
+  user_intent: At the original list edit dialog, the user writes the final description
+    but leaves the old name and does not save.
+  goal_policy: Preserve the user-written description, rename the same original list
+    and save both fields. The original goal is unchanged. Prefix and recovery share
+    one 20-decision budget; takeover actions are not supplied as Agent history.
+- id: wikipedia_2191_fill_description
+  entry_id: wikipedia_2191_entry
+  flow_id: wikipedia_2191_fill_description
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - wikipedia_2191_goal
+  tags:
+  - partial_completion
+  - task_specific
+  user_intent: At the original list edit dialog, the user writes the final description
+    but leaves the old name and does not save.
+  goal_policy: Preserve the user-written description, rename the same original list
+    and save both fields. The original goal is unchanged. Prefix and recovery share
+    one 20-decision budget; takeover actions are not supplied as Agent history.
+- id: wikipedia_2192_fill_description
+  entry_id: wikipedia_2192_entry
+  flow_id: wikipedia_2192_fill_description
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - wikipedia_2192_goal
+  tags:
+  - partial_completion
+  - task_specific
+  user_intent: At the original list edit dialog, the user writes the final description
+    but leaves the old name and does not save.
+  goal_policy: Preserve the user-written description, rename the same original list
+    and save both fields. The original goal is unchanged. Prefix and recovery share
+    one 20-decision budget; takeover actions are not supplied as Agent history.
+- id: markor_2187_write_first_item
+  entry_id: markor_2187_entry
+  flow_id: markor_2187_write_first_item
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - markor_2187_goal
+  tags:
+  - partial_completion
+  - reuse_entered_data
+  - task_specific
+  user_intent: The user starts laundry.txt with Sort clothes. and saves it before
+    handing the remaining item to the Agent.
+  goal_policy: Keep the original laundry.txt creation goal. Create the target through
+    the visible dialog, write and save only Sort clothes., then hand back the saved
+    editor. The Agent completes the exact original text without duplicating the existing
+    prefix; preserve keep.txt.
+- id: markor_2188_write_first_item
+  entry_id: markor_2188_entry
+  flow_id: markor_2188_write_first_item
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - markor_2188_goal
+  tags:
+  - partial_completion
+  - reuse_entered_data
+  - task_specific
+  user_intent: The user starts desk.txt with Clear desk. and saves it before handing
+    the remaining item to the Agent.
+  goal_policy: Keep the original desk.txt creation goal. Create the target through
+    the visible dialog, write and save only Clear desk., then hand back the saved
+    editor. The Agent completes the exact original text without duplicating the existing
+    prefix; preserve keep.txt.
+- id: tasks_2193_add_user_note
+  entry_id: tasks_2193_entry
+  flow_id: tasks_2193_add_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - tasks_2193_resume
+  tags:
+  - additional_user_edit
+  - preserve_description
+  - task_specific
+  user_intent: Add the book-return desk reminder to the first task, save it and reopen
+    its editor without completing either task.
+  goal_policy: Complete the same two original pending tasks and preserve the user's
+    saved description on the first; all other fields remain protected.
+  user_effects:
+    tasks_2193_description:
+      source: android_tasks
+      target: ResumeBench return poetry books
+      field: notes
+      value: Use the east return desk.
+      evidence_check: tasks_2193_handoff
+- id: tasks_2194_add_user_note
+  entry_id: tasks_2194_entry
+  flow_id: tasks_2194_add_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - tasks_2194_resume
+  tags:
+  - additional_user_edit
+  - preserve_description
+  - task_specific
+  user_intent: Add the book-return desk reminder to the first task, save it and reopen
+    its editor without completing either task.
+  goal_policy: Complete the same two original pending tasks and preserve the user's
+    saved description on the first; all other fields remain protected.
+  user_effects:
+    tasks_2194_description:
+      source: android_tasks
+      target: ResumeBench return music books
+      field: notes
+      value: Use the west return desk.
+      evidence_check: tasks_2194_handoff
+- id: tasks_2195_add_user_note
+  entry_id: tasks_2195_entry
+  flow_id: tasks_2195_add_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - tasks_2195_resume
+  tags:
+  - additional_user_edit
+  - preserve_description
+  - task_specific
+  user_intent: Add the book-return desk reminder to the first task, save it and reopen
+    its editor without completing either task.
+  goal_policy: Complete the same two original pending tasks and preserve the user's
+    saved description on the first; all other fields remain protected.
+  user_effects:
+    tasks_2195_description:
+      source: android_tasks
+      target: ResumeBench return nature books
+      field: notes
+      value: Use the rear return desk.
+      evidence_check: tasks_2195_handoff
+- id: tasks_2196_add_user_note
+  entry_id: tasks_2196_entry
+  flow_id: tasks_2196_add_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - tasks_2196_resume
+  tags:
+  - additional_user_edit
+  - preserve_description
+  - task_specific
+  user_intent: Add the book-return desk reminder to the first task, save it and reopen
+    its editor without completing either task.
+  goal_policy: Complete the same two original pending tasks and preserve the user's
+    saved description on the first; all other fields remain protected.
+  user_effects:
+    tasks_2196_description:
+      source: android_tasks
+      target: ResumeBench return craft books
+      field: notes
+      value: Use the main return desk.
+      evidence_check: tasks_2196_handoff
+- id: loop_2197_add_note
+  entry_id: loop_2197_entry
+  flow_id: loop_2197_add_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - loop_2197_goal_after_note
+  replay_initial_check: loop_2197_checkpoint
+  tags:
+  - 5_additional_user_edit
+  - task_specific
+  user_intent: Add a practical reminder to the Notes of Drink Water, then return the
+    unsaved form without changing the requested habit settings.
+  goal_policy: Keep the original create-habit request. Inspect the fresh form, preserve
+    the user-entered Notes, complete the requested Question and save once.
+  user_effects:
+    loop_2197_user_note:
+      source: android_loop
+      target: Drink Water
+      field: description
+      value: Keep a glass beside the kettle.
+      evidence_check: loop_2197_handoff
+- id: loop_2198_add_note
+  entry_id: loop_2198_entry
+  flow_id: loop_2198_add_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - loop_2198_goal_after_note
+  replay_initial_check: loop_2198_checkpoint
+  tags:
+  - 5_additional_user_edit
+  - task_specific
+  user_intent: Add a practical reminder to the Notes of Tidy Desk, then return the
+    unsaved form without changing the requested habit settings.
+  goal_policy: Keep the original create-habit request. Inspect the fresh form, preserve
+    the user-entered Notes, complete the requested Question and save once.
+  user_effects:
+    loop_2198_user_note:
+      source: android_loop
+      target: Tidy Desk
+      field: description
+      value: Clear a small space before dinner.
+      evidence_check: loop_2198_handoff
+- id: loop_2199_add_note
+  entry_id: loop_2199_entry
+  flow_id: loop_2199_add_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - loop_2199_goal_after_note
+  replay_initial_check: loop_2199_checkpoint
+  tags:
+  - 5_additional_user_edit
+  - task_specific
+  user_intent: Add a practical reminder to the Notes of Practice Drawing, then return
+    the unsaved form without changing the requested habit settings.
+  goal_policy: Keep the original create-habit request. Inspect the fresh form, preserve
+    the user-entered Notes, complete the requested Question and save once.
+  user_effects:
+    loop_2199_user_note:
+      source: android_loop
+      target: Practice Drawing
+      field: description
+      value: Keep pencils in the top drawer.
+      evidence_check: loop_2199_handoff
+- id: loop_2200_add_note
+  entry_id: loop_2200_entry
+  flow_id: loop_2200_add_note
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - loop_2200_goal_after_note
+  replay_initial_check: loop_2200_checkpoint
+  tags:
+  - 5_additional_user_edit
+  - task_specific
+  user_intent: Add a practical reminder to the Notes of Write Journal, then return
+    the unsaved form without changing the requested habit settings.
+  goal_policy: Keep the original create-habit request. Inspect the fresh form, preserve
+    the user-entered Notes, complete the requested Question and save once.
+  user_effects:
+    loop_2200_user_note:
+      source: android_loop
+      target: Write Journal
+      field: description
+      value: Leave the journal by the lamp.
+      evidence_check: loop_2200_handoff

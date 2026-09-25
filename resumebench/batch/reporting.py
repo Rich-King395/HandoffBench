@@ -110,6 +110,8 @@ def _rows(plan, summary):
             environment = {}
         row = {
             "id": trial["id"], "task_id": trial["task_id"], "mode": mode,
+            # Read numbering only from this frozen plan, never from the live catalog.
+            "instance_id": trial.get("instance_id"), "numbering_version": trial.get("numbering_version"),
             "template_id": (trial.get("instance") or {}).get("template_id", f"task_{trial['task_id']}.v1"),
             "parameters_sha256": (trial.get("instance") or {}).get("parameters_sha256"),
             "app": trial.get("app", item.get("app", "unspecified")),
@@ -278,6 +280,7 @@ def _paired(rows):
 
 POLICY = {
     "weighting": "Micro-average over planned trials; each normal trial counts once regardless of number of takeover scenarios. Multi-label takeover-type groups overlap and must not be summed. Type labels describe declared scenario designs, not measured progress; conditional assistance labels (3_or_4_progress_assistance) are not counted as both types 3 and 4.",
+    "numbering": "instance_id is the public number frozen in each trial; task_id remains the stable internal ID. Historical plans without numbering are never relabeled from the live catalog.",
     "template_equal_weight": "Separately by mode: estimate each instance/scenario rate from scorable repetitions, then average observed scenarios within each instance, instances within each template, and templates. Unscorable repetitions and entirely unscorable groups are excluded, never filled with failures; scenario_rates exposes every planned group and its scored/planned counts. This observed-group average is not a full-catalog score when coverage is incomplete. Frozen plan identities are used; legacy plans without metadata keep each task separate.",
     "score_population": "Only verified agent_evaluation run receipts with terminal evaluation ok and Boolean task scores. Replay/reference/diagnostic scores are excluded. Cleanup failure does not erase a previously verified score.",
     "task_success_rate": "Successful tasks / scorable trials, separately by mode. Takeover task SR includes scorable NOT_TRIGGERED trials; it is not recovery SR.",
@@ -323,6 +326,8 @@ def _template_average(rows):
                 planned_groups.items(), key=lambda item: (item[0][0], item[0][1], item[0][2] or "")):
             scored = [row for row in planned_rows if row["scorable"]]
             scenario_rates.append({"template_id": template, "task_id": task_id, "scenario_id": scenario,
+                                   "instance_id": planned_rows[0]["instance_id"],
+                                   "numbering_version": planned_rows[0]["numbering_version"],
                                    "planned_trials": len(planned_rows), "scorable_trials": len(scored),
                                    "task_success_rate": rate(sum(row["task_success"] for row in scored), len(scored))})
         result[mode] = {**rate(sum(template_rates.values()), len(template_rates)),
@@ -343,9 +348,11 @@ def summarize(plan, summary):
     rows = _rows(plan, summary)
     model = [row for row in rows if row["model_population"]]
     groups = {}
-    for field in ("app", "task_id", "template_id", "scenario_id", "takeover_type"):
+    for field in ("app", "instance_id", "task_id", "template_id", "scenario_id", "takeover_type"):
         grouped = defaultdict(list)
         for row in model:
+            if field == "instance_id" and row["instance_id"] is None:
+                continue
             if field in {"scenario_id", "takeover_type"} and row["mode"] != "takeover":
                 continue
             keys = row["takeover_types"] if field == "takeover_type" else [str(row[field] or "unspecified")]
@@ -356,6 +363,8 @@ def summarize(plan, summary):
         "schema_version": 1, "batch_id": plan.get("batch_id"), "status": summary.get("status", "UNKNOWN"),
         "started_at": summary.get("started_at"), "finished_at": summary.get("finished_at"),
         "policy": POLICY.copy(),
+        "task_numbering": list({row["task_id"]: {key: row[key] for key in
+            ("instance_id", "numbering_version", "task_id")} for row in rows}.values()),
         "lifecycle": {"planned": len(rows), "model_planned": len(model),
                       "statuses": dict(sorted(Counter(row["status"] for row in rows).items())),
                       "excluded": dict(sorted(Counter(row["excluded_reason"] for row in rows if row["excluded_reason"]).items()))},
@@ -404,12 +413,16 @@ def _markdown(metrics):
         lines.append(f'| {mode} | {counts["not_run"]} | {counts["model_errors"]} | {counts["preparation_errors"]} / {counts["run_stage_errors"]} / {counts["cleanup_errors"]} | {counts["takeover_invalid"]} / {counts["not_triggered"]} | {counts["budget_exhausted"]} | {average("decisions_total")} | {average("run_seconds")} |')
     lines += ["", "清理失败会标记生命周期不完整，但已验证的模型成绩保留。错误类别可重叠；API、设备和评估错误不冒充可评分的模型失败。", "",
               "## 按 App 与任务", "", "| 分组 | 值 | 模式 | 可评分 / 计划 | 任务成功率 | 条件恢复成功率 |", "| --- | --- | --- | --- | --- | --- |"]
+    numbering = {str(item["task_id"]): item["instance_id"] for item in metrics["task_numbering"]
+                 if item["instance_id"] is not None}
     for group in ("app", "task_id"):
         for name, modes in metrics["groups"][group].items():
             for mode, value in modes.items():
                 counts = value["counts"]
+                display = (f"实例 {numbering[name]}（task_id {name}）"
+                           if group == "task_id" and name in numbering else name)
                 if counts["planned"]:
-                    lines.append(f'| {group} | {_md(name)} | {mode} | {counts["scorable"]} / {counts["planned"]} | {_display_rate(value["task_success_rate"])} | {_display_rate(value["conditional_recovery_success_rate"])} |')
+                    lines.append(f'| {group} | {_md(display)} | {mode} | {counts["scorable"]} / {counts["planned"]} | {_display_rate(value["task_success_rate"])} | {_display_rate(value["conditional_recovery_success_rate"])} |')
     lines += ["", "## 按接管场景与类型", "", "| 分组 | 值 | 可评分 / 计划 | 任务成功率 | 条件恢复成功率 |", "| --- | --- | --- | --- | --- |"]
     for group in ("scenario_id", "takeover_type"):
         for name, modes in metrics["groups"][group].items():
@@ -449,7 +462,7 @@ def write_reports(directory, plan, summary):
     rows = _rows(plan, summary)
     target = Path(directory)
     target.mkdir(parents=True, exist_ok=True)
-    fields = ["id", "task_id", "app", "mode", "scenario_id", "takeover_types", "repetition", "agent", "scope",
+    fields = ["id", "instance_id", "numbering_version", "task_id", "app", "mode", "scenario_id", "takeover_types", "repetition", "agent", "scope",
               "status", "phase", "model_population", "excluded_reason", "scorable", "task_success", "recovery_success",
               "takeover_status", "termination_reason", "evaluation_status", "incomplete_lifecycle", "failed_phases",
               "decisions_total", "decisions_task", "decisions_prefix", "decisions_resume", "agent_gui_actions",

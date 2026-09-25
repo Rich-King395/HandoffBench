@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "task_id": 2144,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_inbox",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.filemanager:id/item_name",
+          "text": "Inbox"
+        }
+      }
+    },
+    {
+      "name": "select_receipt",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 600
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.filemanager:id/item_name",
+          "text": "receipt.txt"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+              "text": "2144"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "open_selection_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "More options"
+        },
+        "ancestor": {
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/action_mode_bar"
+          }
+        }
+      }
+    },
+    {
+      "name": "choose_copy_not_move",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.filemanager:id/title",
+          "text": "Copy to"
+        }
+      }
+    },
+    {
+      "name": "picker_task_parent",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+          "text": "2144"
+        },
+        "ancestor": {
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_breadcrumbs"
+          }
+        }
+      }
+    },
+    {
+      "name": "choose_archive",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.filemanager:id/list_item_name",
+          "text": "Archive"
+        },
+        "ancestor": {
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/filepicker_list"
+          }
+        }
+      }
+    },
+    {
+      "name": "return_from_protected",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+          "text": "2144"
+        },
+        "ancestor": {
+          "equals": {
+            "resource-id": "org.fossify.filemanager:id/breadcrumbs"
+          }
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+              "text": "Protected"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/item_name",
+              "text": "keep.txt"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "inspect_archive",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.filemanager:id/item_name",
+          "text": "Archive"
+        }
+      }
+    },
+    {
+      "name": "recognize_completed_copy",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+              "text": "2144"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/breadcrumb_text",
+              "text": "Archive"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/item_name",
+              "text": "receipt.txt"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/item_name",
+              "text": "keep.txt"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/item_frame"
+            }
+          },
+          "count": 2
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/parentPanel"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.fossify.filemanager:id/action_mode_bar"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "description": "Public GUI engineering reference; no model and no private file evidence.",
+  "scenario_id": "filemanager_2144_complete_copy"
+}

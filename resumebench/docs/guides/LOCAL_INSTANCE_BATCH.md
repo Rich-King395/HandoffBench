@@ -47,7 +47,7 @@ Calendar的完整事件名均带 `ResumeBench` 前缀；日期在每次准备前
 以下命令仅预览本批十二实例的两模式计划，不连接设备或调用模型：
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2070 2071 2072 2073 2074 2075 2076 2077 2078 2079 2080 2081 \
   --agent qwen --device emulator-5556 \
   --appium-url http://127.0.0.1:4725 \

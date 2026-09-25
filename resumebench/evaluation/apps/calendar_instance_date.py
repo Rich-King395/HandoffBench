@@ -22,7 +22,10 @@ def validate_device_date_rule(rule):
     """Return the unchanged legacy schema after validating the date declaration."""
     if KEY not in rule:
         return rule
-    if rule[KEY] != DECLARATION or rule.get('package') != PACKAGE:
+    declaration = rule[KEY]
+    if (declaration not in (DECLARATION, {**DECLARATION, 'offset_days': 1})
+            or ('offset_days' in declaration and type(declaration['offset_days']) is not int)
+            or rule.get('package') != PACKAGE):
         raise ValueError('Calendar device-date rule must declare the supported device_today contract')
     if rule.get('source') not in (None, 'android_calendar'):
         raise ValueError('Calendar device-date declaration is not valid for another private source')
@@ -78,11 +81,15 @@ def resolve_instance_calendar_rule(rule, state):
     normalized = validate_device_date_rule(rule)
     if KEY not in rule:
         return normalized
-    observed = _frozen_date(state)
-    anchor = date.fromisoformat(DECLARATION['reference_date'])
+    offset = rule[KEY].get('offset_days', 0)
+    observed = _frozen_date(state) + timedelta(days=offset)
+    anchor = date.fromisoformat(DECLARATION['reference_date']) + timedelta(days=offset)
     shift_ms = (observed - anchor).days * 86_400_000
-    for group in ('events', 'initial_events'):
-        for event in normalized.get(group, {}).values():
+    groups = [normalized.get(group, {}) for group in ('events', 'initial_events')]
+    if 'event' in normalized:
+        groups.append({'event': normalized['event']})
+    for group in groups:
+        for event in group.values():
             for field in ('start_ms', 'end_ms'):
                 value = event[field]
                 if type(value) is not int:
@@ -110,3 +117,13 @@ def resolve_instance_calendar_rule(rule, state):
             visit(condition.get('any_of', []))
     visit(normalized.get('conditions', []))
     return normalized
+
+
+def goal_with_frozen_calendar_date(goal, rule, frozen):
+    """Expose only the declared public target date, never evaluator state or edits."""
+    if not isinstance(rule, dict) or rule.get(KEY) != {**DECLARATION, 'offset_days': 1}:
+        return goal
+    validate_device_date_rule(rule)
+    target = _frozen_date({'calendar_fixture_date': frozen,
+                           'serial': frozen.get('serial') if isinstance(frozen, dict) else None}) + timedelta(days=1)
+    return goal + "\n\nFor this trial, tomorrow is " + target.isoformat() + " (Asia/Shanghai). Keep this target date fixed for the entire task."

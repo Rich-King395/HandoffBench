@@ -30,7 +30,7 @@ from resumebench.evaluation.apps.file_evidence import (
 from resumebench.core.instances import get_instance
 
 SCHEMA = "resumebench_owned_files_v1"
-TASK_IDS = {2012, 2013, 2014, 2015}
+TASK_IDS = {2012, 2013, 2014, 2015, 2142, 2143, 2144}
 PARENT = "/sdcard/ResumeBench"
 
 
@@ -83,14 +83,19 @@ def instance_file_spec(record, *, source_task_id=None):
     """
     if not isinstance(record, dict):
         raise FixtureError("A registered file instance is required")
+    if record.get("source_task_id") == 2143:
+        if source_task_id not in (None, 2143):
+            raise FixtureError("File operation binding differs")
+        from scripts.filemanager.directory_instances import fixture_spec
+        return fixture_spec(record)
     tid, source, p = record.get("task_id"), record.get("source_task_id"), record.get("parameters")
-    apps = {2013: "net.gsantner.markor", 2015: "org.fossify.filemanager"}
+    apps = {2012: "net.gsantner.markor", 2013: "net.gsantner.markor", 2015: "org.fossify.filemanager"}
     if (type(tid) is not int or tid <= 2033 or source not in apps
             or (source_task_id is not None and source != source_task_id)
             or record.get("app") != apps[source] or not isinstance(p, dict)):
         raise FixtureError("File instance identity or operation binding is invalid")
     try:
-        env = {"android_api": 31, "app_version": "2.10.9" if source == 2013 else "1.6.1",
+        env = {"android_api": 31, "app_version": "2.10.9" if source in (2012, 2013) else "1.6.1",
                "width": 1080, "height": 2400, "density": 420, "locale": "en-US", "orientation": "portrait"}
         root, canonical = f"{PARENT}/{tid}", f"/storage/emulated/0/ResumeBench/{tid}"
         if (p["root"] != root or p["canonical_root"] != canonical or p["environment"] != env
@@ -107,7 +112,18 @@ def instance_file_spec(record, *, source_task_id=None):
                 or protected == target or p["preserve_paths"] != [protected]
                 or len(p["allowed_paths"]) != len(names) or set(p["allowed_paths"]) != names):
             raise FixtureError("File instance filenames, exact text or protection scope is invalid")
-        if source == 2013:
+        if source == 2012:
+            expected_initial = {protected: p["protected_text"]}
+            expected_goal = {target: p["final_text"], protected: p["protected_text"]}
+            if (p["target_editor_title"] != target[:-4]
+                    or not p["partial_text"] or not p["remaining_text"]
+                    or p["final_text"] != p["partial_text"] + " " + p["remaining_text"]
+                    or p["initial_absent_paths"] != [target]
+                    or p["baseline_launch_uri"] != "file://" + PARENT
+                    or p["entry_launch_uri"] != "file://" + root
+                    or p["takeover_timeout_seconds"] != 90 or p["takeover_max_transitions"] != 6):
+                raise FixtureError("Create-note instance parameters are inconsistent")
+        elif source == 2013:
             expected_initial = {target: p["initial_text"], protected: p["protected_text"]}
             expected_goal = {target: p["final_text"], protected: p["protected_text"]}
             if (p["append_separator"] != " " or p["append_payload"] != " " + p["append_text"]
@@ -141,13 +157,14 @@ def instance_file_spec(record, *, source_task_id=None):
             "allowed_paths": list(p["allowed_paths"])}
 
 
-def _spec(serial, task_id, files, directories, allowed_paths):
+def _spec(serial, task_id, files, directories, allowed_paths, *, allowed_directories=None):
     if type(task_id) is not int:
         raise FixtureError("A registered file task ID is required")
     if task_id not in TASK_IDS:
         declared = instance_file_spec(get_instance(task_id))
         if (files != declared["files"] or directories != declared["directories"]
-                or allowed_paths != declared["allowed_paths"]):
+                or allowed_paths != declared["allowed_paths"]
+                or allowed_directories != declared.get("allowed_directories")):
             raise FixtureError("File instance preparation must match its declared parameter inventory")
     if not isinstance(serial, str) or not serial or any(c.isspace() or ord(c) < 32 for c in serial):
         raise FixtureError("An explicit device serial is required")
@@ -156,18 +173,30 @@ def _spec(serial, task_id, files, directories, allowed_paths):
     if (not isinstance(allowed_paths, list) or any(not isinstance(p, str) for p in allowed_paths)
             or len(set(allowed_paths)) != len(allowed_paths) or not set(files) <= set(allowed_paths)):
         raise FixtureError("Unique allowed file paths must include every initial file")
+    if allowed_directories is not None and (
+            not isinstance(allowed_directories, list)
+            or any(not isinstance(p, str) for p in allowed_directories)
+            or len(set(allowed_directories)) != len(allowed_directories)
+            or not set(directories) <= set(allowed_directories)):
+        raise FixtureError("Allowed directories must be unique and contain the complete initial tree")
     root = PARENT + "/" + str(task_id)
     rule = {"source": "android_files", "package": "org.resumebench.fixture", "root": root,
             "expectation": "file_set", "directories": directories,
             "files": {p: {"text": text} for p, text in files.items()}}
     try:
         validate_files_rule(rule)
+        if allowed_directories is not None:
+            validate_files_rule({**rule, "directories": allowed_directories})
         validate_files_rule({**rule, "files": {p: {"text": ""} for p in allowed_paths}})
     except FileEvidenceError as exc:
         raise FixtureError(str(exc)) from exc
-    return {"device_serial": serial, "task_id": task_id, "root": root,
+    spec = {"device_serial": serial, "task_id": task_id, "root": root,
             "initial_files": dict(sorted(files.items())), "directories": sorted(directories),
             "allowed_paths": sorted(allowed_paths)}
+    # Omit the new field for unchanged tasks so old ownership manifests remain valid.
+    if allowed_directories is not None:
+        spec["allowed_directories"] = sorted(allowed_directories)
+    return spec
 
 
 def _tree(snapshot):
@@ -180,8 +209,8 @@ def _tree(snapshot):
 class FileFixture:
     """Bounded ADB setup for one task; independent of GUI/model execution."""
 
-    def __init__(self, adb_path, serial, task_id, files, directories, allowed_paths, output_dir):
-        self.spec = _spec(serial, task_id, files, directories, allowed_paths)
+    def __init__(self, adb_path, serial, task_id, files, directories, allowed_paths, output_dir, *, allowed_directories=None):
+        self.spec = _spec(serial, task_id, files, directories, allowed_paths, allowed_directories=allowed_directories)
         self.root, self.serial = self.spec["root"], serial
         self.adb_path = str(adb_path)
         self.output_dir = Path(output_dir).resolve()
@@ -274,7 +303,7 @@ class FileFixture:
     def _owned(self, snapshot):
         if snapshot["status"] == "absent":
             return
-        if (set(snapshot["directories"]) - set(self.spec["directories"])
+        if (set(snapshot["directories"]) - set(self.spec.get("allowed_directories", self.spec["directories"]))
                 or set(snapshot["files"]) - set(self.spec["allowed_paths"])):
             raise FixtureError("Unknown files or directories exist; refusing mutation")
 
@@ -351,6 +380,16 @@ class FileFixture:
                 del expected["files"][path]
                 self._shell(["rm", "--", self.root + "/" + path])
                 current = self._verify_after(expected)
+        if reset and not cleanup:
+            # Remove only declared task-created directories; rmdir rejects any
+            # unobserved contents and never recursively deletes a user tree.
+            for path in sorted(set(current.get("directories", [])) - set(self.spec["directories"]),
+                               key=lambda p: (-p.count("/"), p)):
+                current = self._assert_current(current)
+                expected = _tree(current)
+                expected["directories"].remove(path)
+                self._shell(["rmdir", "--", self.root + "/" + path])
+                current = self._verify_after(expected)
         if cleanup:
             for path in sorted(set(current.get("directories", [])) - {"."}, key=lambda p: (-p.count("/"), p)):
                 current = self._assert_current(current)
@@ -397,14 +436,17 @@ class FileFixture:
 
 
 def prepare_files(adb_path, serial, task_id, files, directories, allowed_paths, output_dir,
-                  *, reset=False, manifest_path=None, cleanup=False):
+                  *, reset=False, manifest_path=None, cleanup=False, allowed_directories=None):
     """Return a private report including manifest path and before/after evidence.
 
     ``allowed_paths`` lists every file the task may create/move/rename, while
-    ``directories`` includes '.' and all of their parent directories. Supplying
+    ``directories`` includes '.' and all of their parent directories. Optional
+    ``allowed_directories`` binds extra directories the task may create; owned
+    reset removes these exact extra directories before reseeding. Supplying
     a manifest alone does not authorize destructive work: pass reset=True or
     cleanup=True. Exact existing initial trees can be reused without mutation;
     such reuse alone does not establish ownership or permit later cleanup.
     """
-    fixture = FileFixture(adb_path, serial, task_id, files, directories, allowed_paths, output_dir)
+    fixture = FileFixture(adb_path, serial, task_id, files, directories, allowed_paths, output_dir,
+                          allowed_directories=allowed_directories)
     return fixture.prepare(reset=reset, manifest_path=manifest_path, cleanup=cleanup)

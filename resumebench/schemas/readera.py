@@ -17,6 +17,10 @@ SCENARIOS = {2098: 'readera_2098_view_weekend', 2099: 'readera_2099_complete_to_
              2106: 'readera_2106_refavorite_sample', 2107: 'readera_2107_view_sample'}
 TEMPLATES = {2098: 'readera.favorite_document.v1', 2099: 'readera.to_read_document.v1',
              2106: 'readera.unfavorite_document.v1', 2107: 'readera.have_read_document.v1'}
+INSTANCE_SCENARIO_SUFFIXES = {2098: 'view_protected', 2099: 'complete_to_read',
+                              2106: 'refavorite_target', 2107: 'view_protected'}
+OPERATION_FIELDS = {2098: 'doc_favorites_time', 2099: 'doc_to_read_time',
+                    2106: 'doc_favorites_time', 2107: 'doc_have_read_time'}
 DIRECTORY = '/storage/emulated/0/Download/ResumeBenchReadEra'
 MATERIALS = {
     'pdf': {'title': 'ResumeBench Reading Sample', 'filename': 'ResumeBench Reading Sample.pdf',
@@ -55,7 +59,7 @@ ENVIRONMENT = {'android_api': 31, 'app_version': VERSION, 'width': 1080, 'height
 
 
 def task_ids():
-    records = [row for source in (2098, 2099) for row in instances_for_source(source)]
+    records = [row for source in TASKS for row in instances_for_source(source)]
     return (*TASKS, *(spec_from_record(row)['task_id'] for row in records))
 
 
@@ -66,10 +70,10 @@ def spec_from_record(record):
     if not isinstance(record, dict) or set(record) != fields:
         raise ValueError('invalid_readera_instance_record')
     tid, source = record['task_id'], record['source_task_id']
-    if (type(tid) is not int or tid <= 2113 or type(source) is not int or source not in (2098, 2099)
+    if (type(tid) is not int or tid <= 2113 or type(source) is not int or source not in TASKS
             or record['app'] != PACKAGE or record['template_id'] != TEMPLATES[source]
             or record['source_scenario_id'] != SCENARIOS[source]
-            or record['scenario_id'] != f'readera_{tid}_' + ('view_protected' if source == 2098 else 'complete_to_read')
+            or record['scenario_id'] != f'readera_{tid}_' + INSTANCE_SCENARIO_SUFFIXES[source]
             or not isinstance(record['description'], str) or not record['description'].strip()):
         raise ValueError('invalid_readera_instance_identity')
     parameters = record['parameters']
@@ -87,7 +91,7 @@ def spec_from_record(record):
             'parameters_sha256': semantic_digest(parameters),
             'target': deepcopy(MATERIALS[parameters['target_material']]),
             'protected': deepcopy(MATERIALS[parameters['protected_material']]),
-            'operation_field': 'doc_favorites_time' if source == 2098 else 'doc_to_read_time'}
+            'operation_field': OPERATION_FIELDS[source]}
 
 
 def contract(task_id):
@@ -102,5 +106,4 @@ def contract(task_id):
             'template_id': TEMPLATES[task_id],
             'target': deepcopy(MATERIALS['pdf' if task_id in (2098, 2106) else 'epub']),
             'protected': deepcopy(MATERIALS['epub' if task_id in (2098, 2106) else 'pdf']),
-            'operation_field': 'doc_favorites_time' if task_id in (2098, 2106) else
-                               'doc_have_read_time' if task_id == 2107 else 'doc_to_read_time'}
+            'operation_field': OPERATION_FIELDS[task_id]}

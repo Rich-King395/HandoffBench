@@ -61,7 +61,7 @@
 以下仅校验本批两模式计划，不调用设备或模型：
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2062 2063 2064 2065 2066 2067 2068 2069 \
   --device emulator-5558 --appium-url http://127.0.0.1:4725 \
   --environment-baseline .runtime/environment-baselines/online-v3.json \

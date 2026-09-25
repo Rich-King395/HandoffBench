@@ -72,7 +72,7 @@ RB_MANIFEST_2014=artifacts/resumebench-markor-files-20260919/file-fixtures/2014/
 .runtime/appium-venv/bin/python scripts/calendar/prepare_calendar_2006.py \
   --device emulator-5554 --state baseline \
   --seed-test-event --remove-test-event --discard-test-editor && \
-.runtime/appium-venv/bin/python main.py --mode no_takeover --agent qwen \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode no_takeover --agent qwen \
   --start-id 2006 --end-id 2006 --device emulator-5554 --max-decisions 20
 ```
 
@@ -82,7 +82,7 @@ RB_MANIFEST_2014=artifacts/resumebench-markor-files-20260919/file-fixtures/2014/
 .runtime/appium-venv/bin/python scripts/calendar/prepare_calendar_2006.py \
   --device emulator-5554 --state baseline \
   --seed-test-event --remove-test-event --discard-test-editor && \
-.runtime/appium-venv/bin/python main.py --mode takeover --agent qwen \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover --agent qwen \
   --scenario calendar_2006_discard_reschedule \
   --device emulator-5554 --max-decisions 20
 ```
@@ -99,7 +99,7 @@ Calendar 的 `rollback_entry` 先建立原事件、打开原编辑器，再通�
 .runtime/appium-venv/bin/python scripts/calendar/prepare_calendar_2006.py \
   --device emulator-5554 --state rollback_entry \
   --seed-test-event --remove-test-event --discard-test-editor && \
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario calendar_2006_discard_reschedule --replay-takeover --device emulator-5554
 ```
 
@@ -109,7 +109,7 @@ Contacts 的 `rollback_entry` 先打开原 Alex，再替换成新电话并保持
 .runtime/appium-venv/bin/python scripts/contacts/prepare_contacts_2004.py \
   --device emulator-5554 --state rollback_entry \
   --seed-test-contact --reset-test-contact && \
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario contacts_2004_discard_update --replay-takeover --device emulator-5554
 ```
 
@@ -118,7 +118,7 @@ Markor 的专用准备器先恢复原文件，经可见文件行打开 packing�
 ```bash
 .runtime/appium-venv/bin/python scripts/markor/prepare_markor_2013_rollback.py \
   --device emulator-5554 --reset-owned-files --fixture-manifest "$RB_MANIFEST_2013" && \
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario markor_2013_undo_tickets --replay-takeover --device emulator-5554
 ```
 
@@ -127,7 +127,7 @@ File Manager 的专用准备器先恢复原文件，再通过已标定的可见�
 ```bash
 .runtime/appium-venv/bin/python scripts/filemanager/prepare_filemanager_2014_rollback.py \
   --device emulator-5554 --reset-owned-files --fixture-manifest "$RB_MANIFEST_2014" && \
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario filemanager_2014_return_flight_to_inbox --replay-takeover --device emulator-5554
 ```
 

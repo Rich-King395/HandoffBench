@@ -1,28 +1,36 @@
 # 实验环境恢复层使用说明
 
-**新增2118–2121四个参数实例已正式注册，设备工程验收单批20/20通过，真实模型未测。** Loop复用创建／改名习惯，Breezy Weather复用温度单位／App主题设置，各增加2实例及2个接管，模板数不增加。当前18 App／66模板／122实例／126场景，参数记录56条；两App各4模板／6实例／6场景。新 `habit-weather-v3` 已通过公共环境晋级，准入2102–2105、2110–2113、2118–2121共12例，复用原不可变cold快照；旧v1/v2不扩容。2080条旧配置记录、52条旧参数记录及23份旧基线manifest保持，0模型调用。 见[本批任务与命令](HABIT_WEATHER_INSTANCES.md)及本轮报告（本地归档：`artifacts/resumebench-habit-weather-instances-20260924/REPORT.md`）。
+**新增2142–2145四个简单操作模板已注册，设备工程验收已通过，真实模型未测。** Markor新增笔记改名，File Manager新增创建空目录与复制单文件，Gallery新增移入回收站，各自对应一个任务专属接管；当前18 App／70模板／146实例／150接管，参数记录仍为76条。新`catalog-v8`公共环境晋级已通过、准入84个本地实例，旧`catalog-v7`仍保持80例；有效证据覆盖8条完整参考与12次独立重放，包含一次Markor参考导航修复后的定向续验。 见[本批指南](SIMPLE_OPERATION_TEMPLATES.md)。
+
+**历史批2134–2141八个参数实例已注册，设备工程验收16/16通过，真实模型未测。** Loop、Gallery、VLC、Wikipedia各新增2实例和2接管，复用7个已有模板；该批结束时18 App／66模板／142实例／146接管，参数76条。本批使用catalog-v7本地80例和habit-weather-v4习惯／天气14例准入，两份新基线公共环境晋级通过，本批16条任务参考全部通过；见[本批指南](PARAMETER_BATCH2_REMAINING.md)。
+
+**2122–2129八个创建／编辑参数实例已注册，设备工程验收合计40条通过（中断前20＋续验20），真实模型未测。** 该批结束时18 App／66模板／130实例／134接管场景，参数侧表64条。新`catalog-v6`公共环境推广核验通过，准入74个本地实例；逐任务验收与公共基线核验分别记录。任务、用户接管和运行命令见[本批指南](LOCAL_CREATE_EDIT_INSTANCES.md)。
+
+**历史批2118–2121四个参数实例已正式注册，设备工程验收单批20/20通过，真实模型未测。** Loop复用创建／改名习惯，Breezy Weather复用温度单位／App主题设置，各增加2实例及2个接管，模板数不增加。该批完成时18 App／66模板／122实例／126场景，参数记录56条；两App各4模板／6实例／6场景。新 `habit-weather-v3` 已通过公共环境晋级，准入2102–2105、2110–2113、2118–2121共12例，复用原不可变cold快照；旧v1/v2不扩容。2080条旧配置记录、52条旧参数记录及23份旧基线manifest保持，0模型调用。 见[本批任务与命令](HABIT_WEATHER_INSTANCES.md)及本轮报告（本地归档：`artifacts/resumebench-habit-weather-instances-20260924/REPORT.md`）。
+
+历史2130–2133批结束时为18 App／66模板／134实例／138接管，参数68条。reading-translation-v4公共晋级通过，新四实例设备工程验收单批8/8通过，见[本批指南](READING_TRANSLATION_OPERATION_INSTANCES.md)。
 
 ## 当前基线入口
 
 | manifest（位于 `.runtime/environment-baselines/`） | 允许的任务 | 实例数 | 设备 |
 | --- | --- | ---: | --- |
-| `catalog-v5.json` | 157、2001–2053、2070–2081 | 66 | emulator-5556 |
+| `catalog-v8.json`（2142–2145工程验收已通过） | 157、2001–2053、2070–2081、2122–2129、2136–2145 | 84 | emulator-5556 |
 | `online-v3.json` | Amazon／YouTube 2054–2069 | 16 | emulator-5558 |
 | `browser-podcast-v5.json` | Chrome／AntennaPod 2082–2097 | 16 | emulator-5558 |
-| `reading-translation-v3.json` | ReadEra／Google Translate 2098–2101、2106–2109、2114–2117 | 12 | emulator-5558 |
-| `habit-weather-v3.json` | Loop／Breezy Weather 2102–2105、2110–2113、2118–2121 | 12 | emulator-5558 |
+| `reading-translation-v4.json` | ReadEra／Google Translate 2098–2101、2106–2109、2114–2117、2130–2133 | 16 | emulator-5558 |
+| `habit-weather-v4.json`（公共环境晋级通过；本批新任务验收通过） | Loop／Breezy Weather 2102–2105、2110–2113、2118–2121、2134–2135 | 14 | emulator-5558 |
 
-当前全库每轮122次普通＋126次接管＝248次trial；`--scenario-policy first`为244次。habit-weather-v3只扩展准入，公共初态契约、版本和原cold快照保持；旧v1仍只准入2102–2105，旧v2仍只准入2102–2105与2110–2113。2120在每次恢复后通过公开GUI建立明确Celsius初态，2121建立明确Dark初态；目标分别为Fahrenheit与Light。Loop沿用原习惯及完整历史，2118的新习惯必须尚不存在，2119仍操作原Evening Walk。最新四例设备工程验收单批20/20通过，0模型调用、真实模型未测。
+当前全库每轮146次普通＋150次接管＝296次trial；`--scenario-policy first`为292次。catalog-v8增加2142–2145，公共状态契约保持，任务工程验收已通过，见[本批指南](SIMPLE_OPERATION_TEMPLATES.md)。此前catalog-v7／habit-weather-v4对应2134–2141的16条完整参考已通过。以下保留上一批习惯／天气说明：habit-weather-v3只扩展准入，公共初态契约、版本和原cold快照保持；旧v1仍只准入2102–2105，旧v2仍只准入2102–2105与2110–2113。2120在每次恢复后通过公开GUI建立明确Celsius初态，2121建立明确Dark初态；目标分别为Fahrenheit与Light。Loop沿用原习惯及完整历史，2118的新习惯必须尚不存在，2119仍操作原Evening Walk。2118–2121四例设备工程验收单批20/20通过，0模型调用、真实模型未测。
 
-本批计划检查与模型运行命令见[参数实例指南](HABIT_WEATHER_INSTANCES.md)，新增四例两模式共8次trial；设备工程验收单批20/20通过，计划核对不产生模型成绩。
+本批2130–2133两模式共8次模型trial，计划与运行命令见[阅读／翻译操作参数实例指南](READING_TRANSLATION_OPERATION_INSTANCES.md)，设备工程验收单批8/8通过。reading-translation-v4公共环境晋级已通过，复用原不可变离线快照，旧v3保持12例；晋级本身不产生任务或模型成绩。此前2122–2129的16参考＋24重放合计通过，见[创建／编辑参数实例指南](LOCAL_CREATE_EDIT_INSTANCES.md)。历史2118–2121四例两模式共8次trial，原命令及单批20/20工程结果见[习惯／天气参数实例指南](HABIT_WEATHER_INSTANCES.md)。
 
-五个范围合计122个实例，不存在接受整个 `--all` 的单一 manifest。同一设备始终串行，同一5558的四个基线不能并行使用。每个 trial 开始前加载其公共快照，prepare 建立当前任务初态；结束只封存并保留现场，不执行末尾 environment reset。跨基线切换遵守下文 journal 归属检查，不删除记录绕过恢复。
+五个范围合计84＋16＋16＋16＋14＝146个实例，不存在接受整个 `--all` 的单一 manifest。同一设备始终串行，同一5558的四个基线不能并行使用。每个 trial 开始前加载其公共快照，prepare 建立当前任务初态；结束只封存并保留现场，不执行末尾 environment reset。跨基线切换遵守下文 journal 归属检查，不删除记录绕过恢复。
 
-以下保留Loop／Breezy原种子基线的建设过程；当前十二例入口为上表habit-weather-v3。原 `habit-weather-v1-cold` 使用 Loop 2.3.1、Breezy Weather 6.2.2、API31、英文、上海时区及Appium4727。Loop 公共种子保留完整习惯与打卡记录；Breezy 初态只有 London，温度单位明确为 Fahrenheit，网络及代理按该契约恢复，每轮开始前按宿主机时间校准目标模拟器。冷启动后创建的独立载荷已通过三次 full 恢复（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/baseline-restores-cold-summary.json`）。旧 `habit-weather-v1-accepted` 在重复恢复后发生 SurfaceFlinger SkSurface 崩溃，其manifest、快照和失败记录（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/REPORT.md`）保留；新基线上另行完成了四项任务20条工程验收及4条冷启动补验；这些有限检查不证明图形故障根因已经确定。
+以下保留Loop／Breezy原种子基线的建设过程；当前十四例入口为上表habit-weather-v4，旧habit-weather-v3保持12例。原 `habit-weather-v1-cold` 使用 Loop 2.3.1、Breezy Weather 6.2.2、API31、英文、上海时区及Appium4727。Loop 公共种子保留完整习惯与打卡记录；Breezy 初态只有 London，温度单位明确为 Fahrenheit，网络及代理按该契约恢复，每轮开始前按宿主机时间校准目标模拟器。冷启动后创建的独立载荷已通过三次 full 恢复（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/baseline-restores-cold-summary.json`）。旧 `habit-weather-v1-accepted` 在重复恢复后发生 SurfaceFlinger SkSurface 崩溃，其manifest、快照和失败记录（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/REPORT.md`）保留；新基线上另行完成了四项任务20条工程验收及4条冷启动补验；这些有限检查不证明图形故障根因已经确定。
 
 ```bash
 # 仅核对Loop／Breezy原四种子的历史计划，不调用设备或模型。
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2102 2103 2104 2105 --agent qwen \
   --device emulator-5558 --appium-url http://127.0.0.1:4727 \
   --environment-baseline .runtime/environment-baselines/habit-weather-v1-cold.json \
@@ -51,13 +59,13 @@
 
 旧 `browser-podcast-v1` 在重复加载时发生图形恢复故障，保留原manifest与两次失败验收，当前不用于新实验。`browser-podcast-v2` 从冷启动状态重新创建，连续三次full恢复通过；新四任务随后通过20/20正式工程验收，见本轮报告；该结论来自逐条参考与接管重放，不从快照创建推断任务成功。
 
-上一参数批推广收据见浏览器／播客v3公共推广（本地归档：`.runtime/environment-baselines/browser-podcast-v3.promotion/result.json`），它只证明公共环境与准入2082–2089通过，不代表新增操作任务已验收。当前全库两模式计划为106普通＋110接管＝216次，`--scenario-policy first`为212次，按66＋16＋16＋4＋4五个准入范围分批，新v5公共推广已通过，2094–2097设备工程验收通过。
+上一参数批推广收据见浏览器／播客v3公共推广（本地归档：`.runtime/environment-baselines/browser-podcast-v3.promotion/result.json`），它只证明公共环境与准入2082–2089通过，不代表新增操作任务已验收。在该106实例历史阶段，全库两模式计划为106普通＋110接管＝216次，`--scenario-policy first`为212次，按66＋16＋16＋4＋4五个准入范围分批，新v5公共推广已通过，2094–2097设备工程验收通过。
 
 Chrome 的受控网页由维护的 `scripts/controlled_content.py` 提供，prepare 每次核验素材版本并恢复本设备 `adb reverse`。服务只监听宿主机127.0.0.1；宿主机服务／端口转发不属于快照内容，准备器不能省略该检查。AntennaPod 的八个任务实例使用各自归属的离线固定节目／单集，关闭该节目自动刷新与下载，不依赖实时公网RSS。原5558代理不改变；设备时间仍在每次试验前按宿主机时间校准。
 
 ```bash
 # 已启动专用 Appium4727 后，在项目根目录执行；该命令会调用模型。
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2082 2083 2084 2085 --agent qwen \
   --device emulator-5558 --appium-url http://127.0.0.1:4727 \
   --environment-baseline .runtime/environment-baselines/browser-podcast-v2.json \
@@ -66,7 +74,7 @@ Chrome 的受控网页由维护的 `scripts/controlled_content.py` 提供，prep
 
 同一5558上的 `online-v3` 与本基线必须串行使用。如果旧批次已封存、journal仍由另一基线持有且标记 `needs_recovery=true`，先使用 **journal当前记录的原基线**执行 `manage_resumebench_environment.py recover`，成功后再切换新基线；不要删journal或改manifest绕过归属检查。这是显式切换基线的维护动作，同一基线正常连续试验依然只有每trial开始前恢复，末尾不自动reset。
 
-当前配置为 **18个App、58个操作模板、106个实例、110个接管场景**；按上方五个基线显式选择任务。同一5558上的四组必须串行；旧 `online_v1`、`online_v2` 与浏览器／播客旧 manifest 保持原允许清单及验收范围。
+上述历史阶段为 **18个App、58个操作模板、106个实例、110个接管场景**；现行配置与五个准入基线以页首为准，按任务范围显式选择。同一5558上的四组必须串行；旧 `online_v1`、`online_v2` 与浏览器／播客旧 manifest 保持原允许清单及验收范围。
 
 `online-v3`已通过公共环境推广核验，复用不可变的`resumebench_online_v1`快照；新增2062–2069的独立设备工程验收已按最终范围通过，共16参考＋24重放，前35条已审计兼容最终源码；本轮模型调用0，真实模型未测。范围与证据见[在线实例指南](ONLINE_INSTANCE_BATCH.md)及本轮报告（本地归档：`artifacts/resumebench-online-instances-20260922/REPORT.md`）。第二批 2046–2053 的 40 条设备参考／重放及审计通过，真实 GUI Agent 未测，见第二批报告（本地归档：`artifacts/resumebench-second-instance-20260921/REPORT.md`）。第一批 2034–2045 的历史 60/60 工程结果保持原范围；2058–2061的独立工程状态见新模板报告（本地归档：`artifacts/resumebench-online-templates-20260922/REPORT.md`）。公共快照创建或推广不等于全部任务恢复已验收。
 
@@ -108,7 +116,7 @@ Chrome 的受控网页由维护的 `scripts/controlled_content.py` 提供，prep
 
 证据封存、源码完整性或设备锁检查失败时停止并保留现场。强杀、掉电等未封存中断在下一次启动时先保存中断事实及仍可取得的证据，再恢复；主机不能写入证据时不能直接覆盖设备现场。任务开始前恢复失败会停止批次，不按单次任务错误跳过。
 
-后续新增 App/task 仍需验收重复实验：版本、权限、首次引导、任务数据与保护范围，以及执行后保存证据、重新加载公共快照并再次准备。`qualify_resumebench_environment.py` 保持 **full 核验和每例前后恢复**，用于独立环境工程验收。新的 `run_resumebench_acceptance.py` 以参考执行／独立接管重放验收实例，每条仅开始前恢复，默认每实例两条参考和三次重放，首个失败停止。两者的恢复策略和结果范围单独记录，都不产生模型成绩。
+后续任务仍需验证初态可重建及任务数据与保护范围。`qualify_resumebench_environment.py` 保持 **full 核验和每例前后恢复**，用于独立环境工程验收，不是每增加一个成熟参数实例都要重复的流程。`run_resumebench_acceptance.py` 每条仅开始前恢复，首个失败停止；后续成熟参数实例按[轻量验收](TASK_ACCEPTANCE.md#已有模板的轻量扩展)显式选择 `--kinds reference`，每实例两模式各一次，接管有变化或不稳定时再补独立重放。工具不传 `--kinds` 的兼容默认仍为两条参考和三次重放。两类工具的恢复策略和结果范围单独记录，都不产生模型成绩。
 
 ## 本机试点基线
 
@@ -152,13 +160,13 @@ APPIUM_PORT=4725 APPIUM_SESSION_DISCOVERY=1 bash scripts/start_appium.sh
   --baseline .runtime/environment-baselines/pilot-v6.json
 
 # 离线检查两模式计划，不调用模型、ADB 或 Appium。
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2001 2002 2013 --device emulator-5556 --appium-url http://127.0.0.1:4725 \
   --environment-baseline .runtime/environment-baselines/pilot-v6.json \
   --validate-only
 
 # 正式模型批测：每轮开始前恢复一次，准备、运行和封存后留现场。
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2001 2002 2013 --device emulator-5556 --agent qwen --appium-url http://127.0.0.1:4725 \
   --environment-baseline .runtime/environment-baselines/pilot-v6.json \
   --environment-verification light \
@@ -184,7 +192,7 @@ Calendar 新实例在每次恢复后读取目标设备的当地日期，一次�
 
 ```bash
 # catalog-v4原54个实例，两模式全部场景一轮为54 + 58 = 112次。
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 157 {2001..2053} --agent qwen --device emulator-5556 --appium-url http://127.0.0.1:4725 \
   --environment-baseline .runtime/environment-baselines/catalog-v4.json \
   --environment-verification light \
@@ -210,7 +218,7 @@ Calendar 新实例在每次恢复后读取目标设备的当地日期，一次�
 
 ```bash
 # 历史46个实例：两模式及全部场景，一轮计划为 46 + 50 = 96 次。
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 157 2001 2002 2003 2004 2005 2006 2007 2008 2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 2028 2029 2030 2031 2032 2033 2034 2035 2036 2037 2038 2039 2040 2041 2042 2043 2044 2045 --agent qwen --device emulator-5556 \
   --appium-url http://127.0.0.1:4725 \
   --environment-baseline .runtime/environment-baselines/catalog-v3.json \
@@ -254,13 +262,13 @@ VLC 2030 只评估本任务的受控视频与单一外部字幕：通过唯一�
 
 ```bash
 # 34 个 baseline + 38 个 replay 的严格工程计划；不调用模型。
-.runtime/appium-venv/bin/python scripts/qualify_resumebench_environment.py \
+.runtime/appium-venv/bin/python scripts/qualify_resumebench_environment.py --task-id-space legacy \
   --tasks 157 {2001..2033} --baseline .runtime/environment-baselines/catalog-v2-cold.json \
   --device emulator-5556 --appium-url http://127.0.0.1:4725 \
   --modes baseline replay --validate-only
 
 # 工程验收完成后，先核对 72 次模型试验计划。
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 157 {2001..2033} --agent qwen --device emulator-5556 \
   --appium-url http://127.0.0.1:4725 \
   --environment-baseline .runtime/environment-baselines/catalog-v2-cold.json \
@@ -308,13 +316,13 @@ VLC 2030 只评估本任务的受控视频与单一外部字幕：通过唯一�
 
 ```bash
 # 显式检查 v1 原 28 任务的工程计划；不会连接设备。
-.runtime/appium-venv/bin/python scripts/qualify_resumebench_environment.py \
+.runtime/appium-venv/bin/python scripts/qualify_resumebench_environment.py --task-id-space legacy \
   --tasks 157 {2001..2027} --baseline .runtime/environment-baselines/catalog-v1.json \
   --device emulator-5556 --appium-url http://127.0.0.1:4725 \
   --modes baseline replay --validate-only
 
 # 原 28 任务的验收命令。历史 qualification-v1 已存在，重复验收须换新目录。
-.runtime/appium-venv/bin/python scripts/qualify_resumebench_environment.py \
+.runtime/appium-venv/bin/python scripts/qualify_resumebench_environment.py --task-id-space legacy \
   --tasks 157 {2001..2027} --baseline .runtime/environment-baselines/catalog-v1.json \
   --device emulator-5556 --appium-url http://127.0.0.1:4725 \
   --modes baseline replay \
@@ -326,7 +334,7 @@ VLC 2030 只评估本任务的受控视频与单一外部字幕：通过唯一�
 原 28 任务工程验收及错误状态恢复通过、证据归档并更新能力状态后，才采用 v1 manifest 执行其范围内的模型批次。以下仅为 v1 原范围命令，**当前仍未标记原 28 任务全量验收通过**；检查计划可先添加 `--validate-only`：
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 157 {2001..2027} --agent qwen --device emulator-5556 \
   --appium-url http://127.0.0.1:4725 \
   --environment-baseline .runtime/environment-baselines/catalog-v1.json \
@@ -403,7 +411,7 @@ v3推广收据（本地归档：`.runtime/environment-baselines/online-v3.promot
 以下显式选择全部16个在线实例，仅离线检查32条两模式计划，不连接设备或模型；不能替换为当前全库的`--all`：
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2054 2055 2056 2057 2058 2059 2060 2061 2062 2063 2064 2065 2066 2067 2068 2069 \
   --agent qwen --device emulator-5558 --appium-url http://127.0.0.1:4725 \
   --environment-baseline .runtime/environment-baselines/online-v3.json \
@@ -414,15 +422,21 @@ v3推广收据（本地归档：`.runtime/environment-baselines/online-v3.promot
 16个在线实例各有一个接管场景，普通模式16次、接管模式16次；只选择本轮2062–2069时两模式共16次。结合`catalog-v5`的66实例／70场景，该82实例阶段的全库两模式一轮为 **82＋86＝168次**，两轮336次；`--scenario-policy first`一轮164次，始终分两个基线批次运行。正常批测仍只在每轮开始前恢复一次，结束封存并保留现场；远端内容变化仍可能导致准备失败，公共快照不冻结网络内容。
 
 
-## catalog_v5 六App参数实例基线
+## catalog_v6 创建／编辑参数实例基线
+
+2026-09-24新增2122–2129，Markor、Contacts、Clock、Calendar各2例，复用7个模板。`catalog-v6.json`在5556上经过full公共环境推广核验，复用原`resumebench_catalog_v4`不可变快照；准入原66例及本批8例，共74实例／78接管场景，两模式全部场景共152次trial。旧catalog-v5仍仅准入原66例，不原位扩容。
+
+每个trial仍在开始前恢复、prepare建立本实例初态、运行后封存留现场；新增8例的40条设备工程验收正在进行，真实模型未测。Calendar2128／2129准备时冻结设备日期，运行绑定已验证准备收据及SHA；prepare与run之间跨午夜则拒绝执行，运行期间不改目标日期。具体场景及命令见[本批指南](LOCAL_CREATE_EDIT_INSTANCES.md)。
+
+## 历史catalog_v5 六App参数实例基线
 
 2026-09-22新增2070–2081：Clock、Contacts、Calendar、Markor、File Manager、Tasks.org各2例。`catalog-v5.json`在专用5556完整恢复并核验catalog-v4后发布，公共环境、10App版本、时间定位和空业务状态契约保持一致，复用`resumebench_catalog_v4`快照，不覆盖载荷。准入范围是原54例＋本批12例，共66实例／70场景。旧v4及更早manifest保持不变。
 
 推广收据（本地归档：`.runtime/environment-baselines/catalog-v5.promotion/result.json`）证明公共环境核验，不代替每个新实例的准备、参考路径与接管验收；本批24条两模式参考＋36次独立重放及最终证据审计通过，见报告（本地归档：`artifacts/resumebench-local-instances-20260922/REPORT.md`）。实际prepare仍按真实task ID创建独立数据，Calendar从恢复后的目标设备取日期。每次试验前restore，结束评分封存并留现场。
 
 ```bash
-# 66个本地实例两模式所有场景共136次；加在线32次，全库168次。
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+# 历史82实例阶段：66个本地实例两模式所有场景共136次；加在线32次，当时全库168次。
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 157 {2001..2053} {2070..2081} --agent qwen --device emulator-5556 \
   --appium-url http://127.0.0.1:4725 \
   --environment-baseline .runtime/environment-baselines/catalog-v5.json \
@@ -434,3 +448,15 @@ v3推广收据（本地归档：`.runtime/environment-baselines/online-v3.promot
 本批2114–2117设备工程验收（2026-09-24）：acceptance-v1单批20/20通过（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/acceptance-v1/summary.json`），8条两模式完整公开GUI参考＋12次独立接管重放，0模型调用，真实GUI Agent未测。279项源码冻结归档（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/acceptance-v1-source-archive/source-freeze.json`）保留，独立审计通过（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/FINAL_ACCEPTANCE_AUDIT.json`）。本批未另跑App冷启动持久性补验，不沿用旧种子批的冷启动成绩。
 
 Loop／Breezy参数实例2118–2121工程验收（2026-09-24）：acceptance-v1单批20/20通过（本地归档：`artifacts/resumebench-habit-weather-instances-20260924/acceptance-v1/summary.json`），包含8条两模式完整公开GUI参考及12次独立接管重放；最终独立审计（本地归档：`artifacts/resumebench-habit-weather-instances-20260924/FINAL_ACCEPTANCE_AUDIT.json`）通过，核对20个独立恢复代次、281项当前及归档来源和2134份封存文件。0模型调用、真实GUI Agent未测，209项定向离线回归通过，2080条旧配置语义、52条旧参数记录和23份旧基线manifest保持。末条journal为RESULT_SAVED、needs_recovery=true，表示结果已封存且下次试验前需恢复，无末尾reset。本批未另行执行App冷启动持久性补验，不继承旧种子或旧模板批的冷启动成绩。
+
+## catalog_v7 与 habit_weather_v4：第二批其余参数实例
+
+2026-09-24新增2134–2141，Loop、Gallery、VLC、Wikipedia各2例，均复用已有模板。新`catalog_v7`仅在catalog_v6的74例基础上增加2136–2141，共80实例／84场景；`habit_weather_v4`仅在v3的12例基础上增加2134／2135，共14实例／14场景。两者公共环境、App版本和业务初态契约与直接前一版本相同，已通过full公共环境晋级核验并复用不可变快照；晋级过程不宣称新任务已通过，也不另存或覆盖快照。旧manifest保持原范围。
+
+本批已注册，设备工程验收进行中，真实模型未测；每例普通／接管各一次完整参考，共16条，按实际问题补验。Loop受控新习惯及固定历史由每trial的prepare添加，Gallery图片、VLC媒体与Wikipedia清单也在准备阶段建立，不把目标成品写入公共快照。任务、准入与实际状态见[本批指南](PARAMETER_BATCH2_REMAINING.md)。
+
+## catalog_v8：四个简单操作模板
+
+2142–2145新增笔记改名、空目录创建、保留源文件的复制与图片移入回收站。catalog_v8在v7的80例基础上扩大至84例，仍采用原不可变公共快照；旧v7及更早manifest不扩容。每次恢复后，由各任务prepare创建其独立受控目录和原始manifest，不能把上次已改名、已复制或已删除的终态当初态。
+
+本批设备工程验收已通过；有效证据覆盖8条普通／接管完整参考与12次独立接管重放，结果和命令统一见[本批指南](SIMPLE_OPERATION_TEMPLATES.md)。任务执行后只封存并留现场，下个trial再restore，仍不增加末尾reset。

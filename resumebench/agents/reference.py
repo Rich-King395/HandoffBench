@@ -125,8 +125,8 @@ def validate_plan(plan):
         if not isinstance(guards, list):
             raise ValueError("Reference guards must be a list")
         if "wait_if_visible" in step:
-            if action.get("action") != "swipe" or not guards:
-                raise ValueError("wait_if_visible requires a guarded public swipe step")
+            if action.get("action") not in {"swipe", "back"} or not guards:
+                raise ValueError("wait_if_visible requires a guarded public swipe or back step")
             validate_selector(step["wait_if_visible"])
         for guard in guards:
             if not isinstance(guard, dict) or set(guard) != {"selector", "count"}:

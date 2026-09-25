@@ -212,7 +212,7 @@ class OnlineSnapshotPlanningTests(unittest.TestCase):
         self.directory = Path(self.temp.name)
 
     def plan(self, *values):
-        return batch.build_plan(batch.parser().parse_args(["--device", "emulator-5998",
+        return batch.build_plan(batch.parser().parse_args(["--task-id-space", "legacy"] + ["--device", "emulator-5998",
             "--output-dir", str(self.directory / "unused-output"), *values]))
 
     def test_online_selection_requires_environment_and_old_v4_rejects_it(self):

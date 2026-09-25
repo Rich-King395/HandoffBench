@@ -377,5 +377,68 @@ class FileFixtureTests(unittest.TestCase):
             worker._observe()
 
 
+class TaskCreatedDirectoryTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.output = Path(temp.name)
+        self.tree = MemoryTree()
+        self.tree.manifest = self.output / 'file_fixture_manifest.json'
+
+    def worker(self, allowed=('.', 'Reports')):
+        worker = fixture.FileFixture('/fake/adb', 'test-device', 2012,
+            {'keep.txt': 'Keep unchanged.'}, ['.'], ['keep.txt'], self.output,
+            allowed_directories=list(allowed))
+        worker._observe = Mock(side_effect=self.tree.observe)
+        worker._shell = Mock(side_effect=self.tree.shell)
+        worker._push = Mock(side_effect=self.tree.push)
+        return worker
+
+    def test_created_directory_is_not_seeded_and_owned_reset_removes_only_it(self):
+        first = self.worker().prepare()
+        self.assertEqual(self.tree.directories, {'.'})
+        self.tree.directories.add('Reports')
+        self.tree.mutations.clear()
+        self.worker().prepare(reset=True, manifest_path=first['manifest_path'])
+        self.assertEqual(self.tree.directories, {'.'})
+        self.assertEqual(self.tree.files, {'keep.txt': 'Keep unchanged.'})
+        self.assertIn(['rmdir', '--', '/sdcard/ResumeBench/2012/Reports'], self.tree.mutations)
+        self.assertEqual(self.tree.sibling_files, {'2015/personal.txt': 'outside active root'})
+
+    def test_unknown_directory_or_content_in_allowed_directory_blocks_all_mutation(self):
+        first = self.worker().prepare()
+        for kind in ('directory', 'file'):
+            self.tree.directories = {'.', 'Reports'}
+            self.tree.files = {'keep.txt': 'Keep unchanged.'}
+            if kind == 'directory':
+                self.tree.directories.add('Personal')
+            else:
+                self.tree.files['Reports/personal.txt'] = 'Do not delete.'
+            self.tree.mutations.clear()
+            with self.subTest(kind=kind), self.assertRaisesRegex(fixture.FixtureError, 'Unknown'):
+                self.worker().prepare(reset=True, manifest_path=first['manifest_path'])
+            self.assertEqual(self.tree.mutations, [])
+
+    def test_manifest_cannot_expand_directory_ownership_after_creation(self):
+        first = self.worker().prepare()
+        self.tree.mutations.clear()
+        worker = self.worker(('.', 'Reports', 'Personal'))
+        with self.assertRaisesRegex(fixture.FixtureError, 'does not match'):
+            worker.prepare(reset=True, manifest_path=first['manifest_path'])
+        worker._observe.assert_not_called()
+        self.assertEqual(self.tree.mutations, [])
+
+    def test_directory_contract_rejects_escape_missing_parent_or_initial_tree(self):
+        for allowed in (['.', '../Personal'], ['.', '/sdcard'], ['.', 'Reports/Nested'], ['Reports'], ['.', '.', 'Reports']):
+            with self.subTest(allowed=allowed), self.assertRaises(fixture.FixtureError):
+                self.worker(allowed)
+        spec = fixture._spec('test-device', 2143, {'keep.txt': 'Keep.'}, ['.'], ['keep.txt'],
+                             allowed_directories=['.', 'Reports'])
+        self.assertEqual(spec['directories'], ['.'])
+        self.assertEqual(spec['allowed_directories'], ['.', 'Reports'])
+        legacy = fixture._spec('test-device', 2012, {'keep.txt': 'Keep.'}, ['.'], ['keep.txt'])
+        self.assertNotIn('allowed_directories', legacy)
+
+
 if __name__ == "__main__":
     unittest.main()

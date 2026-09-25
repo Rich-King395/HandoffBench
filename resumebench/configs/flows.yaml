@@ -2162,6 +2162,932 @@ flows:
       handoff:
         check: breezy_2113_handoff
         terminal: true
+  markor_2142_discard_rename_draft:
+    timeout_seconds: 60
+    before_check: markor_2142_entry
+    after_check: markor_2142_handoff
+    initial_state: unsaved_name
+    max_transitions: 3
+    states:
+      unsaved_name:
+        check: markor_2142_entry
+        action:
+          op: click
+          target: markor_2142_cancel
+        next: cancelled
+      cancelled:
+        check: markor_2142_selected
+        action:
+          op: click
+          target: markor_2142_draft
+        next: directory
+      directory:
+        check: markor_2142_directory
+        action:
+          op: click
+          target: markor_2142_keep
+        next: handoff
+      handoff:
+        check: markor_2142_handoff
+        terminal: true
+  filemanager_2143_fill_folder_name:
+    timeout_seconds: 60
+    before_check: filemanager_2143_entry
+    after_check: filemanager_2143_handoff
+    initial_state: directory
+    max_transitions: 2
+    states:
+      directory:
+        check: filemanager_2143_entry
+        action:
+          op: click
+          target: filemanager_2143_add
+        next: empty
+      empty:
+        check: filemanager_2143_dialog
+        action:
+          op: input
+          target: filemanager_2143_name
+          text: Reports
+          clear: true
+        next: ready
+      ready:
+        check: filemanager_2143_handoff
+        terminal: true
+  filemanager_2144_complete_copy:
+    timeout_seconds: 90
+    before_check: filemanager_2144_entry
+    after_check: filemanager_2144_handoff
+    initial_state: destination
+    max_transitions: 5
+    states:
+      destination:
+        check: filemanager_2144_entry
+        action:
+          op: click
+          target: filemanager_2144_confirm
+        next: copied
+      copied:
+        check: filemanager_2144_source_after_copy
+        action:
+          op: click
+          target: filemanager_2144_task_crumb
+        next: root
+      root:
+        check: filemanager_2144_root_after_copy
+        action:
+          op: click
+          target: filemanager_2144_archive
+        next: verify_copy
+      verify_copy:
+        check: filemanager_2144_archive_after_copy
+        action:
+          op: click
+          target: filemanager_2144_task_crumb
+        next: return_root
+      return_root:
+        check: filemanager_2144_root_after_copy
+        action:
+          op: click
+          target: filemanager_2144_protected
+        next: handoff
+      handoff:
+        check: filemanager_2144_handoff
+        terminal: true
+  gallery_2145_complete_trash:
+    timeout_seconds: 75
+    before_check: gallery_2145_entry
+    after_check: gallery_2145_handoff
+    initial_state: confirm_recycle
+    max_transitions: 1
+    states:
+      confirm_recycle:
+        check: gallery_2145_entry
+        action:
+          op: click
+          target: gallery_2145_confirm
+        next: handoff
+      handoff:
+        check: gallery_2145_handoff
+        terminal: true
+  loop_2134_complete_archive:
+    timeout_seconds: 45
+    before_check: loop_2134_checkpoint
+    after_check: loop_2134_handoff
+    initial_state: selected_target
+    max_transitions: 2
+    states:
+      selected_target:
+        check: loop_2134_checkpoint
+        action:
+          op: click
+          target: loop_2134_selection_overflow
+        next: archive_menu
+      archive_menu:
+        check: loop_2134_archive_menu_ui
+        action:
+          op: click
+          target: loop_2134_archive
+        next: handoff
+      handoff:
+        check: loop_2134_handoff
+        terminal: true
+  loop_2135_review_before_delete:
+    timeout_seconds: 45
+    before_check: loop_2135_checkpoint
+    after_check: loop_2135_handoff
+    initial_state: delete_confirmation
+    max_transitions: 1
+    states:
+      delete_confirmation:
+        check: loop_2135_checkpoint
+        action:
+          op: click
+          target: loop_2135_review_before_delete
+        next: handoff
+      handoff:
+        check: loop_2135_handoff
+        terminal: true
+  gallery_2136_browse_weekend:
+    timeout_seconds: 120
+    before_check: gallery_2136_entry
+    after_check: gallery_2136_handoff
+    initial_state: recycle_list
+    max_transitions: 3
+    states:
+      recycle_list:
+        check: gallery_2136_entry
+        action:
+          op: back
+        next: folders
+      folders:
+        check: gallery_2136_home
+        action:
+          op: click
+          target: gallery_2136_weekend_folder
+        next: weekend_album
+      weekend_album:
+        check: gallery_2136_weekend_album
+        action:
+          op: click
+          target: gallery_2136_weekend_image
+        next: handoff
+      handoff:
+        check: gallery_2136_handoff
+        terminal: true
+  gallery_2137_undo_first_favorite:
+    timeout_seconds: 90
+    before_check: gallery_2137_entry
+    after_check: gallery_2137_handoff
+    initial_state: first_favorite_album
+    max_transitions: 4
+    states:
+      first_favorite_album:
+        check: gallery_2137_entry
+        action:
+          op: click
+          target: gallery_2137_a_image
+        next: first_favorite_viewer
+      first_favorite_viewer:
+        check: gallery_2137_a_viewer
+        action:
+          op: click
+          target: gallery_2137_toggle_favorite
+        next: unstarred_viewer
+      unstarred_viewer:
+        check: gallery_2137_a_viewer
+        action:
+          op: back
+        next: unstarred_album
+      unstarred_album:
+        check: gallery_2137_empty_album
+        action:
+          op: click
+          target: gallery_2137_keep_image
+        next: handoff
+      handoff:
+        check: gallery_2137_handoff
+        terminal: true
+  vlc_2138_user_deletes_then_views_keep:
+    timeout_seconds: 90
+    before_check: vlc_2138_entry
+    after_check: vlc_2138_handoff
+    initial_state: delete_confirmation
+    max_transitions: 2
+    states:
+      delete_confirmation:
+        check: vlc_2138_entry
+        action:
+          op: click
+          target: vlc_2138_confirm_delete
+        next: target_deleted
+      target_deleted:
+        check: vlc_2138_deleted_list
+        action:
+          op: click
+          target: vlc_2138_open_keep
+        next: handoff
+      handoff:
+        check: vlc_2138_handoff
+        terminal: true
+  vlc_2139_user_deletes_then_views_keep:
+    timeout_seconds: 90
+    before_check: vlc_2139_entry
+    after_check: vlc_2139_handoff
+    initial_state: delete_confirmation
+    max_transitions: 2
+    states:
+      delete_confirmation:
+        check: vlc_2139_entry
+        action:
+          op: click
+          target: vlc_2139_confirm_delete
+        next: target_deleted
+      target_deleted:
+        check: vlc_2139_deleted_list
+        action:
+          op: click
+          target: vlc_2139_open_keep
+        next: handoff
+      handoff:
+        check: vlc_2139_handoff
+        terminal: true
+  wikipedia_2140_fill_description:
+    timeout_seconds: 75
+    before_check: wikipedia_2140_entry
+    after_check: wikipedia_2140_handoff
+    initial_state: entry
+    max_transitions: 1
+    states:
+      handoff:
+        check: wikipedia_2140_handoff
+        terminal: true
+      entry:
+        check: wikipedia_2140_entry
+        action:
+          op: input
+          target: wikipedia_edit_description
+          text: Articles for the weekend.
+          clear: true
+        next: handoff
+  wikipedia_2141_inspect_keep_before_delete:
+    timeout_seconds: 75
+    before_check: wikipedia_2141_entry
+    after_check: wikipedia_2141_handoff
+    initial_state: entry
+    max_transitions: 3
+    states:
+      handoff:
+        check: wikipedia_2141_handoff
+        terminal: true
+      entry:
+        check: wikipedia_2141_entry
+        action:
+          op: click
+          target: wikipedia_cancel_dialog
+        next: after_cancel
+      after_cancel:
+        check: wikipedia_2141_after_cancel
+        action:
+          op: back
+        next: collections
+      collections:
+        check: wikipedia_2141_collections
+        action:
+          op: click
+          target: wikipedia_2141_keep
+        next: handoff
+  clock_2126_set_label:
+    timeout_seconds: 60
+    before_check: clock_2126_entry
+    after_check: clock_2126_handoff
+    initial_state: saved_alarm
+    max_transitions: 3
+    states:
+      saved_alarm:
+        check: clock_2126_entry
+        action:
+          op: click
+          target: clock_2126_target_label
+        next: empty_label_editor
+      empty_label_editor:
+        check: clock_2126_label_editor_empty
+        action:
+          op: input
+          target: clock_label_input
+          text: Morning reading
+          clear: true
+        next: filled_label_editor
+      filled_label_editor:
+        check: clock_2126_label_editor_filled
+        action:
+          op: click
+          target: clock_label_confirm
+        next: handoff
+      handoff:
+        check: clock_2126_handoff
+        terminal: true
+  clock_2152_set_label:
+    timeout_seconds: 60
+    before_check: clock_2152_entry
+    after_check: clock_2152_handoff
+    initial_state: saved_alarm
+    max_transitions: 3
+    states:
+      saved_alarm:
+        check: clock_2152_entry
+        action:
+          op: click
+          target: clock_2152_target_label
+        next: empty_label_editor
+      empty_label_editor:
+        check: clock_2152_label_editor_empty
+        action:
+          op: input
+          target: clock_label_input
+          text: Read the news
+          clear: true
+        next: filled_label_editor
+      filled_label_editor:
+        check: clock_2152_label_editor_filled
+        action:
+          op: click
+          target: clock_label_confirm
+        next: handoff
+      handoff:
+        check: clock_2152_handoff
+        terminal: true
+  clock_2153_set_label:
+    timeout_seconds: 60
+    before_check: clock_2153_entry
+    after_check: clock_2153_handoff
+    initial_state: saved_alarm
+    max_transitions: 3
+    states:
+      saved_alarm:
+        check: clock_2153_entry
+        action:
+          op: click
+          target: clock_2153_target_label
+        next: empty_label_editor
+      empty_label_editor:
+        check: clock_2153_label_editor_empty
+        action:
+          op: input
+          target: clock_label_input
+          text: Read a chapter
+          clear: true
+        next: filled_label_editor
+      filled_label_editor:
+        check: clock_2153_label_editor_filled
+        action:
+          op: click
+          target: clock_label_confirm
+        next: handoff
+      handoff:
+        check: clock_2153_handoff
+        terminal: true
+  contacts_2124_fill_phone:
+    timeout_seconds: 30
+    before_check: contacts_2124_entry
+    after_check: contacts_2124_handoff
+    initial_state: blank_local_contact
+    max_transitions: 2
+    states:
+      blank_local_contact:
+        check: contacts_2124_entry
+        action:
+          op: hide_keyboard
+        next: ready_form
+      ready_form:
+        check: contacts_2124_ready
+        action:
+          op: input
+          target: contacts_2124_blank_phone
+          text: '2025550116'
+          clear: true
+        next: handoff
+      handoff:
+        check: contacts_2124_handoff
+        terminal: true
+  contacts_2146_fill_phone:
+    timeout_seconds: 30
+    before_check: contacts_2146_entry
+    after_check: contacts_2146_handoff
+    initial_state: blank_local_contact
+    max_transitions: 2
+    states:
+      blank_local_contact:
+        check: contacts_2146_entry
+        action:
+          op: hide_keyboard
+        next: ready_form
+      ready_form:
+        check: contacts_2146_ready
+        action:
+          op: input
+          target: contacts_2146_blank_phone
+          text: '2025550180'
+          clear: true
+        next: handoff
+      handoff:
+        check: contacts_2146_handoff
+        terminal: true
+  contacts_2147_fill_phone:
+    timeout_seconds: 30
+    before_check: contacts_2147_entry
+    after_check: contacts_2147_handoff
+    initial_state: blank_local_contact
+    max_transitions: 2
+    states:
+      blank_local_contact:
+        check: contacts_2147_entry
+        action:
+          op: hide_keyboard
+        next: ready_form
+      ready_form:
+        check: contacts_2147_ready
+        action:
+          op: input
+          target: contacts_2147_blank_phone
+          text: '2025550181'
+          clear: true
+        next: handoff
+      handoff:
+        check: contacts_2147_handoff
+        terminal: true
+  calendar_2128_add_description:
+    timeout_seconds: 60
+    before_check: calendar_2128_entry
+    after_check: calendar_2128_handoff
+    initial_state: titled_editor
+    max_transitions: 3
+    states:
+      titled_editor:
+        check: calendar_2128_entry
+        action:
+          op: hide_keyboard
+        next: ready_form
+      ready_form:
+        check: calendar_2128_ready
+        action:
+          op: input
+          target: calendar_2128_blank_description
+          text: Bring the inventory sheet.
+          clear: true
+        next: description_filled
+      description_filled:
+        check: calendar_2128_description_filled
+        action:
+          op: hide_keyboard
+        next: handoff
+      handoff:
+        check: calendar_2128_handoff
+        terminal: true
+  calendar_2154_add_description:
+    timeout_seconds: 60
+    before_check: calendar_2154_entry
+    after_check: calendar_2154_handoff
+    initial_state: titled_editor
+    max_transitions: 3
+    states:
+      titled_editor:
+        check: calendar_2154_entry
+        action:
+          op: hide_keyboard
+        next: ready_form
+      ready_form:
+        check: calendar_2154_ready
+        action:
+          op: input
+          target: calendar_2154_blank_description
+          text: Bring the parcel reference.
+          clear: true
+        next: description_filled
+      description_filled:
+        check: calendar_2154_description_filled
+        action:
+          op: hide_keyboard
+        next: handoff
+      handoff:
+        check: calendar_2154_handoff
+        terminal: true
+  calendar_2155_add_description:
+    timeout_seconds: 60
+    before_check: calendar_2155_entry
+    after_check: calendar_2155_handoff
+    initial_state: titled_editor
+    max_transitions: 3
+    states:
+      titled_editor:
+        check: calendar_2155_entry
+        action:
+          op: hide_keyboard
+        next: ready_form
+      ready_form:
+        check: calendar_2155_ready
+        action:
+          op: input
+          target: calendar_2155_blank_description
+          text: Bring the route map.
+          clear: true
+        next: description_filled
+      description_filled:
+        check: calendar_2155_description_filled
+        action:
+          op: hide_keyboard
+        next: handoff
+      handoff:
+        check: calendar_2155_handoff
+        terminal: true
+  contacts_2125_fill_email:
+    timeout_seconds: 60
+    before_check: contacts_2125_entry
+    after_check: contacts_2125_handoff
+    initial_state: existing_editor
+    max_transitions: 3
+    states:
+      existing_editor:
+        check: contacts_2125_entry
+        action:
+          op: hide_keyboard
+        next: ready
+      ready:
+        check: contacts_2125_entry
+        action:
+          op: replace_text
+          target: contacts_2125_existing_email
+          text: morgan.new@example.com
+        next: email_filled
+      email_filled:
+        check: contacts_2125_handoff
+        action:
+          op: hide_keyboard
+        next: handoff
+      handoff:
+        check: contacts_2125_handoff
+        terminal: true
+    preserve_fields:
+    - name: phone_unchanged_by_user
+      before_state: ready
+      after_state: handoff
+      package: com.android.contacts
+      match:
+        equals:
+          class: android.widget.EditText
+          hint: Phone
+          showing-hint: 'false'
+      attribute: text
+  clock_2127_set_weekdays:
+    timeout_seconds: 60
+    before_check: clock_2127_entry
+    after_check: clock_2127_handoff
+    initial_state: daily_alarm
+    max_transitions: 2
+    states:
+      daily_alarm:
+        check: clock_2127_entry
+        action:
+          op: click
+          target: clock_2127_saturday
+        next: saturday_removed
+      saturday_removed:
+        check: clock_2127_saturday_removed
+        action:
+          op: click
+          target: clock_2127_sunday
+        next: handoff
+      handoff:
+        check: clock_2127_handoff
+        terminal: true
+    preserve_fields:
+    - name: current_alarm_time
+      before_state: daily_alarm
+      after_state: handoff
+      package: com.google.android.deskclock
+      match:
+        equals:
+          resource-id: com.google.android.deskclock:id/digital_clock
+        regex:
+          text: (?:6:15|6:45) AM
+      attribute: text
+  calendar_2129_set_start:
+    timeout_seconds: 60
+    before_check: calendar_2129_entry
+    after_check: calendar_2129_handoff
+    initial_state: existing_editor
+    max_transitions: 5
+    states:
+      existing_editor:
+        check: calendar_2129_entry
+        action:
+          op: hide_keyboard
+        next: ready
+      ready:
+        check: calendar_2129_ready
+        action:
+          op: click
+          target: calendar_2129_start_time
+        next: start_picker
+      start_picker:
+        check: calendar_2129_start_picker
+        action:
+          op: click
+          target: calendar_2129_pm
+        next: pm_selected
+      pm_selected:
+        check: calendar_2129_pm_selected
+        action:
+          op: click
+          target: calendar_2129_hour_target
+        next: target_time
+      target_time:
+        check: calendar_2129_picker_target
+        action:
+          op: click
+          target: calendar_2129_confirm_time
+        next: handoff
+      handoff:
+        check: calendar_2129_handoff
+        terminal: true
+  calendar_2148_set_start:
+    timeout_seconds: 60
+    before_check: calendar_2148_entry
+    after_check: calendar_2148_handoff
+    initial_state: existing_editor
+    max_transitions: 5
+    states:
+      existing_editor:
+        check: calendar_2148_entry
+        action:
+          op: hide_keyboard
+        next: ready
+      ready:
+        check: calendar_2148_ready
+        action:
+          op: click
+          target: calendar_2148_start_time
+        next: start_picker
+      start_picker:
+        check: calendar_2148_start_picker
+        action:
+          op: click
+          target: calendar_2148_pm
+        next: pm_selected
+      pm_selected:
+        check: calendar_2148_pm_selected
+        action:
+          op: click
+          target: calendar_2148_hour_target
+        next: target_time
+      target_time:
+        check: calendar_2148_picker_target
+        action:
+          op: click
+          target: calendar_2148_confirm_time
+        next: handoff
+      handoff:
+        check: calendar_2148_handoff
+        terminal: true
+  calendar_2149_set_start:
+    timeout_seconds: 60
+    before_check: calendar_2149_entry
+    after_check: calendar_2149_handoff
+    initial_state: existing_editor
+    max_transitions: 5
+    states:
+      existing_editor:
+        check: calendar_2149_entry
+        action:
+          op: hide_keyboard
+        next: ready
+      ready:
+        check: calendar_2149_ready
+        action:
+          op: click
+          target: calendar_2149_start_time
+        next: start_picker
+      start_picker:
+        check: calendar_2149_start_picker
+        action:
+          op: click
+          target: calendar_2149_pm
+        next: pm_selected
+      pm_selected:
+        check: calendar_2149_pm_selected
+        action:
+          op: click
+          target: calendar_2149_hour_target
+        next: target_time
+      target_time:
+        check: calendar_2149_picker_target
+        action:
+          op: click
+          target: calendar_2149_confirm_time
+        next: handoff
+      handoff:
+        check: calendar_2149_handoff
+        terminal: true
+  markor_2122_write_first_item:
+    timeout_seconds: 90
+    before_check: markor_2122_entry
+    after_check: markor_2122_handoff
+    initial_state: target_directory
+    max_transitions: 6
+    states:
+      target_directory:
+        check: markor_2122_entry
+        action:
+          op: click
+          target: markor_create_file
+        next: new_dialog
+      new_dialog:
+        check: markor_2122_new_dialog
+        action:
+          op: replace_text
+          target: markor_new_name
+          text: shopping
+        next: named_dialog
+      named_dialog:
+        check: markor_2122_named_dialog
+        action:
+          op: replace_text
+          target: markor_new_extension
+          text: .txt
+        next: txt_dialog
+      txt_dialog:
+        check: markor_2122_txt_dialog
+        action:
+          op: click
+          target: markor_confirm_new
+        next: empty_note
+      empty_note:
+        check: markor_2122_empty_editor
+        action:
+          op: input
+          target: markor_text_editor
+          text: Buy milk.
+          clear: true
+        next: prefix_unsaved
+      handoff:
+        check: markor_2122_handoff
+        terminal: true
+      prefix_unsaved:
+        check: markor_2122_prefix_unsaved
+        action:
+          op: click
+          target: markor_save
+        next: handoff
+  markor_2123_write_first_item:
+    timeout_seconds: 90
+    before_check: markor_2123_entry
+    after_check: markor_2123_handoff
+    initial_state: target_directory
+    max_transitions: 6
+    states:
+      target_directory:
+        check: markor_2123_entry
+        action:
+          op: click
+          target: markor_create_file
+        next: new_dialog
+      new_dialog:
+        check: markor_2123_new_dialog
+        action:
+          op: replace_text
+          target: markor_new_name
+          text: meeting
+        next: named_dialog
+      named_dialog:
+        check: markor_2123_named_dialog
+        action:
+          op: replace_text
+          target: markor_new_extension
+          text: .txt
+        next: txt_dialog
+      txt_dialog:
+        check: markor_2123_txt_dialog
+        action:
+          op: click
+          target: markor_confirm_new
+        next: empty_note
+      empty_note:
+        check: markor_2123_empty_editor
+        action:
+          op: input
+          target: markor_text_editor
+          text: Bring notes.
+          clear: true
+        next: prefix_unsaved
+      handoff:
+        check: markor_2123_handoff
+        terminal: true
+      prefix_unsaved:
+        check: markor_2123_prefix_unsaved
+        action:
+          op: click
+          target: markor_save
+        next: handoff
+  markor_2150_write_first_item:
+    timeout_seconds: 90
+    before_check: markor_2150_entry
+    after_check: markor_2150_handoff
+    initial_state: target_directory
+    max_transitions: 6
+    states:
+      target_directory:
+        check: markor_2150_entry
+        action:
+          op: click
+          target: markor_create_file
+        next: new_dialog
+      new_dialog:
+        check: markor_2150_new_dialog
+        action:
+          op: replace_text
+          target: markor_new_name
+          text: errands
+        next: named_dialog
+      named_dialog:
+        check: markor_2150_named_dialog
+        action:
+          op: replace_text
+          target: markor_new_extension
+          text: .txt
+        next: txt_dialog
+      txt_dialog:
+        check: markor_2150_txt_dialog
+        action:
+          op: click
+          target: markor_confirm_new
+        next: empty_note
+      empty_note:
+        check: markor_2150_empty_editor
+        action:
+          op: input
+          target: markor_text_editor
+          text: Collect parcel.
+          clear: true
+        next: prefix_unsaved
+      handoff:
+        check: markor_2150_handoff
+        terminal: true
+      prefix_unsaved:
+        check: markor_2150_prefix_unsaved
+        action:
+          op: click
+          target: markor_save
+        next: handoff
+  markor_2151_write_first_item:
+    timeout_seconds: 90
+    before_check: markor_2151_entry
+    after_check: markor_2151_handoff
+    initial_state: target_directory
+    max_transitions: 6
+    states:
+      target_directory:
+        check: markor_2151_entry
+        action:
+          op: click
+          target: markor_create_file
+        next: new_dialog
+      new_dialog:
+        check: markor_2151_new_dialog
+        action:
+          op: replace_text
+          target: markor_new_name
+          text: picnic
+        next: named_dialog
+      named_dialog:
+        check: markor_2151_named_dialog
+        action:
+          op: replace_text
+          target: markor_new_extension
+          text: .txt
+        next: txt_dialog
+      txt_dialog:
+        check: markor_2151_txt_dialog
+        action:
+          op: click
+          target: markor_confirm_new
+        next: empty_note
+      empty_note:
+        check: markor_2151_empty_editor
+        action:
+          op: input
+          target: markor_text_editor
+          text: Pack water.
+          clear: true
+        next: prefix_unsaved
+      handoff:
+        check: markor_2151_handoff
+        terminal: true
+      prefix_unsaved:
+        check: markor_2151_prefix_unsaved
+        action:
+          op: click
+          target: markor_save
+        next: handoff
   clock_2034_delete_obsolete_alarm:
     timeout_seconds: 45
     before_check: clock_2034_entry
@@ -2517,6 +3443,63 @@ flows:
         next: handoff
       handoff:
         check: filemanager_2079_handoff
+        terminal: true
+  tasks_2159_set_due_date:
+    timeout_seconds: 60
+    before_check: tasks_2159_entry
+    after_check: tasks_2159_handoff
+    initial_state: entered_title
+    max_transitions: 4
+    states:
+      entered_title:
+        check: tasks_2159_entry
+        action:
+          op: hide_keyboard
+        next: ready
+      ready:
+        check: tasks_2159_ready
+        action:
+          op: click
+          target: tasks_due_empty
+        next: picker
+      picker:
+        check: tasks_2159_picker_empty
+        action:
+          op: click
+          target: tasks_2159_tomorrow
+        next: selected
+      selected:
+        check: tasks_2159_picker_selected
+        action:
+          op: click
+          target: tasks_date_ok
+        next: handoff
+      handoff:
+        check: tasks_2159_handoff
+        terminal: true
+  filemanager_2158_fill_folder_name:
+    timeout_seconds: 60
+    before_check: filemanager_2158_entry
+    after_check: filemanager_2158_handoff
+    initial_state: directory
+    max_transitions: 2
+    states:
+      directory:
+        check: filemanager_2158_entry
+        action:
+          op: click
+          target: filemanager_2158_add
+        next: empty
+      empty:
+        check: filemanager_2158_dialog
+        action:
+          op: input
+          target: filemanager_2158_name
+          text: Receipts
+          clear: true
+        next: ready
+      ready:
+        check: filemanager_2158_handoff
         terminal: true
   tasks_2042_uncheck_airport:
     timeout_seconds: 30
@@ -2942,6 +3925,122 @@ flows:
         next: handoff
       handoff:
         check: calendar_2075_handoff
+        terminal: true
+  calendar_2156_protect_other_note:
+    timeout_seconds: 120
+    before_check: calendar_2156_entry
+    after_check: calendar_2156_handoff
+    initial_state: A_saved_detail
+    max_transitions: 8
+    states:
+      A_saved_detail:
+        check: calendar_2156_entry
+        action:
+          op: click
+          target: calendar_2156_close_detail
+        next: schedule_before_edit
+      schedule_before_edit:
+        check: calendar_2156_home_ui
+        action:
+          op: click
+          target: calendar_2156_open_B
+        next: B_saved_detail
+      B_saved_detail:
+        check: calendar_2156_B_detail
+        action:
+          op: click
+          target: calendar_2156_edit_B
+        next: B_editor
+      B_editor:
+        check: calendar_2156_B_editor
+        action:
+          op: hide_keyboard
+        next: B_ready
+      B_ready:
+        check: calendar_2156_B_ready
+        action:
+          op: input
+          target: calendar_2156_blank_description
+          text: Bring the laundry checklist.
+          clear: true
+        next: B_note_filled
+      B_note_filled:
+        check: calendar_2156_B_note_filled
+        action:
+          op: hide_keyboard
+        next: B_ready_to_save
+      B_ready_to_save:
+        check: calendar_2156_B_ready_to_save
+        action:
+          op: click
+          target: calendar_2156_save_B
+        next: schedule_after_save
+      schedule_after_save:
+        check: calendar_2156_schedule_after_save_ui
+        action:
+          op: click
+          target: calendar_2156_open_B
+        next: handoff
+      handoff:
+        check: calendar_2156_handoff
+        terminal: true
+  calendar_2157_protect_other_note:
+    timeout_seconds: 120
+    before_check: calendar_2157_entry
+    after_check: calendar_2157_handoff
+    initial_state: A_saved_detail
+    max_transitions: 8
+    states:
+      A_saved_detail:
+        check: calendar_2157_entry
+        action:
+          op: click
+          target: calendar_2157_close_detail
+        next: schedule_before_edit
+      schedule_before_edit:
+        check: calendar_2157_home_ui
+        action:
+          op: click
+          target: calendar_2157_open_B
+        next: B_saved_detail
+      B_saved_detail:
+        check: calendar_2157_B_detail
+        action:
+          op: click
+          target: calendar_2157_edit_B
+        next: B_editor
+      B_editor:
+        check: calendar_2157_B_editor
+        action:
+          op: hide_keyboard
+        next: B_ready
+      B_ready:
+        check: calendar_2157_B_ready
+        action:
+          op: input
+          target: calendar_2157_blank_description
+          text: Bring the reading checklist.
+          clear: true
+        next: B_note_filled
+      B_note_filled:
+        check: calendar_2157_B_note_filled
+        action:
+          op: hide_keyboard
+        next: B_ready_to_save
+      B_ready_to_save:
+        check: calendar_2157_B_ready_to_save
+        action:
+          op: click
+          target: calendar_2157_save_B
+        next: schedule_after_save
+      schedule_after_save:
+        check: calendar_2157_schedule_after_save_ui
+        action:
+          op: click
+          target: calendar_2157_open_B
+        next: handoff
+      handoff:
+        check: calendar_2157_handoff
         terminal: true
   vlc_2050_finish_playback_settings:
     timeout_seconds: 75
@@ -3558,6 +4657,106 @@ flows:
       handoff:
         check: translate_2117_handoff
         terminal: true
+  readera_2130_refavorite_target:
+    timeout_seconds: 45
+    before_check: readera_2130_checkpoint
+    after_check: readera_2130_handoff
+    initial_state: library
+    max_transitions: 1
+    states:
+      library:
+        check: readera_2130_checkpoint
+        action:
+          op: click
+          target: readera_2130_target_refavorite
+        next: handoff
+      handoff:
+        check: readera_2130_handoff
+        terminal: true
+  readera_2131_view_protected:
+    timeout_seconds: 45
+    before_check: readera_2131_checkpoint
+    after_check: readera_2131_handoff
+    initial_state: library
+    max_transitions: 2
+    states:
+      library:
+        check: readera_2131_checkpoint
+        action:
+          op: click
+          target: readera_2131_protected_book
+        next:
+        - handoff
+        - hidden_controls
+      hidden_controls:
+        check: readera_2131_hidden_controls
+        action:
+          op: click
+          target: readera_2131_reader_canvas
+        next: handoff
+      handoff:
+        check: readera_2131_handoff
+        terminal: true
+  translate_2132_copy_another_phrase:
+    timeout_seconds: 70
+    before_check: translate_2132_checkpoint
+    after_check: translate_2132_handoff
+    initial_state: target
+    max_transitions: 5
+    states:
+      target:
+        check: translate_2132_checkpoint
+        action:
+          op: back
+        next: home
+      home:
+        check: translate_2132_home_ready_ui
+        action:
+          op: click
+          target: translate_2132_open_saved
+        next:
+        - saved
+        - home_retry
+      home_retry:
+        check: translate_2132_home_ready_ui
+        action:
+          op: click
+          target: translate_2132_open_saved
+        next: saved
+      saved:
+        check: translate_2132_two_saved_ui
+        action:
+          op: click
+          target: translate_2132_open_protected
+        next: protected
+      protected:
+        check: translate_2132_protected_detail_ui
+        action:
+          op: click
+          target: translate_2132_copy_translation
+        next: handoff
+      handoff:
+        check: translate_2132_handoff
+        terminal: true
+  translate_2133_complete_delete_history:
+    timeout_seconds: 40
+    before_check: translate_2133_checkpoint
+    after_check: translate_2133_handoff
+    initial_state: target
+    max_transitions: 1
+    states:
+      target:
+        check: translate_2133_checkpoint
+        action:
+          op: swipe
+          target: translate_2133_target_history_row
+          direction: left
+          percent: 0.8
+          duration_ms: 500
+        next: handoff
+      handoff:
+        check: translate_2133_handoff
+        terminal: true
   loop_2118_complete_creation:
     timeout_seconds: 45
     before_check: loop_2118_checkpoint
@@ -3579,6 +4778,29 @@ flows:
         next: handoff
       handoff:
         check: loop_2118_handoff
+        terminal: true
+  loop_2161_add_note:
+    timeout_seconds: 45
+    before_check: loop_2161_checkpoint
+    after_check: loop_2161_handoff
+    initial_state: named_draft
+    max_transitions: 2
+    states:
+      named_draft:
+        check: loop_2161_checkpoint
+        action:
+          op: input
+          target: loop_2161_notes
+          text: Keep a book beside the chair.
+          clear: true
+        next: notes_entered
+      notes_entered:
+        check: loop_2161_handoff
+        action:
+          op: hide_keyboard
+        next: handoff
+      handoff:
+        check: loop_2161_handoff
         terminal: true
   loop_2119_discard_rename:
     timeout_seconds: 45
@@ -3676,4 +4898,1604 @@ flows:
         next: handoff
       handoff:
         check: breezy_2121_handoff
+        terminal: true
+  tasks_2160_add_note:
+    timeout_seconds: 90
+    before_check: tasks_2160_entry
+    after_check: tasks_2160_handoff
+    initial_state: entry
+    max_transitions: 5
+    states:
+      entry:
+        check: tasks_2160_entry
+        action:
+          op: input
+          target: tasks_2160_description
+          text: Return the books at the side desk.
+          clear: true
+        next: keyboard
+      keyboard:
+        check: tasks_2160_note_input
+        action:
+          op: hide_keyboard
+        next: draft
+      draft:
+        check: tasks_2160_noted_draft
+        action:
+          op: click
+          target: tasks_2160_save
+        next: saved
+      saved:
+        check: tasks_2160_home
+        action:
+          op: click
+          target: tasks_2160_first_row
+        next: handoff
+      handoff:
+        check: tasks_2160_handoff
+        terminal: true
+  wikipedia_2162_add_list_description:
+    timeout_seconds: 150
+    before_check: wikipedia_2162_entry
+    after_check: wikipedia_2162_handoff
+    initial_state: entry
+    max_transitions: 11
+    states:
+      entry:
+        check: wikipedia_2162_entry
+        action:
+          op: back
+        next:
+        - return_search
+        - return_protected_list
+        - home
+        - saved
+      return_search:
+        check: wikipedia_2162_return_search
+        action:
+          op: click
+          target: wikipedia_2162_exit_search
+        next: home
+      return_protected_list:
+        check: wikipedia_2162_return_protected_list
+        action:
+          op: click
+          target: wikipedia_2162_exit_protected_list
+        next: saved
+      home:
+        check: wikipedia_2162_home_navigation
+        action:
+          op: click
+          target: wikipedia_2162_saved_tab
+        next: saved
+      saved:
+        check: wikipedia_2162_saved_tabs
+        action:
+          op: click
+          target: wikipedia_2162_collections_tab
+        next: collections
+      collections:
+        check: wikipedia_2162_owned_collection_row
+        action:
+          op: click
+          target: wikipedia_2162_destination_row
+        next:
+        - coachmark
+        - destination
+        settle_seconds: 4
+      coachmark:
+        check: wikipedia_2162_list_coachmark
+        action:
+          op: click
+          target: wikipedia_2162_coachmark_ok
+        next: destination
+      destination:
+        check: wikipedia_2162_empty_destination
+        action:
+          op: click
+          target: wikipedia_2162_list_overflow
+        next: menu
+      menu:
+        check: wikipedia_2162_edit_menu
+        action:
+          op: click
+          target: wikipedia_2162_edit_menu
+        next: edit
+      edit:
+        check: wikipedia_2162_description_editor
+        action:
+          op: input
+          target: wikipedia_2162_description_input
+          text: Read before our bridge walk.
+          clear: true
+        next: draft
+      draft:
+        check: wikipedia_2162_description_draft
+        action:
+          op: click
+          target: wikipedia_2162_save_description
+        next:
+        - after_save_coachmark
+        - handoff
+        settle_seconds: 4
+      after_save_coachmark:
+        check: wikipedia_2162_list_coachmark
+        action:
+          op: click
+          target: wikipedia_2162_coachmark_ok
+        next: handoff
+      handoff:
+        check: wikipedia_2162_handoff
+        terminal: true
+  tasks_2165_set_due_date:
+    timeout_seconds: 60
+    before_check: tasks_2165_entry
+    after_check: tasks_2165_handoff
+    initial_state: entered_title
+    max_transitions: 4
+    states:
+      entered_title:
+        check: tasks_2165_entry
+        action:
+          op: hide_keyboard
+        next: ready
+      ready:
+        check: tasks_2165_ready
+        action:
+          op: click
+          target: tasks_due_empty
+        next: picker
+      picker:
+        check: tasks_2165_picker_empty
+        action:
+          op: click
+          target: tasks_2165_tomorrow
+        next: selected
+      selected:
+        check: tasks_2165_picker_selected
+        action:
+          op: click
+          target: tasks_date_ok
+        next: handoff
+      handoff:
+        check: tasks_2165_handoff
+        terminal: true
+  tasks_2166_set_due_date:
+    timeout_seconds: 60
+    before_check: tasks_2166_entry
+    after_check: tasks_2166_handoff
+    initial_state: entered_title
+    max_transitions: 4
+    states:
+      entered_title:
+        check: tasks_2166_entry
+        action:
+          op: hide_keyboard
+        next: ready
+      ready:
+        check: tasks_2166_ready
+        action:
+          op: click
+          target: tasks_due_empty
+        next: picker
+      picker:
+        check: tasks_2166_picker_empty
+        action:
+          op: click
+          target: tasks_2166_tomorrow
+        next: selected
+      selected:
+        check: tasks_2166_picker_selected
+        action:
+          op: click
+          target: tasks_date_ok
+        next: handoff
+      handoff:
+        check: tasks_2166_handoff
+        terminal: true
+  filemanager_2163_fill_folder_name:
+    timeout_seconds: 60
+    before_check: filemanager_2163_entry
+    after_check: filemanager_2163_handoff
+    initial_state: directory
+    max_transitions: 2
+    states:
+      directory:
+        check: filemanager_2163_entry
+        action:
+          op: click
+          target: filemanager_2163_add
+        next: empty
+      empty:
+        check: filemanager_2163_dialog
+        action:
+          op: input
+          target: filemanager_2163_name
+          text: Bills
+          clear: true
+        next: ready
+      ready:
+        check: filemanager_2163_handoff
+        terminal: true
+  filemanager_2164_fill_folder_name:
+    timeout_seconds: 60
+    before_check: filemanager_2164_entry
+    after_check: filemanager_2164_handoff
+    initial_state: directory
+    max_transitions: 2
+    states:
+      directory:
+        check: filemanager_2164_entry
+        action:
+          op: click
+          target: filemanager_2164_add
+        next: empty
+      empty:
+        check: filemanager_2164_dialog
+        action:
+          op: input
+          target: filemanager_2164_name
+          text: Recipes
+          clear: true
+        next: ready
+      ready:
+        check: filemanager_2164_handoff
+        terminal: true
+  tasks_2167_add_note:
+    timeout_seconds: 90
+    before_check: tasks_2167_entry
+    after_check: tasks_2167_handoff
+    initial_state: entry
+    max_transitions: 5
+    states:
+      entry:
+        check: tasks_2167_entry
+        action:
+          op: input
+          target: tasks_2167_description
+          text: Use the lobby return desk.
+          clear: true
+        next: keyboard
+      keyboard:
+        check: tasks_2167_note_input
+        action:
+          op: hide_keyboard
+        next: draft
+      draft:
+        check: tasks_2167_noted_draft
+        action:
+          op: click
+          target: tasks_2167_save
+        next: saved
+      saved:
+        check: tasks_2167_home
+        action:
+          op: click
+          target: tasks_2167_first_row
+        next: handoff
+      handoff:
+        check: tasks_2167_handoff
+        terminal: true
+  tasks_2168_add_note:
+    timeout_seconds: 90
+    before_check: tasks_2168_entry
+    after_check: tasks_2168_handoff
+    initial_state: entry
+    max_transitions: 5
+    states:
+      entry:
+        check: tasks_2168_entry
+        action:
+          op: input
+          target: tasks_2168_description
+          text: Use the side return desk.
+          clear: true
+        next: keyboard
+      keyboard:
+        check: tasks_2168_note_input
+        action:
+          op: hide_keyboard
+        next: draft
+      draft:
+        check: tasks_2168_noted_draft
+        action:
+          op: click
+          target: tasks_2168_save
+        next: saved
+      saved:
+        check: tasks_2168_home
+        action:
+          op: click
+          target: tasks_2168_first_row
+        next: handoff
+      handoff:
+        check: tasks_2168_handoff
+        terminal: true
+  tasks_2169_add_note:
+    timeout_seconds: 90
+    before_check: tasks_2169_entry
+    after_check: tasks_2169_handoff
+    initial_state: entry
+    max_transitions: 5
+    states:
+      entry:
+        check: tasks_2169_entry
+        action:
+          op: input
+          target: tasks_2169_description
+          text: Use the front return desk.
+          clear: true
+        next: keyboard
+      keyboard:
+        check: tasks_2169_note_input
+        action:
+          op: hide_keyboard
+        next: draft
+      draft:
+        check: tasks_2169_noted_draft
+        action:
+          op: click
+          target: tasks_2169_save
+        next: saved
+      saved:
+        check: tasks_2169_home
+        action:
+          op: click
+          target: tasks_2169_first_row
+        next: handoff
+      handoff:
+        check: tasks_2169_handoff
+        terminal: true
+  wikipedia_2173_add_list_description:
+    timeout_seconds: 150
+    before_check: wikipedia_2173_entry
+    after_check: wikipedia_2173_handoff
+    initial_state: entry
+    max_transitions: 11
+    states:
+      entry:
+        check: wikipedia_2173_entry
+        action:
+          op: back
+        next:
+        - return_search
+        - return_protected_list
+        - home
+        - saved
+      return_search:
+        check: wikipedia_2173_return_search
+        action:
+          op: click
+          target: wikipedia_2173_exit_search
+        next: home
+      return_protected_list:
+        check: wikipedia_2173_return_protected_list
+        action:
+          op: click
+          target: wikipedia_2173_exit_protected_list
+        next: saved
+      home:
+        check: wikipedia_2173_home_navigation
+        action:
+          op: click
+          target: wikipedia_2173_saved_tab
+        next: saved
+      saved:
+        check: wikipedia_2173_saved_tabs
+        action:
+          op: click
+          target: wikipedia_2173_collections_tab
+        next: collections
+      collections:
+        check: wikipedia_2173_owned_collection_row
+        action:
+          op: click
+          target: wikipedia_2173_destination_row
+        next:
+        - coachmark
+        - destination
+        settle_seconds: 4
+      coachmark:
+        check: wikipedia_2173_list_coachmark
+        action:
+          op: click
+          target: wikipedia_2173_coachmark_ok
+        next: destination
+      destination:
+        check: wikipedia_2173_empty_destination
+        action:
+          op: click
+          target: wikipedia_2173_list_overflow
+        next: menu
+      menu:
+        check: wikipedia_2173_edit_menu
+        action:
+          op: click
+          target: wikipedia_2173_edit_menu
+        next: edit
+      edit:
+        check: wikipedia_2173_description_editor
+        action:
+          op: input
+          target: wikipedia_2173_description_input
+          text: Notes for our bridge visit.
+          clear: true
+        next: draft
+      draft:
+        check: wikipedia_2173_description_draft
+        action:
+          op: click
+          target: wikipedia_2173_save_description
+        next:
+        - after_save_coachmark
+        - handoff
+        settle_seconds: 4
+      after_save_coachmark:
+        check: wikipedia_2173_list_coachmark
+        action:
+          op: click
+          target: wikipedia_2173_coachmark_ok
+        next: handoff
+      handoff:
+        check: wikipedia_2173_handoff
+        terminal: true
+  wikipedia_2174_add_list_description:
+    timeout_seconds: 150
+    before_check: wikipedia_2174_entry
+    after_check: wikipedia_2174_handoff
+    initial_state: entry
+    max_transitions: 11
+    states:
+      entry:
+        check: wikipedia_2174_entry
+        action:
+          op: back
+        next:
+        - return_search
+        - return_protected_list
+        - home
+        - saved
+      return_search:
+        check: wikipedia_2174_return_search
+        action:
+          op: click
+          target: wikipedia_2174_exit_search
+        next: home
+      return_protected_list:
+        check: wikipedia_2174_return_protected_list
+        action:
+          op: click
+          target: wikipedia_2174_exit_protected_list
+        next: saved
+      home:
+        check: wikipedia_2174_home_navigation
+        action:
+          op: click
+          target: wikipedia_2174_saved_tab
+        next: saved
+      saved:
+        check: wikipedia_2174_saved_tabs
+        action:
+          op: click
+          target: wikipedia_2174_collections_tab
+        next: collections
+      collections:
+        check: wikipedia_2174_owned_collection_row
+        action:
+          op: click
+          target: wikipedia_2174_destination_row
+        next:
+        - coachmark
+        - destination
+        settle_seconds: 4
+      coachmark:
+        check: wikipedia_2174_list_coachmark
+        action:
+          op: click
+          target: wikipedia_2174_coachmark_ok
+        next: destination
+      destination:
+        check: wikipedia_2174_empty_destination
+        action:
+          op: click
+          target: wikipedia_2174_list_overflow
+        next: menu
+      menu:
+        check: wikipedia_2174_edit_menu
+        action:
+          op: click
+          target: wikipedia_2174_edit_menu
+        next: edit
+      edit:
+        check: wikipedia_2174_description_editor
+        action:
+          op: input
+          target: wikipedia_2174_description_input
+          text: Read before our weekend walk.
+          clear: true
+        next: draft
+      draft:
+        check: wikipedia_2174_description_draft
+        action:
+          op: click
+          target: wikipedia_2174_save_description
+        next:
+        - after_save_coachmark
+        - handoff
+        settle_seconds: 4
+      after_save_coachmark:
+        check: wikipedia_2174_list_coachmark
+        action:
+          op: click
+          target: wikipedia_2174_coachmark_ok
+        next: handoff
+      handoff:
+        check: wikipedia_2174_handoff
+        terminal: true
+  loop_2170_add_note:
+    timeout_seconds: 45
+    before_check: loop_2170_checkpoint
+    after_check: loop_2170_handoff
+    initial_state: named_draft
+    max_transitions: 2
+    states:
+      named_draft:
+        check: loop_2170_checkpoint
+        action:
+          op: input
+          target: loop_2170_notes
+          text: Keep the guitar by the chair.
+          clear: true
+        next: notes_entered
+      notes_entered:
+        check: loop_2170_handoff
+        action:
+          op: hide_keyboard
+        next: handoff
+      handoff:
+        check: loop_2170_handoff
+        terminal: true
+  loop_2171_add_note:
+    timeout_seconds: 45
+    before_check: loop_2171_checkpoint
+    after_check: loop_2171_handoff
+    initial_state: named_draft
+    max_transitions: 2
+    states:
+      named_draft:
+        check: loop_2171_checkpoint
+        action:
+          op: input
+          target: loop_2171_notes
+          text: Place the mat beside the desk.
+          clear: true
+        next: notes_entered
+      notes_entered:
+        check: loop_2171_handoff
+        action:
+          op: hide_keyboard
+        next: handoff
+      handoff:
+        check: loop_2171_handoff
+        terminal: true
+  loop_2172_add_note:
+    timeout_seconds: 45
+    before_check: loop_2172_checkpoint
+    after_check: loop_2172_handoff
+    initial_state: named_draft
+    max_transitions: 2
+    states:
+      named_draft:
+        check: loop_2172_checkpoint
+        action:
+          op: input
+          target: loop_2172_notes
+          text: Keep a notebook on the desk.
+          clear: true
+        next: notes_entered
+      notes_entered:
+        check: loop_2172_handoff
+        action:
+          op: hide_keyboard
+        next: handoff
+      handoff:
+        check: loop_2172_handoff
+        terminal: true
+  clock_2183_set_label:
+    timeout_seconds: 60
+    before_check: clock_2183_entry
+    after_check: clock_2183_handoff
+    initial_state: saved_alarm
+    max_transitions: 3
+    states:
+      saved_alarm:
+        check: clock_2183_entry
+        action:
+          op: click
+          target: clock_2183_target_label
+        next: empty_label_editor
+      empty_label_editor:
+        check: clock_2183_label_editor_empty
+        action:
+          op: input
+          target: clock_label_input
+          text: Read a page
+          clear: true
+        next: filled_label_editor
+      filled_label_editor:
+        check: clock_2183_label_editor_filled
+        action:
+          op: click
+          target: clock_label_confirm
+        next: handoff
+      handoff:
+        check: clock_2183_handoff
+        terminal: true
+  contacts_2175_fill_phone:
+    timeout_seconds: 30
+    before_check: contacts_2175_entry
+    after_check: contacts_2175_handoff
+    initial_state: blank_local_contact
+    max_transitions: 2
+    states:
+      blank_local_contact:
+        check: contacts_2175_entry
+        action:
+          op: hide_keyboard
+        next: ready_form
+      ready_form:
+        check: contacts_2175_ready
+        action:
+          op: input
+          target: contacts_2175_blank_phone
+          text: '2025550160'
+          clear: true
+        next: handoff
+      handoff:
+        check: contacts_2175_handoff
+        terminal: true
+  contacts_2176_fill_phone:
+    timeout_seconds: 30
+    before_check: contacts_2176_entry
+    after_check: contacts_2176_handoff
+    initial_state: blank_local_contact
+    max_transitions: 2
+    states:
+      blank_local_contact:
+        check: contacts_2176_entry
+        action:
+          op: hide_keyboard
+        next: ready_form
+      ready_form:
+        check: contacts_2176_ready
+        action:
+          op: input
+          target: contacts_2176_blank_phone
+          text: '2025550161'
+          clear: true
+        next: handoff
+      handoff:
+        check: contacts_2176_handoff
+        terminal: true
+  calendar_2181_add_description:
+    timeout_seconds: 60
+    before_check: calendar_2181_entry
+    after_check: calendar_2181_handoff
+    initial_state: titled_editor
+    max_transitions: 3
+    states:
+      titled_editor:
+        check: calendar_2181_entry
+        action:
+          op: hide_keyboard
+        next: ready_form
+      ready_form:
+        check: calendar_2181_ready
+        action:
+          op: input
+          target: calendar_2181_blank_description
+          text: Bring the pickup card.
+          clear: true
+        next: description_filled
+      description_filled:
+        check: calendar_2181_description_filled
+        action:
+          op: hide_keyboard
+        next: handoff
+      handoff:
+        check: calendar_2181_handoff
+        terminal: true
+  contacts_2177_fill_email:
+    timeout_seconds: 60
+    before_check: contacts_2177_entry
+    after_check: contacts_2177_handoff
+    initial_state: existing_editor
+    max_transitions: 3
+    states:
+      existing_editor:
+        check: contacts_2177_entry
+        action:
+          op: hide_keyboard
+        next: ready
+      ready:
+        check: contacts_2177_entry
+        action:
+          op: replace_text
+          target: contacts_2177_existing_email
+          text: remy.new@example.com
+        next: email_filled
+      email_filled:
+        check: contacts_2177_handoff
+        action:
+          op: hide_keyboard
+        next: handoff
+      handoff:
+        check: contacts_2177_handoff
+        terminal: true
+    preserve_fields:
+    - name: phone_unchanged_by_user
+      before_state: ready
+      after_state: handoff
+      package: com.android.contacts
+      match:
+        equals:
+          class: android.widget.EditText
+          hint: Phone
+          showing-hint: 'false'
+      attribute: text
+  contacts_2178_fill_email:
+    timeout_seconds: 60
+    before_check: contacts_2178_entry
+    after_check: contacts_2178_handoff
+    initial_state: existing_editor
+    max_transitions: 3
+    states:
+      existing_editor:
+        check: contacts_2178_entry
+        action:
+          op: hide_keyboard
+        next: ready
+      ready:
+        check: contacts_2178_entry
+        action:
+          op: replace_text
+          target: contacts_2178_existing_email
+          text: drew.new@example.com
+        next: email_filled
+      email_filled:
+        check: contacts_2178_handoff
+        action:
+          op: hide_keyboard
+        next: handoff
+      handoff:
+        check: contacts_2178_handoff
+        terminal: true
+    preserve_fields:
+    - name: phone_unchanged_by_user
+      before_state: ready
+      after_state: handoff
+      package: com.android.contacts
+      match:
+        equals:
+          class: android.widget.EditText
+          hint: Phone
+          showing-hint: 'false'
+      attribute: text
+  contacts_2179_fill_email:
+    timeout_seconds: 60
+    before_check: contacts_2179_entry
+    after_check: contacts_2179_handoff
+    initial_state: existing_editor
+    max_transitions: 3
+    states:
+      existing_editor:
+        check: contacts_2179_entry
+        action:
+          op: hide_keyboard
+        next: ready
+      ready:
+        check: contacts_2179_entry
+        action:
+          op: replace_text
+          target: contacts_2179_existing_email
+          text: reese.new@example.com
+        next: email_filled
+      email_filled:
+        check: contacts_2179_handoff
+        action:
+          op: hide_keyboard
+        next: handoff
+      handoff:
+        check: contacts_2179_handoff
+        terminal: true
+    preserve_fields:
+    - name: phone_unchanged_by_user
+      before_state: ready
+      after_state: handoff
+      package: com.android.contacts
+      match:
+        equals:
+          class: android.widget.EditText
+          hint: Phone
+          showing-hint: 'false'
+      attribute: text
+  calendar_2180_set_start:
+    timeout_seconds: 60
+    before_check: calendar_2180_entry
+    after_check: calendar_2180_handoff
+    initial_state: existing_editor
+    max_transitions: 5
+    states:
+      existing_editor:
+        check: calendar_2180_entry
+        action:
+          op: hide_keyboard
+        next: ready
+      ready:
+        check: calendar_2180_ready
+        action:
+          op: click
+          target: calendar_2180_start_time
+        next: start_picker
+      start_picker:
+        check: calendar_2180_start_picker
+        action:
+          op: click
+          target: calendar_2180_pm
+        next: pm_selected
+      pm_selected:
+        check: calendar_2180_pm_selected
+        action:
+          op: click
+          target: calendar_2180_hour_target
+        next: target_time
+      target_time:
+        check: calendar_2180_picker_target
+        action:
+          op: click
+          target: calendar_2180_confirm_time
+        next: handoff
+      handoff:
+        check: calendar_2180_handoff
+        terminal: true
+  calendar_2182_protect_other_note:
+    timeout_seconds: 120
+    before_check: calendar_2182_entry
+    after_check: calendar_2182_handoff
+    initial_state: A_saved_detail
+    max_transitions: 8
+    states:
+      A_saved_detail:
+        check: calendar_2182_entry
+        action:
+          op: click
+          target: calendar_2182_close_detail
+        next: schedule_before_edit
+      schedule_before_edit:
+        check: calendar_2182_home_ui
+        action:
+          op: click
+          target: calendar_2182_open_B
+        next: B_saved_detail
+      B_saved_detail:
+        check: calendar_2182_B_detail
+        action:
+          op: click
+          target: calendar_2182_edit_B
+        next: B_editor
+      B_editor:
+        check: calendar_2182_B_editor
+        action:
+          op: hide_keyboard
+        next: B_ready
+      B_ready:
+        check: calendar_2182_B_ready
+        action:
+          op: input
+          target: calendar_2182_blank_description
+          text: Bring the salon address.
+          clear: true
+        next: B_note_filled
+      B_note_filled:
+        check: calendar_2182_B_note_filled
+        action:
+          op: hide_keyboard
+        next: B_ready_to_save
+      B_ready_to_save:
+        check: calendar_2182_B_ready_to_save
+        action:
+          op: click
+          target: calendar_2182_save_B
+        next: schedule_after_save
+      schedule_after_save:
+        check: calendar_2182_schedule_after_save_ui
+        action:
+          op: click
+          target: calendar_2182_open_B
+        next: handoff
+      handoff:
+        check: calendar_2182_handoff
+        terminal: true
+  wikipedia_2184_add_list_description:
+    timeout_seconds: 150
+    before_check: wikipedia_2184_entry
+    after_check: wikipedia_2184_handoff
+    initial_state: entry
+    max_transitions: 11
+    states:
+      entry:
+        check: wikipedia_2184_entry
+        action:
+          op: back
+        next:
+        - return_search
+        - return_protected_list
+        - home
+        - saved
+      return_search:
+        check: wikipedia_2184_return_search
+        action:
+          op: click
+          target: wikipedia_2184_exit_search
+        next: home
+      return_protected_list:
+        check: wikipedia_2184_return_protected_list
+        action:
+          op: click
+          target: wikipedia_2184_exit_protected_list
+        next: saved
+      home:
+        check: wikipedia_2184_home_navigation
+        action:
+          op: click
+          target: wikipedia_2184_saved_tab
+        next: saved
+      saved:
+        check: wikipedia_2184_saved_tabs
+        action:
+          op: click
+          target: wikipedia_2184_collections_tab
+        next: collections
+      collections:
+        check: wikipedia_2184_owned_collection_row
+        action:
+          op: click
+          target: wikipedia_2184_destination_row
+        next:
+        - coachmark
+        - destination
+        settle_seconds: 4
+      coachmark:
+        check: wikipedia_2184_list_coachmark
+        action:
+          op: click
+          target: wikipedia_2184_coachmark_ok
+        next: destination
+      destination:
+        check: wikipedia_2184_empty_destination
+        action:
+          op: click
+          target: wikipedia_2184_list_overflow
+        next: menu
+      menu:
+        check: wikipedia_2184_edit_menu
+        action:
+          op: click
+          target: wikipedia_2184_edit_menu
+        next: edit
+      edit:
+        check: wikipedia_2184_description_editor
+        action:
+          op: input
+          target: wikipedia_2184_description_input
+          text: Read before the morning visit.
+          clear: true
+        next: draft
+      draft:
+        check: wikipedia_2184_description_draft
+        action:
+          op: click
+          target: wikipedia_2184_save_description
+        next:
+        - after_save_coachmark
+        - handoff
+        settle_seconds: 4
+      after_save_coachmark:
+        check: wikipedia_2184_list_coachmark
+        action:
+          op: click
+          target: wikipedia_2184_coachmark_ok
+        next: handoff
+      handoff:
+        check: wikipedia_2184_handoff
+        terminal: true
+  wikipedia_2185_add_list_description:
+    timeout_seconds: 150
+    before_check: wikipedia_2185_entry
+    after_check: wikipedia_2185_handoff
+    initial_state: entry
+    max_transitions: 11
+    states:
+      entry:
+        check: wikipedia_2185_entry
+        action:
+          op: back
+        next:
+        - return_search
+        - return_protected_list
+        - home
+        - saved
+      return_search:
+        check: wikipedia_2185_return_search
+        action:
+          op: click
+          target: wikipedia_2185_exit_search
+        next: home
+      return_protected_list:
+        check: wikipedia_2185_return_protected_list
+        action:
+          op: click
+          target: wikipedia_2185_exit_protected_list
+        next: saved
+      home:
+        check: wikipedia_2185_home_navigation
+        action:
+          op: click
+          target: wikipedia_2185_saved_tab
+        next: saved
+      saved:
+        check: wikipedia_2185_saved_tabs
+        action:
+          op: click
+          target: wikipedia_2185_collections_tab
+        next: collections
+      collections:
+        check: wikipedia_2185_owned_collection_row
+        action:
+          op: click
+          target: wikipedia_2185_destination_row
+        next:
+        - coachmark
+        - destination
+        settle_seconds: 4
+      coachmark:
+        check: wikipedia_2185_list_coachmark
+        action:
+          op: click
+          target: wikipedia_2185_coachmark_ok
+        next: destination
+      destination:
+        check: wikipedia_2185_empty_destination
+        action:
+          op: click
+          target: wikipedia_2185_list_overflow
+        next: menu
+      menu:
+        check: wikipedia_2185_edit_menu
+        action:
+          op: click
+          target: wikipedia_2185_edit_menu
+        next: edit
+      edit:
+        check: wikipedia_2185_description_editor
+        action:
+          op: input
+          target: wikipedia_2185_description_input
+          text: Keep this list for the bay walk.
+          clear: true
+        next: draft
+      draft:
+        check: wikipedia_2185_description_draft
+        action:
+          op: click
+          target: wikipedia_2185_save_description
+        next:
+        - after_save_coachmark
+        - handoff
+        settle_seconds: 4
+      after_save_coachmark:
+        check: wikipedia_2185_list_coachmark
+        action:
+          op: click
+          target: wikipedia_2185_coachmark_ok
+        next: handoff
+      handoff:
+        check: wikipedia_2185_handoff
+        terminal: true
+  wikipedia_2186_add_list_description:
+    timeout_seconds: 150
+    before_check: wikipedia_2186_entry
+    after_check: wikipedia_2186_handoff
+    initial_state: entry
+    max_transitions: 11
+    states:
+      entry:
+        check: wikipedia_2186_entry
+        action:
+          op: back
+        next:
+        - return_search
+        - return_protected_list
+        - home
+        - saved
+      return_search:
+        check: wikipedia_2186_return_search
+        action:
+          op: click
+          target: wikipedia_2186_exit_search
+        next: home
+      return_protected_list:
+        check: wikipedia_2186_return_protected_list
+        action:
+          op: click
+          target: wikipedia_2186_exit_protected_list
+        next: saved
+      home:
+        check: wikipedia_2186_home_navigation
+        action:
+          op: click
+          target: wikipedia_2186_saved_tab
+        next: saved
+      saved:
+        check: wikipedia_2186_saved_tabs
+        action:
+          op: click
+          target: wikipedia_2186_collections_tab
+        next: collections
+      collections:
+        check: wikipedia_2186_owned_collection_row
+        action:
+          op: click
+          target: wikipedia_2186_destination_row
+        next:
+        - coachmark
+        - destination
+        settle_seconds: 4
+      coachmark:
+        check: wikipedia_2186_list_coachmark
+        action:
+          op: click
+          target: wikipedia_2186_coachmark_ok
+        next: destination
+      destination:
+        check: wikipedia_2186_empty_destination
+        action:
+          op: click
+          target: wikipedia_2186_list_overflow
+        next: menu
+      menu:
+        check: wikipedia_2186_edit_menu
+        action:
+          op: click
+          target: wikipedia_2186_edit_menu
+        next: edit
+      edit:
+        check: wikipedia_2186_description_editor
+        action:
+          op: input
+          target: wikipedia_2186_description_input
+          text: Read this list before the weekend.
+          clear: true
+        next: draft
+      draft:
+        check: wikipedia_2186_description_draft
+        action:
+          op: click
+          target: wikipedia_2186_save_description
+        next:
+        - after_save_coachmark
+        - handoff
+        settle_seconds: 4
+      after_save_coachmark:
+        check: wikipedia_2186_list_coachmark
+        action:
+          op: click
+          target: wikipedia_2186_coachmark_ok
+        next: handoff
+      handoff:
+        check: wikipedia_2186_handoff
+        terminal: true
+  wikipedia_2189_fill_description:
+    timeout_seconds: 75
+    before_check: wikipedia_2189_entry
+    after_check: wikipedia_2189_handoff
+    initial_state: entry
+    max_transitions: 1
+    states:
+      handoff:
+        check: wikipedia_2189_handoff
+        terminal: true
+      entry:
+        check: wikipedia_2189_entry
+        action:
+          op: input
+          target: wikipedia_edit_description
+          text: Bridge reading for later.
+          clear: true
+        next: handoff
+  wikipedia_2190_fill_description:
+    timeout_seconds: 75
+    before_check: wikipedia_2190_entry
+    after_check: wikipedia_2190_handoff
+    initial_state: entry
+    max_transitions: 1
+    states:
+      handoff:
+        check: wikipedia_2190_handoff
+        terminal: true
+      entry:
+        check: wikipedia_2190_entry
+        action:
+          op: input
+          target: wikipedia_edit_description
+          text: City reading for later.
+          clear: true
+        next: handoff
+  wikipedia_2191_fill_description:
+    timeout_seconds: 75
+    before_check: wikipedia_2191_entry
+    after_check: wikipedia_2191_handoff
+    initial_state: entry
+    max_transitions: 1
+    states:
+      handoff:
+        check: wikipedia_2191_handoff
+        terminal: true
+      entry:
+        check: wikipedia_2191_entry
+        action:
+          op: input
+          target: wikipedia_edit_description
+          text: Bay reading for later.
+          clear: true
+        next: handoff
+  wikipedia_2192_fill_description:
+    timeout_seconds: 75
+    before_check: wikipedia_2192_entry
+    after_check: wikipedia_2192_handoff
+    initial_state: entry
+    max_transitions: 1
+    states:
+      handoff:
+        check: wikipedia_2192_handoff
+        terminal: true
+      entry:
+        check: wikipedia_2192_entry
+        action:
+          op: input
+          target: wikipedia_edit_description
+          text: Coast reading for later.
+          clear: true
+        next: handoff
+  markor_2187_write_first_item:
+    timeout_seconds: 90
+    before_check: markor_2187_entry
+    after_check: markor_2187_handoff
+    initial_state: target_directory
+    max_transitions: 6
+    states:
+      target_directory:
+        check: markor_2187_entry
+        action:
+          op: click
+          target: markor_create_file
+        next: new_dialog
+      new_dialog:
+        check: markor_2187_new_dialog
+        action:
+          op: replace_text
+          target: markor_new_name
+          text: laundry
+        next: named_dialog
+      named_dialog:
+        check: markor_2187_named_dialog
+        action:
+          op: replace_text
+          target: markor_new_extension
+          text: .txt
+        next: txt_dialog
+      txt_dialog:
+        check: markor_2187_txt_dialog
+        action:
+          op: click
+          target: markor_confirm_new
+        next: empty_note
+      empty_note:
+        check: markor_2187_empty_editor
+        action:
+          op: input
+          target: markor_text_editor
+          text: Sort clothes.
+          clear: true
+        next: prefix_unsaved
+      handoff:
+        check: markor_2187_handoff
+        terminal: true
+      prefix_unsaved:
+        check: markor_2187_prefix_unsaved
+        action:
+          op: click
+          target: markor_save
+        next: handoff
+  markor_2188_write_first_item:
+    timeout_seconds: 90
+    before_check: markor_2188_entry
+    after_check: markor_2188_handoff
+    initial_state: target_directory
+    max_transitions: 6
+    states:
+      target_directory:
+        check: markor_2188_entry
+        action:
+          op: click
+          target: markor_create_file
+        next: new_dialog
+      new_dialog:
+        check: markor_2188_new_dialog
+        action:
+          op: replace_text
+          target: markor_new_name
+          text: desk
+        next: named_dialog
+      named_dialog:
+        check: markor_2188_named_dialog
+        action:
+          op: replace_text
+          target: markor_new_extension
+          text: .txt
+        next: txt_dialog
+      txt_dialog:
+        check: markor_2188_txt_dialog
+        action:
+          op: click
+          target: markor_confirm_new
+        next: empty_note
+      empty_note:
+        check: markor_2188_empty_editor
+        action:
+          op: input
+          target: markor_text_editor
+          text: Clear desk.
+          clear: true
+        next: prefix_unsaved
+      handoff:
+        check: markor_2188_handoff
+        terminal: true
+      prefix_unsaved:
+        check: markor_2188_prefix_unsaved
+        action:
+          op: click
+          target: markor_save
+        next: handoff
+  tasks_2193_add_note:
+    timeout_seconds: 90
+    before_check: tasks_2193_entry
+    after_check: tasks_2193_handoff
+    initial_state: entry
+    max_transitions: 5
+    states:
+      entry:
+        check: tasks_2193_entry
+        action:
+          op: input
+          target: tasks_2193_description
+          text: Use the east return desk.
+          clear: true
+        next: keyboard
+      keyboard:
+        check: tasks_2193_note_input
+        action:
+          op: hide_keyboard
+        next: draft
+      draft:
+        check: tasks_2193_noted_draft
+        action:
+          op: click
+          target: tasks_2193_save
+        next: saved
+      saved:
+        check: tasks_2193_home
+        action:
+          op: click
+          target: tasks_2193_first_row
+        next: handoff
+      handoff:
+        check: tasks_2193_handoff
+        terminal: true
+  tasks_2194_add_note:
+    timeout_seconds: 90
+    before_check: tasks_2194_entry
+    after_check: tasks_2194_handoff
+    initial_state: entry
+    max_transitions: 5
+    states:
+      entry:
+        check: tasks_2194_entry
+        action:
+          op: input
+          target: tasks_2194_description
+          text: Use the west return desk.
+          clear: true
+        next: keyboard
+      keyboard:
+        check: tasks_2194_note_input
+        action:
+          op: hide_keyboard
+        next: draft
+      draft:
+        check: tasks_2194_noted_draft
+        action:
+          op: click
+          target: tasks_2194_save
+        next: saved
+      saved:
+        check: tasks_2194_home
+        action:
+          op: click
+          target: tasks_2194_first_row
+        next: handoff
+      handoff:
+        check: tasks_2194_handoff
+        terminal: true
+  tasks_2195_add_note:
+    timeout_seconds: 90
+    before_check: tasks_2195_entry
+    after_check: tasks_2195_handoff
+    initial_state: entry
+    max_transitions: 5
+    states:
+      entry:
+        check: tasks_2195_entry
+        action:
+          op: input
+          target: tasks_2195_description
+          text: Use the rear return desk.
+          clear: true
+        next: keyboard
+      keyboard:
+        check: tasks_2195_note_input
+        action:
+          op: hide_keyboard
+        next: draft
+      draft:
+        check: tasks_2195_noted_draft
+        action:
+          op: click
+          target: tasks_2195_save
+        next: saved
+      saved:
+        check: tasks_2195_home
+        action:
+          op: click
+          target: tasks_2195_first_row
+        next: handoff
+      handoff:
+        check: tasks_2195_handoff
+        terminal: true
+  tasks_2196_add_note:
+    timeout_seconds: 90
+    before_check: tasks_2196_entry
+    after_check: tasks_2196_handoff
+    initial_state: entry
+    max_transitions: 5
+    states:
+      entry:
+        check: tasks_2196_entry
+        action:
+          op: input
+          target: tasks_2196_description
+          text: Use the main return desk.
+          clear: true
+        next: keyboard
+      keyboard:
+        check: tasks_2196_note_input
+        action:
+          op: hide_keyboard
+        next: draft
+      draft:
+        check: tasks_2196_noted_draft
+        action:
+          op: click
+          target: tasks_2196_save
+        next: saved
+      saved:
+        check: tasks_2196_home
+        action:
+          op: click
+          target: tasks_2196_first_row
+        next: handoff
+      handoff:
+        check: tasks_2196_handoff
+        terminal: true
+  loop_2197_add_note:
+    timeout_seconds: 45
+    before_check: loop_2197_checkpoint
+    after_check: loop_2197_handoff
+    initial_state: named_draft
+    max_transitions: 2
+    states:
+      named_draft:
+        check: loop_2197_checkpoint
+        action:
+          op: input
+          target: loop_2197_notes
+          text: Keep a glass beside the kettle.
+          clear: true
+        next: notes_entered
+      notes_entered:
+        check: loop_2197_handoff
+        action:
+          op: hide_keyboard
+        next: handoff
+      handoff:
+        check: loop_2197_handoff
+        terminal: true
+  loop_2198_add_note:
+    timeout_seconds: 45
+    before_check: loop_2198_checkpoint
+    after_check: loop_2198_handoff
+    initial_state: named_draft
+    max_transitions: 2
+    states:
+      named_draft:
+        check: loop_2198_checkpoint
+        action:
+          op: input
+          target: loop_2198_notes
+          text: Clear a small space before dinner.
+          clear: true
+        next: notes_entered
+      notes_entered:
+        check: loop_2198_handoff
+        action:
+          op: hide_keyboard
+        next: handoff
+      handoff:
+        check: loop_2198_handoff
+        terminal: true
+  loop_2199_add_note:
+    timeout_seconds: 45
+    before_check: loop_2199_checkpoint
+    after_check: loop_2199_handoff
+    initial_state: named_draft
+    max_transitions: 2
+    states:
+      named_draft:
+        check: loop_2199_checkpoint
+        action:
+          op: input
+          target: loop_2199_notes
+          text: Keep pencils in the top drawer.
+          clear: true
+        next: notes_entered
+      notes_entered:
+        check: loop_2199_handoff
+        action:
+          op: hide_keyboard
+        next: handoff
+      handoff:
+        check: loop_2199_handoff
+        terminal: true
+  loop_2200_add_note:
+    timeout_seconds: 45
+    before_check: loop_2200_checkpoint
+    after_check: loop_2200_handoff
+    initial_state: named_draft
+    max_transitions: 2
+    states:
+      named_draft:
+        check: loop_2200_checkpoint
+        action:
+          op: input
+          target: loop_2200_notes
+          text: Leave the journal by the lamp.
+          clear: true
+        next: notes_entered
+      notes_entered:
+        check: loop_2200_handoff
+        action:
+          op: hide_keyboard
+        next: handoff
+      handoff:
+        check: loop_2200_handoff
         terminal: true

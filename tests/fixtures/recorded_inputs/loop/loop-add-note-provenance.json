@@ -1,0 +1,19 @@
+{
+  "scope": "synthetic_public_loop_UI_fixture",
+  "task_id": 2161,
+  "app_version": "2.3.1",
+  "device": "emulator-5558",
+  "model_calls": 0,
+  "pages": {
+    "loop-add-note-entry": {
+      "source": "artifacts/resumebench-takeover-balance-batch2-20260925/loop-acceptance-v1/0001_2161_takeover_1/run/results/20260925T040110_333808Z_4a749e9a/private/000006/appium-source.xml",
+      "sha256": "711fcab9bd7f98e99493479fa782024a76eb4bcc4bd36831498dfa31008af121",
+      "activity": "org.isoron.uhabits/.activities.habits.edit.EditHabitActivity"
+    },
+    "loop-add-note-handoff": {
+      "source": "artifacts/resumebench-takeover-balance-batch2-20260925/loop-acceptance-v1/0001_2161_takeover_1/run/results/20260925T040110_333808Z_4a749e9a/private/000008/appium-source.xml",
+      "sha256": "c7b361f188b62e8b1e5439e7364f18b46e4afbbde4ca17452ea84c67b984d4fd",
+      "activity": "org.isoron.uhabits/.activities.habits.edit.EditHabitActivity"
+    }
+  }
+}

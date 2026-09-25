@@ -32,6 +32,7 @@ if str(ROOT) not in sys.path:
 from resumebench.core.config import _read, load_suite
 from resumebench.core.budgets import BUDGET_POLICY, MAX_AGENT_DECISIONS, resolve_budgets
 from resumebench.paths import python_sources, experiment_name
+from resumebench.core.numbering import NUMBERING_PATH, NUMBERING_VERSION, numbering_metadata, resolve_task_ids
 
 
 class BatchError(RuntimeError):
@@ -102,7 +103,9 @@ def parser():
     result.add_argument("--recipes", type=Path, default=ROOT / "resumebench/configs/recipes.yaml")
     result.add_argument("--tasks-config", type=Path, default=ROOT / "resumebench/configs/tasks.json")
     selection = result.add_mutually_exclusive_group(required=True)
-    selection.add_argument("--tasks", type=positive, nargs="+")
+    selection.add_argument("--tasks", type=positive, nargs="+", help="Public instance numbers by default")
+    result.add_argument("--task-id-space", choices=("public", "legacy"), default="public",
+                        help="Interpret --tasks as public instance numbers (default) or stable legacy task IDs")
     selection.add_argument("--all", dest="all_tasks", action="store_true", help="Select every registered batch task")
     result.add_argument("--modes", choices=("no_takeover", "takeover", "replay"), nargs="+",
                         default=["no_takeover", "takeover"])
@@ -114,7 +117,7 @@ def parser():
     scenarios.add_argument("--scenario-policy", choices=("all", "first"), default="all",
                            help="All task-specific scenarios (default), or the first registered one")
     result.add_argument("--fixture-manifests", type=Path,
-                        help="JSON task-ID to original ownership-manifest paths; never guess ownership")
+                        help="JSON stable legacy task-ID to original ownership-manifest paths; independent of --task-id-space")
     result.add_argument("--environment-baseline", type=Path,
                         help="Verified emulator baseline manifest; restore before each trial and preserve sealed results afterward")
     result.add_argument("--environment-verification", choices=("light", "full"), default="light",
@@ -157,7 +160,12 @@ def build_plan(args):
 
 def build_v1_plan(args):
     """Pure local reads and argv construction. Never creates output directories."""
-    if len(set(args.tasks)) != len(args.tasks) or len(set(args.modes)) != len(args.modes):
+    id_space = getattr(args, "task_id_space", "legacy")
+    try:
+        selected_ids = resolve_task_ids(args.tasks, id_space)
+    except ValueError as exc:
+        raise BatchError(str(exc)) from exc
+    if len(set(selected_ids)) != len(selected_ids) or len(set(args.modes)) != len(args.modes):
         raise BatchError("Duplicate tasks/modes are not repetitions; use --repetitions")
     if not args.device.strip() or args.device.startswith("-"):
         raise BatchError("An explicit device serial is required")
@@ -178,7 +186,7 @@ def build_v1_plan(args):
     required = {"task_id", "scenario_id", "adapter", "helper", "cleanup_check",
                 "prepare_timeout_seconds", "run_timeout_seconds", "cleanup_timeout_seconds"}
     contexts = {}
-    sources = {args.recipes.resolve(), args.tasks_config.resolve(), Path(__file__).resolve(), ROOT / "main.py"}
+    sources = {args.recipes.resolve(), args.tasks_config.resolve(), Path(__file__).resolve(), ROOT / "main.py", NUMBERING_PATH}
     sources.update(python_sources())
     deployment = ROOT / "resumebench/models"
     sources.update([deployment / "__init__.py", deployment / "api_method_qwen.py", deployment / "qwen_model.py"])
@@ -217,29 +225,34 @@ def build_v1_plan(args):
         sources.add(helper)
         sources.update(ROOT / path for path in adapter["sources"])
         contexts[task_id] = {"recipe": recipe, "task": task, "suite": suite}
-    if not set(args.tasks) <= contexts.keys():
+    if not set(selected_ids) <= contexts.keys():
         raise BatchError("Selected task has no audited recipe")
     batch_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ_") + uuid.uuid4().hex[:8]
     directory = (args.output_dir or ROOT / "results" / experiment_name(
-        args.agent, args.modes, args.tasks, run_id=batch_id)).resolve()
+        args.agent, args.modes, selected_ids, run_id=batch_id)).resolve()
     device_args = ["--device", args.device, "--adb", args.adb, "--appium-url", args.appium_url,
                    "--tasks-config", str(args.tasks_config.resolve())]
     plan = {"schema_version": 1, "batch_id": batch_id, "created_at": now(), "directory": str(directory),
-            "device": args.device, "agent": args.agent,
+            "device": args.device, "agent": args.agent, "task_ids": selected_ids,
+            "task_id_space": "legacy", "selection_id_space": id_space, "numbering_version": NUMBERING_VERSION,
+            "instance_ids": [numbering_metadata(task_id).get("instance_id") for task_id in selected_ids],
             "execution": "serial_no_retry", "budget_policy": BUDGET_POLICY,
             "sources": [], "trials": []}
-    for task_id in args.tasks:
+    for task_id in selected_ids:
         context = contexts[task_id]
         recipe, task = context["recipe"], context["task"]
         for repetition in range(1, args.repetitions + 1):
             for mode in args.modes:
-                name = f'{len(plan["trials"]):03d}_{task_id}_{mode}_{repetition}'
+                numbering = numbering_metadata(task_id)
+                display_id = numbering.get("instance_id", task_id)
+                name = f'{len(plan["trials"]):03d}_{display_id}_{mode}_{repetition}'
                 trial_dir = directory / name
                 state = "entry" if mode == "replay" else "baseline"
                 prepare = [sys.executable, str(ROOT / recipe["helper"]), *device_args, "--state", state]
                 clean = [sys.executable, str(ROOT / recipe["helper"]), *device_args,
                          "--state", "clean", "--reset-test-alarm"]
-                run = [sys.executable, str(ROOT / "main.py"), *device_args, "--agent", args.agent]
+                run = [sys.executable, str(ROOT / "main.py"), *device_args, "--agent", args.agent,
+                       "--task-id-space", "legacy"]
                 if mode == "no_takeover":
                     run += ["--mode", mode, "--start-id", str(task_id), "--end-id", str(task_id),
                             "--max-decisions", str(args.normal_max_decisions)]
@@ -255,7 +268,7 @@ def build_v1_plan(args):
                     output = trial_dir / phase / "results"
                     stages[phase] = {"argv": argv + ["--output-dir", str(output)], "output": str(output),
                                      "timeout_seconds": recipe[phase + "_timeout_seconds"]}
-                plan["trials"].append({"id": name, "task_id": task_id, "mode": mode,
+                plan["trials"].append({"id": name, "task_id": task_id, **numbering, "mode": mode,
                                        "agent": args.agent,
                                        "scenario_id": recipe["scenario_id"] if mode != "no_takeover" else None,
                                        "repetition": repetition, "prepare_state": state,
@@ -650,7 +663,7 @@ def run_plan(plan, contexts, *, executor=execute_stage, environment_factory=None
     write_json(directory / "plan.json", plan)
     summary = {"schema_version": 2, "batch_id": plan["batch_id"], "agent": plan["agent"],
                "started_at": now(), "status": "RUNNING", "trials": [
-        {**{k: t.get(k) for k in ("id", "task_id", "app", "mode", "scenario_id", "takeover_type", "repetition")},
+        {**{k: t.get(k) for k in ("id", "instance_id", "numbering_version", "task_id", "app", "mode", "scenario_id", "takeover_type", "repetition")},
          "status": "NOT_RUN", "stages": {}} for t in plan["trials"]]}
     manifests = dict(plan.get("fixture_manifests", {}))
 
@@ -684,6 +697,10 @@ def run_plan(plan, contexts, *, executor=execute_stage, environment_factory=None
                     if "lifecycle" in stage:
                         from resumebench.batch.planning import fixture_stage
                         stage = fixture_stage(stage, manifests.get(str(trial["task_id"])))
+                    if phase == "run":
+                        from resumebench.batch.calendar_date_binding import bind_run_stage
+                        stage = bind_run_stage(stage, task=context["task"], checker=context["suite"].get("checks"),
+                            device=plan["device"], manifest=manifests.get(str(trial["task_id"])))
                     item["stages"][phase]["argv"] = stage["argv"]
                     start = time.monotonic()
                     code = executor(stage)
@@ -779,7 +796,7 @@ def run_environment_plan(plan, contexts, *, executor=execute_stage, environment_
                "environment_state": {"status": "UNVERIFIED", "needs_recovery": None,
                                      "result_saved": False, "verification_level": verification_level},
                "trials": [{**{key: trial.get(key) for key in (
-                   "id", "task_id", "app", "mode", "scenario_id", "takeover_type", "repetition")},
+                   "id", "instance_id", "numbering_version", "task_id", "app", "mode", "scenario_id", "takeover_type", "repetition")},
                    "status": "NOT_RUN", "stages": {},
                    "environment": {**trial["environment"], "resets": []}}
                    for trial in plan["trials"]]}
@@ -898,6 +915,10 @@ def run_environment_plan(plan, contexts, *, executor=execute_stage, environment_
                             stage = fixture_stage(stage, None)
                         else:
                             manager.assert_manifest(item["environment"]["binding"])
+                            from resumebench.batch.calendar_date_binding import bind_run_stage
+                            stage = bind_run_stage(stage, task=context["task"], checker=context["suite"].get("checks"),
+                                device=plan["device"], manifest=item["environment"]["binding"].get("manifest_path"),
+                                manifest_sha256=item["environment"]["binding"].get("manifest_sha256"))
                             manager.mark_running()
                         item["stages"][phase]["argv"] = stage["argv"]
                         save()
@@ -987,6 +1008,10 @@ def main(argv=None):
         plan, contexts = build_plan(args)
         if args.validate_only or args.dry_run:
             result = plan if args.dry_run else {"configuration": "valid", "task_ids": plan.get("task_ids", args.tasks),
+                                                "instance_ids": plan.get("instance_ids"),
+                                                "numbering_version": plan.get("numbering_version"),
+                                                "task_id_space": "legacy",
+                                                "selection_id_space": args.task_id_space,
                                                 "agent": args.agent,
                                                 "task_error_policy": plan["task_error_policy"],
                                                 "trials": len(plan["trials"]), "device_checked": False}

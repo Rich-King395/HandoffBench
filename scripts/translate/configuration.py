@@ -200,13 +200,13 @@ def history_text(item, translated=False):
                  **{'class': 'android.widget.TextView', 'content-desc': 'Language '+language+'. Text: '+text})
 
 
-def history_conditions(target_present):
+def history_conditions(target_present, target=TARGET):
     return [condition('history_header', {'class': 'android.widget.TextView', 'text': 'History'}),
             condition('history_list', attrs('recycler_view')),
             condition('protected_history_original', history_text(PROTECTED)),
             condition('protected_history_translation', history_text(PROTECTED, True)),
-            condition('target_history_original', history_text(TARGET), int(target_present)),
-            condition('target_history_translation', history_text(TARGET, True), int(target_present))]
+            condition('target_history_original', history_text(target), int(target_present)),
+            condition('target_history_translation', history_text(target, True), int(target_present))]
 
 
 def history_row_selector(item):

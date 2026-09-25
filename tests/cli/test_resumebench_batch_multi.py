@@ -29,7 +29,7 @@ class MultiPlanTests(unittest.TestCase):
         self.addCleanup(guard.stop)
 
     def plan(self, *args):
-        return batch.build_plan(batch.parser().parse_args(self.base + list(args)))
+        return batch.build_plan(batch.parser().parse_args(["--task-id-space", "legacy"] + self.base + list(args)))
 
     def test_parameter_binding_freezes_declared_values_and_rejects_racing_metadata(self):
         record, metadata = get_instance(2038), instance_metadata(2038)
@@ -123,7 +123,7 @@ class MultiPlanTests(unittest.TestCase):
         self.assertFalse(Path(plan["directory"]).exists())
 
     def test_default_name_counts_tasks_not_scenarios_or_repetitions(self):
-        args = batch.parser().parse_args(self.base[:2] + ["--tasks", "2004", "2006", "--agent", "deepseek",
+        args = batch.parser().parse_args(["--task-id-space", "legacy"] + self.base[:2] + ["--tasks", "2004", "2006", "--agent", "deepseek",
             "--modes", "replay", "takeover", "no_takeover", "--repetitions", "3"])
         with patch.object(Path, "mkdir", side_effect=AssertionError("Planning created a directory")):
             plan, _ = batch.build_plan(args)
@@ -143,7 +143,7 @@ class MultiPlanTests(unittest.TestCase):
             for flag in ("--validate-only", "--dry-run"):
                 output = io.StringIO()
                 with self.subTest(flag=flag), redirect_stdout(output):
-                    self.assertEqual(batch.main(self.base[:2] + ["--tasks", "2004", "2006", flag]), 0)
+                    self.assertEqual(batch.main(["--task-id-space", "legacy"] + self.base[:2] + ["--tasks", "2004", "2006", flag]), 0)
                 value = json.loads(output.getvalue())
                 if flag == "--dry-run":
                     self.assertEqual(Path(value["directory"]).parent, ROOT / "results")

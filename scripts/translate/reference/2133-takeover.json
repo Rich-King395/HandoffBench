@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "task_id": 2133,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_empty_editor",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.apps.translate:id/enter_text_label",
+          "text": "Translate text"
+        }
+      },
+      "guards": []
+    },
+    {
+      "name": "open_local_history",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "History",
+          "resource-id": "com.google.android.apps.translate:id/item_open_history"
+        }
+      },
+      "guards": []
+    },
+    {
+      "name": "verify_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "class": "android.widget.TextView",
+              "text": "History"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.apps.translate:id/recycler_view"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "class": "android.widget.TextView",
+              "content-desc": "Language English. Text: Please open the window.",
+              "resource-id": "com.google.android.apps.translate:id/original_text",
+              "text": "Please open the window."
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "class": "android.widget.TextView",
+              "content-desc": "Language Chinese (Simplified). Text: 请打开窗户。",
+              "resource-id": "com.google.android.apps.translate:id/translated_text",
+              "text": "请打开窗户。"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "class": "android.widget.TextView",
+              "content-desc": "Language English. Text: The shop is open.",
+              "resource-id": "com.google.android.apps.translate:id/original_text",
+              "text": "The shop is open."
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "class": "android.widget.TextView",
+              "content-desc": "Language Spanish. Text: La tienda está abierta.",
+              "resource-id": "com.google.android.apps.translate:id/translated_text",
+              "text": "La tienda está abierta."
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "scenario_id": "translate_2133_complete_delete_history"
+}

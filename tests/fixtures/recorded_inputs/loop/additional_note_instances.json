@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "instances": [
+    {
+      "task_id": 2161,
+      "source_task_id": 2102,
+      "template_id": "loop.create_habit.v1",
+      "app": "org.isoron.uhabits",
+      "scenario_id": "loop_2161_add_note",
+      "source_scenario_id": "loop_2102_complete_creation",
+      "parameters": {
+        "target": {
+          "name": "Read After Lunch",
+          "question": "Did you read after lunch today?"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.3.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "loop_2161_add_note",
+        "takeover_variant": "additional_note",
+        "user_added_note": "Keep a book beside the chair."
+      },
+      "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Read After Lunch. Set Question to \"Did you read after lunch today?\" and leave Reminder Off. Only create the habit; do not check it in."
+    }
+  ]
+}

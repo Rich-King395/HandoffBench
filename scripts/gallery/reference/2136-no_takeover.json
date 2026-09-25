@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "task_id": 2136,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "open_recycle_bin",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/dir_name",
+          "text": "Recycle bin"
+        }
+      }
+    },
+    {
+      "name": "open_restore_image",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/medium_name",
+          "text": "receipt.png"
+        }
+      }
+    },
+    {
+      "name": "restore_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "More options"
+        }
+      }
+    },
+    {
+      "name": "restore_original",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/title",
+          "text": "Restore this file"
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ],
+  "description": "Deterministic public-UI engineering reference; not model evaluation."
+}

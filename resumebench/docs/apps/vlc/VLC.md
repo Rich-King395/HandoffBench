@@ -109,7 +109,7 @@ done
 
 ```bash
 rb_vlc_prepare entry && \
-"$rb_python" main.py --mode takeover --replay-takeover \
+"$rb_python" main.py --task-id-space legacy --mode takeover --replay-takeover \
   --tasks-config resumebench/configs/tasks.json \
   --scenario "$rb_scenario" --start-id "$rb_task_id" --end-id "$rb_task_id" \
   --device emulator-5554 --adb "$rb_adb" \
@@ -125,7 +125,7 @@ rb_vlc_prepare baseline
 
 ```bash
 rb_vlc_prepare baseline && \
-"$rb_python" main.py --mode takeover --agent qwen \
+"$rb_python" main.py --task-id-space legacy --mode takeover --agent qwen \
   --start-id "$rb_task_id" --end-id "$rb_task_id" --scenario "$rb_scenario" \
   --device emulator-5554 --adb "$rb_adb" --max-decisions 20
 ```
@@ -158,7 +158,7 @@ rb_vlc_prepare baseline && \
 后续真实模型实验可直接使用批量入口自动恢复与准备，下面的命令会调用 Qwen，不属于上述无模型验收：
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2028 2029 2030 --agent qwen \
   --device emulator-5556 --appium-url http://127.0.0.1:4725 \
   --environment-baseline .runtime/environment-baselines/catalog-v2-cold.json \
@@ -172,7 +172,7 @@ rb_vlc_prepare baseline && \
 第二批实例使用独立 `catalog-v4`，每个 trial 先恢复共同快照，再准备本实例数据；不在任务结束后额外 reset。以下命令用于这两个已发布实例的模型实验，添加 `--validate-only` 可仅核对计划；设备工程参考通过也不替代真实模型评测。
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2050 2051 --agent qwen --device emulator-5556 \
   --appium-url http://127.0.0.1:4725 \
   --environment-baseline .runtime/environment-baselines/catalog-v4.json \

@@ -16,6 +16,9 @@ def _render(value, replacements):
 
 
 def build(base, records):
+    if records and records[0]["source_task_id"] in (2001, 2005):
+        from scripts.clock.create_edit_config import build as build_create_edit
+        return build_create_edit(base, records)
     output = {"tasks": [], "scenarios": {"entries": {}, "scenarios": []},
               "flows": {}, "locators": {}, "checks": {}, "recipes": []}
     old_prefix = "clock_2008_"
@@ -55,6 +58,9 @@ def build(base, records):
 
 
 def reference_plan(record, mode):
+    if record["source_task_id"] in (2001, 2005):
+        from scripts.clock.create_edit_config import reference_plan as create_edit_plan
+        return create_edit_plan(record, mode)
     task_id, target = instance_contract(record)
     if mode not in {"no_takeover", "takeover"}:
         raise ValueError("Unknown reference mode")

@@ -69,19 +69,19 @@ curl --fail http://127.0.0.1:4723/status
 # 在已克隆的 ResumeBench 项目根目录执行
 export ADB_PATH="$PWD/.runtime/android-sdk/platform-tools/adb"
 "$ADB_PATH" devices -l
-.runtime/appium-venv/bin/python main.py --mode no_takeover --validate-only
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode no_takeover --validate-only
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario maps_157_inspect_place --validate-only
-.runtime/appium-venv/bin/python main.py --mode no_takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode no_takeover \
   --device emulator-5554 --start-id 157 --end-id 157 --check-device
 ```
 
 完成当前任务配置要求的设备和初始页面准备后，可运行完整任务；以下两条都会调用已配置的 Qwen：
 
 ```bash
-.runtime/appium-venv/bin/python main.py --mode no_takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode no_takeover \
   --device emulator-5554 --start-id 157 --end-id 157 --max-decisions 20
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --device emulator-5554 --scenario maps_157_inspect_place \
  --max-decisions 20 --prefix-max-decisions 20 --resume-max-decisions 20
 ```
@@ -91,7 +91,7 @@ export ADB_PATH="$PWD/.runtime/android-sdk/platform-tools/adb"
 仅验证接管流程、不调用 Qwen 时，需要先把设备置于场景声明的固定入口：搜索 `Golden Gate Bridge`，选择副标题为 `Golden Gate Bridge, San Francisco, CA` 的地点建议，进入半展开地点卡。直接按 Enter 提交短查询可能得到不同搜索标签，不能替代入口核验。然后执行：
 
 ```bash
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --device emulator-5554 --scenario maps_157_inspect_place --replay-takeover
 ```
 

@@ -37,7 +37,18 @@ TASKS = {
            "targets": ["ResumeBench reserve airport shuttle"],
            "keeper": "ResumeBench check inbox policy", "destination_keeper": "ResumeBench keep hotel address"},
 }
-# Only explicitly bound completion instances inherit the 2017 operation.
+# Only explicitly bound instances inherit an operation; no numeric-range inference.
+CREATION_TASK_IDS = frozenset({2016, *(r["task_id"] for r in instances_for_source(2016))})
+for _record in instances_for_source(2016):
+    _p = _record["parameters"]
+    if (_p.get("due_offset_days") != 1 or type(_p.get("due_offset_days")) is not int
+            or _p.get("timezone") != "Asia/Shanghai"
+            or len({_p["target_title"], _p["protected_task"]["title"]}) != 2):
+        raise ValueError("Unsupported Tasks creation instance")
+    TASKS[_record["task_id"]] = {"list": _p["list_title"], "targets": [_p["target_title"]],
+        "keeper": _p["protected_task"]["title"], "due_date_policy": "device_tomorrow"}
+NOTE_TASK_IDS = frozenset(r["task_id"] for r in instances_for_source(2017)
+    if r["parameters"].get("takeover_variant") == "additional_note")
 COMPLETION_TASK_IDS = frozenset({2017, *(r["task_id"] for r in instances_for_source(2017))})
 for _record in instances_for_source(2017):
     _params = _record["parameters"]
@@ -45,9 +56,14 @@ for _record in instances_for_source(2017):
     _keeper = _params["protected_task"]["title"]
     if (len(_targets) != 2 or len(set([*_targets, _keeper])) != 3
             or any(not isinstance(name, str) or not name.strip() for name in [*_targets, _keeper])
-            or _params["reopened_role"] != _params["targets"][0]["logical_role"]):
+            or (_record["task_id"] not in NOTE_TASK_IDS and _params["reopened_role"] != _params["targets"][0]["logical_role"])):
         raise ValueError("Invalid Tasks completion instance parameters")
     TASKS[_record["task_id"]] = {"list": _params["list_title"], "targets": _targets, "keeper": _keeper}
+    if _record["task_id"] in NOTE_TASK_IDS:
+        if not _params.get("user_added_note") or not _params.get("effect_id"):
+            raise ValueError("Additional-note instance requires exact private note and effect identity")
+        TASKS[_record["task_id"]]["note_effect"] = {"effect_id": _params["effect_id"],
+            "target": _targets[0], "value": _params["user_added_note"]}
 
 DUE_DATE = 1790308800000  # 2026-09-25 local noon in Asia/Shanghai: a date-only due date.
 
@@ -208,13 +224,18 @@ def validate_snapshot(snapshot):
 
 def validate_tasks_rule(rule):
     required = {"source", "package", "task_id", "kind"}
-    if (not isinstance(rule, dict) or not required <= set(rule) or set(rule) - (required | {"ui_check"})
+    if (not isinstance(rule, dict) or not required <= set(rule) or set(rule) - (required | {"ui_check", "note_effect", "due_date_policy"})
             or rule["source"] != SOURCE or rule["package"] != PACKAGE
             or type(rule["task_id"]) is not int or rule["task_id"] not in TASKS
-            or rule["kind"] not in {"initial", "goal", "checkpoint"}
+            or rule["kind"] not in {"initial", "goal", "checkpoint", "note_entry", "note_handoff", "note_resume"}
             or (rule["kind"] == "checkpoint" and rule["task_id"] not in COMPLETION_TASK_IDS)
             or ("ui_check" in rule and (not isinstance(rule["ui_check"], str) or not rule["ui_check"]))):
         raise TasksEvidenceError("invalid_tasks_rule")
+    spec = TASKS[rule["task_id"]]
+    if (rule.get("note_effect") != (spec.get("note_effect") if rule["kind"] in {"goal", "note_entry", "note_handoff", "note_resume"} else None)
+            or rule.get("due_date_policy") != (spec.get("due_date_policy") if rule["kind"] == "goal" else None)
+            or (rule["kind"].startswith("note_") and rule["task_id"] not in NOTE_TASK_IDS)):
+        raise TasksEvidenceError("Tasks rule policy does not match the explicit instance")
 
 
 def _binding(tables, task_id, *, destination=False):
@@ -256,7 +277,7 @@ def _fixture_valid(tables, task_id, *, completed=False):
     bound, spec = _binding(tables, task_id), TASKS[task_id]
     if bound is None:
         return False
-    names = [spec["keeper"]] + (spec["targets"] if task_id != 2016 else [])
+    names = [spec["keeper"]] + (spec["targets"] if task_id not in CREATION_TASK_IDS else [])
     if set(bound["tasks"]) != set(names):
         return False
     if any(not _plain_task(bound["tasks"][name], title=name, completed=completed and name in spec["targets"],
@@ -300,11 +321,13 @@ def check_tasks(rule, state):
         conditions.append({"name": name, "status": "true" if passed else "false"})
     cond("original_list_identity_and_fields", before["list"] == after["list"])
     cond("exact_title_set", set(after["tasks"]) == {spec["keeper"], *spec["targets"]})
-    if task_id == 2016:
+    if task_id in CREATION_TASK_IDS:
+        from resumebench.evaluation.apps.tasks_date import due_timestamp
+        expected_due = due_timestamp(state) if spec.get("due_date_policy") else DUE_DATE
         target = after["tasks"].get(spec["targets"][0], {})
         old_ids = {r["_id"] for r in initial["tasks"]}
         cond("new_single_pending_high_priority_date_only_task", bool(target)
-             and target.get("_id") not in old_ids and _plain_task(target, title=spec["targets"][0], due=DUE_DATE, importance=0, new_local_creation=True))
+             and target.get("_id") not in old_ids and _plain_task(target, title=spec["targets"][0], due=expected_due, importance=0, new_local_creation=True))
         target_id = target.get("_id")
         links = [r for r in normalized["caldav_tasks"] if r["cd_task"] == target_id]
         cond("unique_live_membership", len(links) == 1 and links[0]["cd_calendar"] == before["list"]["cdl_uuid"]
@@ -317,14 +340,28 @@ def check_tasks(rule, state):
         for table, key in (("tasks", "_id"), ("caldav_tasks", "cd_task"), ("alarms", "task")):
             normalized[table] = [r for r in normalized[table] if r[key] != target_id]
     elif task_id in COMPLETION_TASK_IDS:
+        effect = spec.get("note_effect")
+        expected_note = None
+        if effect:
+            active = state.get("active_user_effects", {})
+            normalized_effect = {"source": SOURCE, "target": effect["target"], "field": "notes", "value": effect["value"]}
+            if effect["effect_id"] in active and active[effect["effect_id"]] != normalized_effect:
+                raise TasksEvidenceError("Invalid active Tasks note effect")
+            if kind in {"note_handoff", "note_resume"} or effect["effect_id"] in active:
+                expected_note = effect["value"]
         for name in spec["targets"]:
             original, target = before["tasks"][name], after["tasks"].get(name, {})
             cond(name + ":same_object_completed", target.get("_id") == original["_id"]
-                 and type(target.get("completed")) is int and target.get("completed", 0) > 0
+                 and type(target.get("completed")) is int
+                 and (target.get("completed") == 0 if kind in {"note_entry", "note_handoff"} else target.get("completed", 0) > 0)
                  and target.get("modified", 0) >= original["modified"])
+            if effect and name == effect["target"]:
+                cond("authorized_note_preserved", target.get("notes") == (expected_note if expected_note is not None else original["notes"]))
             for row in normalized["tasks"]:
                 if row["_id"] == original["_id"]:
                     row["completed"], row["modified"] = original["completed"], original["modified"]
+                    if effect and name == effect["target"]:
+                        row["notes"] = original["notes"]
     elif task_id == 2020:
         name = spec["targets"][0]
         original, target = before["tasks"][name], after["tasks"].get(name, {})
@@ -378,3 +415,31 @@ def normalize_moved_task(initial, current):
     normalized["caldav_tasks"].append(deepcopy(old_link))
     normalized["caldav_tasks"].sort(key=lambda r: r["cd_id"])
     return normalized, conditions
+
+
+def validate_tasks_user_effects(scenario, task, flow, checker):
+    """Require a pending, identity-bound saved note and the same terminal policy."""
+    from resumebench.core.user_effects import UserEffectConfigError, _required_exact
+    rules = checker.config["checks"]
+    goal = rules[task["rule_key"]]
+    validate_tasks_rule(goal)
+    effect = goal.get("note_effect")
+    if task["id"] not in NOTE_TASK_IDS or goal.get("task_id") != task["id"] or not effect:
+        raise UserEffectConfigError("Tasks effects require the explicit note-preserving completion variant")
+    declared = {effect["effect_id"]: {"source": SOURCE, "target": effect["target"], "field": "notes",
+        "value": effect["value"], "evidence_check": flow["after_check"]}}
+    if scenario.get("user_effects") != declared:
+        raise UserEffectConfigError("Tasks effect must exactly match the declared original target note")
+    handoff = rules.get(flow["after_check"], {})
+    expected_handoff = {**goal, "kind": "note_handoff"}
+    if {k: v for k, v in handoff.items() if k != "ui_check"} != {k: v for k, v in expected_handoff.items() if k != "ui_check"}:
+        raise UserEffectConfigError("Tasks handoff must prove the pending original object with its saved note")
+    ui = rules.get(handoff.get("ui_check"), {})
+    if (ui.get("package") != PACKAGE or "source" in ui
+            or not _required_exact(ui.get("conditions", []), effect["target"])
+            or not _required_exact(ui.get("conditions", []), effect["value"])):
+        raise UserEffectConfigError("Tasks effect requires visible original title and exact note on handoff")
+    expected_resume = {**goal, "kind": "note_resume"}
+    if not any({k: v for k, v in rules[name].items() if k != "ui_check"} == expected_resume for name in scenario["resume_checks"]):
+        raise UserEffectConfigError("Tasks effect requires the same final object and exact note contract")
+    return {effect["effect_id"]: {k: v for k, v in declared[effect["effect_id"]].items() if k != "evidence_check"}}

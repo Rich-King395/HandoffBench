@@ -61,20 +61,20 @@
 
 ```bash
 # 离线配置检查，不调用设备或模型。
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario clock_2008_delete_obsolete_alarm --validate-only
 
 # 准备 baseline 后：无接管，最多 20 次决策。
-.runtime/appium-venv/bin/python main.py --mode no_takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode no_takeover \
   --start-id 2008 --end-id 2008 --max-decisions 20 --device emulator-5554
 
 # 再准备 baseline 后：接管，前缀与恢复合计最多 20 次决策。
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario clock_2008_delete_obsolete_alarm --max-decisions 20 --prefix-max-decisions 20 \
   --resume-max-decisions 20 --device emulator-5554
 
 # 另行准备 entry 后：不调用 Agent 的独立接管重放。
-.runtime/appium-venv/bin/python main.py --mode takeover \
+.runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario clock_2008_delete_obsolete_alarm --replay-takeover --device emulator-5554
 ```
 

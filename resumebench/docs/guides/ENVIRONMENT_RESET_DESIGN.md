@@ -1,10 +1,12 @@
 # 实验环境恢复层设计
 
-状态：**三任务试点已验收；10 App / 28 task 的 `catalog-v1` 公共快照已创建，全量工程验收尚未完成**。2026-09-20。实际命令、版本范围和限制见[使用说明](ENVIRONMENT_RESET.md)；原试点证据见历史报告（本地归档：`artifacts/resumebench-environment-reset-20260920/REPORT.md`），全任务进度见全库报告（本地归档：`artifacts/resumebench-environment-catalog-20260920/REPORT.md`），Maps 2007 路线菜单准备差异仍待处理。公共快照创建通过不代表 28 个任务初态和 32 个接管场景全部通过。
+2026-09-20历史建设阶段状态：**三任务试点已验收；10 App / 28 task 的 `catalog-v1` 公共快照已创建，全量工程验收尚未完成**。实际命令、版本范围和限制见[使用说明](ENVIRONMENT_RESET.md)；原试点证据见历史报告（本地归档：`artifacts/resumebench-environment-reset-20260920/REPORT.md`），全任务进度见全库报告（本地归档：`artifacts/resumebench-environment-catalog-20260920/REPORT.md`），Maps 2007 路线菜单准备差异仍待处理。公共快照创建通过不代表 28 个任务初态和 32 个接管场景全部通过。
 
-依据：重复实验初态审计（本地归档：`artifacts/resumebench-initial-state-audit-20260920/REPORT.md`）。原 prepare/run/cleanup 路径保留；[BATCH.md](BATCH.md) 的显式 `--environment-baseline` 按 manifest 的版本契约准入。schema 1 保留原试点，schema 2 的 `catalog_v1` 绑定全部 App 版本、权限与公共业务初态。正式批测默认采用 `before_each_trial` 和 `--environment-verification light`；严格工程验收仍使用 full 核验及前后恢复。下面记录当前设计约束，不据此改变历史成绩。
+现行注册规模为18 App／66模板／130实例／134接管。本批2122–2129已注册、设备工程验收合计40条通过（中断前20＋续验20），使用catalog-v6的74例本地准入范围；其他四组基线、命令与状态见[恢复层使用说明](ENVIRONMENT_RESET.md)。以下原试点的28任务范围及成绩保留为历史记录。
 
-本机全任务 manifest 为 `.runtime/environment-baselines/catalog-v1.json`，使用 `emulator-5556` / Appium 4725，不带 `--fixture-manifests`。当前工程验收仅执行独立准备及接管重放，不调用 Agent，不产生模型成功率。`catalog_v1` 创建／恢复时固定上海时间 2026-09-20 12:00，试验内自然走时；在线服务及未来 TLS 日期兼容仍是外部条件，不能通过快照保证。完整命令和限制以使用说明为准。
+依据：重复实验初态审计（本地归档：`artifacts/resumebench-initial-state-audit-20260920/REPORT.md`）。原 prepare/run/cleanup 路径保留；[BATCH.md](BATCH.md) 的显式 `--environment-baseline` 按 manifest 的版本契约准入。schema 1 保留原试点，schema 2 的 `catalog_v1` 绑定全部 App 版本、权限与公共业务初态。正式批测默认采用 `before_each_trial` 和 `--environment-verification light`；`qualify_resumebench_environment.py`的恢复功能验证保留full核验及前后恢复；`run_resumebench_acceptance.py`逐任务工程验收采用每trial开始前恢复、light就绪核验和任务prepare，结束封存留现场。下面的设计约束不改变历史成绩。
+
+该历史阶段的本机全任务 manifest 为 `.runtime/environment-baselines/catalog-v1.json`，使用 `emulator-5556` / Appium 4725，不带 `--fixture-manifests`。该阶段工程验收仅执行独立准备及接管重放，不调用 Agent，不产生模型成功率。`catalog_v1` 创建／恢复时固定上海时间 2026-09-20 12:00，试验内自然走时；在线服务及未来 TLS 日期兼容仍是外部条件，不能通过快照保证。完整命令和限制以使用说明为准。
 
 ## 1. 职责与实验边界
 

@@ -29,6 +29,7 @@ class ReadEraPreparer:
     def __init__(self, device, task_id, output, report, *, timeout=180):
         self.device, self.task_id, self.output, self.report = device, task_id, Path(output), report
         self.spec = contract(task_id)
+        self.source_task_id = self.spec.get('source_task_id', task_id)
         self.deadline = time.monotonic() + timeout
         checks = fragment()['checks']
         if task_id not in TASKS:
@@ -84,11 +85,11 @@ class ReadEraPreparer:
             manifest_path=manifest_path, seed_owned_documents=seed_owned_documents, deadline=self.deadline)
         self.report.update(fixture_manifest=fixture['fixture_manifest'], fixture=fixture)
         initial = None
-        if self.task_id == 2106 and state == 'entry':
+        if self.source_task_id == 2106 and state == 'entry':
             initial = read_readera_snapshot(self.device.adb_path, self.device.serial, self.task_id, deadline=self.deadline)
             write_json(self.output / 'initial-snapshot.json', initial)
         self.open_library('Reading Now' if state == 'baseline' else 'Books & documents')
-        if self.task_id == 2106 and state == 'entry':
+        if self.source_task_id == 2106 and state == 'entry':
             self.wait_check('favorited_library_ui')
             self.click(control_xpath(self.spec['target']['title'], 'ed', 'Remove from Favorites'))
         captured = self.wait_check('initial_ui' if state == 'baseline' else 'entry_ui')

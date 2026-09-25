@@ -76,13 +76,14 @@ class LoopPreparer:
                 self.click(f"//*[@package='{PACKAGE}' and @text='Yes or No']")
                 self.act({'op': 'input', 'target': {'by': 'id', 'value': PREFIX + 'nameInput'},
                           'text': self.spec['target']['name'], 'clear': True})
-                self.act({'op': 'input', 'target': {'by': 'id', 'value': PREFIX + 'questionInput'},
-                          'text': self.spec['target']['question'], 'clear': True})
-            elif self.task_id == 2110:
+                if self.spec.get('takeover_variant') != 'additional_note':
+                    self.act({'op': 'input', 'target': {'by': 'id', 'value': PREFIX + 'questionInput'},
+                              'text': self.spec['target']['question'], 'clear': True})
+            elif self.spec.get('source_task_id', self.task_id) == 2110:
                 self.act({'op': 'long_click', 'target': {'by': 'xpath', 'value':
                     f"//*[@package='{PACKAGE}' and @class='android.widget.TextView' and @text='{self.spec['target']['name']}']"},
                     'duration_ms': 700})
-            elif self.task_id == 2111:
+            elif self.spec.get('source_task_id', self.task_id) == 2111:
                 self.click(f"//*[@package='{PACKAGE}' and @class='android.widget.TextView' and @text='{self.spec['target']['name']}']")
                 self.wait_check('detail_ui')
                 self.act({'op': 'click', 'target': {'by': 'accessibility_id', 'value': 'More options'}})

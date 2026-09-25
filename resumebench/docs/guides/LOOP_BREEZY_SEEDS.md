@@ -74,7 +74,7 @@ Breezy 的实时天气数值、预报缓存、手动刷新时间及动态背景�
 从项目根目录运行下面命令，四项分别执行普通和接管模式，共8次模型实验。每次开始自动恢复本批快照并准备初态，结束封存留现场；结果默认写入根目录 `results/`。
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2102 2103 2104 2105 \
   --agent qwen \
   --device emulator-5558 --appium-url http://127.0.0.1:4727 \

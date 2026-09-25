@@ -1,5 +1,7 @@
 # ResumeBench 实验结果
 
+新实验的 `instance_id` 是公共实例编号（当前1–201），`task_id` 是稳定内部 ID；例如实例2的 `task_id` 为2001。两者同时写入新计划、结果和CSV。历史结果保留原编号，重建旧报告不会套用当前映射。详见[实例编号说明](../resumebench/docs/guides/INSTANCE_NUMBERING.md)。
+
 `main.py` 和 `scripts/run_resumebench_batch.py` 的新实验默认保存在本目录。路径始终相对于项目根目录，与启动命令所在的工作目录无关。
 
 目录格式：`<模型名>_<接管模式>_<任务数>tasks_<UTC时间戳>_<随机尾码>/`。
@@ -15,7 +17,7 @@ results/
 
 - **模型名**取命令中的 `--agent`：`qwen`、`deepseek` 或 `ui_voyager`，默认 `qwen`。具体模型版本以运行记录中的模型元数据为准，目录名不读取 API 密钥或替代模型版本记录。
 - **接管模式**使用 `no_takeover`、`takeover`；同批两种模式使用 `no_takeover+takeover`。额外选择 `replay` 时加上 `+replay`。模式按固定顺序命名，与参数顺序无关。
-- **任务数**为这次命令实际选择的不同 task ID 数目，不乘以模式数、场景数或重复次数。例如当前全库两模式一轮有 96 次试验，仍命名 `46tasks`。
+- **任务数**为这次命令实际选择的不同 task ID 数目，不乘以模式数、场景数或重复次数。例如一次实验选择46个不同任务、安排96次试验，仍命名 `46tasks`。
 - **时间戳和随机尾码**区分同样配置的多次实验，避免覆盖结果。时间戳使用 UTC；`plan.json`／`summary.json` 保留原始 batch ID。
 - 仅做接管重放时使用 `no_model_replay`；`main.py --check-device` 使用 `no_model_check_device`。这两类结果不计模型成绩。
 
@@ -43,6 +45,6 @@ results/
 
 ## 历史与工程记录
 
-修改前的默认输出位置是 `artifacts/resumebench-batch/` 与 LOGFINAL/resumebench/（本地归档：`LOGFINAL/resumebench`）。本次不搬迁或改写已有历史记录，其中的绝对路径、原始源码摘要和封存校验信息保持原样；旧目录是否仍存在取决于本机保留的历史实验。
+修改前的默认输出位置是 `artifacts/resumebench-batch/` 与 `LOGFINAL/resumebench/`。2026-09-24 已确认当前运行代码、测试及环境控制文件不再依赖 `LOGFINAL`，将其压缩归档到仅本地的 `.runtime/cleanup-backups/` 后移除根目录原件；归档前逐文件核对大小与 SHA-256，原始记录内容保持不变。备份文件为 `LOGFINAL-20260924T080144Z.tar.gz`，相邻的 `LOGFINAL-20260924T080144Z.manifest.json` 记录校验值和文件清单。需要查看早期结果时可将该备份解压到项目外的临时目录；新实验继续写入 `results/`。
 
 开发报告、设备标定及专用参考／环境资格工具继续使用其工程归档目录或显式 `--output-dir`，见 [artifacts 索引](../artifacts/README.md)。这些工程验证不计入模型成功率。生成的实验数据被 Git 忽略，本说明文件保留在版本管理范围内。

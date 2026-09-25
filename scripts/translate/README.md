@@ -1,6 +1,6 @@
 # Google Translate：离线短语、复制与历史任务
 
-当前正式支持4个操作模板、6个任务实例及6个接管场景：2100、2101、2108、2109、2116、2117；维护每例两模式共12份公开GUI参考。新2116／2117已注册、短句离线标定通过、设备工程验收单批20/20通过，真实GUI Agent未测。最新任务及命令见[本批指南](../../resumebench/docs/guides/READING_TRANSLATION_INSTANCES.md)，0模型调用。
+当前维护4个操作模板、8个任务实例及8个接管场景：2100、2101、2108、2109、2116、2117、2132、2133；维护每例两模式共16份公开GUI参考。2132／2133已正式注册，复用成熟复制／History删除模板，本批4条两模式完整参考全部通过，真实GUI Agent未测；本批命令见[复制／History参数实例指南](../../resumebench/docs/guides/READING_TRANSLATION_OPERATION_INSTANCES.md)。新2116／2117已注册、短句离线标定通过、设备工程验收单批20/20通过，真实GUI Agent未测。最新任务及命令见[本批指南](../../resumebench/docs/guides/READING_TRANSLATION_INSTANCES.md)，0模型调用。
 
 固定版本：`com.google.android.apps.translate`，`10.36.61.982514042.1-release` / `700998244`，原生 x86_64，Android API31，英文界面。旧任务2100–2101工程设备验收状态：**通过**（四任务acceptance-v5单批20/20；Translate旧两任务10/10）；新增2108–2109设备工程验收已通过（本轮四任务acceptance-v6单批20/20），验收证据见第二批报告（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/REPORT.md`）。下列静态实现和测试不代表真实 GUI Agent 成绩。
 
@@ -12,8 +12,10 @@
 | 2109 | 同一空白首页；两短语均在 Saved 与 History。Agent 仅删除目标的本地 History，保留其 Saved。 | Agent 打开 History 后用户先完成目标删除；Agent 确认完成，不能误删剩余项或重新生成目标历史。 |
 | 2116 | 空白English→Spanish首页，目标不在Saved或History。离线翻译 The bus is late. → El autobús llega tarde. 并保存一次。 | Agent保存后用户取消该句收藏，交还详情，Agent根据当前状态重新保存。 |
 | 2117 | 同一空白首页，The shop is open. → La tienda está abierta. 和保护短语都已保存。移除目标Saved。 | Agent打开Saved后，用户先完成移除；Agent核验完成，保留保护项。 |
+| 2132 | 同一空白首页，The bus is late. → El autobús llega tarde. 与保护短语均在Saved／History；复制目标西语译文到真实系统剪贴板。 | 目标详情出现后，用户查看并复制另一保护短语；Agent重新定位目标并复制准确西语译文。 |
+| 2133 | 同一空白首页，The shop is open. → La tienda está abierta. 与保护短语均在Saved／History；仅删除目标History，保留Saved同句。 | History入口用户先删除目标；Agent核验完成即结束，不重新翻译或打开目标重建历史。 |
 
-六例都保护 `Please open the window.` → `请打开窗户。`（English → Chinese (Simplified)）及其他已有收藏。终态不要求停在指定页。旧2100–2101允许正常查看造成的历史变化；2109仅忽略正常访问的 `accessed` 时间；2108还明确允许实测发现的目标／保护两句History浏览后自动重建ID及创建时间，其余历史身份与所有内容严格保护。目标按精确原文、语言对及校准译文绑定；只做 NFC Unicode 规范化，不放宽大小写、标点或空白。
+八例都保护 `Please open the window.` → `请打开窗户。`（English → Chinese (Simplified)）及其他已有收藏。终态不要求停在指定页。旧2100–2101允许正常查看造成的历史变化；2109仅忽略正常访问的 `accessed` 时间；2108还明确允许实测发现的目标／保护两句History浏览后自动重建ID及创建时间，其余历史身份与所有内容严格保护。目标按精确原文、语言对及校准译文绑定；只做 NFC Unicode 规范化，不放宽大小写、标点或空白。
 
 ## 基线与准备
 
@@ -45,7 +47,7 @@ python3 scripts/translate/prepare.py \
 
 `configuration.py` 生成初态、目标、entry、handoff、场景流、定位器、recipe 与参考路径片段；正式运行以 `resumebench/configs/` 注册为准。接管只通过 Appium GUI 操作：Saved 星标绑定到同时包含准确原文、译文及语言无障碍描述的那一行，不按排序选第一个星标。
 
-私有快照、用户操作与场景标签不进入 Agent 观察。十二份 [reference](reference/) 路径仅使用新鲜公开 XML 与普通 GUI 动作，不读数据库或私有评分。两模式共用总计 20 次 Agent 决策（含 done），接管前后不补额度。此前两个种子批的无接管/接管参考分别为：2100 5/6次、2101 3/2次；2108 4/8次、2109 4/3次，含wait与done，均为各批设备参考决策数，不是模型成绩。2101 由用户完成，不能把这类成功等同于回退恢复能力。
+私有快照、用户操作与场景标签不进入 Agent 观察。十六份 [reference](reference/) 路径仅使用新鲜公开 XML 与普通 GUI 动作，不读数据库或私有评分。两模式共用总计 20 次 Agent 决策（含 done），接管前后不补额度。此前两个种子批的无接管/接管参考分别为：2100 5/6次、2101 3/2次；2108 4/8次、2109 4/3次，含wait与done，均为各批设备参考决策数，不是模型成绩。2101 由用户完成，不能把这类成功等同于回退恢复能力。
 
 ## 静态检查与接线
 
@@ -69,7 +71,7 @@ python3 -m unittest discover -s tests/apps/translate -v
 
 2108对应`translate.copy_translation.v1`，2109对应`translate.delete_local_history.v1`。它们不是旧Saved模板的参数实例。新任务准备均先恢复专用离线快照，再通过GUI生成目标译文并保存；保护短语由基线保留。复制任务不能以点击或toast替代成功证据，历史删除不能以Saved星标替代目标。
 
-2108准备器显式部署[剪贴板助手](../../resumebench/evaluation/helpers/README.md)，仅写固定占位`ResumeBench clipboard baseline 2108`。Java源码在本机使用JDK与Android SDK d8编译，设备端只有内容寻址的DEX jar，无额外APK。之后的证据读取使用Android31当前默认输入法的真实UID，以Binder只读访问，不更改默认输入法、不切换前台、不粘贴、不写剪贴板、不产生系统剪贴板读取提示；两个相同读数、设备序号、源码/二进制摘要、输入法绑定与请求nonce共同存证。读取失败按error处理。准备阶段必须显式ensure，评分器绝不隐式部署。此模块只在2108调用，旧任务及2109无新剪贴板依赖。
+2108准备器显式部署[剪贴板助手](../../resumebench/evaluation/helpers/README.md)，仅写固定占位`ResumeBench clipboard baseline 2108`。Java源码在本机使用JDK与Android SDK d8编译，设备端只有内容寻址的DEX jar，无额外APK。之后的证据读取使用Android31当前默认输入法的真实UID，以Binder只读访问，不更改默认输入法、不切换前台、不粘贴、不写剪贴板、不产生系统剪贴板读取提示；两个相同读数、设备序号、源码/二进制摘要、输入法绑定与请求nonce共同存证。读取失败按error处理。准备阶段必须显式ensure，评分器绝不隐式部署。此模块只在复制模板2108及其参数实例2132调用，保存／移除Saved和History删除任务无新剪贴板依赖。
 
 2108的initial/checkpoint要求占位仍存在，handoff必须等于保护中文译文，goal必须精确等于西班牙语目标译文。Saved全部ID、创建时间、语对及译文保持；仅忽略accessed。实测从Saved打开目标或保护句会重建对应History行的ID、created、accessed，因此2108仅对这两句允许上述字段改变，仍严格核对完整语言、原文、结构化输出、译文和条数，其他历史身份及创建时间保持。2109不享有这个例外。剪贴板多项、URI/Intent、复制原文、其他短语、空值或toast均不会判成功。
 
@@ -109,3 +111,14 @@ ReadEra／Translate第二轮完成验收（2026-09-24）：2106–2109四个独�
 新增实例的外部 prepare 沿用已标定的有界稳定首页／语言／编辑页导航，可等待可识别系统横幅；普通 Agent 与接管观察不增加这些准备信息，仍共享 20 次决策预算。旧2100／2101准备分支及旧四个种子的契约保持不变。目标重置 SQL 只处理本实例精确身份和译文，不能删除旧火车句或保护句。
 
 本批2114–2117设备工程验收（2026-09-24）：acceptance-v1单批20/20通过（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/acceptance-v1/summary.json`），8条两模式完整公开GUI参考＋12次独立接管重放，0模型调用，真实GUI Agent未测。279项源码冻结归档（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/acceptance-v1-source-archive/source-freeze.json`）保留，独立审计通过（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/FINAL_ACCEPTANCE_AUDIT.json`）。本批未另跑App冷启动持久性补验，不沿用旧种子批的冷启动成绩。
+
+
+## 复制／History 参数实例：2132／2133
+
+2026-09-24 新增两例，复用2108／2109的准备器、接管流、判据与公开GUI参考路径，不增加操作模板。2132使用已在2116标定的公交句，2133使用已在2117标定的商店句，继续使用固定版本和既有离线语言资源。历史短句标定不替代新实例设备验收；本批按[轻量验收](../../resumebench/docs/guides/TASK_ACCEPTANCE.md)分别执行普通／接管完整参考各一次，不自动增加独立重放或模型测试。
+
+两例的Saved及History初态都通过离线GUI准备，正常初态尚未完成目标。2132显式部署既有只读剪贴板助手，保留模板固定合成占位 `ResumeBench clipboard baseline 2108`，该占位不携带目标译文。initial／checkpoint检查占位，handoff检查保护中文译文，goal检查 `El autobús llega tarde.` 的真实剪贴板证据；只允许本实例目标和保护句自动更新History浏览元数据，旧火车句作为其他历史严格保护。2133准备不会删除History，接管后要求目标History为零、同句Saved及其他History身份和内容保持；参考恢复直接核验并结束。
+
+`instance_config.instance_records()`、统一源模板合同及参数绑定生成四份 [2132普通](reference/2132-no_takeover.json)、[2132接管](reference/2132-takeover.json)、[2133普通](reference/2133-no_takeover.json)、[2133接管](reference/2133-takeover.json)路径，决策数分别4／8／4／3（含done）。prepare的剪贴板、保护History重建与History入口均按源操作选择，目标定位使用本实例参数。实例所有权、证据摘要和评分始终保留真实task ID；修改参数或跨实例复用manifest仍拒绝。正式注册及基线准入由全局配置与本批环境manifest确定，旧基线不自动接纳新ID。
+
+本轮受影响Translate离线测试一次执行103项全部通过，包含9项新参数边界测试，以及原模板证据、准备、缺失保护History、History导航和配置回归。日志：`artifacts/resumebench-reading-translation-instance-round2-20260924/translate-offline-tests.log`。本次源码实现未操作设备、未调用模型；设备参考结果由冻结后的批次另行记录。

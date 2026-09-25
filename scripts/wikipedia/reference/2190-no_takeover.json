@@ -1,0 +1,330 @@
+{
+  "version": 1,
+  "task_id": 2190,
+  "mode": "no_takeover",
+  "include_system_windows": true,
+  "description": "Public screenshot/UI reference including Android floating Select all toolbar. Uses ordinary long press, tap and text actions; no private clear or selectAll operation. Prefix and recovery share 20 decisions.",
+  "steps": [
+    {
+      "name": "open_original_list_options",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.wikipedia:id/item_overflow_menu"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/item_title",
+              "text": "ResumeBench 2190 City Draft"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/page_list_item_title",
+              "text": "Golden Gate Bridge"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/page_list_item_title",
+              "text": "San Francisco"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/textView",
+              "text": "Share this collection with others"
+            }
+          },
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "edit_original_list",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.wikipedia:id/title",
+          "text": "Edit name/description"
+        }
+      }
+    },
+    {
+      "name": "replace_original_title",
+      "action": {
+        "action": "text",
+        "input_text": "ResumeBench 2190 City Reading"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/text_input",
+              "class": "android.widget.EditText",
+              "text": "ResumeBench 2190 City Draft",
+              "focused": "true"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/secondary_text_input",
+              "class": "android.widget.EditText",
+              "text": "Draft city notes."
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "focus_description",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.wikipedia:id/secondary_text_input",
+          "class": "android.widget.EditText"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/text_input",
+              "class": "android.widget.EditText",
+              "text": "ResumeBench 2190 City Reading"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/secondary_text_input",
+              "class": "android.widget.EditText",
+              "text": "Draft city notes."
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "select_description_word",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 1000
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.wikipedia:id/secondary_text_input",
+          "class": "android.widget.EditText"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/text_input",
+              "class": "android.widget.EditText",
+              "text": "ResumeBench 2190 City Reading"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/secondary_text_input",
+              "class": "android.widget.EditText",
+              "text": "Draft city notes."
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "select_complete_description",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/floating_toolbar_menu_item_text",
+          "text": "Select all",
+          "class": "android.widget.TextView"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/text_input",
+              "class": "android.widget.EditText",
+              "text": "ResumeBench 2190 City Reading"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/secondary_text_input",
+              "class": "android.widget.EditText",
+              "text": "Draft city notes."
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "replace_description",
+      "action": {
+        "action": "text",
+        "input_text": "City reading for later."
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/text_input",
+              "class": "android.widget.EditText",
+              "text": "ResumeBench 2190 City Reading"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/secondary_text_input",
+              "class": "android.widget.EditText",
+              "text": "Draft city notes."
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/secondary_text_input",
+              "class": "android.widget.EditText",
+              "focused": "true"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "save_original_collection",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/button1",
+          "text": "OK"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/text_input",
+              "class": "android.widget.EditText",
+              "text": "ResumeBench 2190 City Reading"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/secondary_text_input",
+              "class": "android.widget.EditText",
+              "text": "City reading for later."
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/item_title",
+              "text": "ResumeBench 2190 City Reading"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/page_list_item_title",
+              "text": "Golden Gate Bridge"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/page_list_item_title",
+              "text": "San Francisco"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/text_input",
+              "class": "android.widget.EditText"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "org.wikipedia:id/textView",
+              "text": "Share this collection with others"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ]
+}

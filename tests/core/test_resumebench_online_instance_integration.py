@@ -215,7 +215,7 @@ class OnlineInstanceAcceptancePlanningTests(unittest.TestCase):
         self.directory = Path(temporary.name)
 
     def args(self, manifest):
-        return acceptance.parser().parse_args(['--baseline', str(manifest), '--tasks', *map(str, CHILDREN),
+        return acceptance.parser().parse_args(['--task-id-space', 'legacy', '--baseline', str(manifest), '--tasks', *map(str, CHILDREN),
             '--device', 'emulator-5998', '--output', str(self.directory / 'planned-only'), '--validate-only'])
 
     def test_eight_children_plan_sixteen_public_references_and_twenty_four_independent_replays(self):

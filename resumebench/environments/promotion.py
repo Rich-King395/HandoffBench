@@ -27,14 +27,15 @@ def promote_baseline(*, source, device, profile, baseline_id, output, adb_path,
     original = load_baseline(source, device=device)
     if (original.get("profile"), profile) not in {
             ("online_v1", "online_v2"), ("online_v2", "online_v3"),
-            ("catalog_v4", "catalog_v5"), ("browser_podcast_v1", "browser_podcast_v2"),
+            ("catalog_v4", "catalog_v5"), ("catalog_v5", "catalog_v6"), ("catalog_v6", "catalog_v7"), ("catalog_v7", "catalog_v8"), ("catalog_v8", "catalog_v9"), ("catalog_v9", "catalog_v10"), ("catalog_v10", "catalog_v11"), ("catalog_v11", "catalog_v12"), ("catalog_v12", "catalog_v13"), ("browser_podcast_v1", "browser_podcast_v2"),
             ("browser_podcast_v2", "browser_podcast_v3"), ("browser_podcast_v3", "browser_podcast_v4"),
             ("reading_translation_offline_v1", "reading_translation_offline_v2"),
             ("reading_translation_offline_v2", "reading_translation_offline_v3"),
+            ("reading_translation_offline_v3", "reading_translation_offline_v4"),
             ("habit_weather_v1", "habit_weather_v2"),
-            ("habit_weather_v2", "habit_weather_v3")}:
-        raise BaselineError("Only online_v1 to v2, online_v2 to v3, catalog_v4 to v5, "
-                            "browser_podcast_v1 to v2, browser_podcast_v2 to v3, browser_podcast_v3 to v4, reading_translation_offline_v1 to v2, reading_translation_offline_v2 to v3, habit_weather_v1 to v2, or habit_weather_v2 to v3 promotion is supported")
+            ("habit_weather_v2", "habit_weather_v3"), ("habit_weather_v3", "habit_weather_v4"), ("habit_weather_v4", "habit_weather_v5"), ("habit_weather_v5", "habit_weather_v6"), ("habit_weather_v6", "habit_weather_v7")}:
+        raise BaselineError("Only online_v1 to v2, online_v2 to v3, catalog_v4 to v5, catalog_v5 to v6, catalog_v6 to v7, catalog_v7 to v8, catalog_v8 to v9, catalog_v9 to v10, catalog_v10 to v11, catalog_v11 to v12, catalog_v12 to v13, "
+                            "browser_podcast_v1 to v2, browser_podcast_v2 to v3, browser_podcast_v3 to v4, reading_translation_offline_v1 to v2, reading_translation_offline_v2 to v3, reading_translation_offline_v3 to v4, habit_weather_v1 to v2, or habit_weather_v2 to v3, habit_weather_v3 to v4, habit_weather_v4 to v5, habit_weather_v5 to v6, habit_weather_v6 to v7 promotion is supported")
     _name(baseline_id, "baseline ID")
     if baseline_id == original["baseline_id"]:
         raise BaselineError("Promotion requires a new immutable baseline ID")

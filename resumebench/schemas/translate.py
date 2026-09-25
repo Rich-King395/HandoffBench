@@ -49,7 +49,7 @@ def validate_record(record):
     if (not isinstance(record, dict) or set(record) != fields
             or type(record['task_id']) is not int or record['task_id'] <= 0
             or record['task_id'] in TASKS or type(record['source_task_id']) is not int
-            or record['source_task_id'] not in LEGACY_TASKS
+            or record['source_task_id'] not in TASKS
             or record['template_id'] != TEMPLATES[record['source_task_id']]
             or record['source_scenario_id'] != SCENARIOS[record['source_task_id']]
             or record['app'] != PACKAGE or not isinstance(record['description'], str)
@@ -76,12 +76,12 @@ def validate_record(record):
 def instance_contract(record):
     params = validate_record(record)
     source = record['source_task_id']
-    return {'task_id': record['task_id'], 'source_task_id': source,
-            'target': {'sl': 'en', 'tl': 'es', 'input': params['source_text'],
-                       'output': params['translated_text']},
-            'protected': deepcopy(PROTECTED),
-            'operation': 'save' if source == 2100 else 'remove',
-            'template_id': record['template_id'], 'scenario_id': record['scenario_id']}
+    result = contract(source)
+    result.update(task_id=record['task_id'], source_task_id=source,
+                  target={'sl': 'en', 'tl': 'es', 'input': params['source_text'],
+                          'output': params['translated_text']},
+                  template_id=record['template_id'], scenario_id=record['scenario_id'])
+    return result
 
 
 def contract(task_id):
@@ -105,7 +105,7 @@ def contract(task_id):
 
 def task_ids():
     from resumebench.core.instances import instances_for_source
-    records = [record for source in LEGACY_TASKS for record in instances_for_source(source)]
+    records = [record for source in TASKS for record in instances_for_source(source)]
     for record in records:
         validate_record(record)
     return (*TASKS, *(record['task_id'] for record in records))

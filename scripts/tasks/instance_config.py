@@ -46,7 +46,7 @@ def _replace(value, mapping, source, task_id):
     return deepcopy(value)
 
 
-def build(base, records):
+def _legacy_build(base, records):
     result = {"tasks": [], "scenarios": {"entries": {}, "scenarios": []},
               "flows": {}, "locators": {}, "checks": {}, "recipes": []}
     for record in records:
@@ -75,4 +75,19 @@ def build(base, records):
                     result[kind][transform(key)] = transform(value)
         update_checks(result["checks"], tid, params)
         result["recipes"].append(transform(next(r for r in base["recipes"]["recipes"] if r["task_id"] == SOURCE)))
+    return result
+
+
+def build(base, records):
+    from scripts.tasks.balance_instances import fragment
+    special = [r for r in records if r["source_task_id"] == 2016 or r["parameters"].get("takeover_variant") == "additional_note"]
+    result = _legacy_build(base, [r for r in records if r not in special])
+    for record in special:
+        part = fragment(base, record)
+        for key in ("tasks", "recipes"):
+            result[key].extend(part[key])
+        for key in ("flows", "locators", "checks"):
+            result[key].update(part[key])
+        result["scenarios"]["entries"].update(part["scenarios"]["entries"])
+        result["scenarios"]["scenarios"].extend(part["scenarios"]["scenarios"])
     return result

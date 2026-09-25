@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "task_id": 2177,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "open_original",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.android.contacts:id/cliv_name_textview",
+          "text": "ResumeBench Remy"
+        }
+      }
+    },
+    {
+      "name": "edit_original",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.android.contacts:id/menu_edit"
+        }
+      }
+    },
+    {
+      "name": "focus_phone",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.EditText",
+          "hint": "Phone",
+          "showing-hint": "false"
+        }
+      }
+    },
+    {
+      "name": "select_phone",
+      "action": {
+        "action": "long_press"
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.EditText",
+          "hint": "Phone",
+          "showing-hint": "false"
+        }
+      }
+    },
+    {
+      "name": "select_all_phone",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "text": "Select all"
+        }
+      }
+    },
+    {
+      "name": "write_phone",
+      "action": {
+        "action": "text",
+        "input_text": "2025550163"
+      }
+    },
+    {
+      "name": "hide_keyboard_phone",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "focus_email",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.EditText",
+          "hint": "Email",
+          "showing-hint": "false"
+        }
+      }
+    },
+    {
+      "name": "select_email",
+      "action": {
+        "action": "long_press"
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.EditText",
+          "hint": "Email",
+          "showing-hint": "false"
+        }
+      }
+    },
+    {
+      "name": "write_email",
+      "action": {
+        "action": "text",
+        "input_text": "remy.new@example.com"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "class": "android.widget.EditText",
+              "hint": "Email",
+              "showing-hint": "false",
+              "text": "remy.old@example.com",
+              "selection-start": "0",
+              "selection-end": "20"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "hide_keyboard_email",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "save",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.android.contacts:id/editor_menu_save_button"
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.contacts:id/large_title",
+              "text": "ResumeBench Remy"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "include_system_windows": true
+}

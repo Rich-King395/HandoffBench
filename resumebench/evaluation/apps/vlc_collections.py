@@ -6,6 +6,7 @@ screen sort order or playlist name alone substitutes for persistent identities.
 from __future__ import annotations
 
 from resumebench.evaluation.apps import vlc_evidence as vlc
+from resumebench.schemas.vlc import deletion_instance_contracts
 
 
 CONTRACTS = {
@@ -15,6 +16,7 @@ CONTRACTS = {
            "members": ("rb2029_a.wav", "rb2029_b.wav", "rb2029_c.wav"),
            "keep_members": ("rb2029_a.wav",)},
 }
+CONTRACTS.update(deletion_instance_contracts())
 
 
 def playlist(tables, name):
@@ -84,7 +86,7 @@ def evaluate_collections(rule, state, snapshot):
             ("all_non_target_playlists_and_ordered_members_preserved",
              protected_inventory(current, identity) == protected_inventory(before, identity)),
         ]
-        if task_id == 2028:
+        if task_id in vlc.DELETION_TASKS:
             conditions += [
                 ("original_target_playlist_deleted", current_target is None),
                 ("no_replacement_target_playlist", not any(row["name"] == contract["target"] for row in current["Playlist"])),

@@ -209,7 +209,7 @@ def fixture_valid(tables, task_id):
     if not standard_habit(target[0], spec['target']['name'], spec['target']['question']):
         return False
     history = [row for row in tables['Repetitions'] if row['habit'] == target[0]['id']]
-    if task_id in (2110, 2111):
+    if source in (2110, 2111):
         return (all(target[0][key] == value for key, value in spec['target_identity'].items())
                 and history == spec['target_history'])
     return len({row['timestamp'] for row in history if row['value'] > 0}) >= 2
@@ -228,11 +228,13 @@ def validate_loop_rule(rule):
     required = {'source', 'package', 'task_id', 'kind'}
     if (not isinstance(rule, dict) or not required <= set(rule) or set(rule) - (required | {'ui_check'})
             or rule['source'] != SOURCE or rule['package'] != PACKAGE
-            or rule['kind'] not in ('initial', 'checkpoint', 'handoff', 'goal')
+            or rule['kind'] not in ('initial', 'checkpoint', 'handoff', 'goal', 'goal_after_note')
             or ('ui_check' in rule and (not isinstance(rule['ui_check'], str) or not rule['ui_check']))):
         raise LoopEvidenceError('invalid_loop_rule')
     try:
-        contract(rule['task_id'])
+        spec = contract(rule['task_id'])
+        if rule['kind'] == 'goal_after_note' and spec.get('takeover_variant') != 'additional_note':
+            raise ValueError('note_goal_requires_declared_variant')
     except ValueError as exc:
         raise LoopEvidenceError('invalid_loop_rule_task') from exc
 
@@ -259,7 +261,9 @@ def evaluate_loop(rule, state):
         if initial['task_id'] != task_id or not fixture_valid(before, task_id):
             raise LoopEvidenceError('invalid_loop_initial_binding')
         spec = contract(task_id)
-        complete = kind == 'goal' or (kind == 'handoff' and source == 2102)
+        note_variant = spec.get('takeover_variant') == 'additional_note'
+        complete = kind in ('goal', 'goal_after_note') or (
+            kind == 'handoff' and source == 2102 and not note_variant)
         if source == 2102 and complete:
             created = habits_named(tables, spec['target']['name'])
             before_ids = {row['id'] for row in before['Habits']}
@@ -273,6 +277,19 @@ def evaluate_loop(rule, state):
                 other['Habits'] = [row for row in other['Habits'] if row['id'] != candidate['id']]
                 preserved = other == before
             condition('no_target_checkins_and_all_existing_habits_settings_history_preserved', preserved)
+            if note_variant:
+                effects = state.get('active_user_effects', {})
+                if not isinstance(effects, dict):
+                    raise LoopEvidenceError('invalid_loop_user_effects')
+                active = effects.get(spec['user_effect_id'])
+                expected_effect = loop_note_effect(spec)
+                if active is not None and active != expected_effect:
+                    raise LoopEvidenceError('invalid_loop_note_authorization')
+                if kind == 'goal_after_note' and active != expected_effect:
+                    raise LoopEvidenceError('loop_note_requires_valid_takeover')
+                expected_note = spec['user_added_note'] if active is not None else ''
+                condition('user_note_preserved_only_after_valid_takeover',
+                          candidate is not None and candidate['description'] == expected_note)
         elif source == 2103:
             old = habits_named(before, spec['target']['name'])[0]
             named = habits_named(tables, spec['target']['new_name'] if complete else spec['target']['name'])
@@ -282,17 +299,17 @@ def evaluate_loop(rule, state):
             condition('all_non_name_fields_and_complete_history_unchanged',
                       business_inventory(tables, target_id=old['id'], omit_target_name=True) ==
                       business_inventory(before, target_id=old['id'], omit_target_name=True))
-        elif task_id in (2110, 2111):
+        elif source in (2110, 2111):
             target_id = spec['target_identity']['id']
             expected = deepcopy(before)
-            if kind == 'goal' or (kind == 'handoff' and task_id == 2110):
-                if task_id == 2110:
+            if kind == 'goal' or (kind == 'handoff' and source == 2110):
+                if source == 2110:
                     next(row for row in expected['Habits'] if row['id'] == target_id)['archived'] = 1
                 else:
                     expected['Habits'] = [row for row in expected['Habits'] if row['id'] != target_id]
                     expected['Repetitions'] = [row for row in expected['Repetitions'] if row['habit'] != target_id]
             condition('same_habit_archived_with_all_fields_and_complete_history_preserved'
-                      if task_id == 2110 else
+                      if source == 2110 else
                       'exact_target_and_only_its_history_deleted_with_survivors_preserved'
                       if kind == 'goal' else 'original_target_and_all_records_unchanged', tables == expected)
         else:
@@ -310,6 +327,68 @@ def evaluate_loop(rule, state):
     return {'source': SOURCE, 'status': 'true' if all(c['status'] == 'true' for c in conditions) else 'false',
             'conditions': conditions}
 
+
+
+def loop_note_effect(spec):
+    """Private expected draft change; activation still belongs to the runner."""
+    return {'source': SOURCE, 'target': spec['target']['name'],
+            'field': 'description', 'value': spec['user_added_note']}
+
+
+def validate_loop_user_effects(scenario, task, flow, checker):
+    """Authorize only the declared create-draft Note with exact handoff evidence.
+
+    The handoff's UI proves the draft, not persistence. Its private rule proves
+    all original records are unchanged; terminal SQLite evidence proves saving.
+    """
+    from resumebench.core.user_effects import UserEffectConfigError
+    rules = checker.config['checks']
+    spec = contract(task['id'])
+    if (spec.get('takeover_variant') != 'additional_note'
+            or task['app'] != PACKAGE or scenario['id'] != spec['scenario_id']):
+        raise UserEffectConfigError('Loop effects require the declared Notes-only creation instance')
+    prefix = f'loop_{task["id"]}_'
+    expected = loop_note_effect(spec)
+    declaration = {spec['user_effect_id']: {**expected, 'evidence_check': prefix + 'handoff'}}
+    if scenario.get('user_effects') != declaration:
+        raise UserEffectConfigError('Loop effects must match the exact declared target and Note')
+    if (flow['after_check'] != prefix + 'handoff'
+            or flow.get('before_check') != prefix + 'checkpoint'):
+        raise UserEffectConfigError('Loop effect must use this flow handoff')
+    def private(kind, ui_check=None):
+        result = {'source': SOURCE, 'package': PACKAGE, 'task_id': task['id'], 'kind': kind}
+        if ui_check:
+            result['ui_check'] = ui_check
+        return result
+    def draft_evidence(name, handoff):
+        rule = rules.get(name, {})
+        if (rule.get('source') or rule.get('package') != PACKAGE
+                or rule.get('activity') != PACKAGE + '/.activities.habits.edit.EditHabitActivity'):
+            return False
+        required = [
+            {'text': 'Create habit'},
+            {'resource-id': PACKAGE + ':id/nameInput', 'text': spec['target']['name']},
+            {'resource-id': PACKAGE + ':id/questionInput', 'text': 'e.g. Did you exercise today?', 'showing-hint': 'true'},
+            {'resource-id': PACKAGE + ':id/notesInput',
+             'text': spec['user_added_note'] if handoff else '(Optional)',
+             'showing-hint': 'false' if handoff else 'true'},
+            {'resource-id': PACKAGE + ':id/boolean_frequency_picker', 'text': 'Every day'},
+            {'resource-id': PACKAGE + ':id/reminderTimePicker', 'text': 'Off'},
+            {'resource-id': PACKAGE + ':id/buttonSave', 'text': 'SAVE', 'enabled': 'true'},
+        ]
+        return all(any('any_of' not in row and row.get('exactly', 1) == 1
+                       and all(row.get('equals', {}).get(key) == value
+                               for key, value in {'package': PACKAGE, **expected}.items())
+                       for row in rule.get('conditions', [])) for expected in required)
+    if (rules.get(task['rule_key']) != private('goal')
+            or rules.get(prefix + 'handoff') != private('handoff', prefix + 'handoff_ui')
+            or not draft_evidence(prefix + 'handoff_ui', True)
+            or rules.get(prefix + 'checkpoint') != private('checkpoint', prefix + 'entry_ui')
+            or not draft_evidence(prefix + 'entry_ui', False)
+            or scenario.get('resume_checks') != [prefix + 'goal_after_note']
+            or rules.get(prefix + 'goal_after_note') != private('goal_after_note')):
+        raise UserEffectConfigError('Loop Note requires exact unsaved draft and persisted resume checks')
+    return {spec['user_effect_id']: expected}
 
 def parse_foreground(output):
     """Bind only the resumed top task and its immediately preceding detail.

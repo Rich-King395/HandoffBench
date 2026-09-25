@@ -32,7 +32,7 @@ Loop保存原习惯ID／UUID、所有非目标字段及完整Repetitions记录�
 从项目根目录离线核对本批8次两模式计划，不调用设备或模型：
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2118 2119 2120 2121 \
   --agent qwen \
   --device emulator-5558 \
@@ -47,7 +47,7 @@ Loop保存原习惯ID／UUID、所有非目标字段及完整Repetitions记录�
 维护者无模型工程验收入口：
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_acceptance.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_acceptance.py --task-id-space legacy \
   --tasks 2118 2119 2120 2121 \
   --baseline .runtime/environment-baselines/habit-weather-v3.json \
   --device emulator-5558 --appium-url http://127.0.0.1:4727 \

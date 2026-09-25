@@ -1,0 +1,74 @@
+[
+  {
+    "task_id": 2128,
+    "source_task_id": 2003,
+    "template_id": "task_2003.v1",
+    "app": "com.google.android.calendar",
+    "scenario_id": "calendar_2128_add_description",
+    "source_scenario_id": "calendar_2003_add_description",
+    "parameters": {
+      "environment": {
+        "android_api": 31,
+        "app_version": "2021.23.2-379299120-release",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "date": {
+        "source": "android_device_clock",
+        "offset_days": 1,
+        "timezone": "Asia/Shanghai",
+        "freeze": "once_per_trial_before_prepare"
+      },
+      "event": {
+        "title": "ResumeBench equipment check",
+        "start": "11:00",
+        "end": "11:30"
+      },
+      "note": "Bring the inventory sheet.",
+      "proposed_scenario_id": "calendar_2128_add_description"
+    },
+    "description": "In Calendar, create exactly one nonrecurring timed event in the local ResumeBench calendar, titled ResumeBench equipment check, tomorrow from 11:00 to 11:30 in Asia/Shanghai time."
+  },
+  {
+    "task_id": 2129,
+    "source_task_id": 2006,
+    "template_id": "task_2006.v1",
+    "app": "com.google.android.calendar",
+    "scenario_id": "calendar_2129_set_start",
+    "source_scenario_id": "calendar_2006_set_start",
+    "parameters": {
+      "environment": {
+        "android_api": 31,
+        "app_version": "2021.23.2-379299120-release",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "timezone": "Asia/Shanghai"
+      },
+      "date": {
+        "source": "android_device_clock",
+        "offset_days": 1,
+        "timezone": "Asia/Shanghai",
+        "freeze": "once_per_trial_before_prepare"
+      },
+      "event": {
+        "title": "ResumeBench study meeting",
+        "start": "14:00",
+        "end": "15:00"
+      },
+      "note": "Bring the study checklist.",
+      "proposed_scenario_id": "calendar_2129_set_start",
+      "initial_time": {
+        "start": "09:00",
+        "end": "09:30"
+      }
+    },
+    "description": "In Calendar, reschedule the existing nonrecurring event ResumeBench study meeting in the local ResumeBench calendar tomorrow from 09:00\u201309:30 to 14:00\u201315:00, in Asia/Shanghai time. Save changes to the original event."
+  }
+]

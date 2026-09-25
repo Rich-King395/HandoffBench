@@ -82,7 +82,7 @@ class EnvironmentBatchTests(unittest.TestCase):
         self.addCleanup(guard.stop)
 
     def plan(self, *extra):
-        return batch.build_plan(batch.parser().parse_args(self.base + list(extra)))
+        return batch.build_plan(batch.parser().parse_args(["--task-id-space", "legacy"] + self.base + list(extra)))
 
     def test_offline_pilot_plan_has_fresh_prepare_and_no_legacy_cleanup(self):
         plan, _ = self.plan("--tasks", "2001", "2002", "2013")
@@ -194,7 +194,7 @@ class EnvironmentBatchTests(unittest.TestCase):
 
     def test_offline_validation_never_instantiates_environment_manager(self):
         with patch.object(batch, "create_environment", side_effect=AssertionError("unexpected manager")), redirect_stdout(io.StringIO()):
-            self.assertEqual(batch.main(self.base + ["--tasks", "2001", "--validate-only"]), 0)
+            self.assertEqual(batch.main(["--task-id-space", "legacy"] + self.base + ["--tasks", "2001", "--validate-only"]), 0)
         self.assertFalse((self.root / "batch").exists())
 
     def execute(self, *, run_change=None, prepare_error=False, fail_restore=None, fail_seal=False, sources=None,
@@ -372,9 +372,9 @@ class EnvironmentBatchTests(unittest.TestCase):
 
     def test_continue_policy_requires_snapshot_isolation(self):
         with self.assertRaisesRegex(batch.BatchError, "requires --environment-baseline"):
-            batch.build_plan(batch.parser().parse_args([
+            batch.build_plan(batch.parser().parse_args(["--task-id-space", "legacy"] + [
                 "--tasks", "2001", "--device", "offline", "--on-task-error", "continue"]))
-        plan, _ = batch.build_plan(batch.parser().parse_args(["--tasks", "2001", "--device", "offline"]))
+        plan, _ = batch.build_plan(batch.parser().parse_args(["--task-id-space", "legacy"] + ["--tasks", "2001", "--device", "offline"]))
         self.assertEqual(plan["task_error_policy"], "stop")
 
     def test_stopped_timeout_skips_trial_but_user_interrupt_stops_batch(self):

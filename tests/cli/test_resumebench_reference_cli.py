@@ -5,22 +5,26 @@ import builtins
 import contextlib
 import importlib.util
 import io
+import hashlib
 import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+from types import SimpleNamespace
 
 from tests.integration.test_resumebench_private_apps_integration import task
+from resumebench.core.numbering import NUMBERING_PATH, NUMBERING_VERSION, instance_id
 
 ROOT = PROJECT_ROOT
 
 
 class ReferenceCliTests(unittest.TestCase):
-    def validate(self, *, task_id=2016, include_system_windows=False):
+    def validate(self, *, task_id=2016, current_task_id=2016, include_system_windows=False):
         with tempfile.TemporaryDirectory() as directory:
             directory = Path(directory)
             current_task = task("android_tasks")
+            current_task["id"] = current_task_id
             rules = {name: {"package": "org.tasks", "activity": "org.tasks/.Main",
                 "conditions": [{"name": "page", "equals": {"text": "start"}}]} for name in ("home", "goal")}
             (directory / "checks.json").write_text(json.dumps({"version": 7, "checks": rules}))
@@ -59,7 +63,61 @@ class ReferenceCliTests(unittest.TestCase):
         self.assertEqual(result["model_calls"], 0)
         self.assertEqual(result["reference_decisions"], 1)
         self.assertEqual(result["configuration"], "valid")
+        self.assertEqual(result["task_id"], 2016)
+        self.assertEqual(result["instance_id"], instance_id(2016))
+        self.assertEqual(result["numbering_version"], NUMBERING_VERSION)
         self.assertEqual(result["observation_profile"], "public_ui_active_window")
+
+    def test_reference_plan_keeps_stable_identity_when_public_number_overlaps(self):
+        code, result = self.validate(task_id=157, current_task_id=157)
+        self.assertEqual(code, 0)
+        self.assertEqual(result["task_id"], 157)
+        self.assertEqual(result["instance_id"], 1)
+
+    def test_new_reference_result_preserves_task_id_and_freezes_public_numbering(self):
+        from scripts import run_resumebench_reference as reference
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            plan = {"version": 1, "task_id": 157, "mode": "no_takeover",
+                    "steps": [{"name": "finish", "action": {"action": "done"}}]}
+            path = root / "plan.json"
+            path.write_text(json.dumps(plan))
+            original_plan = path.read_bytes()
+            suite = {"tasks": [{"id": 157, "environment": {"width": 1080, "height": 2400}}],
+                     "checks": None, "scenario": None, "flow": None, "config_paths": []}
+            captured = {}
+
+            def run(**kwargs):
+                captured.update(kwargs)
+                kwargs["run_dir"].mkdir(parents=True)
+                kwargs["agent"].index = 1
+                return {"task_id": kwargs["task"]["id"], "task_success": True}
+
+            device = Mock()
+            fake_transport = SimpleNamespace(AppiumDevice=Mock(return_value=device))
+            output = io.StringIO()
+            with patch.object(reference, "instance_id", side_effect=[1, 999]) as mapping, \
+                 patch.object(reference, "load_suite", return_value=suite), \
+                 patch.object(reference, "python_sources", return_value=[]), \
+                 patch.dict("sys.modules", {"resumebench.devices.appium": fake_transport}), \
+                 patch("resumebench.core.runner.run_task", side_effect=run), \
+                 patch("subprocess.run", side_effect=AssertionError("No device processes")), \
+                 patch("socket.socket", side_effect=AssertionError("No network calls")), \
+                 contextlib.redirect_stdout(output):
+                self.assertEqual(reference.main(["--plan", str(path), "--output-dir", str(root / "results")]), 0)
+            result = json.loads(output.getvalue())
+            self.assertEqual(result["task_id"], 157)
+            self.assertEqual(result["instance_id"], 1)
+            self.assertEqual(result["numbering_version"], NUMBERING_VERSION)
+            self.assertEqual(json.loads((captured["run_dir"] / "result.json").read_text()), result)
+            self.assertEqual(captured["metadata"]["plan"], plan)
+            self.assertEqual(captured["metadata"]["instance_id"], 1)
+            self.assertEqual(path.read_bytes(), original_plan)
+            source = next(row for row in captured["metadata"]["sources"]
+                          if row["path"] == str(NUMBERING_PATH.resolve()))
+            self.assertEqual(source["sha256"], hashlib.sha256(NUMBERING_PATH.read_bytes()).hexdigest())
+            device.close.assert_called_once()
+            mapping.assert_called_once_with(157)
 
     def test_multiwindow_validation_is_still_offline_and_declares_its_profile(self):
         code, result = self.validate(include_system_windows=True)

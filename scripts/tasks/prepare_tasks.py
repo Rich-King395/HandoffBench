@@ -17,7 +17,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from resumebench.devices.appium import AppiumDevice
-from resumebench.evaluation.apps.tasks_evidence import PACKAGE, TASKS, COMPLETION_TASK_IDS, check_tasks, read_tasks_snapshot
+from resumebench.evaluation.apps.tasks_evidence import PACKAGE, TASKS, COMPLETION_TASK_IDS, CREATION_TASK_IDS, NOTE_TASK_IDS, check_tasks, read_tasks_snapshot
 from scripts.tasks.fixture import FixtureError, TasksFixture
 
 
@@ -93,14 +93,14 @@ class TasksPreparer:
         return self.wait(lambda tree: self.count(tree, resource__id="org.tasks:id/fab") == 1
                          and self.count(tree, text=title) >= 1, "owned list home")
 
-    def entry_2016(self):
+    def entry_2016(self, task_id=2016):
         self.click("id", "org.tasks:id/fab")
         self.wait(lambda tree: self.count(tree, resource__id="org.tasks:id/title", **{"class": "android.widget.EditText"}) == 1,
                   "new task editor")
         self.act({"op": "input", "target": {"by": "id", "value": "org.tasks:id/title"},
-                  "text": TASKS[2016]["targets"][0], "clear": True})
+                  "text": TASKS[task_id]["targets"][0], "clear": True})
         self.act({"op": "hide_keyboard"})
-        return self.wait(lambda tree: self.count(tree, text=TASKS[2016]["targets"][0], **{"class": "android.widget.EditText"}) == 1
+        return self.wait(lambda tree: self.count(tree, text=TASKS[task_id]["targets"][0], **{"class": "android.widget.EditText"}) == 1
                          and self.count(tree, text="No due date") == 1, "title entered, unsaved due date empty")
 
     def entry_existing(self, task_id):
@@ -207,7 +207,7 @@ def main(task_id=None):
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     task_id = task_id if task_id is not None else args.task_id
-    if (task_id not in COMPLETION_TASK_IDS and args.state == "checkpoint") or (task_id in COMPLETION_TASK_IDS and args.state == "entry"):
+    if (task_id not in COMPLETION_TASK_IDS and args.state == "checkpoint") or (task_id in COMPLETION_TASK_IDS - NOTE_TASK_IDS and args.state == "entry"):
         parser.error("Completion tasks support baseline/checkpoint; the other Tasks fixtures support baseline/entry")
     args.output_dir.mkdir(parents=True, exist_ok=False)
     manifest = args.manifest or ROOT / ".runtime/fixtures/tasks" / f"{task_id}.json"
@@ -217,12 +217,17 @@ def main(task_id=None):
     preparer = TasksPreparer(device, args.output_dir)
     try:
         fixture = TasksFixture(args.adb, args.device, manifest, args.output_dir / "fixture")
+        if task_id in CREATION_TASK_IDS - {2016}:
+            from resumebench.evaluation.apps.tasks_date import freeze_tasks_fixture_date
+            report["tasks_fixture_date"] = freeze_tasks_fixture_date(args.adb, args.device)
         report["fixture"] = fixture.prepare(task_id, seed=args.seed_owned_list)
         state = preparer.open_list(task_id)
         if task_id in COMPLETION_TASK_IDS:
             state = preparer.prepare_grouped_2017(checkpoint=args.state == "checkpoint", task_id=task_id)
+            if task_id in NOTE_TASK_IDS and args.state == "entry":
+                state = preparer.entry_existing(task_id)
         elif args.state == "entry":
-            state = preparer.entry_2016() if task_id == 2016 else preparer.entry_existing(task_id)
+            state = preparer.entry_2016(task_id) if task_id in CREATION_TASK_IDS else preparer.entry_existing(task_id)
         snapshot = read_tasks_snapshot(args.adb, args.device)
         # Preserve the observed evidence even when the strict initial-state
         # contract rejects it, so the failed preparation can be diagnosed.

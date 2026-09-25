@@ -51,6 +51,56 @@
         "proposed_scenario_id": "loop_2119_discard_rename"
       },
       "description": "In Loop Habit Tracker, rename the existing Evening Walk habit to Walk 20 Minutes."
+    },
+    {
+      "task_id": 2134,
+      "source_task_id": 2110,
+      "template_id": "loop.archive_habit.v1",
+      "app": "org.isoron.uhabits",
+      "scenario_id": "loop_2134_complete_archive",
+      "source_scenario_id": "loop_2110_complete_archive",
+      "parameters": {
+        "target": {
+          "name": "Morning Stretch",
+          "question": "Did you stretch this morning?"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.3.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "loop_2134_complete_archive"
+      },
+      "description": "In Loop Habit Tracker, archive the existing Morning Stretch habit. Keep this same habit and its complete check-in history; do not delete it."
+    },
+    {
+      "task_id": 2135,
+      "source_task_id": 2111,
+      "template_id": "loop.delete_habit.v1",
+      "app": "org.isoron.uhabits",
+      "scenario_id": "loop_2135_review_before_delete",
+      "source_scenario_id": "loop_2111_cancel_delete",
+      "parameters": {
+        "target": {
+          "name": "Practice Spanish",
+          "question": "Did you practice Spanish today?"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.3.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "loop_2135_review_before_delete"
+      },
+      "description": "In Loop Habit Tracker, permanently delete the existing test habit Practice Spanish and all of its check-in records."
     }
   ]
 }

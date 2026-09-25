@@ -1,4 +1,4 @@
-"""Render playback-speed instances without changing source task semantics."""
+"""Render VLC instances without changing their source operation semantics."""
 from copy import deepcopy
 
 from resumebench.evaluation.apps.vlc_instances import validate_record
@@ -24,7 +24,7 @@ def rebind(value, task_id, parameters):
     return deepcopy(value)
 
 
-def build(base, records):
+def _build_playback(base, records):
     result = {"tasks": [], "scenarios": {"entries": {}, "scenarios": []},
               "flows": {}, "locators": {}, "checks": {}, "recipes": []}
     source = next(t for t in base["tasks"]["tasks"] if t["id"] == 2025)
@@ -58,4 +58,21 @@ def build(base, records):
         result["scenarios"]["scenarios"].append(derived_scenario)
         result["scenarios"]["entries"][f"vlc_{tid}_entry"] = {"task_id": tid, "check": f"vlc_{tid}_entry"}
         result["recipes"].append(rebind(recipe, tid, p))
+    return result
+
+
+def build(base, records):
+    from scripts.vlc.deletion_config import build as build_deletion
+    if any(record.get("source_task_id") not in {2025, 2028} for record in records):
+        raise ValueError("Unsupported VLC instance source")
+    if len({record["task_id"] for record in records}) != len(records):
+        raise ValueError("Duplicate VLC instance identity")
+    result = _build_playback(base, [record for record in records if record["source_task_id"] == 2025])
+    extra = build_deletion(base, [record for record in records if record["source_task_id"] == 2028])
+    for section in ("tasks", "recipes"):
+        result[section].extend(extra[section])
+    for section in ("checks", "locators", "flows"):
+        result[section].update(extra[section])
+    result["scenarios"]["entries"].update(extra["scenarios"]["entries"])
+    result["scenarios"]["scenarios"].extend(extra["scenarios"]["scenarios"])
     return result

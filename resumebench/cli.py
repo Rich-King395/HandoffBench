@@ -12,6 +12,9 @@ import uuid
 
 from resumebench.core.config import ConfigError, load_suite
 from resumebench.core.budgets import BUDGET_POLICY, MAX_AGENT_DECISIONS, resolve_budgets
+from resumebench.core.numbering import (
+    NUMBERING_PATH, NUMBERING_VERSION, instance_id, resolve_task_id,
+)
 from .paths import CONFIG_DIR, PROJECT_ROOT, SCHEMA_DIR, experiment_name, python_sources
 
 
@@ -22,8 +25,10 @@ def add_arguments(parser):
     parser.add_argument("--device", help="Device serial (optional when exactly one device is connected)")
     parser.add_argument("--width", type=int, help="Screen width (defaults to calibrated task environment)")
     parser.add_argument("--height", type=int, help="Screen height (defaults to calibrated task environment)")
-    parser.add_argument("--start-id", type=int, help="First task ID in the selected registry")
-    parser.add_argument("--end-id", type=int, help="Last task ID in the selected registry")
+    parser.add_argument("--start-id", type=int, help="First public instance number (inclusive)")
+    parser.add_argument("--end-id", type=int, help="Last public instance number (inclusive)")
+    parser.add_argument("--task-id-space", choices=("public", "legacy"), default="public",
+                        help="Numbering used by --start-id/--end-id (default public); legacy uses internal task IDs")
     parser.add_argument("--mode", choices=["no_takeover", "takeover"], required=True,
                         help="Run without user takeover, or with a named takeover scenario")
     parser.add_argument("--agent", choices=["qwen", "deepseek", "ui_voyager"], default=None,
@@ -43,6 +48,9 @@ def add_arguments(parser):
     parser.add_argument("--appium-url", help="Appium server for both modes (default http://127.0.0.1:4723)")
     parser.add_argument("--replay-takeover", action="store_true",
                         help="Run only the selected flow from its entry; no Agent or model")
+    parser.add_argument("--calendar-preparation-manifest", type=Path,
+                        help="Verified Calendar owner receipt; otherwise standalone dates freeze at run preflight")
+    parser.add_argument("--calendar-preparation-sha256", help="SHA256 of the Calendar owner receipt")
     parser.add_argument("--prepare-replay-entry", action="store_true",
                         help="Prepare supported Amazon entry in the replay session (engineering replay only)")
 
@@ -76,7 +84,7 @@ def connected_device(adb_path):
 
 
 def provenance(paths):
-    names = list(paths) + [ROOT / "main.py"]
+    names = list(paths) + [ROOT / "main.py", NUMBERING_PATH]
     names += python_sources()
     names += sorted(SCHEMA_DIR.rglob("*.json"))
     prompts = ROOT / "resumebench/models/prompts"
@@ -108,23 +116,44 @@ def main(args, parser):
                                   max_decisions=MAX_AGENT_DECISIONS if args.max_decisions is None else args.max_decisions,
                                   prefix_max_decisions=args.prefix_max_decisions,
                                   resume_max_decisions=args.resume_max_decisions)
-        tasks = select_tasks(suite["tasks"], args.start_id, args.end_id)
+        id_space = getattr(args, "task_id_space", "public")
+        start_id = resolve_task_id(args.start_id, id_space) if args.start_id is not None else None
+        end_id = resolve_task_id(args.end_id, id_space) if args.end_id is not None else None
+        available_tasks = suite["tasks"]
+        if id_space == "public":
+            available_tasks = sorted(available_tasks,
+                                     key=lambda task: (instance_id(task["id"]) is None,
+                                                       instance_id(task["id"]) or task["id"]))
+        tasks = select_tasks(available_tasks, start_id, end_id)
         if args.mode == "takeover":
             selected_id = suite["scenario"]["task_id"]
             if args.start_id is None and args.end_id is None:
                 tasks = [task for task in tasks if task["id"] == selected_id]
             if [task["id"] for task in tasks] != [selected_id]:
                 raise ValueError("Takeover selection must contain only the scenario's task")
+        public_ids = [instance_id(task["id"]) for task in tasks]
+        if id_space == "public" and any(number is None for number in public_ids):
+            raise ValueError("Selected custom task has no public instance number; use --task-id-space legacy")
         if prepare_replay_entry:
             from resumebench.batch import online
             if (len(tasks) != 1 or tasks[0]["id"] not in online.IN_SESSION_REPLAY_TASK_IDS
                     or tasks[0]["app"] != online.PACKAGES["amazon"]):
                 raise ValueError("--prepare-replay-entry is only supported for declared Amazon replay tasks")
+        calendar_manifest = getattr(args, "calendar_preparation_manifest", None)
+        calendar_digest = getattr(args, "calendar_preparation_sha256", None)
+        if (calendar_manifest is None) != (calendar_digest is None):
+            raise ValueError("Calendar preparation manifest and SHA256 must be supplied together")
+        if calendar_manifest is not None:
+            from resumebench.batch.calendar_date_binding import requires_prepared_date
+            if len(tasks) != 1 or not requires_prepared_date(tasks[0], suite["checks"]):
+                raise ValueError("Calendar preparation binding requires one D+1 Calendar task")
         for task in tasks:
             for cli_value, field in [(args.width, "width"), (args.height, "height")]:
                 if cli_value is not None and cli_value != task["environment"][field]:
                     raise ValueError(f"--{field} conflicts with calibrated task {task['id']} environment")
         print(json.dumps({"mode": args.mode, "agent": agent_name, "task_ids": [t["id"] for t in tasks],
+                          "task_id_space": "legacy", "selection_id_space": id_space,
+                          "instance_ids": public_ids, "numbering_version": NUMBERING_VERSION,
                           "scenario": suite["scenario"]["id"] if suite["scenario"] else None,
                           "configuration": "valid", "device_checked": False,
                           "budgets": budgets, "budget_policy": BUDGET_POLICY}, ensure_ascii=False))
@@ -147,6 +176,11 @@ def main(args, parser):
             agent.validate_configuration()
         adb_path = args.adb or os.environ.get("ADB_PATH", "adb")
         serial = args.device or connected_device(adb_path)
+        prepared_calendar_date = None
+        if calendar_manifest is not None:
+            from resumebench.batch.calendar_date_binding import load_prepared_date
+            prepared_calendar_date = load_prepared_date(calendar_manifest, calendar_digest,
+                                                       task_id=tasks[0]["id"], device=serial)
         if args.output_dir is not None:
             output = args.output_dir.resolve()
         else:
@@ -177,6 +211,9 @@ def main(args, parser):
             cleanup_error = None
             result = None
             replay_options = {}
+            if prepared_calendar_date is not None:
+                replay_options["prepared_calendar_date"] = prepared_calendar_date
+                metadata["calendar_preparation"] = {"manifest": str(calendar_manifest), "sha256": calendar_digest}
             if prepare_replay_entry:
                 from scripts.amazon.prepare import prepare_in_session
                 def prepare_entry(same_device, directory):
@@ -215,9 +252,11 @@ def main(args, parser):
                                 "actor": "evaluator", "phase": "cleanup", "event": "session_cleanup", "data": cleanup}) + "\n")
             if cleanup_error:
                 print(json.dumps({"session_cleanup_error": cleanup_error}, ensure_ascii=False))
-            print(json.dumps({key: result[key] for key in ("run_dir", "task_id", "termination_reason",
-                                                          "task_success", "takeover_status", "recovery_success")},
-                             ensure_ascii=False))
+            summary = {key: result[key] for key in ("run_dir", "task_id", "termination_reason",
+                                                    "task_success", "takeover_status", "recovery_success")}
+            summary.update({key: result[key] for key in ("instance_id", "numbering_version", "task_id_space")
+                            if key in result})
+            print(json.dumps(summary, ensure_ascii=False))
             if result.get("error"):
                 print(json.dumps({"error": result["error"], "preparation": task["preparation"]["instructions"]},
                                  ensure_ascii=False))

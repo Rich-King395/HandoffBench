@@ -24,7 +24,7 @@ Ferry Building 的 Photo 打开行为与原 Golden Gate Bridge 的照片列表�
 第二批实例使用独立 `catalog-v4`，每个 trial 先恢复共同快照，再准备本实例数据；不在任务结束后额外 reset。以下命令用于这两个已发布实例的模型实验，添加 `--validate-only` 可仅核对计划；设备工程参考通过也不替代真实模型评测。
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2046 2047 --agent qwen --device emulator-5556 \
   --appium-url http://127.0.0.1:4725 \
   --environment-baseline .runtime/environment-baselines/catalog-v4.json \

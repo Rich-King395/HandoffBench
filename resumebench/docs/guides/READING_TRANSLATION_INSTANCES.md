@@ -30,7 +30,7 @@ ReadEra原材料由基线导入，正式准备器只调整经归属验证的文�
 先核对本批8次两模式计划，不调用设备或模型：
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2114 2115 2116 2117 \
   --agent qwen \
   --device emulator-5558 \
@@ -45,7 +45,7 @@ ReadEra原材料由基线导入，正式准备器只调整经归属验证的文�
 维护者无模型工程验收入口：
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_acceptance.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_acceptance.py --task-id-space legacy \
   --tasks 2114 2115 2116 2117 \
   --baseline .runtime/environment-baselines/reading-translation-v3.json \
   --device emulator-5558 --appium-url http://127.0.0.1:4727 \

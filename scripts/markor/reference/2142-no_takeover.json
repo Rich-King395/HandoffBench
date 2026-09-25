@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "task_id": 2142,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "open_task_directory",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/opoc_filesystem_item__title",
+          "text": "2142"
+        }
+      }
+    },
+    {
+      "name": "initial_select_draft",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 600
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/opoc_filesystem_item__title",
+          "text": "draft.txt"
+        }
+      }
+    },
+    {
+      "name": "initial_open_rename",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/action_rename_selected_item"
+        }
+      }
+    },
+    {
+      "name": "initial_select_name",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 1000
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/new_name",
+          "text": "draft.txt"
+        }
+      }
+    },
+    {
+      "name": "initial_select_all",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/floating_toolbar_menu_item_text",
+          "text": "Select all"
+        }
+      }
+    },
+    {
+      "name": "initial_type_name",
+      "action": {
+        "action": "text",
+        "input_text": "meeting.txt"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/new_name",
+              "text": "draft.txt"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "android:id/floating_toolbar_menu_item_text",
+              "text": "Cut"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "confirm_rename",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/button1",
+          "text": "OK"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/new_name",
+              "text": "meeting.txt"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "recognize_exact_rename",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/opoc_filesystem_item__title",
+              "text": "meeting.txt"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/opoc_filesystem_item__title",
+              "text": "draft.txt"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/opoc_filesystem_item__title",
+              "text": "keep.txt"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/new_name"
+            }
+          },
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "include_system_windows": true,
+  "description": "Public GUI engineering reference; not model performance. Android Select all is observed, never simulated by private clearing."
+}

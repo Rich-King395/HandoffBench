@@ -15,7 +15,7 @@ import shlex
 import subprocess
 
 from resumebench.evaluation.apps.tasks_evidence import (
-    DATABASE, PACKAGE, SCHEMA, TASKS, COMPLETION_TASK_IDS, _binding, _columns, _fixture_valid, _plain_task,
+    DATABASE, PACKAGE, SCHEMA, TASKS, COMPLETION_TASK_IDS, CREATION_TASK_IDS, NOTE_TASK_IDS, _binding, _columns, _fixture_valid, _plain_task,
     read_tasks_snapshot, validate_snapshot,
     normalize_moved_task,
 )
@@ -88,7 +88,7 @@ def seed_operations(snapshot, task_id, *, timestamp_ms):
                   "cdl_color": 0, "cdl_ctag": None, "cdl_url": "", "cdl_icon": -1,
                   "cdl_order": -1, "cdl_access": 0, "cdl_last_sync": 0}
     rows, links = [], []
-    names = [TASKS[task_id]["keeper"]] + (TASKS[task_id]["targets"] if task_id != 2016 else [])
+    names = [TASKS[task_id]["keeper"]] + (TASKS[task_id]["targets"] if task_id not in CREATION_TASK_IDS else [])
     for i, name in enumerate(names):
         row = fresh_task(next_id("tasks", "_id") + i, name, timestamp_ms=timestamp_ms)
         if task_id == 2020 and name in TASKS[task_id]["targets"]:
@@ -154,17 +154,24 @@ def restore_operations(snapshot, manifest):
     for identity, original in originals.items():
         current = actual[identity]
         allowed = {"completed", "modified"} if task_id in COMPLETION_TASK_IDS and original["title"] in TASKS[task_id]["targets"] else set()
+        if task_id in NOTE_TASK_IDS and original["title"] == TASKS[task_id]["targets"][0]:
+            allowed.add("notes")
+            if current["notes"] not in (original["notes"], TASKS[task_id]["note_effect"]["value"]):
+                raise FixtureError("Unexpected note in owned completion task")
         if any(current[k] != original[k] for k in original if k not in allowed):
             raise FixtureError("Undeclared original fixture fields changed; refuse restoration")
         if current != original:
             if current["completed"] < 0 or current["modified"] < original["modified"]:
                 raise FixtureError("Unknown completion or modified state")
-            operations.append(f'UPDATE tasks SET completed={original["completed"]},modified={original["modified"]} WHERE _id={identity};')
+            assignments = f'completed={original["completed"]},modified={original["modified"]}'
+            if "notes" in allowed:
+                assignments += ",notes=" + literal(original["notes"])
+            operations.append(f"UPDATE tasks SET {assignments} WHERE _id={identity};")
             expected["tables"]["tasks"] = [deepcopy(original) if r["_id"] == identity else r for r in expected["tables"]["tasks"]]
     new = set(actual) - set(originals)
     if task_id in COMPLETION_TASK_IDS and new:
         raise FixtureError("Unexpected task in owned completion list")
-    if task_id == 2016:
+    if task_id in CREATION_TASK_IDS:
         if len(new) > 1:
             raise FixtureError("Multiple unknown task creations; preserve them for investigation")
         for identity in new:
@@ -174,7 +181,7 @@ def restore_operations(snapshot, manifest):
                 raise FixtureError("A pre-existing task was moved into the owned list; never adopt or delete it")
             # This is ownership by the manifest's private list AND newly observed
             # persistent ID/UUID, never a global delete selected by title alone.
-            if (row["title"] != TASKS[2016]["targets"][0] or row["deleted"] != 0
+            if (row["title"] != TASKS[task_id]["targets"][0] or row["deleted"] != 0
                     or row["parent"] != 0 or row["read_only"] != 0
                     or row["notes"] not in (None, "") or row["recurrence"] not in (None, "")):
                 raise FixtureError("Unknown creation in the owned list")

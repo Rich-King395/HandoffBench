@@ -16,7 +16,7 @@
 使用5558的独立基线 `.runtime/environment-baselines/reading-translation-v1.json`，profile为 `reading_translation_offline_v1`，仅准入2098–2101。不能将这四例交给catalog、online或browser-podcast基线；同一5558上的不同组必须串行运行。新基线固定ReadEra两份原创材料、SAF目录许可、Translate西语/简中离线资源及49项文件摘要。每trial先快照恢复再prepare，结束留现场，无自动末尾reset。
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2098 2099 2100 2101 \
   --agent qwen --device emulator-5558 \
   --appium-url http://127.0.0.1:4727 \

@@ -17,7 +17,11 @@ import tempfile
 import time
 
 from resumebench.evaluation.apps.gallery_evidence import GalleryReader, PACKAGE, DATABASE
-from scripts.gallery.fixtures import assets, allowed_assets, DIRECTORIES, TASK_IDS, RENAME_TASK_IDS
+from scripts.gallery.fixtures import (assets, allowed_assets, DIRECTORIES, TASK_IDS,
+    RENAME_TASK_IDS, FAVORITE_TASK_IDS, RESTORE_TASK_IDS, TRASH_TASK_IDS)
+
+# Original restore/rotate manifests retain their v1 compatibility contract.
+STRICT_TASK_IDS = FAVORITE_TASK_IDS | RENAME_TASK_IDS | TRASH_TASK_IDS | (RESTORE_TASK_IDS - {2018})
 
 
 class GalleryFixtureError(ValueError):
@@ -65,7 +69,7 @@ def prepare_gallery_files(adb_path, serial, task_id, output_dir, *, reset=False,
     identity = {"version": 1, "owner": "resumebench-gallery-png-fixture", "task_id": task_id,
                 "serial": serial, "package": PACKAGE, "root": root,
                 "files_sha256": catalog, "directories": DIRECTORIES[task_id]}
-    if (task_id == 2022 or task_id in RENAME_TASK_IDS):
+    if task_id in STRICT_TASK_IDS:
         identity.update(version=2, allowed_files_sha256=allowed_catalog)
     report = {"status": "error", "scope": "fixture_preparation_not_agent_evaluation",
               "task_id": task_id, "root": root, "operations": [], "model_calls": 0,
@@ -94,7 +98,7 @@ def prepare_gallery_files(adb_path, serial, task_id, output_dir, *, reset=False,
     def assert_owned(tree):
         if set(tree["files"]) - set(allowed) or set(tree["directories"]) - set(DIRECTORIES[task_id]):
             raise GalleryFixtureError("Foreign media or directory found; refusing fixture mutation", report)
-        if (task_id == 2022 or task_id in RENAME_TASK_IDS) and any(value["sha256"] != allowed_catalog[path] for path, value in tree["files"].items()):
+        if task_id in STRICT_TASK_IDS and any(value["sha256"] != allowed_catalog[path] for path, value in tree["files"].items()):
             raise GalleryFixtureError("Unrecognized image bytes at an owned path; refusing fixture mutation", report)
 
     def assert_mutation_boundaries():
@@ -112,7 +116,7 @@ def prepare_gallery_files(adb_path, serial, task_id, output_dir, *, reset=False,
         assert_owned(trash)
         database_present = reader._exists(DATABASE)
         rows = reader.database() if database_present else []
-        favorites = reader.favorites() if database_present and (task_id == 2022 or task_id in RENAME_TASK_IDS) else []
+        favorites = reader.favorites() if database_present and task_id in STRICT_TASK_IDS else []
         if any(row["path"] not in allowed for row in [*rows, *favorites]):
             raise GalleryFixtureError("Foreign Gallery rows in task scope; refusing fixture mutation", report)
         if not reset and not cleanup:
@@ -144,8 +148,8 @@ def prepare_gallery_files(adb_path, serial, task_id, output_dir, *, reset=False,
                 scoped = " OR ".join(f"substr(full_path,1,{len(p)})='{p}'" for p in prefixes)
                 folder = reader.canonical
                 directory_scope = f"path='{folder}' OR substr(path,1,{len(folder)+1})='{folder}/'"
-                if (task_id == 2022 or task_id in RENAME_TASK_IDS):
-                    # New manifests enumerate every permitted rename outcome.
+                if task_id in STRICT_TASK_IDS:
+                    # New manifests enumerate every permitted image path.
                     # Do not widen ownership to arbitrary rows under a prefix.
                     paths = [base + "/" + relative for base in (reader.canonical, "recycle_bin" + reader.canonical)
                              for relative in sorted(allowed)]

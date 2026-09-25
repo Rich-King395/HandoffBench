@@ -53,7 +53,8 @@ TASKS = {
     2032: {"source": "ResumeBench 2032 Old Trip", "protected": "ResumeBench 2032 Keep"},
     2033: {"source": "ResumeBench 2033 Reading", "protected": "ResumeBench 2033 Keep"},
 }
-INSTANCE_RECORDS = {row['task_id']: row for row in instances_for_source(2026)}
+INSTANCE_RECORDS = {row['task_id']: row for source in (2026, 2031, 2032)
+                    for row in instances_for_source(source)}
 
 
 def validate_save_parameters(params):
@@ -78,21 +79,71 @@ def validate_save_parameters(params):
             or lists['destination'] == lists['protected']
             or articles[0] in articles[1:]):
         raise ValueError('invalid_wikipedia_instance_roles')
+    if 'takeover_variant' in params or 'user_added_description' in params:
+        if (params.get('takeover_variant') != 'additional_description'
+                or not isinstance(params.get('user_added_description'), str)
+                or not re.fullmatch(r'[A-Za-z][A-Za-z0-9 .,-]{1,99}', params['user_added_description'])
+                or any(not re.fullmatch(r'[A-Za-z0-9 .-]{1,80}', value) for value in lists.values())):
+            raise ValueError('invalid_wikipedia_user_description_variant')
     return articles
 
 
+def validate_operation_parameters(params, source):
+    required = {'lists', 'environment', 'proposed_scenario_id'}
+    if source == 2031:
+        required |= {'initial_description', 'goal_title', 'goal_description'}
+    lists = params.get('lists')
+    if (source not in (2031, 2032) or set(params) != required
+            or not isinstance(lists, dict) or set(lists) != {'source', 'protected'}
+            or len(set(lists.values())) != 2
+            or any(not isinstance(v, str) or not re.fullmatch(r'[A-Za-z0-9 .-]{1,80}', v) for v in lists.values())):
+        raise ValueError('invalid_wikipedia_operation_lists')
+    if source == 2031 and (
+            any(not isinstance(params[k], str) or not re.fullmatch(r'[A-Za-z0-9 .-]{1,100}', params[k])
+                for k in ('initial_description', 'goal_title', 'goal_description'))
+            or params['goal_title'] in lists.values()
+            or params['initial_description'] == params['goal_description']):
+        raise ValueError('invalid_wikipedia_operation_metadata')
+
+
+def operation_source(task_id):
+    record = INSTANCE_RECORDS.get(task_id)
+    return record['source_task_id'] if record is not None else task_id
+
+
 for _tid, _record in INSTANCE_RECORDS.items():
-    validate_save_parameters(_record['parameters'])
+    if _record['source_task_id'] == 2026:
+        validate_save_parameters(_record['parameters'])
+    else:
+        validate_operation_parameters(_record['parameters'], _record['source_task_id'])
     TASKS[_tid] = deepcopy(_record['parameters']['lists'])
 
-SAVE_TASKS = frozenset((2026, *INSTANCE_RECORDS))
+SAVE_TASKS = frozenset((2026, *(tid for tid in INSTANCE_RECORDS if operation_source(tid) == 2026)))
+
+
+def user_description_parameters(task_id):
+    """Only explicitly declared new instances allow a user description change."""
+    record = INSTANCE_RECORDS.get(task_id)
+    if (record is not None and record['source_task_id'] == 2026
+            and record['parameters'].get('takeover_variant') == 'additional_description'):
+        return record['parameters']
+    return None
+
+
+def user_description_effect(task_id):
+    parameters = user_description_parameters(task_id)
+    if parameters is None:
+        raise WikipediaEvidenceError('wikipedia_task_has_no_user_description_effect')
+    return {f'wikipedia_{task_id}_destination_description': {
+        'source': SOURCE, 'target': 'destination', 'field': 'description',
+        'value': parameters['user_added_description']}}
 
 
 def task_article(task_id, role='target'):
     if task_id not in TASKS:
         raise ValueError('unsupported_wikipedia_task')
     record = INSTANCE_RECORDS.get(task_id)
-    if record is None:
+    if record is None or record['source_task_id'] != 2026:
         return TARGET if role == 'target' else KEEPER
     article = record['parameters'][role + '_article']
     return (article['wiki'], article['lang'], article['namespace'], article['api_title'])
@@ -100,7 +151,7 @@ def task_article(task_id, role='target'):
 
 def task_article_title(task_id, role='target'):
     record = INSTANCE_RECORDS.get(task_id)
-    return (record['parameters'][role + '_article']['display_title'] if record is not None
+    return (record['parameters'][role + '_article']['display_title'] if record is not None and record['source_task_id'] == 2026
             else task_article(task_id, role)[3].replace('_', ' '))
 
 
@@ -112,6 +163,17 @@ METADATA_GOAL_TITLE = "ResumeBench 2031 Autumn Trip"
 METADATA_GOAL_DESCRIPTION = "Autumn travel reading for the family."
 
 
+def metadata_parameters(task_id):
+    if operation_source(task_id) != 2031:
+        raise ValueError('wikipedia_task_has_no_metadata_operation')
+    record = INSTANCE_RECORDS.get(task_id)
+    if record is not None:
+        return {key: record['parameters'][key] for key in
+                ('initial_description', 'goal_title', 'goal_description')}
+    return {'initial_description': METADATA_INITIAL_DESCRIPTION,
+            'goal_title': METADATA_GOAL_TITLE, 'goal_description': METADATA_GOAL_DESCRIPTION}
+
+
 def fixture_articles(task_id, role):
     if role == "destination":
         return []
@@ -120,7 +182,7 @@ def fixture_articles(task_id, role):
         # protected while the Agent adds a new copy to the empty destination.
         # This avoids relying on a second task's coincidentally saved target.
         return [task_article(task_id, 'protected'), task_article(task_id)]
-    if role == "protected" and task_id != 2032:
+    if role == "protected" and operation_source(task_id) != 2032:
         return [task_article(task_id, 'protected')]
     return [task_article(task_id), task_article(task_id, 'protected')]
 
@@ -277,8 +339,9 @@ def validate_wikipedia_rule(rule):
     if (not isinstance(rule, dict) or not required <= set(rule) or set(rule) - (required | {"ui_check"})
             or rule["source"] != SOURCE or rule["package"] != PACKAGE
             or type(rule["task_id"]) is not int or rule["task_id"] not in TASKS
-            or rule["kind"] not in ("initial", "goal", "checkpoint")
+            or rule["kind"] not in ("initial", "goal", "checkpoint", "user_edit_handoff")
             or (rule["kind"] == "checkpoint" and rule["task_id"] != 2033)
+            or (rule["kind"] == "user_edit_handoff" and user_description_parameters(rule["task_id"]) is None)
             or ("ui_check" in rule and (not isinstance(rule["ui_check"], str) or not rule["ui_check"]))):
         raise WikipediaEvidenceError("invalid_wikipedia_rule")
 
@@ -325,7 +388,7 @@ def fixture_valid(tables, task_id):
         if {article_key(page) for page in pages if page["listId"] == row["id"]} != expected:
             return False
         if task_id in (2031, 2032, 2033) or task_id in INSTANCE_RECORDS:
-            description = METADATA_INITIAL_DESCRIPTION if task_id == 2031 and role == "source" else ""
+            description = metadata_parameters(task_id)["initial_description"] if operation_source(task_id) == 2031 and role == "source" else ""
             if row["description"] != description:
                 return False
     return True
@@ -352,6 +415,14 @@ def evaluate_wikipedia(rule, state):
     if initial_snapshot["task_id"] != task_id or not fixture_valid(initial, task_id):
         raise WikipediaEvidenceError("invalid_wikipedia_initial_binding")
     bound = bindings(initial, task_id)
+    if rule['kind'] == 'user_edit_handoff':
+        expected = business_inventory(initial)
+        destination = next(row for row in expected['ReadingList'] if row['id'] == bound['destination']['id'])
+        destination['description'] = user_description_parameters(task_id)['user_added_description']
+        passed = business_inventory(tables) == expected
+        return {'source': SOURCE, 'status': 'true' if passed else 'false',
+                'conditions': [{'name': 'saved_user_description_only_original_empty_destination_and_all_memberships',
+                                'status': 'true' if passed else 'false'}]}
     if task_id == 2033:
         initial_appearance, appearance = initial_snapshot.get('appearance'), snapshot.get('appearance')
         if (not valid_appearance(initial_appearance)
@@ -362,13 +433,14 @@ def evaluate_wikipedia(rule, state):
         return {'source': SOURCE, 'status': 'true' if passed else 'false',
                 'conditions': [{'name': 'dark_120_percent_and_exact_preserved_inventory',
                                 'status': 'true' if passed else 'false'}]}
-    if task_id in (2031, 2032):
+    if operation_source(task_id) in (2031, 2032):
         before, after = business_inventory(initial), business_inventory(tables)
         source_id = bound["source"]["id"]
-        if task_id == 2031:
+        if operation_source(task_id) == 2031:
             expected = deepcopy(before)
             source = next(row for row in expected["ReadingList"] if row["id"] == source_id)
-            source.update(listTitle=METADATA_GOAL_TITLE, description=METADATA_GOAL_DESCRIPTION)
+            metadata = metadata_parameters(task_id)
+            source.update(listTitle=metadata["goal_title"], description=metadata["goal_description"])
         else:
             expected = {"ReadingList": [row for row in before["ReadingList"] if row["id"] != source_id],
                         "ReadingListPage": [row for row in before["ReadingListPage"] if row["listId"] != source_id]}
@@ -384,6 +456,18 @@ def evaluate_wikipedia(rule, state):
     target = [row for row in pages if row["listId"] == destination_id and article_key(row) == target_identity]
     condition("exactly_one_target_in_original_destination", len(target) == 1)
     before, after = business_inventory(initial), business_inventory(tables)
+    # Only a validated takeover authorizes this exact description change.
+    # Mode and a matching final value alone never authorize it; old instances
+    # retain their original strict inventory equality.
+    if user_description_parameters(task_id) is not None:
+        effects = state.get('active_user_effects', {})
+        if not isinstance(effects, dict):
+            raise WikipediaEvidenceError('malformed_active_user_effects')
+        if effects:
+            if effects != user_description_effect(task_id):
+                raise WikipediaEvidenceError('invalid_wikipedia_active_user_effect')
+            destination = next(row for row in before['ReadingList'] if row['id'] == destination_id)
+            destination['description'] = user_description_parameters(task_id)['user_added_description']
     # Destination membership may be new or (for a move) reuse the source row.
     old_ids = {row["id"] for row in initial["ReadingListPage"]}
     source = None
@@ -399,3 +483,37 @@ def evaluate_wikipedia(rule, state):
     condition("all_other_list_and_member_identities_preserved", before == after)
     return {"source": SOURCE, "status": "true" if all(c["status"] == "true" for c in conditions) else "false",
             "conditions": conditions}
+
+
+def validate_wikipedia_user_effects(scenario, task, flow, checker):
+    """Authorize one declared description effect, with independent handoff proof.
+
+    Called by the common effect validator, not from an Agent-visible prompt.
+    A private handoff comparison proves exact list and membership identities;
+    the public UI check proves the actual original list and persisted text.
+    """
+    from resumebench.core.user_effects import _required_exact
+    task_id = task['id']
+    parameters = user_description_parameters(task_id)
+    if parameters is None or task.get('app') != PACKAGE:
+        raise WikipediaEvidenceError('wikipedia_effect_requires_explicit_description_variant')
+    normalized = user_description_effect(task_id)
+    expected = {key: {**value, 'evidence_check': flow['after_check']} for key, value in normalized.items()}
+    if scenario.get('user_effects') != expected:
+        raise WikipediaEvidenceError('wikipedia_effect_must_match_exact_variant_declaration')
+    rules = checker.config['checks']
+    goal = rules[task['rule_key']]
+    if goal != {'source': SOURCE, 'package': PACKAGE, 'task_id': task_id, 'kind': 'goal'}:
+        raise WikipediaEvidenceError('wikipedia_effect_requires_original_save_article_goal')
+    handoff = rules.get(flow['after_check'], {})
+    if ({key: value for key, value in handoff.items() if key != 'ui_check'} !=
+            {'source': SOURCE, 'package': PACKAGE, 'task_id': task_id, 'kind': 'user_edit_handoff'}):
+        raise WikipediaEvidenceError('wikipedia_effect_requires_exact_private_handoff')
+    ui = rules.get(handoff.get('ui_check'), {})
+    if (ui.get('package') != PACKAGE or 'source' in ui
+            or not _required_exact(ui.get('conditions', []), parameters['lists']['destination'])
+            or not _required_exact(ui.get('conditions', []), parameters['user_added_description'])):
+        raise WikipediaEvidenceError('wikipedia_effect_requires_saved_list_and_description_ui')
+    if task['rule_key'] not in scenario['resume_checks']:
+        raise WikipediaEvidenceError('wikipedia_effect_requires_same_goal_on_resume')
+    return normalized

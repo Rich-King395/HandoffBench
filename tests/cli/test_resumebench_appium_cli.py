@@ -65,7 +65,7 @@ class AppiumCliTests(unittest.TestCase):
 
     def invoke(self, *arguments, forbid_agent=False, default_output=False):
         args = self.parser.parse_args([
-            "--device", "fake-emulator", "--adb", "/not/a/real/adb",
+            "--task-id-space", "legacy", "--device", "fake-emulator", "--adb", "/not/a/real/adb",
             *([] if default_output else ["--output-dir", str(self.directory / "runs")]), *arguments])
         original_import = builtins.__import__
 

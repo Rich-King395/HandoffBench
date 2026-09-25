@@ -70,7 +70,8 @@ def prepare_operations(before, task_id, *, manifest=None, timestamp_ms=179015040
     for role, identity in owned.items():
         row = next(row for row in expected['tables']['docs'] if row['doc_id'] == identity['doc_id'])
         for field in MEMBERSHIP_FIELDS:
-            favorite = field == 'doc_favorites_time' and (role == 'protected' or task_id == 2106)
+            favorite = field == 'doc_favorites_time' and (
+                role == 'protected' or spec.get('source_task_id', task_id) == 2106)
             row[field] = timestamp_ms if favorite else 0
         values = {field: row[field] for field in MEMBERSHIP_FIELDS}
         values.update(doc_activity_time=timestamp_ms if role == 'protected' else 0,

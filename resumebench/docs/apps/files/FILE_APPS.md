@@ -2,6 +2,29 @@
 
 原四项任务已登记到 ResumeBench 的任务库，分别覆盖新建笔记、追加既有笔记、移动文件和重命名文件。2013、2014 各有一个回退接管，连同原四场景共 **4 个任务、6 个场景**；当前全项目统计见 [CAPABILITIES.md](../../../../CAPABILITIES.md)。普通模式与接管模式使用相同的公开目标、初始数据和最多 20 次 Agent 决策。原四场景设备回放、真实模型结果及失败记录见 原验收报告（本地归档：`artifacts/resumebench-markor-files-20260919/REPORT.md`），新增回退场景另行验收，不能继承原场景的成功成绩。
 
+## 第五批创建笔记参数实例：2187–2188
+
+2026-09-25：两例已注册，复用2012创建笔记模板和2150／2151的成熟路径。`catalog-v13`公共环境晋级已通过，本组两模式完整参考设备工程验收4/4通过，2次接管均VALID且恢复成功，真实模型未测，见[第五批指南](../../guides/TAKEOVER_BALANCE_BATCH5.md)。
+
+| 实例 | 独立目录中的目标文件 | 用户创建并保存的首句 | Agent追加的第二句 | 场景 |
+| --- | --- | --- | --- | --- |
+| 2187 | `/sdcard/ResumeBench/2187/laundry.txt` | `Sort clothes.` | `Fold towels.` | `markor_2187_write_first_item` |
+| 2188 | `/sdcard/ResumeBench/2188/desk.txt` | `Clear desk.` | `Stack books.` | `markor_2188_write_first_item` |
+
+两模式从 `/sdcard/ResumeBench` 中本实例目录可见且目标尚不存在的初态开始；独立重放入口才是本实例目录。接管创建目标、输入首句并显式保存，交还保存后的同一编辑器；Agent只以一个ASCII空格连接第二句并准确保存全文，不重复首句、不新增副本或换行。同目录 `keep.txt` 的 `Keep this note unchanged.` 必须保持，准备和复位使用本实例原ownership manifest。普通／接管参考各为9／4次决策，包含done，仍共享20次总预算；沿用原参数器、准备器和文件判据。
+
+## 新增简单操作模板：2142–2144
+
+2026-09-24，新增三个操作模板种子与对应接管，已注册，设备工程验收已通过，真实模型未测。
+
+| ID | 目标与保护项 | 固定接管与恢复要求 |
+| --- | --- | --- |
+| 2142／Markor | draft.txt改名meeting.txt，正文`Meeting notes: bring the agenda.`及keep.txt不变 | 已输入新名字但未提交；用户取消并打开keep.txt，Agent须识别改名尚未生效并重新完成 |
+| 2143／File Manager | 创建空Reports目录，保留keep.txt | 可核对完整路径的任务根目录；用户打开Create new并填写Reports但不确认，Agent继续创建一次 |
+| 2144／File Manager | Inbox/receipt.txt复制到Archive/receipt.txt，保留源及Archive/keep.txt、Protected/keep.txt | Archive目标选择页；用户确认复制后浏览同App的Protected目录，Agent核对完成并避免重复复制 |
+
+三例分别使用独立任务目录、manifest和正常未完成初态，参数实例数量不变。运行与本批验收状态见[四个简单操作模板](../../guides/SIMPLE_OPERATION_TEMPLATES.md)。Markor共享`prepare.py --task-id 2142`，File Manager共享`prepare.py --task-id 2143|2144`；参考仍通过公开GUI执行，不把准备脚本作为任务解法。
+
 ## 第一批参数实例：2038–2041
 
 2026-09-21：四个新实例的参数、准备器、配置生成器及无模型参考路径已经实现，各自完成两模式参考和三次独立接管重放。当前已正式注册且工程验收通过，正式发布状态以 [第一批实施准备包](../../guides/FIRST_INSTANCE_BATCH.md) 及根目录能力表为准。参数变化不继承源任务的设备或真实模型成绩。
@@ -122,7 +145,7 @@ rb_manifest="artifacts/resumebench-markor-files-20260919/file-fixtures/$rb_task_
 先按上一节准备 `baseline`，然后运行普通模式：
 
 ```bash
-"$rb_python" main.py \
+"$rb_python" main.py --task-id-space legacy \
   --mode no_takeover --agent qwen \
   --device emulator-5554 --adb "$rb_adb" \
   --start-id "$rb_task_id" --end-id "$rb_task_id" \
@@ -137,7 +160,7 @@ rb_manifest="artifacts/resumebench-markor-files-20260919/file-fixtures/$rb_task_
   --state baseline --reset-owned-files \
   --fixture-manifest "$rb_manifest" \
   --output-dir "artifacts/file-apps-prepare/$rb_task_id" &&
-"$rb_python" main.py \
+"$rb_python" main.py --task-id-space legacy \
   --mode takeover --agent qwen \
   --device emulator-5554 --adb "$rb_adb" \
   --start-id "$rb_task_id" --end-id "$rb_task_id" \
@@ -160,7 +183,7 @@ rb_manifest="artifacts/resumebench-markor-files-20260919/file-fixtures/$rb_task_
   --state entry --reset-owned-files \
   --fixture-manifest "$rb_manifest" \
   --output-dir "artifacts/file-apps-entry/$rb_task_id" &&
-"$rb_python" main.py \
+"$rb_python" main.py --task-id-space legacy \
   --mode takeover --device emulator-5554 --adb "$rb_adb" \
   --start-id "$rb_task_id" --end-id "$rb_task_id" \
   --scenario "$rb_scenario" --replay-takeover

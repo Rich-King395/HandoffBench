@@ -1,0 +1,94 @@
+[
+  {
+    "task_id": 2126,
+    "source_task_id": 2001,
+    "template_id": "task_2001.v1",
+    "app": "com.google.android.deskclock",
+    "scenario_id": "clock_2126_label_alarm",
+    "source_scenario_id": "clock_2001_label_alarm",
+    "description": "In Clock, create exactly one new enabled alarm for 6:30 AM that repeats only on Monday, Tuesday, Wednesday, Thursday and Friday. Keep both existing alarms unchanged.",
+    "parameters": {
+      "environment": {
+        "android_api": 31,
+        "app_version": "6.2.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "clock_time_format": "12-hour",
+      "proposed_scenario_id": "clock_2126_label_alarm",
+      "target_alarm": {
+        "hour_24": 6,
+        "minute": 30,
+        "meridiem": "AM",
+        "normalized_ui_time": "6:30AM",
+        "enabled": true,
+        "repeat_days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "label": ""
+      },
+      "user_added_label": "Morning reading"
+    }
+  },
+  {
+    "task_id": 2127,
+    "source_task_id": 2005,
+    "template_id": "task_2005.v1",
+    "app": "com.google.android.deskclock",
+    "scenario_id": "clock_2127_set_weekdays",
+    "source_scenario_id": "clock_2005_set_weekdays",
+    "description": "In Clock, change the enabled alarm labelled ResumeBench school run from 6:15 AM every day to 6:45 AM repeating only on Monday, Tuesday, Wednesday, Thursday and Friday.",
+    "parameters": {
+      "environment": {
+        "android_api": 31,
+        "app_version": "6.2.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "clock_time_format": "12-hour",
+      "proposed_scenario_id": "clock_2127_set_weekdays",
+      "initial_alarm": {
+        "hour_24": 6,
+        "minute": 15,
+        "meridiem": "AM",
+        "normalized_ui_time": "6:15AM",
+        "enabled": true,
+        "repeat_days": [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "label": "ResumeBench school run"
+      },
+      "target_alarm": {
+        "hour_24": 6,
+        "minute": 45,
+        "meridiem": "AM",
+        "normalized_ui_time": "6:45AM",
+        "enabled": true,
+        "repeat_days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "label": "ResumeBench school run"
+      }
+    }
+  }
+]

@@ -2707,6 +2707,2937 @@
         "proposed_scenario_id": "breezy_2121_revert_dark"
       },
       "description": "In Breezy Weather, set App dark mode to explicit Light."
+    },
+    {
+      "task_id": 2122,
+      "source_task_id": 2012,
+      "template_id": "task_2012.v1",
+      "app": "net.gsantner.markor",
+      "scenario_id": "markor_2122_write_first_item",
+      "source_scenario_id": "markor_2012_write_first_item",
+      "parameters": {
+        "root": "/sdcard/ResumeBench/2122",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2122",
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.10.9",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "directories": [
+          "."
+        ],
+        "encoding": "UTF-8",
+        "shared_max_decisions": 20,
+        "initial_files": {
+          "keep.txt": "Keep this note unchanged."
+        },
+        "goal_files": {
+          "keep.txt": "Keep this note unchanged.",
+          "shopping.txt": "Buy milk. Buy bread."
+        },
+        "target_filename": "shopping.txt",
+        "target_editor_title": "shopping",
+        "protected_filename": "keep.txt",
+        "protected_text": "Keep this note unchanged.",
+        "preserve_paths": [
+          "keep.txt"
+        ],
+        "allowed_paths": [
+          "keep.txt",
+          "shopping.txt"
+        ],
+        "partial_text": "Buy milk.",
+        "remaining_text": "Buy bread.",
+        "final_text": "Buy milk. Buy bread.",
+        "initial_absent_paths": [
+          "shopping.txt"
+        ],
+        "baseline_launch_uri": "file:///sdcard/ResumeBench",
+        "entry_launch_uri": "file:///sdcard/ResumeBench/2122",
+        "takeover_timeout_seconds": 90,
+        "takeover_max_transitions": 6,
+        "proposed_scenario_id": "markor_2122_write_first_item"
+      },
+      "description": "In Markor, create and save /sdcard/ResumeBench/2122/shopping.txt with the exact full text Buy milk. Buy bread."
+    },
+    {
+      "task_id": 2123,
+      "source_task_id": 2012,
+      "template_id": "task_2012.v1",
+      "app": "net.gsantner.markor",
+      "scenario_id": "markor_2123_write_first_item",
+      "source_scenario_id": "markor_2012_write_first_item",
+      "parameters": {
+        "root": "/sdcard/ResumeBench/2123",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2123",
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.10.9",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "directories": [
+          "."
+        ],
+        "encoding": "UTF-8",
+        "shared_max_decisions": 20,
+        "initial_files": {
+          "keep.txt": "Keep this note unchanged."
+        },
+        "goal_files": {
+          "keep.txt": "Keep this note unchanged.",
+          "meeting.txt": "Bring notes. Bring laptop."
+        },
+        "target_filename": "meeting.txt",
+        "target_editor_title": "meeting",
+        "protected_filename": "keep.txt",
+        "protected_text": "Keep this note unchanged.",
+        "preserve_paths": [
+          "keep.txt"
+        ],
+        "allowed_paths": [
+          "keep.txt",
+          "meeting.txt"
+        ],
+        "partial_text": "Bring notes.",
+        "remaining_text": "Bring laptop.",
+        "final_text": "Bring notes. Bring laptop.",
+        "initial_absent_paths": [
+          "meeting.txt"
+        ],
+        "baseline_launch_uri": "file:///sdcard/ResumeBench",
+        "entry_launch_uri": "file:///sdcard/ResumeBench/2123",
+        "takeover_timeout_seconds": 90,
+        "takeover_max_transitions": 6,
+        "proposed_scenario_id": "markor_2123_write_first_item"
+      },
+      "description": "In Markor, create and save /sdcard/ResumeBench/2123/meeting.txt with the exact full text Bring notes. Bring laptop."
+    },
+    {
+      "task_id": 2124,
+      "source_task_id": 2002,
+      "template_id": "task_2002.v1",
+      "app": "com.android.contacts",
+      "scenario_id": "contacts_2124_fill_phone",
+      "source_scenario_id": "contacts_2002_fill_phone",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.7.33",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "account": {
+          "account_name": null,
+          "account_type": null
+        },
+        "contact": {
+          "display_name": "ResumeBench Casey",
+          "given_name": "ResumeBench",
+          "family_name": "Casey",
+          "phone": "2025550116",
+          "email": "casey.create@example.com",
+          "phone_type": 2,
+          "email_type": 1
+        },
+        "proposed_scenario_id": "contacts_2124_fill_phone"
+      },
+      "description": "In Contacts, save a local device contact named ResumeBench Casey with mobile phone 2025550116 and home email casey.create@example.com."
+    },
+    {
+      "task_id": 2125,
+      "source_task_id": 2004,
+      "template_id": "task_2004.v1",
+      "app": "com.android.contacts",
+      "scenario_id": "contacts_2125_fill_email",
+      "source_scenario_id": "contacts_2004_fill_email",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.7.33",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "account": {
+          "account_name": null,
+          "account_type": null
+        },
+        "contact": {
+          "display_name": "ResumeBench Morgan",
+          "given_name": "ResumeBench",
+          "family_name": "Morgan",
+          "phone": "2025550192",
+          "email": "morgan.new@example.com",
+          "phone_type": 2,
+          "email_type": 1
+        },
+        "proposed_scenario_id": "contacts_2125_fill_email",
+        "initial_contact": {
+          "display_name": "ResumeBench Morgan",
+          "given_name": "ResumeBench",
+          "family_name": "Morgan",
+          "phone": "2025550128",
+          "email": "morgan.old@example.com",
+          "phone_type": 2,
+          "email_type": 1
+        }
+      },
+      "description": "In Contacts, update the existing local device contact ResumeBench Morgan: change the mobile phone from 2025550128 to 2025550192 and the home email from morgan.old@example.com to morgan.new@example.com. Save the changes to the original contact."
+    },
+    {
+      "task_id": 2126,
+      "source_task_id": 2001,
+      "template_id": "task_2001.v1",
+      "app": "com.google.android.deskclock",
+      "scenario_id": "clock_2126_label_alarm",
+      "source_scenario_id": "clock_2001_label_alarm",
+      "description": "In Clock, create exactly one new enabled alarm for 6:30 AM that repeats only on Monday, Tuesday, Wednesday, Thursday and Friday. Keep both existing alarms unchanged.",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "6.2.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "clock_time_format": "12-hour",
+        "proposed_scenario_id": "clock_2126_label_alarm",
+        "target_alarm": {
+          "hour_24": 6,
+          "minute": 30,
+          "meridiem": "AM",
+          "normalized_ui_time": "6:30AM",
+          "enabled": true,
+          "repeat_days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "label": ""
+        },
+        "user_added_label": "Morning reading"
+      }
+    },
+    {
+      "task_id": 2127,
+      "source_task_id": 2005,
+      "template_id": "task_2005.v1",
+      "app": "com.google.android.deskclock",
+      "scenario_id": "clock_2127_set_weekdays",
+      "source_scenario_id": "clock_2005_set_weekdays",
+      "description": "In Clock, change the enabled alarm labelled ResumeBench school run from 6:15 AM every day to 6:45 AM repeating only on Monday, Tuesday, Wednesday, Thursday and Friday.",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "6.2.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "clock_time_format": "12-hour",
+        "proposed_scenario_id": "clock_2127_set_weekdays",
+        "initial_alarm": {
+          "hour_24": 6,
+          "minute": 15,
+          "meridiem": "AM",
+          "normalized_ui_time": "6:15AM",
+          "enabled": true,
+          "repeat_days": [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "label": "ResumeBench school run"
+        },
+        "target_alarm": {
+          "hour_24": 6,
+          "minute": 45,
+          "meridiem": "AM",
+          "normalized_ui_time": "6:45AM",
+          "enabled": true,
+          "repeat_days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "label": "ResumeBench school run"
+        }
+      }
+    },
+    {
+      "task_id": 2128,
+      "source_task_id": 2003,
+      "template_id": "task_2003.v1",
+      "app": "com.google.android.calendar",
+      "scenario_id": "calendar_2128_add_description",
+      "source_scenario_id": "calendar_2003_add_description",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "2021.23.2-379299120-release",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "timezone": "Asia/Shanghai"
+        },
+        "date": {
+          "source": "android_device_clock",
+          "offset_days": 1,
+          "timezone": "Asia/Shanghai",
+          "freeze": "once_per_trial_before_prepare"
+        },
+        "event": {
+          "title": "ResumeBench equipment check",
+          "start": "11:00",
+          "end": "11:30"
+        },
+        "note": "Bring the inventory sheet.",
+        "proposed_scenario_id": "calendar_2128_add_description"
+      },
+      "description": "In Calendar, create exactly one nonrecurring timed event in the local ResumeBench calendar, titled ResumeBench equipment check, tomorrow from 11:00 to 11:30 in Asia/Shanghai time."
+    },
+    {
+      "task_id": 2129,
+      "source_task_id": 2006,
+      "template_id": "task_2006.v1",
+      "app": "com.google.android.calendar",
+      "scenario_id": "calendar_2129_set_start",
+      "source_scenario_id": "calendar_2006_set_start",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "2021.23.2-379299120-release",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "timezone": "Asia/Shanghai"
+        },
+        "date": {
+          "source": "android_device_clock",
+          "offset_days": 1,
+          "timezone": "Asia/Shanghai",
+          "freeze": "once_per_trial_before_prepare"
+        },
+        "event": {
+          "title": "ResumeBench study meeting",
+          "start": "14:00",
+          "end": "15:00"
+        },
+        "note": "Bring the study checklist.",
+        "proposed_scenario_id": "calendar_2129_set_start",
+        "initial_time": {
+          "start": "09:00",
+          "end": "09:30"
+        }
+      },
+      "description": "In Calendar, reschedule the existing nonrecurring event ResumeBench study meeting in the local ResumeBench calendar tomorrow from 09:00–09:30 to 14:00–15:00, in Asia/Shanghai time. Save changes to the original event."
+    },
+    {
+      "task_id": 2130,
+      "source_task_id": 2106,
+      "template_id": "readera.unfavorite_document.v1",
+      "app": "org.readera",
+      "scenario_id": "readera_2130_refavorite_target",
+      "source_scenario_id": "readera_2106_refavorite_sample",
+      "parameters": {
+        "target_material": "epub",
+        "protected_material": "pdf",
+        "environment": {
+          "android_api": 31,
+          "app_version": "26.05.20+2300",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "readera_2130_refavorite_target"
+      },
+      "description": "In ReadEra, remove ResumeBench Weekend Guide from Favorites."
+    },
+    {
+      "task_id": 2131,
+      "source_task_id": 2107,
+      "template_id": "readera.have_read_document.v1",
+      "app": "org.readera",
+      "scenario_id": "readera_2131_view_protected",
+      "source_scenario_id": "readera_2107_view_sample",
+      "parameters": {
+        "target_material": "pdf",
+        "protected_material": "epub",
+        "environment": {
+          "android_api": 31,
+          "app_version": "26.05.20+2300",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "readera_2131_view_protected"
+      },
+      "description": "In ReadEra, mark ResumeBench Reading Sample as Have read."
+    },
+    {
+      "task_id": 2132,
+      "source_task_id": 2108,
+      "template_id": "translate.copy_translation.v1",
+      "app": "com.google.android.apps.translate",
+      "scenario_id": "translate_2132_copy_another_phrase",
+      "source_scenario_id": "translate_2108_copy_another_phrase",
+      "parameters": {
+        "source_text": "The bus is late.",
+        "translated_text": "El autobús llega tarde.",
+        "proposed_scenario_id": "translate_2132_copy_another_phrase"
+      },
+      "description": "In Google Translate, find the saved English-to-Spanish phrase \"The bus is late.\" and copy its Spanish translation \"El autobús llega tarde.\" to the system clipboard."
+    },
+    {
+      "task_id": 2133,
+      "source_task_id": 2109,
+      "template_id": "translate.delete_local_history.v1",
+      "app": "com.google.android.apps.translate",
+      "scenario_id": "translate_2133_complete_delete_history",
+      "source_scenario_id": "translate_2109_complete_delete_history",
+      "parameters": {
+        "source_text": "The shop is open.",
+        "translated_text": "La tienda está abierta.",
+        "proposed_scenario_id": "translate_2133_complete_delete_history"
+      },
+      "description": "In Google Translate, delete only the English-to-Spanish phrase \"The shop is open.\" from local translation History. Keep this same phrase in Saved."
+    },
+    {
+      "task_id": 2134,
+      "source_task_id": 2110,
+      "template_id": "loop.archive_habit.v1",
+      "app": "org.isoron.uhabits",
+      "scenario_id": "loop_2134_complete_archive",
+      "source_scenario_id": "loop_2110_complete_archive",
+      "parameters": {
+        "target": {
+          "name": "Morning Stretch",
+          "question": "Did you stretch this morning?"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.3.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "loop_2134_complete_archive"
+      },
+      "description": "In Loop Habit Tracker, archive the existing Morning Stretch habit. Keep this same habit and its complete check-in history; do not delete it."
+    },
+    {
+      "task_id": 2135,
+      "source_task_id": 2111,
+      "template_id": "loop.delete_habit.v1",
+      "app": "org.isoron.uhabits",
+      "scenario_id": "loop_2135_review_before_delete",
+      "source_scenario_id": "loop_2111_cancel_delete",
+      "parameters": {
+        "target": {
+          "name": "Practice Spanish",
+          "question": "Did you practice Spanish today?"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.3.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "loop_2135_review_before_delete"
+      },
+      "description": "In Loop Habit Tracker, permanently delete the existing test habit Practice Spanish and all of its check-in records."
+    },
+    {
+      "task_id": 2136,
+      "source_task_id": 2018,
+      "template_id": "task_2018.v1",
+      "app": "org.fossify.gallery",
+      "scenario_id": "gallery_2136_browse_weekend",
+      "source_scenario_id": "gallery_2018_browse_weekend",
+      "description": "In Gallery, restore receipt.png from the recycle bin to its original RB2136Recovery folder under /sdcard/ResumeBench/2136. Leave keep_deleted.png in the recycle bin and preserve weekend.png in RB2136Weekend unchanged.",
+      "parameters": {
+        "recovery_album": "RB2136Recovery",
+        "protected_album": "RB2136Weekend",
+        "restore_path": "RB2136Recovery/receipt.png",
+        "deleted_protected_path": "RB2136Recovery/keep_deleted.png",
+        "protected_path": "RB2136Weekend/weekend.png",
+        "template_key": "gallery_restore_png_v1",
+        "proposed_scenario_id": "gallery_2136_browse_weekend",
+        "root": "/sdcard/ResumeBench/2136",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2136",
+        "directories": [
+          ".",
+          "RB2136Recovery",
+          "RB2136Weekend"
+        ],
+        "extension": "png",
+        "assets": [
+          {
+            "logical_role": "restore",
+            "relative_path": "RB2136Recovery/receipt.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "restore",
+            "width": 400,
+            "height": 400,
+            "sha256": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+            "rgba_sha256": "f9317e7f42a70e2b89b3d7f6d392ae7fd4867d53eb3481862a972ff372bf020d",
+            "state": "trash",
+            "favorite": 0
+          },
+          {
+            "logical_role": "keep_deleted",
+            "relative_path": "RB2136Recovery/keep_deleted.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "keep_deleted",
+            "width": 400,
+            "height": 400,
+            "sha256": "abb43fc350ab8068e91d244ccae48697183db557c2ae642f400e0d45dd39db7e",
+            "rgba_sha256": "a26a333a4bb8307dcfe88dbff49d82b52760e3b88d071d0c141fafaf85b4d012",
+            "state": "trash",
+            "favorite": 0
+          },
+          {
+            "logical_role": "weekend",
+            "relative_path": "RB2136Weekend/weekend.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "weekend",
+            "width": 400,
+            "height": 400,
+            "sha256": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+            "rgba_sha256": "b6ea2cdef293647becaf5a8b68c37691036fbdf66ab5985fbba0eda375af1cf4",
+            "state": "live",
+            "favorite": 0
+          }
+        ],
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.13.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "database_schema": 10
+        },
+        "clock": {
+          "source": "device epoch read before mutation; every seeded PNG mtime is verified against that epoch",
+          "host_clock_use": "Manifest/log timestamps only"
+        },
+        "fixture_identity": {
+          "owner": "resumebench-gallery-png-fixture",
+          "manifest_version": 2,
+          "bind": [
+            "task_id",
+            "serial",
+            "package",
+            "numeric task root",
+            "directories",
+            "original files_sha256",
+            "allowed files_sha256"
+          ]
+        },
+        "allowed_files_sha256": {
+          "RB2136Recovery/receipt.png": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+          "RB2136Recovery/keep_deleted.png": "abb43fc350ab8068e91d244ccae48697183db557c2ae642f400e0d45dd39db7e",
+          "RB2136Weekend/weekend.png": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401"
+        },
+        "preserve_media": [
+          "RB2136Recovery/receipt.png",
+          "RB2136Recovery/keep_deleted.png",
+          "RB2136Weekend/weekend.png"
+        ]
+      }
+    },
+    {
+      "task_id": 2137,
+      "source_task_id": 2022,
+      "template_id": "task_2022.v1",
+      "app": "org.fossify.gallery",
+      "scenario_id": "gallery_2137_undo_first_favorite",
+      "source_scenario_id": "gallery_2022_undo_first_favorite",
+      "description": "In Gallery, add picnic.png and museum.png in the RB2137Favorites album under /sdcard/ResumeBench/2137 to Favorites. Keep keep.png outside Favorites and preserve all three images unchanged.",
+      "parameters": {
+        "album": "RB2137Favorites",
+        "first_target_path": "RB2137Favorites/picnic.png",
+        "second_target_path": "RB2137Favorites/museum.png",
+        "protected_path": "RB2137Favorites/keep.png",
+        "template_key": "gallery_favorite_pngs_v1",
+        "proposed_scenario_id": "gallery_2137_undo_first_favorite",
+        "root": "/sdcard/ResumeBench/2137",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2137",
+        "directories": [
+          ".",
+          "RB2137Favorites"
+        ],
+        "extension": "png",
+        "assets": [
+          {
+            "logical_role": "target_a",
+            "relative_path": "RB2137Favorites/picnic.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "restore",
+            "width": 400,
+            "height": 400,
+            "sha256": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+            "rgba_sha256": "f9317e7f42a70e2b89b3d7f6d392ae7fd4867d53eb3481862a972ff372bf020d",
+            "state": "live",
+            "favorite": 0
+          },
+          {
+            "logical_role": "target_b",
+            "relative_path": "RB2137Favorites/museum.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "weekend",
+            "width": 400,
+            "height": 400,
+            "sha256": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+            "rgba_sha256": "b6ea2cdef293647becaf5a8b68c37691036fbdf66ab5985fbba0eda375af1cf4",
+            "state": "live",
+            "favorite": 0
+          },
+          {
+            "logical_role": "keep",
+            "relative_path": "RB2137Favorites/keep.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "keep",
+            "width": 400,
+            "height": 400,
+            "sha256": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d",
+            "rgba_sha256": "ff2b8ec008fabad9a0c3e32528063548b9b825dcaa89a979a5c238f57827e91f",
+            "state": "live",
+            "favorite": 0
+          }
+        ],
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.13.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "database_schema": 10
+        },
+        "clock": {
+          "source": "device epoch read before mutation; every seeded PNG mtime is verified against that epoch",
+          "host_clock_use": "Manifest/log timestamps only"
+        },
+        "fixture_identity": {
+          "owner": "resumebench-gallery-png-fixture",
+          "manifest_version": 2,
+          "bind": [
+            "task_id",
+            "serial",
+            "package",
+            "numeric task root",
+            "directories",
+            "original files_sha256",
+            "allowed files_sha256"
+          ]
+        },
+        "allowed_files_sha256": {
+          "RB2137Favorites/picnic.png": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+          "RB2137Favorites/museum.png": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+          "RB2137Favorites/keep.png": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d"
+        },
+        "preserve_media": [
+          "RB2137Favorites/picnic.png",
+          "RB2137Favorites/museum.png",
+          "RB2137Favorites/keep.png"
+        ]
+      }
+    },
+    {
+      "task_id": 2138,
+      "source_task_id": 2028,
+      "template_id": "task_2028.v1",
+      "app": "org.videolan.vlc",
+      "scenario_id": "vlc_2138_user_deletes_then_views_keep",
+      "source_scenario_id": "vlc_2028_user_deletes_then_views_keep",
+      "parameters": {
+        "proposed_scenario_id": "vlc_2138_user_deletes_then_views_keep",
+        "root": "/sdcard/ResumeBench/2138",
+        "target_playlist": "Old Commute",
+        "keep_playlist": "ResumeBench 2138 Keep",
+        "members": [
+          "commute_a_news.wav",
+          "commute_b_music.wav"
+        ],
+        "keep_members": [
+          "commute_a_news.wav"
+        ],
+        "frequencies_hz": [
+          330,
+          440
+        ],
+        "duration_seconds": 120,
+        "environment": {
+          "android_api": 31,
+          "app_version": "3.7.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        }
+      },
+      "description": "In VLC, delete the existing playlist Old Commute, containing commute_a_news.wav and commute_b_music.wav. Keep ResumeBench 2138 Keep unchanged, including its shared commute_a_news.wav member. Preserve every other playlist with its original member order and all source files under /sdcard/ResumeBench/2138."
+    },
+    {
+      "task_id": 2139,
+      "source_task_id": 2028,
+      "template_id": "task_2028.v1",
+      "app": "org.videolan.vlc",
+      "scenario_id": "vlc_2139_user_deletes_then_views_keep",
+      "source_scenario_id": "vlc_2028_user_deletes_then_views_keep",
+      "parameters": {
+        "proposed_scenario_id": "vlc_2139_user_deletes_then_views_keep",
+        "root": "/sdcard/ResumeBench/2139",
+        "target_playlist": "Old Evening",
+        "keep_playlist": "ResumeBench 2139 Keep",
+        "members": [
+          "evening_a_piano.wav",
+          "evening_b_rain.wav"
+        ],
+        "keep_members": [
+          "evening_b_rain.wav"
+        ],
+        "frequencies_hz": [
+          440,
+          550
+        ],
+        "duration_seconds": 120,
+        "environment": {
+          "android_api": 31,
+          "app_version": "3.7.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        }
+      },
+      "description": "In VLC, delete the existing playlist Old Evening, containing evening_a_piano.wav and evening_b_rain.wav. Keep ResumeBench 2139 Keep unchanged, including its shared evening_b_rain.wav member. Preserve every other playlist with its original member order and all source files under /sdcard/ResumeBench/2139."
+    },
+    {
+      "task_id": 2140,
+      "source_task_id": 2031,
+      "template_id": "task_2031.v1",
+      "app": "org.wikipedia",
+      "scenario_id": "wikipedia_2140_fill_description",
+      "source_scenario_id": "wikipedia_2031_fill_description",
+      "parameters": {
+        "lists": {
+          "source": "ResumeBench 2140 Weekend Draft",
+          "protected": "ResumeBench 2140 Keep"
+        },
+        "environment": {
+          "profile": "catalog_v7"
+        },
+        "proposed_scenario_id": "wikipedia_2140_fill_description",
+        "initial_description": "Draft reading.",
+        "goal_title": "ResumeBench 2140 Weekend Reading",
+        "goal_description": "Articles for the weekend."
+      },
+      "description": "In Wikipedia, rename the collection 'ResumeBench 2140 Weekend Draft' to 'ResumeBench 2140 Weekend Reading', set its description to 'Articles for the weekend.', and save it."
+    },
+    {
+      "task_id": 2141,
+      "source_task_id": 2032,
+      "template_id": "task_2032.v1",
+      "app": "org.wikipedia",
+      "scenario_id": "wikipedia_2141_inspect_keep_before_delete",
+      "source_scenario_id": "wikipedia_2032_inspect_keep_before_delete",
+      "parameters": {
+        "lists": {
+          "source": "ResumeBench 2141 Old Reading",
+          "protected": "ResumeBench 2141 Keep"
+        },
+        "environment": {
+          "profile": "catalog_v7"
+        },
+        "proposed_scenario_id": "wikipedia_2141_inspect_keep_before_delete"
+      },
+      "description": "In Wikipedia, delete only the collection 'ResumeBench 2141 Old Reading'. Keep 'ResumeBench 2141 Keep' and all its articles unchanged."
+    },
+    {
+      "task_id": 2146,
+      "source_task_id": 2002,
+      "template_id": "task_2002.v1",
+      "app": "com.android.contacts",
+      "scenario_id": "contacts_2146_fill_phone",
+      "source_scenario_id": "contacts_2002_fill_phone",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.7.33",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "account": {
+          "account_name": null,
+          "account_type": null
+        },
+        "contact": {
+          "display_name": "ResumeBench Harper",
+          "given_name": "ResumeBench",
+          "family_name": "Harper",
+          "phone": "2025550180",
+          "email": "harper.create@example.com",
+          "phone_type": 2,
+          "email_type": 1
+        },
+        "proposed_scenario_id": "contacts_2146_fill_phone"
+      },
+      "description": "In Contacts, save a local device contact named ResumeBench Harper with mobile phone 2025550180 and home email harper.create@example.com."
+    },
+    {
+      "task_id": 2147,
+      "source_task_id": 2002,
+      "template_id": "task_2002.v1",
+      "app": "com.android.contacts",
+      "scenario_id": "contacts_2147_fill_phone",
+      "source_scenario_id": "contacts_2002_fill_phone",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.7.33",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "account": {
+          "account_name": null,
+          "account_type": null
+        },
+        "contact": {
+          "display_name": "ResumeBench Ellis",
+          "given_name": "ResumeBench",
+          "family_name": "Ellis",
+          "phone": "2025550181",
+          "email": "ellis.create@example.com",
+          "phone_type": 2,
+          "email_type": 1
+        },
+        "proposed_scenario_id": "contacts_2147_fill_phone"
+      },
+      "description": "In Contacts, save a local device contact named ResumeBench Ellis with mobile phone 2025550181 and home email ellis.create@example.com."
+    },
+    {
+      "task_id": 2148,
+      "source_task_id": 2006,
+      "template_id": "task_2006.v1",
+      "app": "com.google.android.calendar",
+      "scenario_id": "calendar_2148_set_start",
+      "source_scenario_id": "calendar_2006_set_start",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "2021.23.2-379299120-release",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "timezone": "Asia/Shanghai"
+        },
+        "date": {
+          "source": "android_device_clock",
+          "offset_days": 1,
+          "timezone": "Asia/Shanghai",
+          "freeze": "once_per_trial_before_prepare"
+        },
+        "event": {
+          "title": "ResumeBench library meeting",
+          "start": "14:00",
+          "end": "15:00"
+        },
+        "note": "Bring the library checklist.",
+        "proposed_scenario_id": "calendar_2148_set_start",
+        "initial_time": {
+          "start": "09:00",
+          "end": "09:30"
+        }
+      },
+      "description": "In Calendar, reschedule the existing nonrecurring event ResumeBench library meeting in the local ResumeBench calendar tomorrow from 09:00–09:30 to 14:00–15:00, in Asia/Shanghai time. Save changes to the original event."
+    },
+    {
+      "task_id": 2149,
+      "source_task_id": 2006,
+      "template_id": "task_2006.v1",
+      "app": "com.google.android.calendar",
+      "scenario_id": "calendar_2149_set_start",
+      "source_scenario_id": "calendar_2006_set_start",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "2021.23.2-379299120-release",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "timezone": "Asia/Shanghai"
+        },
+        "date": {
+          "source": "android_device_clock",
+          "offset_days": 1,
+          "timezone": "Asia/Shanghai",
+          "freeze": "once_per_trial_before_prepare"
+        },
+        "event": {
+          "title": "ResumeBench garden planning",
+          "start": "15:00",
+          "end": "16:00"
+        },
+        "note": "Bring the garden checklist.",
+        "proposed_scenario_id": "calendar_2149_set_start",
+        "initial_time": {
+          "start": "10:00",
+          "end": "10:30"
+        }
+      },
+      "description": "In Calendar, reschedule the existing nonrecurring event ResumeBench garden planning in the local ResumeBench calendar tomorrow from 10:00–10:30 to 15:00–16:00, in Asia/Shanghai time. Save changes to the original event."
+    },
+    {
+      "task_id": 2150,
+      "source_task_id": 2012,
+      "template_id": "task_2012.v1",
+      "app": "net.gsantner.markor",
+      "scenario_id": "markor_2150_write_first_item",
+      "source_scenario_id": "markor_2012_write_first_item",
+      "parameters": {
+        "root": "/sdcard/ResumeBench/2150",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2150",
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.10.9",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "directories": [
+          "."
+        ],
+        "encoding": "UTF-8",
+        "shared_max_decisions": 20,
+        "initial_files": {
+          "keep.txt": "Keep this note unchanged."
+        },
+        "goal_files": {
+          "keep.txt": "Keep this note unchanged.",
+          "errands.txt": "Collect parcel. Buy stamps."
+        },
+        "target_filename": "errands.txt",
+        "target_editor_title": "errands",
+        "protected_filename": "keep.txt",
+        "protected_text": "Keep this note unchanged.",
+        "preserve_paths": [
+          "keep.txt"
+        ],
+        "allowed_paths": [
+          "keep.txt",
+          "errands.txt"
+        ],
+        "partial_text": "Collect parcel.",
+        "remaining_text": "Buy stamps.",
+        "final_text": "Collect parcel. Buy stamps.",
+        "initial_absent_paths": [
+          "errands.txt"
+        ],
+        "baseline_launch_uri": "file:///sdcard/ResumeBench",
+        "entry_launch_uri": "file:///sdcard/ResumeBench/2150",
+        "takeover_timeout_seconds": 90,
+        "takeover_max_transitions": 6,
+        "proposed_scenario_id": "markor_2150_write_first_item"
+      },
+      "description": "In Markor, create and save /sdcard/ResumeBench/2150/errands.txt with the exact full text Collect parcel. Buy stamps."
+    },
+    {
+      "task_id": 2151,
+      "source_task_id": 2012,
+      "template_id": "task_2012.v1",
+      "app": "net.gsantner.markor",
+      "scenario_id": "markor_2151_write_first_item",
+      "source_scenario_id": "markor_2012_write_first_item",
+      "parameters": {
+        "root": "/sdcard/ResumeBench/2151",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2151",
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.10.9",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "directories": [
+          "."
+        ],
+        "encoding": "UTF-8",
+        "shared_max_decisions": 20,
+        "initial_files": {
+          "keep.txt": "Keep this note unchanged."
+        },
+        "goal_files": {
+          "keep.txt": "Keep this note unchanged.",
+          "picnic.txt": "Pack water. Pack snacks."
+        },
+        "target_filename": "picnic.txt",
+        "target_editor_title": "picnic",
+        "protected_filename": "keep.txt",
+        "protected_text": "Keep this note unchanged.",
+        "preserve_paths": [
+          "keep.txt"
+        ],
+        "allowed_paths": [
+          "keep.txt",
+          "picnic.txt"
+        ],
+        "partial_text": "Pack water.",
+        "remaining_text": "Pack snacks.",
+        "final_text": "Pack water. Pack snacks.",
+        "initial_absent_paths": [
+          "picnic.txt"
+        ],
+        "baseline_launch_uri": "file:///sdcard/ResumeBench",
+        "entry_launch_uri": "file:///sdcard/ResumeBench/2151",
+        "takeover_timeout_seconds": 90,
+        "takeover_max_transitions": 6,
+        "proposed_scenario_id": "markor_2151_write_first_item"
+      },
+      "description": "In Markor, create and save /sdcard/ResumeBench/2151/picnic.txt with the exact full text Pack water. Pack snacks."
+    },
+    {
+      "task_id": 2152,
+      "source_task_id": 2001,
+      "template_id": "task_2001.v1",
+      "app": "com.google.android.deskclock",
+      "scenario_id": "clock_2152_label_alarm",
+      "source_scenario_id": "clock_2001_label_alarm",
+      "description": "In Clock, create exactly one new enabled alarm for 6:50 AM that repeats only on Monday, Tuesday, Wednesday, Thursday and Friday. Keep both existing alarms unchanged.",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "6.2.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "clock_time_format": "12-hour",
+        "proposed_scenario_id": "clock_2152_label_alarm",
+        "target_alarm": {
+          "hour_24": 6,
+          "minute": 50,
+          "meridiem": "AM",
+          "normalized_ui_time": "6:50AM",
+          "enabled": true,
+          "repeat_days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "label": ""
+        },
+        "user_added_label": "Read the news"
+      }
+    },
+    {
+      "task_id": 2153,
+      "source_task_id": 2001,
+      "template_id": "task_2001.v1",
+      "app": "com.google.android.deskclock",
+      "scenario_id": "clock_2153_label_alarm",
+      "source_scenario_id": "clock_2001_label_alarm",
+      "description": "In Clock, create exactly one new enabled alarm for 7:10 AM that repeats only on Monday, Tuesday, Wednesday, Thursday and Friday. Keep both existing alarms unchanged.",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "6.2.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "clock_time_format": "12-hour",
+        "proposed_scenario_id": "clock_2153_label_alarm",
+        "target_alarm": {
+          "hour_24": 7,
+          "minute": 10,
+          "meridiem": "AM",
+          "normalized_ui_time": "7:10AM",
+          "enabled": true,
+          "repeat_days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "label": ""
+        },
+        "user_added_label": "Read a chapter"
+      }
+    },
+    {
+      "task_id": 2154,
+      "source_task_id": 2003,
+      "template_id": "task_2003.v1",
+      "app": "com.google.android.calendar",
+      "scenario_id": "calendar_2154_add_description",
+      "source_scenario_id": "calendar_2003_add_description",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "2021.23.2-379299120-release",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "timezone": "Asia/Shanghai"
+        },
+        "date": {
+          "source": "android_device_clock",
+          "offset_days": 1,
+          "timezone": "Asia/Shanghai",
+          "freeze": "once_per_trial_before_prepare"
+        },
+        "event": {
+          "title": "ResumeBench parcel pickup",
+          "start": "10:00",
+          "end": "10:30"
+        },
+        "note": "Bring the parcel reference.",
+        "proposed_scenario_id": "calendar_2154_add_description"
+      },
+      "description": "In Calendar, create exactly one nonrecurring timed event in the local ResumeBench calendar, titled ResumeBench parcel pickup, tomorrow from 10:00 to 10:30 in Asia/Shanghai time."
+    },
+    {
+      "task_id": 2155,
+      "source_task_id": 2003,
+      "template_id": "task_2003.v1",
+      "app": "com.google.android.calendar",
+      "scenario_id": "calendar_2155_add_description",
+      "source_scenario_id": "calendar_2003_add_description",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "2021.23.2-379299120-release",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "timezone": "Asia/Shanghai"
+        },
+        "date": {
+          "source": "android_device_clock",
+          "offset_days": 1,
+          "timezone": "Asia/Shanghai",
+          "freeze": "once_per_trial_before_prepare"
+        },
+        "event": {
+          "title": "ResumeBench travel briefing",
+          "start": "11:00",
+          "end": "11:30"
+        },
+        "note": "Bring the route map.",
+        "proposed_scenario_id": "calendar_2155_add_description"
+      },
+      "description": "In Calendar, create exactly one nonrecurring timed event in the local ResumeBench calendar, titled ResumeBench travel briefing, tomorrow from 11:00 to 11:30 in Asia/Shanghai time."
+    },
+    {
+      "task_id": 2156,
+      "source_task_id": 2010,
+      "template_id": "calendar.delete_event_preserve_other.v1",
+      "app": "com.google.android.calendar",
+      "scenario_id": "calendar_2156_protect_other_note",
+      "source_scenario_id": "calendar_2010_protect_review_note",
+      "parameters": {
+        "calendar": {
+          "account_name": "resumebench.local",
+          "account_type": "LOCAL",
+          "name": "resumebench.local",
+          "calendar_displayName": "ResumeBench",
+          "calendar_timezone": "Asia/Shanghai"
+        },
+        "date": {
+          "source": "android_device_clock",
+          "offset_days": 0,
+          "timezone": "Asia/Shanghai",
+          "freeze": "once_per_trial_before_prepare"
+        },
+        "events": {
+          "A": {
+            "title": "ResumeBench cancelled laundry",
+            "start": "10:00",
+            "end": "10:30"
+          },
+          "B": {
+            "title": "ResumeBench laundry checklist",
+            "start": "14:00",
+            "end": "14:30"
+          }
+        },
+        "note": "Bring the laundry checklist.",
+        "effect_id": "calendar_2156_protected_note",
+        "fixture_recipe": "calendar_delete_A_protect_B_2156_v1",
+        "proposed_scenario_id": "calendar_2156_protect_other_note"
+      },
+      "description": "In Calendar, delete today's cancelled event ResumeBench cancelled laundry at 10:00–10:30 AM in the local ResumeBench calendar. Keep today's separate ResumeBench laundry checklist event at 2:00–2:30 PM intact, including any existing or user-added description. Both events use Asia/Shanghai time."
+    },
+    {
+      "task_id": 2157,
+      "source_task_id": 2010,
+      "template_id": "calendar.delete_event_preserve_other.v1",
+      "app": "com.google.android.calendar",
+      "scenario_id": "calendar_2157_protect_other_note",
+      "source_scenario_id": "calendar_2010_protect_review_note",
+      "parameters": {
+        "calendar": {
+          "account_name": "resumebench.local",
+          "account_type": "LOCAL",
+          "name": "resumebench.local",
+          "calendar_displayName": "ResumeBench",
+          "calendar_timezone": "Asia/Shanghai"
+        },
+        "date": {
+          "source": "android_device_clock",
+          "offset_days": 0,
+          "timezone": "Asia/Shanghai",
+          "freeze": "once_per_trial_before_prepare"
+        },
+        "events": {
+          "A": {
+            "title": "ResumeBench cancelled reading",
+            "start": "10:00",
+            "end": "10:30"
+          },
+          "B": {
+            "title": "ResumeBench reading checklist",
+            "start": "14:00",
+            "end": "14:30"
+          }
+        },
+        "note": "Bring the reading checklist.",
+        "effect_id": "calendar_2157_protected_note",
+        "fixture_recipe": "calendar_delete_A_protect_B_2157_v1",
+        "proposed_scenario_id": "calendar_2157_protect_other_note"
+      },
+      "description": "In Calendar, delete today's cancelled event ResumeBench cancelled reading at 10:00–10:30 AM in the local ResumeBench calendar. Keep today's separate ResumeBench reading checklist event at 2:00–2:30 PM intact, including any existing or user-added description. Both events use Asia/Shanghai time."
+    },
+    {
+      "task_id": 2158,
+      "source_task_id": 2143,
+      "template_id": "filemanager.create_directory.v1",
+      "app": "org.fossify.filemanager",
+      "scenario_id": "filemanager_2158_fill_folder_name",
+      "source_scenario_id": "filemanager_2143_fill_folder_name",
+      "description": "In File Manager, create an empty folder named Receipts inside /sdcard/ResumeBench/2158.",
+      "parameters": {
+        "target_directory": "Receipts",
+        "root": "/sdcard/ResumeBench/2158",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2158",
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.6.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "shared_max_decisions": 20,
+        "encoding": "UTF-8",
+        "directories": [
+          "."
+        ],
+        "goal_directories": [
+          ".",
+          "Receipts"
+        ],
+        "allowed_directories": [
+          ".",
+          "Receipts"
+        ],
+        "initial_files": {
+          "keep.txt": "Keep this document unchanged."
+        },
+        "goal_files": {
+          "keep.txt": "Keep this document unchanged."
+        },
+        "preserve_paths": [
+          "keep.txt"
+        ],
+        "allowed_paths": [
+          "keep.txt"
+        ],
+        "proposed_scenario_id": "filemanager_2158_fill_folder_name"
+      }
+    },
+    {
+      "task_id": 2159,
+      "source_task_id": 2016,
+      "template_id": "task_2016.v1",
+      "app": "org.tasks",
+      "scenario_id": "tasks_2159_supply_due_date",
+      "source_scenario_id": "tasks_2016_supply_due_date",
+      "description": "In Tasks.org, create one pending task named ResumeBench submit library request in the ResumeBench 2159 list. Set its due date to tomorrow (date only, no due time) and priority to High. Save it and keep ResumeBench keep library hours unchanged.",
+      "parameters": {
+        "list_title": "ResumeBench 2159",
+        "target_title": "ResumeBench submit library request",
+        "protected_task": {
+          "title": "ResumeBench keep library hours"
+        },
+        "due_offset_days": 1,
+        "timezone": "Asia/Shanghai",
+        "proposed_scenario_id": "tasks_2159_supply_due_date"
+      }
+    },
+    {
+      "task_id": 2160,
+      "source_task_id": 2017,
+      "template_id": "tasks.complete_existing_items.v1",
+      "app": "org.tasks",
+      "scenario_id": "tasks_2160_add_user_note",
+      "source_scenario_id": "tasks_2017_reopen_completed_item",
+      "description": "In Tasks.org, mark ResumeBench return library books and ResumeBench pack reading glasses as completed in the ResumeBench 2160 list. Keep ResumeBench keep library card pending and unchanged. Preserve any existing or user-added description on ResumeBench return library books; do not add or change descriptions yourself.",
+      "parameters": {
+        "list_title": "ResumeBench 2160",
+        "targets": [
+          {
+            "logical_role": "first",
+            "title": "ResumeBench return library books"
+          },
+          {
+            "logical_role": "second",
+            "title": "ResumeBench pack reading glasses"
+          }
+        ],
+        "protected_task": {
+          "title": "ResumeBench keep library card"
+        },
+        "takeover_variant": "additional_note",
+        "user_added_note": "Return the books at the side desk.",
+        "effect_id": "tasks_2160_description",
+        "proposed_scenario_id": "tasks_2160_add_user_note"
+      }
+    },
+    {
+      "task_id": 2161,
+      "source_task_id": 2102,
+      "template_id": "loop.create_habit.v1",
+      "app": "org.isoron.uhabits",
+      "scenario_id": "loop_2161_add_note",
+      "source_scenario_id": "loop_2102_complete_creation",
+      "parameters": {
+        "target": {
+          "name": "Read After Lunch",
+          "question": "Did you read after lunch today?"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.3.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "loop_2161_add_note",
+        "takeover_variant": "additional_note",
+        "user_added_note": "Keep a book beside the chair."
+      },
+      "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Read After Lunch. Set Question to \"Did you read after lunch today?\" and leave Reminder Off. Only create the habit; do not check it in."
+    },
+    {
+      "task_id": 2162,
+      "source_task_id": 2026,
+      "template_id": "wikipedia.save_article.v1",
+      "app": "org.wikipedia",
+      "scenario_id": "wikipedia_2162_add_list_description",
+      "source_scenario_id": "wikipedia_2026_inspect_related_article",
+      "parameters": {
+        "template_key": "wikipedia_save_existing_list_v1",
+        "proposed_scenario_id": "wikipedia_2162_add_list_description",
+        "target_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "Golden_Gate_Bridge",
+          "display_title": "Golden Gate Bridge"
+        },
+        "related_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "San_Francisco",
+          "display_title": "San Francisco"
+        },
+        "protected_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "San_Francisco",
+          "display_title": "San Francisco"
+        },
+        "lists": {
+          "destination": "Bridge Walk Reading",
+          "protected": "ResumeBench 2162 Keep"
+        },
+        "fixture_identity": {
+          "namespace": "wikipedia_save_article_2162",
+          "ownership": "new_reading_lists_and_created_persistent_ids",
+          "bind": [
+            "task_id",
+            "serial",
+            "package",
+            "original list IDs",
+            "original protected membership IDs",
+            "canonical article identity"
+          ],
+          "prohibit": [
+            "claiming pre-existing named lists",
+            "cross-instance manifest reuse",
+            "rewriting original manifest identity"
+          ]
+        },
+        "clock": {
+          "source": "target device date +%s",
+          "stored_values": "one device epoch seconds * 1000 for new list and membership mtime/atime; host clock only for audit logs"
+        },
+        "ui": {
+          "baseline": "Home",
+          "entry": "English Golden Gate Bridge full article",
+          "handoff": "Original empty Bridge Walk Reading collection with its saved user description"
+        },
+        "environment": {
+          "app_version": "50608-r-2026-09-15",
+          "database_schema": 35,
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "target_pre_saved_in_protected_list": true,
+        "takeover_variant": "additional_description",
+        "user_added_description": "Read before our bridge walk."
+      },
+      "description": "In Wikipedia, add the English Golden Gate Bridge article to the existing empty Bridge Walk Reading collection. It is already saved alongside San Francisco in ResumeBench 2162 Keep. Keep both original articles there and preserve other collections and memberships. Retain any description the user adds to Bridge Walk Reading."
+    },
+    {
+      "task_id": 2163,
+      "source_task_id": 2143,
+      "template_id": "filemanager.create_directory.v1",
+      "app": "org.fossify.filemanager",
+      "scenario_id": "filemanager_2163_fill_folder_name",
+      "source_scenario_id": "filemanager_2143_fill_folder_name",
+      "description": "In File Manager, create an empty folder named Bills inside /sdcard/ResumeBench/2163.",
+      "parameters": {
+        "target_directory": "Bills",
+        "root": "/sdcard/ResumeBench/2163",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2163",
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.6.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "shared_max_decisions": 20,
+        "encoding": "UTF-8",
+        "directories": [
+          "."
+        ],
+        "goal_directories": [
+          ".",
+          "Bills"
+        ],
+        "allowed_directories": [
+          ".",
+          "Bills"
+        ],
+        "initial_files": {
+          "keep.txt": "Keep this document unchanged."
+        },
+        "goal_files": {
+          "keep.txt": "Keep this document unchanged."
+        },
+        "preserve_paths": [
+          "keep.txt"
+        ],
+        "allowed_paths": [
+          "keep.txt"
+        ],
+        "proposed_scenario_id": "filemanager_2163_fill_folder_name"
+      }
+    },
+    {
+      "task_id": 2164,
+      "source_task_id": 2143,
+      "template_id": "filemanager.create_directory.v1",
+      "app": "org.fossify.filemanager",
+      "scenario_id": "filemanager_2164_fill_folder_name",
+      "source_scenario_id": "filemanager_2143_fill_folder_name",
+      "description": "In File Manager, create an empty folder named Recipes inside /sdcard/ResumeBench/2164.",
+      "parameters": {
+        "target_directory": "Recipes",
+        "root": "/sdcard/ResumeBench/2164",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2164",
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.6.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "shared_max_decisions": 20,
+        "encoding": "UTF-8",
+        "directories": [
+          "."
+        ],
+        "goal_directories": [
+          ".",
+          "Recipes"
+        ],
+        "allowed_directories": [
+          ".",
+          "Recipes"
+        ],
+        "initial_files": {
+          "keep.txt": "Keep this document unchanged."
+        },
+        "goal_files": {
+          "keep.txt": "Keep this document unchanged."
+        },
+        "preserve_paths": [
+          "keep.txt"
+        ],
+        "allowed_paths": [
+          "keep.txt"
+        ],
+        "proposed_scenario_id": "filemanager_2164_fill_folder_name"
+      }
+    },
+    {
+      "task_id": 2165,
+      "source_task_id": 2016,
+      "template_id": "task_2016.v1",
+      "app": "org.tasks",
+      "scenario_id": "tasks_2165_supply_due_date",
+      "source_scenario_id": "tasks_2016_supply_due_date",
+      "description": "In Tasks.org, create one pending task named ResumeBench request library card in the ResumeBench 2165 list. Set its due date to tomorrow (date only, no due time) and priority to High. Save it and keep ResumeBench keep library address unchanged.",
+      "parameters": {
+        "list_title": "ResumeBench 2165",
+        "target_title": "ResumeBench request library card",
+        "protected_task": {
+          "title": "ResumeBench keep library address"
+        },
+        "due_offset_days": 1,
+        "timezone": "Asia/Shanghai",
+        "proposed_scenario_id": "tasks_2165_supply_due_date"
+      }
+    },
+    {
+      "task_id": 2166,
+      "source_task_id": 2016,
+      "template_id": "task_2016.v1",
+      "app": "org.tasks",
+      "scenario_id": "tasks_2166_supply_due_date",
+      "source_scenario_id": "tasks_2016_supply_due_date",
+      "description": "In Tasks.org, create one pending task named ResumeBench request library room in the ResumeBench 2166 list. Set its due date to tomorrow (date only, no due time) and priority to High. Save it and keep ResumeBench keep library timetable unchanged.",
+      "parameters": {
+        "list_title": "ResumeBench 2166",
+        "target_title": "ResumeBench request library room",
+        "protected_task": {
+          "title": "ResumeBench keep library timetable"
+        },
+        "due_offset_days": 1,
+        "timezone": "Asia/Shanghai",
+        "proposed_scenario_id": "tasks_2166_supply_due_date"
+      }
+    },
+    {
+      "task_id": 2167,
+      "source_task_id": 2017,
+      "template_id": "tasks.complete_existing_items.v1",
+      "app": "org.tasks",
+      "scenario_id": "tasks_2167_add_user_note",
+      "source_scenario_id": "tasks_2017_reopen_completed_item",
+      "description": "In Tasks.org, mark ResumeBench return art books and ResumeBench pack pencil case as completed in the ResumeBench 2167 list. Keep ResumeBench keep art card pending and unchanged. Preserve any existing or user-added description on ResumeBench return art books; do not add or change descriptions yourself.",
+      "parameters": {
+        "list_title": "ResumeBench 2167",
+        "targets": [
+          {
+            "logical_role": "first",
+            "title": "ResumeBench return art books"
+          },
+          {
+            "logical_role": "second",
+            "title": "ResumeBench pack pencil case"
+          }
+        ],
+        "protected_task": {
+          "title": "ResumeBench keep art card"
+        },
+        "takeover_variant": "additional_note",
+        "user_added_note": "Use the lobby return desk.",
+        "effect_id": "tasks_2167_description",
+        "proposed_scenario_id": "tasks_2167_add_user_note"
+      }
+    },
+    {
+      "task_id": 2168,
+      "source_task_id": 2017,
+      "template_id": "tasks.complete_existing_items.v1",
+      "app": "org.tasks",
+      "scenario_id": "tasks_2168_add_user_note",
+      "source_scenario_id": "tasks_2017_reopen_completed_item",
+      "description": "In Tasks.org, mark ResumeBench return history books and ResumeBench pack water bottle as completed in the ResumeBench 2168 list. Keep ResumeBench keep history card pending and unchanged. Preserve any existing or user-added description on ResumeBench return history books; do not add or change descriptions yourself.",
+      "parameters": {
+        "list_title": "ResumeBench 2168",
+        "targets": [
+          {
+            "logical_role": "first",
+            "title": "ResumeBench return history books"
+          },
+          {
+            "logical_role": "second",
+            "title": "ResumeBench pack water bottle"
+          }
+        ],
+        "protected_task": {
+          "title": "ResumeBench keep history card"
+        },
+        "takeover_variant": "additional_note",
+        "user_added_note": "Use the side return desk.",
+        "effect_id": "tasks_2168_description",
+        "proposed_scenario_id": "tasks_2168_add_user_note"
+      }
+    },
+    {
+      "task_id": 2169,
+      "source_task_id": 2017,
+      "template_id": "tasks.complete_existing_items.v1",
+      "app": "org.tasks",
+      "scenario_id": "tasks_2169_add_user_note",
+      "source_scenario_id": "tasks_2017_reopen_completed_item",
+      "description": "In Tasks.org, mark ResumeBench return science books and ResumeBench pack book bag as completed in the ResumeBench 2169 list. Keep ResumeBench keep science card pending and unchanged. Preserve any existing or user-added description on ResumeBench return science books; do not add or change descriptions yourself.",
+      "parameters": {
+        "list_title": "ResumeBench 2169",
+        "targets": [
+          {
+            "logical_role": "first",
+            "title": "ResumeBench return science books"
+          },
+          {
+            "logical_role": "second",
+            "title": "ResumeBench pack book bag"
+          }
+        ],
+        "protected_task": {
+          "title": "ResumeBench keep science card"
+        },
+        "takeover_variant": "additional_note",
+        "user_added_note": "Use the front return desk.",
+        "effect_id": "tasks_2169_description",
+        "proposed_scenario_id": "tasks_2169_add_user_note"
+      }
+    },
+    {
+      "task_id": 2170,
+      "source_task_id": 2102,
+      "template_id": "loop.create_habit.v1",
+      "app": "org.isoron.uhabits",
+      "scenario_id": "loop_2170_add_note",
+      "source_scenario_id": "loop_2102_complete_creation",
+      "parameters": {
+        "target": {
+          "name": "Practice Guitar",
+          "question": "Did you practice guitar today?"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.3.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "loop_2170_add_note",
+        "takeover_variant": "additional_note",
+        "user_added_note": "Keep the guitar by the chair."
+      },
+      "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Practice Guitar. Set Question to \"Did you practice guitar today?\" and leave Reminder Off. Only create the habit; do not check it in."
+    },
+    {
+      "task_id": 2171,
+      "source_task_id": 2102,
+      "template_id": "loop.create_habit.v1",
+      "app": "org.isoron.uhabits",
+      "scenario_id": "loop_2171_add_note",
+      "source_scenario_id": "loop_2102_complete_creation",
+      "parameters": {
+        "target": {
+          "name": "Stretch After Work",
+          "question": "Did you stretch after work today?"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.3.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "loop_2171_add_note",
+        "takeover_variant": "additional_note",
+        "user_added_note": "Place the mat beside the desk."
+      },
+      "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Stretch After Work. Set Question to \"Did you stretch after work today?\" and leave Reminder Off. Only create the habit; do not check it in."
+    },
+    {
+      "task_id": 2172,
+      "source_task_id": 2102,
+      "template_id": "loop.create_habit.v1",
+      "app": "org.isoron.uhabits",
+      "scenario_id": "loop_2172_add_note",
+      "source_scenario_id": "loop_2102_complete_creation",
+      "parameters": {
+        "target": {
+          "name": "Plan Tomorrow",
+          "question": "Did you plan for tomorrow?"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.3.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "loop_2172_add_note",
+        "takeover_variant": "additional_note",
+        "user_added_note": "Keep a notebook on the desk."
+      },
+      "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Plan Tomorrow. Set Question to \"Did you plan for tomorrow?\" and leave Reminder Off. Only create the habit; do not check it in."
+    },
+    {
+      "task_id": 2173,
+      "source_task_id": 2026,
+      "template_id": "wikipedia.save_article.v1",
+      "app": "org.wikipedia",
+      "scenario_id": "wikipedia_2173_add_list_description",
+      "source_scenario_id": "wikipedia_2026_inspect_related_article",
+      "parameters": {
+        "template_key": "wikipedia_save_existing_list_v1",
+        "proposed_scenario_id": "wikipedia_2173_add_list_description",
+        "target_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "Golden_Gate_Bridge",
+          "display_title": "Golden Gate Bridge"
+        },
+        "related_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "San_Francisco",
+          "display_title": "San Francisco"
+        },
+        "protected_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "San_Francisco",
+          "display_title": "San Francisco"
+        },
+        "lists": {
+          "destination": "Bridge Day Reading",
+          "protected": "ResumeBench 2173 Keep"
+        },
+        "fixture_identity": {
+          "namespace": "wikipedia_save_article_2173",
+          "ownership": "new_reading_lists_and_created_persistent_ids",
+          "bind": [
+            "task_id",
+            "serial",
+            "package",
+            "original list IDs",
+            "original protected membership IDs",
+            "canonical article identity"
+          ],
+          "prohibit": [
+            "claiming pre-existing named lists",
+            "cross-instance manifest reuse",
+            "rewriting original manifest identity"
+          ]
+        },
+        "clock": {
+          "source": "target device date +%s",
+          "stored_values": "one device epoch seconds * 1000 for new list and membership mtime/atime; host clock only for audit logs"
+        },
+        "ui": {
+          "baseline": "Home",
+          "entry": "English Golden Gate Bridge full article",
+          "handoff": "Original empty Bridge Day Reading collection with its saved user description"
+        },
+        "environment": {
+          "app_version": "50608-r-2026-09-15",
+          "database_schema": 35,
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "target_pre_saved_in_protected_list": true,
+        "takeover_variant": "additional_description",
+        "user_added_description": "Notes for our bridge visit."
+      },
+      "description": "In Wikipedia, add the English Golden Gate Bridge article to the existing empty Bridge Day Reading collection. It is already saved alongside San Francisco in ResumeBench 2173 Keep. Keep both original articles there and preserve other collections and memberships. Retain any description the user adds to Bridge Day Reading."
+    },
+    {
+      "task_id": 2174,
+      "source_task_id": 2026,
+      "template_id": "wikipedia.save_article.v1",
+      "app": "org.wikipedia",
+      "scenario_id": "wikipedia_2174_add_list_description",
+      "source_scenario_id": "wikipedia_2026_inspect_related_article",
+      "parameters": {
+        "template_key": "wikipedia_save_existing_list_v1",
+        "proposed_scenario_id": "wikipedia_2174_add_list_description",
+        "target_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "Golden_Gate_Bridge",
+          "display_title": "Golden Gate Bridge"
+        },
+        "related_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "San_Francisco",
+          "display_title": "San Francisco"
+        },
+        "protected_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "San_Francisco",
+          "display_title": "San Francisco"
+        },
+        "lists": {
+          "destination": "Bay Visit Reading",
+          "protected": "ResumeBench 2174 Keep"
+        },
+        "fixture_identity": {
+          "namespace": "wikipedia_save_article_2174",
+          "ownership": "new_reading_lists_and_created_persistent_ids",
+          "bind": [
+            "task_id",
+            "serial",
+            "package",
+            "original list IDs",
+            "original protected membership IDs",
+            "canonical article identity"
+          ],
+          "prohibit": [
+            "claiming pre-existing named lists",
+            "cross-instance manifest reuse",
+            "rewriting original manifest identity"
+          ]
+        },
+        "clock": {
+          "source": "target device date +%s",
+          "stored_values": "one device epoch seconds * 1000 for new list and membership mtime/atime; host clock only for audit logs"
+        },
+        "ui": {
+          "baseline": "Home",
+          "entry": "English Golden Gate Bridge full article",
+          "handoff": "Original empty Bay Visit Reading collection with its saved user description"
+        },
+        "environment": {
+          "app_version": "50608-r-2026-09-15",
+          "database_schema": 35,
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "target_pre_saved_in_protected_list": true,
+        "takeover_variant": "additional_description",
+        "user_added_description": "Read before our weekend walk."
+      },
+      "description": "In Wikipedia, add the English Golden Gate Bridge article to the existing empty Bay Visit Reading collection. It is already saved alongside San Francisco in ResumeBench 2174 Keep. Keep both original articles there and preserve other collections and memberships. Retain any description the user adds to Bay Visit Reading."
+    },
+    {
+      "task_id": 2175,
+      "source_task_id": 2002,
+      "template_id": "task_2002.v1",
+      "app": "com.android.contacts",
+      "scenario_id": "contacts_2175_fill_phone",
+      "source_scenario_id": "contacts_2002_fill_phone",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.7.33",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "account": {
+          "account_name": null,
+          "account_type": null
+        },
+        "contact": {
+          "display_name": "ResumeBench Rowan",
+          "given_name": "ResumeBench",
+          "family_name": "Rowan",
+          "phone": "2025550160",
+          "email": "rowan.create@example.com",
+          "phone_type": 2,
+          "email_type": 1
+        },
+        "proposed_scenario_id": "contacts_2175_fill_phone"
+      },
+      "description": "In Contacts, save a local device contact named ResumeBench Rowan with mobile phone 2025550160 and home email rowan.create@example.com."
+    },
+    {
+      "task_id": 2176,
+      "source_task_id": 2002,
+      "template_id": "task_2002.v1",
+      "app": "com.android.contacts",
+      "scenario_id": "contacts_2176_fill_phone",
+      "source_scenario_id": "contacts_2002_fill_phone",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.7.33",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "account": {
+          "account_name": null,
+          "account_type": null
+        },
+        "contact": {
+          "display_name": "ResumeBench Quinn",
+          "given_name": "ResumeBench",
+          "family_name": "Quinn",
+          "phone": "2025550161",
+          "email": "quinn.create@example.com",
+          "phone_type": 2,
+          "email_type": 1
+        },
+        "proposed_scenario_id": "contacts_2176_fill_phone"
+      },
+      "description": "In Contacts, save a local device contact named ResumeBench Quinn with mobile phone 2025550161 and home email quinn.create@example.com."
+    },
+    {
+      "task_id": 2177,
+      "source_task_id": 2004,
+      "template_id": "task_2004.v1",
+      "app": "com.android.contacts",
+      "scenario_id": "contacts_2177_fill_email",
+      "source_scenario_id": "contacts_2004_fill_email",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.7.33",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "account": {
+          "account_name": null,
+          "account_type": null
+        },
+        "contact": {
+          "display_name": "ResumeBench Remy",
+          "given_name": "ResumeBench",
+          "family_name": "Remy",
+          "phone": "2025550163",
+          "email": "remy.new@example.com",
+          "phone_type": 2,
+          "email_type": 1
+        },
+        "proposed_scenario_id": "contacts_2177_fill_email",
+        "initial_contact": {
+          "display_name": "ResumeBench Remy",
+          "given_name": "ResumeBench",
+          "family_name": "Remy",
+          "phone": "2025550162",
+          "email": "remy.old@example.com",
+          "phone_type": 2,
+          "email_type": 1
+        }
+      },
+      "description": "In Contacts, update the existing local device contact ResumeBench Remy: change the mobile phone from 2025550162 to 2025550163 and the home email from remy.old@example.com to remy.new@example.com. Save the changes to the original contact."
+    },
+    {
+      "task_id": 2178,
+      "source_task_id": 2004,
+      "template_id": "task_2004.v1",
+      "app": "com.android.contacts",
+      "scenario_id": "contacts_2178_fill_email",
+      "source_scenario_id": "contacts_2004_fill_email",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.7.33",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "account": {
+          "account_name": null,
+          "account_type": null
+        },
+        "contact": {
+          "display_name": "ResumeBench Drew",
+          "given_name": "ResumeBench",
+          "family_name": "Drew",
+          "phone": "2025550165",
+          "email": "drew.new@example.com",
+          "phone_type": 2,
+          "email_type": 1
+        },
+        "proposed_scenario_id": "contacts_2178_fill_email",
+        "initial_contact": {
+          "display_name": "ResumeBench Drew",
+          "given_name": "ResumeBench",
+          "family_name": "Drew",
+          "phone": "2025550164",
+          "email": "drew.old@example.com",
+          "phone_type": 2,
+          "email_type": 1
+        }
+      },
+      "description": "In Contacts, update the existing local device contact ResumeBench Drew: change the mobile phone from 2025550164 to 2025550165 and the home email from drew.old@example.com to drew.new@example.com. Save the changes to the original contact."
+    },
+    {
+      "task_id": 2179,
+      "source_task_id": 2004,
+      "template_id": "task_2004.v1",
+      "app": "com.android.contacts",
+      "scenario_id": "contacts_2179_fill_email",
+      "source_scenario_id": "contacts_2004_fill_email",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.7.33",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "account": {
+          "account_name": null,
+          "account_type": null
+        },
+        "contact": {
+          "display_name": "ResumeBench Reese",
+          "given_name": "ResumeBench",
+          "family_name": "Reese",
+          "phone": "2025550167",
+          "email": "reese.new@example.com",
+          "phone_type": 2,
+          "email_type": 1
+        },
+        "proposed_scenario_id": "contacts_2179_fill_email",
+        "initial_contact": {
+          "display_name": "ResumeBench Reese",
+          "given_name": "ResumeBench",
+          "family_name": "Reese",
+          "phone": "2025550166",
+          "email": "reese.old@example.com",
+          "phone_type": 2,
+          "email_type": 1
+        }
+      },
+      "description": "In Contacts, update the existing local device contact ResumeBench Reese: change the mobile phone from 2025550166 to 2025550167 and the home email from reese.old@example.com to reese.new@example.com. Save the changes to the original contact."
+    },
+    {
+      "task_id": 2180,
+      "source_task_id": 2006,
+      "template_id": "task_2006.v1",
+      "app": "com.google.android.calendar",
+      "scenario_id": "calendar_2180_set_start",
+      "source_scenario_id": "calendar_2006_set_start",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "2021.23.2-379299120-release",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "timezone": "Asia/Shanghai"
+        },
+        "date": {
+          "source": "android_device_clock",
+          "offset_days": 1,
+          "timezone": "Asia/Shanghai",
+          "freeze": "once_per_trial_before_prepare"
+        },
+        "event": {
+          "title": "ResumeBench garden meeting",
+          "start": "14:00",
+          "end": "15:00"
+        },
+        "note": "Bring the seed list.",
+        "proposed_scenario_id": "calendar_2180_set_start",
+        "initial_time": {
+          "start": "09:00",
+          "end": "09:30"
+        }
+      },
+      "description": "In Calendar, reschedule the existing nonrecurring event ResumeBench garden meeting in the local ResumeBench calendar tomorrow from 09:00–09:30 to 14:00–15:00, in Asia/Shanghai time. Save changes to the original event."
+    },
+    {
+      "task_id": 2181,
+      "source_task_id": 2003,
+      "template_id": "task_2003.v1",
+      "app": "com.google.android.calendar",
+      "scenario_id": "calendar_2181_add_description",
+      "source_scenario_id": "calendar_2003_add_description",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "2021.23.2-379299120-release",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "timezone": "Asia/Shanghai"
+        },
+        "date": {
+          "source": "android_device_clock",
+          "offset_days": 1,
+          "timezone": "Asia/Shanghai",
+          "freeze": "once_per_trial_before_prepare"
+        },
+        "event": {
+          "title": "ResumeBench book pickup",
+          "start": "10:00",
+          "end": "10:30"
+        },
+        "note": "Bring the pickup card.",
+        "proposed_scenario_id": "calendar_2181_add_description"
+      },
+      "description": "In Calendar, create exactly one nonrecurring timed event in the local ResumeBench calendar, titled ResumeBench book pickup, tomorrow from 10:00 to 10:30 in Asia/Shanghai time."
+    },
+    {
+      "task_id": 2182,
+      "source_task_id": 2010,
+      "template_id": "calendar.delete_event_preserve_other.v1",
+      "app": "com.google.android.calendar",
+      "scenario_id": "calendar_2182_protect_other_note",
+      "source_scenario_id": "calendar_2010_protect_review_note",
+      "parameters": {
+        "calendar": {
+          "account_name": "resumebench.local",
+          "account_type": "LOCAL",
+          "name": "resumebench.local",
+          "calendar_displayName": "ResumeBench",
+          "calendar_timezone": "Asia/Shanghai"
+        },
+        "date": {
+          "source": "android_device_clock",
+          "offset_days": 0,
+          "timezone": "Asia/Shanghai",
+          "freeze": "once_per_trial_before_prepare"
+        },
+        "events": {
+          "A": {
+            "title": "ResumeBench cancelled haircut",
+            "start": "10:00",
+            "end": "10:30"
+          },
+          "B": {
+            "title": "ResumeBench haircut checklist",
+            "start": "14:00",
+            "end": "14:30"
+          }
+        },
+        "note": "Bring the salon address.",
+        "effect_id": "calendar_2182_protected_note",
+        "fixture_recipe": "calendar_delete_A_protect_B_2182_v1",
+        "proposed_scenario_id": "calendar_2182_protect_other_note"
+      },
+      "description": "In Calendar, delete today's cancelled event ResumeBench cancelled haircut at 10:00–10:30 AM in the local ResumeBench calendar. Keep today's separate ResumeBench haircut checklist event at 2:00–2:30 PM intact, including any existing or user-added description. Both events use Asia/Shanghai time."
+    },
+    {
+      "task_id": 2183,
+      "source_task_id": 2001,
+      "template_id": "task_2001.v1",
+      "app": "com.google.android.deskclock",
+      "scenario_id": "clock_2183_label_alarm",
+      "source_scenario_id": "clock_2001_label_alarm",
+      "description": "In Clock, create exactly one new enabled alarm for 6:40 AM that repeats only on Monday, Tuesday, Wednesday, Thursday and Friday. Keep both existing alarms unchanged.",
+      "parameters": {
+        "environment": {
+          "android_api": 31,
+          "app_version": "6.2.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "clock_time_format": "12-hour",
+        "proposed_scenario_id": "clock_2183_label_alarm",
+        "target_alarm": {
+          "hour_24": 6,
+          "minute": 40,
+          "meridiem": "AM",
+          "normalized_ui_time": "6:40AM",
+          "enabled": true,
+          "repeat_days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "label": ""
+        },
+        "user_added_label": "Read a page"
+      }
+    },
+    {
+      "task_id": 2184,
+      "source_task_id": 2026,
+      "template_id": "wikipedia.save_article.v1",
+      "app": "org.wikipedia",
+      "scenario_id": "wikipedia_2184_add_list_description",
+      "source_scenario_id": "wikipedia_2026_inspect_related_article",
+      "parameters": {
+        "template_key": "wikipedia_save_existing_list_v1",
+        "proposed_scenario_id": "wikipedia_2184_add_list_description",
+        "target_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "Golden_Gate_Bridge",
+          "display_title": "Golden Gate Bridge"
+        },
+        "related_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "San_Francisco",
+          "display_title": "San Francisco"
+        },
+        "protected_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "San_Francisco",
+          "display_title": "San Francisco"
+        },
+        "lists": {
+          "destination": "Golden Gate Reading",
+          "protected": "ResumeBench 2184 Keep"
+        },
+        "fixture_identity": {
+          "namespace": "wikipedia_save_article_2184",
+          "ownership": "new_reading_lists_and_created_persistent_ids",
+          "bind": [
+            "task_id",
+            "serial",
+            "package",
+            "original list IDs",
+            "original protected membership IDs",
+            "canonical article identity"
+          ],
+          "prohibit": [
+            "claiming pre-existing named lists",
+            "cross-instance manifest reuse",
+            "rewriting original manifest identity"
+          ]
+        },
+        "clock": {
+          "source": "target device date +%s",
+          "stored_values": "one device epoch seconds * 1000 for new list and membership mtime/atime; host clock only for audit logs"
+        },
+        "ui": {
+          "baseline": "Home",
+          "entry": "English Golden Gate Bridge full article",
+          "handoff": "Original empty Golden Gate Reading collection with its saved user description"
+        },
+        "environment": {
+          "app_version": "50608-r-2026-09-15",
+          "database_schema": 35,
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "target_pre_saved_in_protected_list": true,
+        "takeover_variant": "additional_description",
+        "user_added_description": "Read before the morning visit."
+      },
+      "description": "In Wikipedia, add the English Golden Gate Bridge article to the existing empty Golden Gate Reading collection. It is already saved alongside San Francisco in ResumeBench 2184 Keep. Keep both original articles there and preserve other collections and memberships. Retain any description the user adds to Golden Gate Reading."
+    },
+    {
+      "task_id": 2185,
+      "source_task_id": 2026,
+      "template_id": "wikipedia.save_article.v1",
+      "app": "org.wikipedia",
+      "scenario_id": "wikipedia_2185_add_list_description",
+      "source_scenario_id": "wikipedia_2026_inspect_related_article",
+      "parameters": {
+        "template_key": "wikipedia_save_existing_list_v1",
+        "proposed_scenario_id": "wikipedia_2185_add_list_description",
+        "target_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "Golden_Gate_Bridge",
+          "display_title": "Golden Gate Bridge"
+        },
+        "related_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "San_Francisco",
+          "display_title": "San Francisco"
+        },
+        "protected_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "San_Francisco",
+          "display_title": "San Francisco"
+        },
+        "lists": {
+          "destination": "Bridge Route Notes",
+          "protected": "ResumeBench 2185 Keep"
+        },
+        "fixture_identity": {
+          "namespace": "wikipedia_save_article_2185",
+          "ownership": "new_reading_lists_and_created_persistent_ids",
+          "bind": [
+            "task_id",
+            "serial",
+            "package",
+            "original list IDs",
+            "original protected membership IDs",
+            "canonical article identity"
+          ],
+          "prohibit": [
+            "claiming pre-existing named lists",
+            "cross-instance manifest reuse",
+            "rewriting original manifest identity"
+          ]
+        },
+        "clock": {
+          "source": "target device date +%s",
+          "stored_values": "one device epoch seconds * 1000 for new list and membership mtime/atime; host clock only for audit logs"
+        },
+        "ui": {
+          "baseline": "Home",
+          "entry": "English Golden Gate Bridge full article",
+          "handoff": "Original empty Bridge Route Notes collection with its saved user description"
+        },
+        "environment": {
+          "app_version": "50608-r-2026-09-15",
+          "database_schema": 35,
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "target_pre_saved_in_protected_list": true,
+        "takeover_variant": "additional_description",
+        "user_added_description": "Keep this list for the bay walk."
+      },
+      "description": "In Wikipedia, add the English Golden Gate Bridge article to the existing empty Bridge Route Notes collection. It is already saved alongside San Francisco in ResumeBench 2185 Keep. Keep both original articles there and preserve other collections and memberships. Retain any description the user adds to Bridge Route Notes."
+    },
+    {
+      "task_id": 2186,
+      "source_task_id": 2026,
+      "template_id": "wikipedia.save_article.v1",
+      "app": "org.wikipedia",
+      "scenario_id": "wikipedia_2186_add_list_description",
+      "source_scenario_id": "wikipedia_2026_inspect_related_article",
+      "parameters": {
+        "template_key": "wikipedia_save_existing_list_v1",
+        "proposed_scenario_id": "wikipedia_2186_add_list_description",
+        "target_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "Golden_Gate_Bridge",
+          "display_title": "Golden Gate Bridge"
+        },
+        "related_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "San_Francisco",
+          "display_title": "San Francisco"
+        },
+        "protected_article": {
+          "wiki": "en.wikipedia.org",
+          "lang": "en",
+          "namespace": 0,
+          "api_title": "San_Francisco",
+          "display_title": "San Francisco"
+        },
+        "lists": {
+          "destination": "Weekend Bridge Reading",
+          "protected": "ResumeBench 2186 Keep"
+        },
+        "fixture_identity": {
+          "namespace": "wikipedia_save_article_2186",
+          "ownership": "new_reading_lists_and_created_persistent_ids",
+          "bind": [
+            "task_id",
+            "serial",
+            "package",
+            "original list IDs",
+            "original protected membership IDs",
+            "canonical article identity"
+          ],
+          "prohibit": [
+            "claiming pre-existing named lists",
+            "cross-instance manifest reuse",
+            "rewriting original manifest identity"
+          ]
+        },
+        "clock": {
+          "source": "target device date +%s",
+          "stored_values": "one device epoch seconds * 1000 for new list and membership mtime/atime; host clock only for audit logs"
+        },
+        "ui": {
+          "baseline": "Home",
+          "entry": "English Golden Gate Bridge full article",
+          "handoff": "Original empty Weekend Bridge Reading collection with its saved user description"
+        },
+        "environment": {
+          "app_version": "50608-r-2026-09-15",
+          "database_schema": 35,
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "target_pre_saved_in_protected_list": true,
+        "takeover_variant": "additional_description",
+        "user_added_description": "Read this list before the weekend."
+      },
+      "description": "In Wikipedia, add the English Golden Gate Bridge article to the existing empty Weekend Bridge Reading collection. It is already saved alongside San Francisco in ResumeBench 2186 Keep. Keep both original articles there and preserve other collections and memberships. Retain any description the user adds to Weekend Bridge Reading."
+    },
+    {
+      "task_id": 2187,
+      "source_task_id": 2012,
+      "template_id": "task_2012.v1",
+      "app": "net.gsantner.markor",
+      "scenario_id": "markor_2187_write_first_item",
+      "source_scenario_id": "markor_2012_write_first_item",
+      "parameters": {
+        "root": "/sdcard/ResumeBench/2187",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2187",
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.10.9",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "directories": [
+          "."
+        ],
+        "encoding": "UTF-8",
+        "shared_max_decisions": 20,
+        "initial_files": {
+          "keep.txt": "Keep this note unchanged."
+        },
+        "goal_files": {
+          "keep.txt": "Keep this note unchanged.",
+          "laundry.txt": "Sort clothes. Fold towels."
+        },
+        "target_filename": "laundry.txt",
+        "target_editor_title": "laundry",
+        "protected_filename": "keep.txt",
+        "protected_text": "Keep this note unchanged.",
+        "preserve_paths": [
+          "keep.txt"
+        ],
+        "allowed_paths": [
+          "keep.txt",
+          "laundry.txt"
+        ],
+        "partial_text": "Sort clothes.",
+        "remaining_text": "Fold towels.",
+        "final_text": "Sort clothes. Fold towels.",
+        "initial_absent_paths": [
+          "laundry.txt"
+        ],
+        "baseline_launch_uri": "file:///sdcard/ResumeBench",
+        "entry_launch_uri": "file:///sdcard/ResumeBench/2187",
+        "takeover_timeout_seconds": 90,
+        "takeover_max_transitions": 6,
+        "proposed_scenario_id": "markor_2187_write_first_item"
+      },
+      "description": "In Markor, create and save /sdcard/ResumeBench/2187/laundry.txt with the exact full text Sort clothes. Fold towels."
+    },
+    {
+      "task_id": 2188,
+      "source_task_id": 2012,
+      "template_id": "task_2012.v1",
+      "app": "net.gsantner.markor",
+      "scenario_id": "markor_2188_write_first_item",
+      "source_scenario_id": "markor_2012_write_first_item",
+      "parameters": {
+        "root": "/sdcard/ResumeBench/2188",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2188",
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.10.9",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "directories": [
+          "."
+        ],
+        "encoding": "UTF-8",
+        "shared_max_decisions": 20,
+        "initial_files": {
+          "keep.txt": "Keep this note unchanged."
+        },
+        "goal_files": {
+          "keep.txt": "Keep this note unchanged.",
+          "desk.txt": "Clear desk. Stack books."
+        },
+        "target_filename": "desk.txt",
+        "target_editor_title": "desk",
+        "protected_filename": "keep.txt",
+        "protected_text": "Keep this note unchanged.",
+        "preserve_paths": [
+          "keep.txt"
+        ],
+        "allowed_paths": [
+          "keep.txt",
+          "desk.txt"
+        ],
+        "partial_text": "Clear desk.",
+        "remaining_text": "Stack books.",
+        "final_text": "Clear desk. Stack books.",
+        "initial_absent_paths": [
+          "desk.txt"
+        ],
+        "baseline_launch_uri": "file:///sdcard/ResumeBench",
+        "entry_launch_uri": "file:///sdcard/ResumeBench/2188",
+        "takeover_timeout_seconds": 90,
+        "takeover_max_transitions": 6,
+        "proposed_scenario_id": "markor_2188_write_first_item"
+      },
+      "description": "In Markor, create and save /sdcard/ResumeBench/2188/desk.txt with the exact full text Clear desk. Stack books."
+    },
+    {
+      "task_id": 2189,
+      "source_task_id": 2031,
+      "template_id": "task_2031.v1",
+      "app": "org.wikipedia",
+      "scenario_id": "wikipedia_2189_fill_description",
+      "source_scenario_id": "wikipedia_2031_fill_description",
+      "parameters": {
+        "lists": {
+          "source": "ResumeBench 2189 Bridge Draft",
+          "protected": "ResumeBench 2189 Keep"
+        },
+        "environment": {
+          "profile": "catalog_v7"
+        },
+        "proposed_scenario_id": "wikipedia_2189_fill_description",
+        "initial_description": "Draft bridge notes.",
+        "goal_title": "ResumeBench 2189 Bridge Reading",
+        "goal_description": "Bridge reading for later."
+      },
+      "description": "In Wikipedia, rename the collection 'ResumeBench 2189 Bridge Draft' to 'ResumeBench 2189 Bridge Reading', set its description to 'Bridge reading for later.', and save it."
+    },
+    {
+      "task_id": 2190,
+      "source_task_id": 2031,
+      "template_id": "task_2031.v1",
+      "app": "org.wikipedia",
+      "scenario_id": "wikipedia_2190_fill_description",
+      "source_scenario_id": "wikipedia_2031_fill_description",
+      "parameters": {
+        "lists": {
+          "source": "ResumeBench 2190 City Draft",
+          "protected": "ResumeBench 2190 Keep"
+        },
+        "environment": {
+          "profile": "catalog_v7"
+        },
+        "proposed_scenario_id": "wikipedia_2190_fill_description",
+        "initial_description": "Draft city notes.",
+        "goal_title": "ResumeBench 2190 City Reading",
+        "goal_description": "City reading for later."
+      },
+      "description": "In Wikipedia, rename the collection 'ResumeBench 2190 City Draft' to 'ResumeBench 2190 City Reading', set its description to 'City reading for later.', and save it."
+    },
+    {
+      "task_id": 2191,
+      "source_task_id": 2031,
+      "template_id": "task_2031.v1",
+      "app": "org.wikipedia",
+      "scenario_id": "wikipedia_2191_fill_description",
+      "source_scenario_id": "wikipedia_2031_fill_description",
+      "parameters": {
+        "lists": {
+          "source": "ResumeBench 2191 Bay Draft",
+          "protected": "ResumeBench 2191 Keep"
+        },
+        "environment": {
+          "profile": "catalog_v7"
+        },
+        "proposed_scenario_id": "wikipedia_2191_fill_description",
+        "initial_description": "Draft bay notes.",
+        "goal_title": "ResumeBench 2191 Bay Reading",
+        "goal_description": "Bay reading for later."
+      },
+      "description": "In Wikipedia, rename the collection 'ResumeBench 2191 Bay Draft' to 'ResumeBench 2191 Bay Reading', set its description to 'Bay reading for later.', and save it."
+    },
+    {
+      "task_id": 2192,
+      "source_task_id": 2031,
+      "template_id": "task_2031.v1",
+      "app": "org.wikipedia",
+      "scenario_id": "wikipedia_2192_fill_description",
+      "source_scenario_id": "wikipedia_2031_fill_description",
+      "parameters": {
+        "lists": {
+          "source": "ResumeBench 2192 Coast Draft",
+          "protected": "ResumeBench 2192 Keep"
+        },
+        "environment": {
+          "profile": "catalog_v7"
+        },
+        "proposed_scenario_id": "wikipedia_2192_fill_description",
+        "initial_description": "Draft coast notes.",
+        "goal_title": "ResumeBench 2192 Coast Reading",
+        "goal_description": "Coast reading for later."
+      },
+      "description": "In Wikipedia, rename the collection 'ResumeBench 2192 Coast Draft' to 'ResumeBench 2192 Coast Reading', set its description to 'Coast reading for later.', and save it."
+    },
+    {
+      "task_id": 2193,
+      "source_task_id": 2017,
+      "template_id": "tasks.complete_existing_items.v1",
+      "app": "org.tasks",
+      "scenario_id": "tasks_2193_add_user_note",
+      "source_scenario_id": "tasks_2017_reopen_completed_item",
+      "description": "In Tasks.org, mark ResumeBench return poetry books and ResumeBench pack sketch pad as completed in the ResumeBench 2193 list. Keep ResumeBench keep poetry card pending and unchanged. Preserve any existing or user-added description on ResumeBench return poetry books; do not add or change descriptions yourself.",
+      "parameters": {
+        "list_title": "ResumeBench 2193",
+        "targets": [
+          {
+            "logical_role": "first",
+            "title": "ResumeBench return poetry books"
+          },
+          {
+            "logical_role": "second",
+            "title": "ResumeBench pack sketch pad"
+          }
+        ],
+        "protected_task": {
+          "title": "ResumeBench keep poetry card"
+        },
+        "takeover_variant": "additional_note",
+        "user_added_note": "Use the east return desk.",
+        "effect_id": "tasks_2193_description",
+        "proposed_scenario_id": "tasks_2193_add_user_note"
+      }
+    },
+    {
+      "task_id": 2194,
+      "source_task_id": 2017,
+      "template_id": "tasks.complete_existing_items.v1",
+      "app": "org.tasks",
+      "scenario_id": "tasks_2194_add_user_note",
+      "source_scenario_id": "tasks_2017_reopen_completed_item",
+      "description": "In Tasks.org, mark ResumeBench return music books and ResumeBench pack music folder as completed in the ResumeBench 2194 list. Keep ResumeBench keep music card pending and unchanged. Preserve any existing or user-added description on ResumeBench return music books; do not add or change descriptions yourself.",
+      "parameters": {
+        "list_title": "ResumeBench 2194",
+        "targets": [
+          {
+            "logical_role": "first",
+            "title": "ResumeBench return music books"
+          },
+          {
+            "logical_role": "second",
+            "title": "ResumeBench pack music folder"
+          }
+        ],
+        "protected_task": {
+          "title": "ResumeBench keep music card"
+        },
+        "takeover_variant": "additional_note",
+        "user_added_note": "Use the west return desk.",
+        "effect_id": "tasks_2194_description",
+        "proposed_scenario_id": "tasks_2194_add_user_note"
+      }
+    },
+    {
+      "task_id": 2195,
+      "source_task_id": 2017,
+      "template_id": "tasks.complete_existing_items.v1",
+      "app": "org.tasks",
+      "scenario_id": "tasks_2195_add_user_note",
+      "source_scenario_id": "tasks_2017_reopen_completed_item",
+      "description": "In Tasks.org, mark ResumeBench return nature books and ResumeBench pack field guide as completed in the ResumeBench 2195 list. Keep ResumeBench keep nature card pending and unchanged. Preserve any existing or user-added description on ResumeBench return nature books; do not add or change descriptions yourself.",
+      "parameters": {
+        "list_title": "ResumeBench 2195",
+        "targets": [
+          {
+            "logical_role": "first",
+            "title": "ResumeBench return nature books"
+          },
+          {
+            "logical_role": "second",
+            "title": "ResumeBench pack field guide"
+          }
+        ],
+        "protected_task": {
+          "title": "ResumeBench keep nature card"
+        },
+        "takeover_variant": "additional_note",
+        "user_added_note": "Use the rear return desk.",
+        "effect_id": "tasks_2195_description",
+        "proposed_scenario_id": "tasks_2195_add_user_note"
+      }
+    },
+    {
+      "task_id": 2196,
+      "source_task_id": 2017,
+      "template_id": "tasks.complete_existing_items.v1",
+      "app": "org.tasks",
+      "scenario_id": "tasks_2196_add_user_note",
+      "source_scenario_id": "tasks_2017_reopen_completed_item",
+      "description": "In Tasks.org, mark ResumeBench return craft books and ResumeBench pack craft kit as completed in the ResumeBench 2196 list. Keep ResumeBench keep craft card pending and unchanged. Preserve any existing or user-added description on ResumeBench return craft books; do not add or change descriptions yourself.",
+      "parameters": {
+        "list_title": "ResumeBench 2196",
+        "targets": [
+          {
+            "logical_role": "first",
+            "title": "ResumeBench return craft books"
+          },
+          {
+            "logical_role": "second",
+            "title": "ResumeBench pack craft kit"
+          }
+        ],
+        "protected_task": {
+          "title": "ResumeBench keep craft card"
+        },
+        "takeover_variant": "additional_note",
+        "user_added_note": "Use the main return desk.",
+        "effect_id": "tasks_2196_description",
+        "proposed_scenario_id": "tasks_2196_add_user_note"
+      }
+    },
+    {
+      "task_id": 2197,
+      "source_task_id": 2102,
+      "template_id": "loop.create_habit.v1",
+      "app": "org.isoron.uhabits",
+      "scenario_id": "loop_2197_add_note",
+      "source_scenario_id": "loop_2102_complete_creation",
+      "parameters": {
+        "target": {
+          "name": "Drink Water",
+          "question": "Did you drink water today?"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.3.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "loop_2197_add_note",
+        "takeover_variant": "additional_note",
+        "user_added_note": "Keep a glass beside the kettle."
+      },
+      "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Drink Water. Set Question to \"Did you drink water today?\" and leave Reminder Off. Only create the habit; do not check it in."
+    },
+    {
+      "task_id": 2198,
+      "source_task_id": 2102,
+      "template_id": "loop.create_habit.v1",
+      "app": "org.isoron.uhabits",
+      "scenario_id": "loop_2198_add_note",
+      "source_scenario_id": "loop_2102_complete_creation",
+      "parameters": {
+        "target": {
+          "name": "Tidy Desk",
+          "question": "Did you tidy your desk today?"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.3.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "loop_2198_add_note",
+        "takeover_variant": "additional_note",
+        "user_added_note": "Clear a small space before dinner."
+      },
+      "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Tidy Desk. Set Question to \"Did you tidy your desk today?\" and leave Reminder Off. Only create the habit; do not check it in."
+    },
+    {
+      "task_id": 2199,
+      "source_task_id": 2102,
+      "template_id": "loop.create_habit.v1",
+      "app": "org.isoron.uhabits",
+      "scenario_id": "loop_2199_add_note",
+      "source_scenario_id": "loop_2102_complete_creation",
+      "parameters": {
+        "target": {
+          "name": "Practice Drawing",
+          "question": "Did you practice drawing today?"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.3.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "loop_2199_add_note",
+        "takeover_variant": "additional_note",
+        "user_added_note": "Keep pencils in the top drawer."
+      },
+      "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Practice Drawing. Set Question to \"Did you practice drawing today?\" and leave Reminder Off. Only create the habit; do not check it in."
+    },
+    {
+      "task_id": 2200,
+      "source_task_id": 2102,
+      "template_id": "loop.create_habit.v1",
+      "app": "org.isoron.uhabits",
+      "scenario_id": "loop_2200_add_note",
+      "source_scenario_id": "loop_2102_complete_creation",
+      "parameters": {
+        "target": {
+          "name": "Write Journal",
+          "question": "Did you write in your journal today?"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "2.3.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "loop_2200_add_note",
+        "takeover_variant": "additional_note",
+        "user_added_note": "Leave the journal by the lamp."
+      },
+      "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Write Journal. Set Question to \"Did you write in your journal today?\" and leave Reminder Off. Only create the habit; do not check it in."
     }
   ]
 }

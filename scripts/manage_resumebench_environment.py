@@ -28,7 +28,7 @@ def parser():
         command.add_argument("--timeout", type=int, default=180)
         if name == "create":
             command.add_argument("--profile", choices=BASELINE_PROFILES, default="pilot_v1",
-                                 help="Versioned public-state contract: catalog_v1=28, catalog_v2=34, catalog_v3=46, catalog_v4=54, catalog_v5=66 task instances; online_v1=2054-2057, online_v2=2054-2061, online_v3=2054-2069; browser_podcast_v1=2082-2085, browser_podcast_v2=2082-2089, browser_podcast_v3=2082-2093, browser_podcast_v4=2082-2097; reading_translation_offline_v1=2098-2101, reading_translation_offline_v2=2098-2101+2106-2109, reading_translation_offline_v3=2098-2101+2106-2109+2114-2117; habit_weather_v1=2102-2105, habit_weather_v2=2102-2105+2110-2113, habit_weather_v3=2102-2105+2110-2113+2118-2121")
+                                 help="Versioned public-state contract: catalog_v1=28, catalog_v2=34, catalog_v3=46, catalog_v4=54, catalog_v5=66, catalog_v6=74, catalog_v7=80, catalog_v8=84, catalog_v9=96, catalog_v10=100, catalog_v11=109, catalog_v12=121, catalog_v13=131 task instances; online_v1=2054-2057, online_v2=2054-2061, online_v3=2054-2069; browser_podcast_v1=2082-2085, browser_podcast_v2=2082-2089, browser_podcast_v3=2082-2093, browser_podcast_v4=2082-2097; reading_translation_offline_v1=2098-2101, reading_translation_offline_v2=2098-2101+2106-2109, reading_translation_offline_v3=2098-2101+2106-2109+2114-2117, reading_translation_offline_v4=2098-2101+2106-2109+2114-2117+2130-2133; habit_weather_v1=2102-2105, habit_weather_v2=2102-2105+2110-2113, habit_weather_v3=2102-2105+2110-2113+2118-2121, habit_weather_v4=2102-2105+2110-2113+2118-2121+2134-2135; habit_weather_v5=habit_weather_v4+2161; habit_weather_v6=habit_weather_v5+2170-2172; habit_weather_v7=habit_weather_v6+2197-2200")
             command.add_argument("--baseline-id", required=True)
             command.add_argument("--snapshot-name", required=True)
             command.add_argument("--avd-dir", type=Path, required=True)
@@ -37,7 +37,7 @@ def parser():
         elif name == "promote":
             command.add_argument("--baseline", type=Path, required=True,
                                  help="Existing immutable compatible manifest to restore and fully verify")
-            command.add_argument("--profile", choices=["online_v2", "online_v3", "catalog_v5", "browser_podcast_v2", "browser_podcast_v3", "browser_podcast_v4", "reading_translation_offline_v2", "reading_translation_offline_v3", "habit_weather_v2", "habit_weather_v3"], required=True)
+            command.add_argument("--profile", choices=["online_v2", "online_v3", "catalog_v5", "catalog_v6", "catalog_v7", "catalog_v8", "catalog_v9", "catalog_v10", "catalog_v11", "catalog_v12", "catalog_v13", "browser_podcast_v2", "browser_podcast_v3", "browser_podcast_v4", "reading_translation_offline_v2", "reading_translation_offline_v3", "reading_translation_offline_v4", "habit_weather_v2", "habit_weather_v3", "habit_weather_v4", "habit_weather_v5", "habit_weather_v6", "habit_weather_v7"], required=True)
             command.add_argument("--baseline-id", required=True)
             command.add_argument("--output", type=Path, required=True)
         else:

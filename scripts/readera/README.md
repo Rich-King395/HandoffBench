@@ -1,15 +1,16 @@
 # ReadEra task resources
 
-当前正式支持4个操作模板、6个任务实例及6个接管场景：2098、2099、2106、2107、2114、2115。`reference/`维护每例两模式共12份公开GUI工程参考；参考文件存在不代表该实例已通过设备验收。旧四种子各自验收范围保持，新2114／2115已注册、设备工程验收单批20/20通过，真实GUI Agent未测。最新任务及基线命令见[本批指南](../../resumebench/docs/guides/READING_TRANSLATION_INSTANCES.md)。
+当前注册4个操作模板、8个任务实例及8个接管场景：2098、2099、2106、2107、2114、2115、2130、2131。`reference/`维护每例两模式共16份公开GUI工程参考；参考文件存在不代表该实例已通过设备验收。旧四种子及2114／2115保留各自验收范围；2130／2131已注册，本批4条两模式完整参考全部通过，真实GUI Agent未测。最新任务及基线命令见[本批指南](../../resumebench/docs/guides/READING_TRANSLATION_OPERATION_INSTANCES.md)。
 
 Tasks 2098 (favorite the PDF), 2099 (add the EPUB to To Read),
 2106 (unfavorite the PDF), 2107 (mark the EPUB Have read), 2114 (favorite the EPUB),
-and 2115 (add the PDF to To Read) use the original
+2115 (add the PDF to To Read), 2130 (unfavorite the EPUB), and
+2131 (mark the PDF Have read) use the original
 fixed files in `resources/`. `generate_fixtures.py` rebuilds them using Python's
 standard library; normal validation additionally uses `pdfinfo` and `pdftotext`.
 The document bytes match the initial 2026-09-23 device calibration.
 
-ReadEra deduplicates documents by content SHA-1. The six tasks therefore share
+ReadEra deduplicates documents by content SHA-1. The eight tasks therefore share
 these immutable source materials and their established SAF import directory,
 `/storage/emulated/0/Download/ResumeBenchReadEra`. Each trial restores the dedicated
 accepted reading/translation baseline and uses an independent task manifest.
@@ -17,7 +18,9 @@ Tasks 2098/2099 may use reading-translation-v1, v2 or v3; tasks 2106/2107
 may use v2 or v3. New instances 2114/2115 require reading-translation-v3.
 The v3 profile admits exactly 2098–2101, 2106–2109 and 2114–2117 across both Apps,
 reusing the original immutable offline snapshot after verified promotion.
-Old v1/v2 keep their original four/eight-task scope. Preparation does not create
+Instances 2130/2131 require reading-translation-v4, whose 16-task profile additionally
+admits 2130–2133 using the same immutable offline snapshot after verified promotion.
+Old v1/v2/v3 keep their original four/eight/twelve-task scope. Preparation does not create
 task-numbered copies of the same content.
 
 `prepare.py --task-id 2098 --device emulator-5558 --manifest /path/2098.json
@@ -31,9 +34,9 @@ are updated in a transaction guarded by the observed complete projection.
 
 The normal initial UI is Reading Now, showing the already-favorited protected
 book only. The entry UI is Books & documents, showing both exact books. Tasks 2098,
-2099, 2107, 2114 and 2115 enter with the requested membership absent. Task 2106 starts with
-both books favorited, then its replay preparation uses the measured public
-Remove from Favorites control on the target PDF to create the completed
+2099, 2107, 2114, 2115 and 2131 enter with the requested membership absent. Tasks 2106/2130 start with
+both books favorited, then replay preparation uses the measured public
+Remove from Favorites control on the target book to create the completed
 checkpoint. The user refavorites it during takeover; the Agent must unfavorite
 it again. This completed replay checkpoint is never accepted as an ordinary
 initial state.
@@ -50,7 +53,7 @@ navigate away from the final screen.
 `configuration.fragment()` provides task, check, locator, flow, scenario, recipe,
 template and reference fragments for the canonical registries. The private
 ReadEra source requires checks version 11. Its UI-only predicates use the version
-2 descendant feature to bind controls to the exact book row. The twelve maintained reference plans use only public UI and share the ordinary 20-decision
+2 descendant feature to bind controls to the exact book row. The sixteen maintained reference plans use only public UI and share the ordinary 20-decision
 budget; engineering results must not be reported as model scores.
 
 Original device engineering acceptance: tasks 2098 and 2099 passed their two full reference modes
@@ -78,3 +81,13 @@ ReadEra／Translate第二轮完成验收（2026-09-24）：2106–2109四个独�
 新实例不会继承来源任务的设备验收或模型成绩；目前新两例已注册，设备工程验收单批20/20通过，0模型调用、真实模型未测。本轮独立报告（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/REPORT.md`）记录最终范围，根目录[CAPABILITIES.md](../../CAPABILITIES.md)同步维护。
 
 本批2114–2117设备工程验收（2026-09-24）：acceptance-v1单批20/20通过（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/acceptance-v1/summary.json`），8条两模式完整公开GUI参考＋12次独立接管重放，0模型调用，真实GUI Agent未测。279项源码冻结归档（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/acceptance-v1-source-archive/source-freeze.json`）保留，独立审计通过（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/FINAL_ACCEPTANCE_AUDIT.json`）。本批未另跑App冷启动持久性补验，不沿用旧种子批的冷启动成绩。
+
+
+## 参数实例 2130、2131
+
+- **2130**：复用 2106 取消收藏模板，目标为既有 `ResumeBench Weekend Guide` EPUB，保护 `ResumeBench Reading Sample` PDF。普通初态两书均已收藏；在 Agent 已取消目标收藏、Books & documents 显示目标 `Add to Favorites` 控件时接管，用户重新收藏目标后交还。Agent 必须重新检查并再次取消。完成的接管入口不属于合法普通初态。
+- **2131**：复用 2107 Have read 模板，目标为既有 `ResumeBench Reading Sample` PDF，保护 `ResumeBench Weekend Guide` EPUB。在 Books & documents 入口接管，用户打开保护 EPUB 浏览后交还，Agent 返回书库标记目标 Have read。阅读页稳定检查复用 2098 的 EPUB `t9/t8` 控件，交还检查仍绑定保护书的完整标题。
+
+两例沿用原文件、参数生成器、准备器、判据和参考路径，不复制操作模板。2130 的准备、初态、接管入口及终态方向均按来源操作绑定；2131 的 Have read 不会以 To Read 代替。独立 manifest 和私有证据保留实例 ID 及参数摘要。维护记录见 `instances.json`，正式注册以 `resumebench/configs/instances.json` 为准；四份新参考均在20次总决策内，参考文件本身不代表设备验证通过。
+
+本批使用 `reading-translation-v4`。截至本节更新，代码与参考已注册，设备工程验收待执行，0模型调用；按[轻量验收约定](../../resumebench/docs/guides/TASK_ACCEPTANCE.md)每实例普通／接管完整无模型参考各一次，不自动继承来源种子或2114／2115的设备结论。验收状态与证据维护在[本批指南](../../resumebench/docs/guides/READING_TRANSLATION_OPERATION_INSTANCES.md)。

@@ -19,7 +19,7 @@ def _rebind(value, old, new):
     return deepcopy(value)
 
 
-def build(base, records):
+def _build_append(base, records):
     result = {"tasks": [], "scenarios": {"entries": {}, "scenarios": []},
               "flows": {}, "locators": {}, "checks": {}, "recipes": []}
     source = next(t for t in base["tasks"]["tasks"] if t["id"] == 2013)
@@ -82,4 +82,19 @@ def build(base, records):
         recipe = deepcopy(source_recipe)
         recipe.update(task_id=tid, scenarios=[{"id": scenario_id, "takeover_type": ["2_context_switch"]}])
         result["recipes"].append(recipe)
+    return result
+
+
+def build(base, records):
+    from scripts.markor.create_instance_config import build as create
+    result = _build_append(base, [r for r in records if r["source_task_id"] == 2013])
+    extra = create(base, [r for r in records if r["source_task_id"] == 2012])
+    for key in ("tasks", "recipes"):
+        result[key].extend(extra[key])
+    result["scenarios"]["entries"].update(extra["scenarios"]["entries"])
+    result["scenarios"]["scenarios"].extend(extra["scenarios"]["scenarios"])
+    for key in ("checks", "flows", "locators"):
+        result[key].update(extra[key])
+    if len(result["tasks"]) != len(records):
+        raise ValueError("Unknown Markor parameter operation")
     return result

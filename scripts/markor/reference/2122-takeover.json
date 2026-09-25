@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "task_id": 2122,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_instance_directory",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/opoc_filesystem_item__title",
+          "text": "2122"
+        }
+      }
+    },
+    {
+      "name": "complete_body",
+      "action": {
+        "action": "text",
+        "input_text": " Buy bread.",
+        "wait_seconds": 2
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+          "text": "Buy milk."
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/note__activity__text_note_title",
+              "text": "shopping"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "save_complete_body",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 2
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "net.gsantner.markor:id/action_save",
+          "enabled": "true"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+              "text": "Buy milk. Buy bread."
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "finish_saved_note",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+              "text": "Buy milk. Buy bread."
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "net.gsantner.markor:id/action_save",
+              "enabled": "false"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "scenario_id": "markor_2122_write_first_item"
+}

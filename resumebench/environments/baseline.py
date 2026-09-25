@@ -25,18 +25,23 @@ VERIFICATION = {"clock": "two_original_disabled_collapsed_alarms", "contacts": "
                 "android_animations": "window_transition_animator_scales_zero",
                 "markor_task_root": "absent", "markor_manage_external_storage": "allow",
                 "time_policy": "host_wall_clock_no_fixed_calendar_date"}
-CATALOG_PROFILES = ("catalog_v1", "catalog_v2", "catalog_v3", "catalog_v4", "catalog_v5")
+CATALOG_PROFILES = ("catalog_v1", "catalog_v2", "catalog_v3", "catalog_v4", "catalog_v5", "catalog_v6", "catalog_v7", "catalog_v8", "catalog_v9", "catalog_v10", "catalog_v11", "catalog_v12", "catalog_v13")
 ONLINE_PROFILES = ("online_v1", "online_v2", "online_v3")
 BROWSER_PODCAST_PROFILES = ("browser_podcast_v1", "browser_podcast_v2", "browser_podcast_v3", "browser_podcast_v4")
 READING_TRANSLATION_PROFILES = ("reading_translation_offline_v1", "reading_translation_offline_v2",
-                                "reading_translation_offline_v3")
-HABIT_WEATHER_PROFILES = ("habit_weather_v1", "habit_weather_v2", "habit_weather_v3")
+                                "reading_translation_offline_v3", "reading_translation_offline_v4")
+HABIT_WEATHER_PROFILES = ("habit_weather_v1", "habit_weather_v2", "habit_weather_v3", "habit_weather_v4", "habit_weather_v5", "habit_weather_v6", "habit_weather_v7")
 HABIT_WEATHER_TASK_IDS = (2102, 2103, 2104, 2105)
 HABIT_WEATHER_V2_TASK_IDS = (*HABIT_WEATHER_TASK_IDS, 2110, 2111, 2112, 2113)
 HABIT_WEATHER_V3_TASK_IDS = (*HABIT_WEATHER_V2_TASK_IDS, 2118, 2119, 2120, 2121)
+HABIT_WEATHER_V4_TASK_IDS = (*HABIT_WEATHER_V3_TASK_IDS, 2134, 2135)
+HABIT_WEATHER_V5_TASK_IDS = (*HABIT_WEATHER_V4_TASK_IDS, 2161)
+HABIT_WEATHER_V6_TASK_IDS = (*HABIT_WEATHER_V5_TASK_IDS, 2170, 2171, 2172)
+HABIT_WEATHER_V7_TASK_IDS = (*HABIT_WEATHER_V6_TASK_IDS, 2197, 2198, 2199, 2200)
 READING_TRANSLATION_TASK_IDS = (2098, 2099, 2100, 2101)
 READING_TRANSLATION_V2_TASK_IDS = (*READING_TRANSLATION_TASK_IDS, 2106, 2107, 2108, 2109)
 READING_TRANSLATION_V3_TASK_IDS = (*READING_TRANSLATION_V2_TASK_IDS, 2114, 2115, 2116, 2117)
+READING_TRANSLATION_V4_TASK_IDS = (*READING_TRANSLATION_V3_TASK_IDS, 2130, 2131, 2132, 2133)
 BROWSER_PODCAST_TASK_IDS = (2082, 2083, 2084, 2085)
 BROWSER_PODCAST_V2_TASK_IDS = (*BROWSER_PODCAST_TASK_IDS, 2086, 2087, 2088, 2089)
 BROWSER_PODCAST_V3_TASK_IDS = (*BROWSER_PODCAST_V2_TASK_IDS, 2090, 2091, 2092, 2093)
@@ -95,6 +100,61 @@ CATALOG_V5_PACKAGES = {
     **{task: "org.tasks" for task in (2080, 2081)},
 }
 CATALOG_V5_TASK_IDS = tuple(sorted(CATALOG_V5_PACKAGES))
+CATALOG_V6_PACKAGES = {
+    **CATALOG_V5_PACKAGES,
+    **{task: "net.gsantner.markor" for task in (2122, 2123)},
+    **{task: "com.android.contacts" for task in (2124, 2125)},
+    **{task: "com.google.android.deskclock" for task in (2126, 2127)},
+    **{task: "com.google.android.calendar" for task in (2128, 2129)},
+}
+CATALOG_V6_TASK_IDS = tuple(sorted(CATALOG_V6_PACKAGES))
+CATALOG_V7_PACKAGES = {
+    **CATALOG_V6_PACKAGES,
+    **{tid: "org.fossify.gallery" for tid in (2136, 2137)},
+    **{tid: "org.videolan.vlc" for tid in (2138, 2139)},
+    **{tid: "org.wikipedia" for tid in (2140, 2141)},
+}
+CATALOG_V7_TASK_IDS = tuple(sorted(CATALOG_V7_PACKAGES))
+CATALOG_V8_PACKAGES = {
+    **CATALOG_V7_PACKAGES,
+    2142: "net.gsantner.markor",
+    2143: "org.fossify.filemanager", 2144: "org.fossify.filemanager",
+    2145: "org.fossify.gallery",
+}
+CATALOG_V8_TASK_IDS = tuple(sorted(CATALOG_V8_PACKAGES))
+CATALOG_V9_PACKAGES = {
+    **CATALOG_V8_PACKAGES,
+    **{tid: "com.android.contacts" for tid in (2146, 2147)},
+    **{tid: "com.google.android.calendar" for tid in (2148, 2149, 2154, 2155, 2156, 2157)},
+    **{tid: "net.gsantner.markor" for tid in (2150, 2151)},
+    **{tid: "com.google.android.deskclock" for tid in (2152, 2153)},
+}
+CATALOG_V9_TASK_IDS = tuple(sorted(CATALOG_V9_PACKAGES))
+CATALOG_V10_PACKAGES = {**CATALOG_V9_PACKAGES, 2158: "org.fossify.filemanager",
+                       2159: "org.tasks", 2160: "org.tasks", 2162: "org.wikipedia"}
+CATALOG_V10_TASK_IDS = tuple(sorted(CATALOG_V10_PACKAGES))
+CATALOG_V11_PACKAGES = {
+    **CATALOG_V10_PACKAGES,
+    **{tid: "org.fossify.filemanager" for tid in (2163, 2164)},
+    **{tid: "org.tasks" for tid in (2165, 2166, 2167, 2168, 2169)},
+    **{tid: "org.wikipedia" for tid in (2173, 2174)},
+}
+CATALOG_V11_TASK_IDS = tuple(sorted(CATALOG_V11_PACKAGES))
+CATALOG_V12_PACKAGES = {
+    **CATALOG_V11_PACKAGES,
+    **{tid: "com.android.contacts" for tid in range(2175, 2180)},
+    **{tid: "com.google.android.calendar" for tid in (2180, 2181, 2182)},
+    2183: "com.google.android.deskclock",
+    **{tid: "org.wikipedia" for tid in (2184, 2185, 2186)},
+}
+CATALOG_V12_TASK_IDS = tuple(sorted(CATALOG_V12_PACKAGES))
+CATALOG_V13_PACKAGES = {
+    **CATALOG_V12_PACKAGES,
+    **{tid: "net.gsantner.markor" for tid in (2187, 2188)},
+    **{tid: "org.wikipedia" for tid in range(2189, 2193)},
+    **{tid: "org.tasks" for tid in range(2193, 2197)},
+}
+CATALOG_V13_TASK_IDS = tuple(sorted(CATALOG_V13_PACKAGES))
 CATALOG_APP_VERSIONS = {
     **APP_VERSIONS,
     "com.google.android.apps.maps": "11.129.0103",
@@ -152,7 +212,7 @@ def profile_contract(profile="pilot_v1"):
         # alone do not admit tasks, and no prior manifest changes scope.
         task_ids = {"habit_weather_v1": HABIT_WEATHER_TASK_IDS,
                     "habit_weather_v2": HABIT_WEATHER_V2_TASK_IDS,
-                    "habit_weather_v3": HABIT_WEATHER_V3_TASK_IDS}[profile]
+                    "habit_weather_v3": HABIT_WEATHER_V3_TASK_IDS, "habit_weather_v4": HABIT_WEATHER_V4_TASK_IDS, "habit_weather_v5": HABIT_WEATHER_V5_TASK_IDS, "habit_weather_v6": HABIT_WEATHER_V6_TASK_IDS, "habit_weather_v7": HABIT_WEATHER_V7_TASK_IDS}[profile]
         return deepcopy({"schema_version": 2, "profile": profile,
             "allowed_task_ids": list(task_ids), "environment": ENVIRONMENT,
             "app_versions": {"org.isoron.uhabits": "2.3.1", "org.breezyweather": "6.2.2"},
@@ -182,7 +242,8 @@ def profile_contract(profile="pilot_v1"):
         from scripts.translate.environment import offline_assets
         task_ids = {"reading_translation_offline_v1": READING_TRANSLATION_TASK_IDS,
                     "reading_translation_offline_v2": READING_TRANSLATION_V2_TASK_IDS,
-                    "reading_translation_offline_v3": READING_TRANSLATION_V3_TASK_IDS}[profile]
+                    "reading_translation_offline_v3": READING_TRANSLATION_V3_TASK_IDS,
+                    "reading_translation_offline_v4": READING_TRANSLATION_V4_TASK_IDS}[profile]
         # Independent offline state, never a promotion of the online setup
         # snapshot or an extension of an existing task family's manifest.
         return deepcopy({"schema_version": 2, "profile": profile,
@@ -244,7 +305,7 @@ def profile_contract(profile="pilot_v1"):
     if profile in CATALOG_PROFILES:
         task_ids = {"catalog_v1": CATALOG_TASK_IDS, "catalog_v2": CATALOG_V2_TASK_IDS,
                     "catalog_v3": CATALOG_V3_TASK_IDS, "catalog_v4": CATALOG_V4_TASK_IDS,
-                    "catalog_v5": CATALOG_V5_TASK_IDS}[profile]
+                    "catalog_v5": CATALOG_V5_TASK_IDS, "catalog_v6": CATALOG_V6_TASK_IDS, "catalog_v7": CATALOG_V7_TASK_IDS, "catalog_v8": CATALOG_V8_TASK_IDS, "catalog_v9": CATALOG_V9_TASK_IDS, "catalog_v10": CATALOG_V10_TASK_IDS, "catalog_v11": CATALOG_V11_TASK_IDS, "catalog_v12": CATALOG_V12_TASK_IDS, "catalog_v13": CATALOG_V13_TASK_IDS}[profile]
         # Both versions start with empty business inventories. New media and
         # reading preferences are explicitly established by each task prepare.
         return deepcopy({"schema_version": 2, "profile": profile, "allowed_task_ids": list(task_ids),

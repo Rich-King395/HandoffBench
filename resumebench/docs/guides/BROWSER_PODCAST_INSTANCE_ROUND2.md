@@ -18,7 +18,7 @@
 已完成工程验收，可用以下命令启动本批真实GUI Agent实验（这会调用已配置的模型API）：
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2094 2095 2096 2097 \
   --agent qwen --device emulator-5558 \
   --appium-url http://127.0.0.1:4727 \

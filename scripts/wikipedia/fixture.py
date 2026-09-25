@@ -21,9 +21,9 @@ import tempfile
 
 from resumebench.evaluation.apps.wikipedia_evidence import (
     DATABASE, PACKAGE, SCHEMA, SCHEMA_VERSION, TASKS, LIST_FIELDS,
-    task_article, instance_parameters_sha256,
+    task_article, instance_parameters_sha256, user_description_parameters,
     article_key, business_inventory, columns, fixture_valid,
-    fixture_articles, METADATA_INITIAL_DESCRIPTION, METADATA_GOAL_TITLE, METADATA_GOAL_DESCRIPTION,
+    fixture_articles, operation_source, metadata_parameters,
     read_wikipedia_snapshot, validate_wikipedia_snapshot,
 )
 
@@ -113,8 +113,8 @@ def seed_operations(snapshot, task_id, *, timestamp_ms):
     now, lists, pages = timestamp_ms, [], []
     for offset, (role, title) in enumerate(TASKS[task_id].items()):
         owned = fresh_list(next_list + offset, title, now)
-        if task_id == 2031 and role == 'source':
-            owned['description'] = METADATA_INITIAL_DESCRIPTION
+        if operation_source(task_id) == 2031 and role == 'source':
+            owned['description'] = metadata_parameters(task_id)['initial_description']
         lists.append(owned)
         articles = fixture_articles(task_id, role)
         for article in articles:
@@ -189,13 +189,20 @@ def restore_operations(snapshot, manifest, *, cleanup=False):
     _manifest_snapshot(manifest)
     if snapshot['task_id'] != manifest['task_id']:
         raise FixtureError('manifest_task_mismatch')
-    if manifest['task_id'] in (2031, 2032, 2033):
+    if operation_source(manifest['task_id']) in (2031, 2032, 2033):
         return _restore_round2(snapshot, manifest, cleanup=cleanup)
     target = task_article(manifest['task_id'])
     ids = {row['id'] for row in manifest['lists']}
+    description_variant = user_description_parameters(manifest['task_id'])
     for owned in manifest['lists']:
         matches = [row for row in tables['ReadingList'] if row['id'] == owned['id']]
-        if len(matches) != 1 or any(matches[0][k] != owned[k] for k in LIST_FIELDS):
+        if len(matches) != 1:
+            raise FixtureError('owned_list_identity_or_fields_changed')
+        allowed_description = (description_variant is not None
+            and owned['listTitle'] == TASKS[manifest['task_id']]['destination'])
+        if any(matches[0][key] != owned[key] for key in ('id', 'listTitle')) or (
+                matches[0]['description'] not in {owned['description'], description_variant['user_added_description']}
+                if allowed_description else matches[0]['description'] != owned['description']):
             raise FixtureError('owned_list_identity_or_fields_changed')
     unrelated = {table: [deepcopy(row) for row in rows if row['id' if table == 'ReadingList' else 'listId'] not in ids]
                  for table, rows in tables.items()}
@@ -248,6 +255,13 @@ def restore_operations(snapshot, manifest, *, cleanup=False):
         operations.append(f'DELETE FROM ReadingList WHERE id IN ({owned_ids});')
         expected['tables']['ReadingList'] = deepcopy(unrelated['ReadingList'])
     else:
+        # A declared additional-description variant also restores its one
+        # owned description. Do not authorize arbitrary renamed/protected lists.
+        if description_variant is not None:
+            owned = next(row for row in manifest['lists'] if row['id'] == destination)
+            operations.append('UPDATE ReadingList SET description=' + literal(owned['description'])
+                              + ' WHERE id=' + str(destination) + ';')
+            next(row for row in expected['tables']['ReadingList'] if row['id'] == destination)['description'] = owned['description']
         # Preserve list bookkeeping observed immediately before the write. Only
         # fixture-owned memberships are restored to their original persistent IDs.
         operations.extend(insert_sql('ReadingListPage', row) for row in manifest['pages'])
@@ -278,15 +292,15 @@ def _restore_round2(snapshot, manifest, *, cleanup):
     source_rows = [r for r in current['ReadingList'] if r['id'] == source_id]
     source_pages = [r for r in current['ReadingListPage'] if r['listId'] == source_id]
     initial_pages = [r for r in baseline['ReadingListPage'] if r['listId'] == source_id]
-    if task_id == 2032 and not source_rows:
+    if operation_source(task_id) == 2032 and not source_rows:
         if source_pages:
             raise FixtureError('deleted_source_has_active_memberships')
     else:
         if len(source_rows) != 1 or source_pages != initial_pages:
             raise FixtureError('owned_source_identity_or_memberships_changed')
         row = source_rows[0]
-        titles = {source['listTitle'], METADATA_GOAL_TITLE} if task_id == 2031 else {source['listTitle']}
-        descriptions = {source['description'], METADATA_GOAL_DESCRIPTION} if task_id == 2031 else {source['description']}
+        titles = {source['listTitle'], metadata_parameters(task_id)['goal_title']} if operation_source(task_id) == 2031 else {source['listTitle']}
+        descriptions = {source['description'], metadata_parameters(task_id)['goal_description']} if operation_source(task_id) == 2031 else {source['description']}
         if row['listTitle'] not in titles or row['description'] not in descriptions:
             raise FixtureError('unexpected_owned_source_metadata')
     owned_pages = {r['id']: r for r in manifest['pages']}

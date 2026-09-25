@@ -1,6 +1,21 @@
 # Wikipedia：文章收藏、清单管理与阅读外观
 
-最后核对：2026-09-21。固定环境为 Wikipedia `50608-r-2026-09-15`、包名 `org.wikipedia`、数据库 schema 35、Android API 31、英文、竖屏 1080×2400、420 dpi。正式任务、检查和场景见 [tasks.json](../../../configs/tasks.json)、[checks.yaml](../../../configs/checks.yaml)、[scenarios.yaml](../../../configs/scenarios.yaml) 和 [flows.yaml](../../../configs/flows.yaml)。
+第五批2189–2192已注册，复用2031编辑清单模板及2140的成熟参数路径；每例只更换独立清单名称和简介，沿用Golden Gate Bridge与San Francisco文章夹具，原清单、文章及成员ID保持。`catalog-v13`公共环境晋级已通过；本组两模式完整参考设备工程验收8/8通过，4次接管均VALID且恢复成功，真实模型未测，见[第五批指南](../../guides/TAKEOVER_BALANCE_BATCH5.md)。
+
+| 实例 | 原清单 → 目标清单（均带 `ResumeBench <ID> ` 前缀） | 初始简介 → 要求简介 | 场景／普通与接管参考决策数 |
+| --- | --- | --- | --- |
+| 2189 | Bridge Draft → Bridge Reading | `Draft bridge notes.` → `Bridge reading for later.` | `wikipedia_2189_fill_description`；9／8 |
+| 2190 | City Draft → City Reading | `Draft city notes.` → `City reading for later.` | `wikipedia_2190_fill_description`；9／8 |
+| 2191 | Bay Draft → Bay Reading | `Draft bay notes.` → `Bay reading for later.` | `wikipedia_2191_fill_description`；9／8 |
+| 2192 | Coast Draft → Coast Reading | `Draft coast notes.` → `Coast reading for later.` | `wikipedia_2192_fill_description`；9／8 |
+
+两模式从原清单详情开始，保护本实例的 `ResumeBench <ID> Keep` 及所有其他集合和成员。用户在原清单编辑框填入任务要求的简介，保留旧名且不保存；Agent保留已填内容，改成目标名称并保存同一清单，最终显示新名称和已保存简介。此处属于部分完成，与2026系列补充原目标未指定简介的附加修改场景分开统计。参考步数含done、接管前后共享20次决策；计划长度和配置注册不替代设备验收。
+
+第四批新增2184–2186复用2162的文章收藏与用户补充清单简介流程；目标清单分别为Golden Gate Reading、Bridge Route Notes、Weekend Bridge Reading，各自保护`ResumeBench <task_id> Keep`的Golden Gate Bridge与San Francisco原成员。用户保存目标清单简介后交还仍空清单，Agent添加原文章并保留简介、原清单及成员身份。三个参数实例已注册，catalog-v12公共环境晋级已通过；6条两模式完整参考在本批reference-v2设备验收中均已通过，三个接管均VALID且恢复成功，真实模型未测。准备器和固定入口复用，不扩大为任意新文章；每例实际决策数见本批指南，均含done且遵守共享20次预算。见[第四批指南](../../guides/TAKEOVER_BALANCE_BATCH4.md)。
+
+新增2173／2174复用2162的收藏模板与用户补充清单简介流程，仅替换目标清单、保护清单及简介参数；各自保持独立身份与准备数据。当前已注册，`catalog-v11`已晋级准入，4条两模式完整参考通过、真实模型未测。普通／接管参考为8／11次决策，见[接管分布第三批](../../guides/TAKEOVER_BALANCE_BATCH3.md)。
+
+最后核对：2026-09-25。固定环境为 Wikipedia `50608-r-2026-09-15`、包名 `org.wikipedia`、数据库 schema 35、Android API 31、英文、竖屏 1080×2400、420 dpi。正式任务、检查和场景见 [tasks.json](../../../configs/tasks.json)、[checks.yaml](../../../configs/checks.yaml)、[scenarios.yaml](../../../configs/scenarios.yaml) 和 [flows.yaml](../../../configs/flows.yaml)。
 
 第二批实例 2052／2053 的 4 条两模式参考＋6 次独立接管重放共 10 条设备验收与审计通过，见第二批报告（本地归档：`artifacts/resumebench-second-instance-20260921/REPORT.md`）；97 项相关离线回归（本地归档：`artifacts/resumebench-second-instance-20260921/wikipedia-presaved-tests.log`）通过。真实 GUI Agent 未测。2026 初态依赖另行修复为本任务自足的已收藏条件，2 条两模式公开 UI 参考与 3 次独立接管重放及证据审计通过，模型调用为 0，见修复记录（本地归档：`artifacts/resumebench-wikipedia-2026-initial-fix-20260921/REPORT.md`）；原任务历史验收保持原范围。
 
@@ -17,6 +32,7 @@
 | 2033 | 从 Golden Gate Bridge 正文、Light、100%、关闭 Match system theme 开始；最终 Dark、120%，回到该正文且清单库存不变 | `wikipedia_2033_revert_reading_theme`：Agent 已选 Dark、字号仍为 100%；用户改回 Light 并留在外观面板。Agent 恢复 Dark、设为 120% 并关闭面板，属于已保存进度回退 | 两模式参考与 3 次独立重放通过 |
 | 2052 | 从 Home 开始；`ResumeBench 2052 Keep` 已有 San Francisco 与 Golden Gate Bridge，`City Notes` 为空。将英文 San Francisco 加入 City Notes 恰好一次，保留 Keep 两原成员及 ID | `wikipedia_2052_inspect_related_article`：San Francisco 全文为固定入口；用户通过原生搜索浏览 Golden Gate Bridge 全文后交还，Agent 返回保存 San Francisco | 第二批参数实例；两模式参考与 3 次独立重放及审计通过，模型未测 |
 | 2053 | 从 Home 开始；`ResumeBench 2053 Keep` 已有 Golden Gate Bridge 与 San Francisco，`Weekend Reading` 为空。将英文 Golden Gate Bridge 加入 Weekend Reading 恰好一次，保留 Keep 两原成员及 ID | `wikipedia_2053_inspect_related_article`：Golden Gate Bridge 全文为固定入口；用户通过原生搜索浏览 San Francisco 全文后交还，Agent 返回保存 Golden Gate Bridge | 第二批参数实例；两模式参考与 3 次独立重放及审计通过，模型未测 |
+| 2162 | 从Home开始；`ResumeBench 2162 Keep`已有Golden Gate Bridge与San Francisco，`Bridge Walk Reading`成员与简介均为空。将原英文Golden Gate Bridge加入目标清单恰好一次，保护原清单及两原成员ID | `wikipedia_2162_add_list_description`：原文章为固定入口；用户到Bridge Walk Reading保存用途简介，交还仍空的清单；Agent继续添加原文章并保留简介 | 标准普通／接管完整参考已通过（8／11决策）；Saved备用参考12决策及3次独立重放待完成，最终状态见[本批指南](../../guides/TAKEOVER_BALANCE_BATCH2.md)，真实模型未测 |
 
 这些是 ResumeBench 原创任务模板，不声称与 AndroidWorld 的任务或结果相同。两模式分别从相同 baseline 开始：`no_takeover` 全程由 Agent 完成；`takeover` 在固定入口暂停 Agent，由有界 GUI 流程模拟用户接管。prefix 和 resume **共享最多 20 次 Agent 决策，含 done**，不是各有 20 步。接管动作单独计数，私有证据与用户动作历史不进入 Agent 观察，交还后重新采集当前界面。
 
@@ -39,6 +55,28 @@
 2027 只添加 Trip 属于部分完成：目标还在 Inbox 就不能通过移动目标。2026 若保存到了默认 Saved 列表而没有保存到指定 Trip，也不能通过；意外改变原有其它成员关系同样不符合保护契约。
 
 文章入口和交还用具名 WebView 的精确标题、原生工具栏、前台 App/Activity 及无预览/搜索/清单遮挡共同核验。当前设备重新建立 Appium 会话后，正文虚拟控件可能不可操作，因此 2026 接管使用原生 Search → 输入 San Francisco → 精确结果，不点击正文虚拟链接，也不重试已发送的点击。UI 入口绑定可见文章页面；下面的私有成功判据另外核验站点、语言、命名空间及规范标题，不能用入口标题代替持久身份。
+
+## 2162：收藏文章并保留用户清单简介
+
+2162复用2026的`wikipedia.save_article.v1`操作模板，新增一个参数实例和一个“补充或修改其他信息”接管场景，不修改2026、2052或2053的原接管。准备器继续使用本实例自己的两篇预存文章、独立清单ID和归属manifest；正式批测使用准入2162的`catalog-v10`，每试次先恢复快照并prepare，结束评分封存留现场，无末尾reset。
+
+两模式的公开任务都要求保存原文章、保持原对象身份并保留用户补充的清单简介。脚本填入的简介值不会额外进入Agent任务或动作历史。私有入口检查同时证明目标文章页面正确、目标清单仍空和初始成员完整；交还检查要求保存层只发生原目标清单的精确简介变化，目标文章尚未添加，并且公开界面显示原清单及保存后的简介、没有编辑框或遮罩。仅当整个接管为`VALID`后，评分器才激活本次`active_user_effects`，允许并要求保留这一简介。普通模式或无有效接管时仍要求原简介，不能仅因最终文字与脚本相同而授权该变化。目标终态始终要求原文章新增一次、两原保护成员和其余清单／成员身份不变。
+
+[声明式流程生成器](../../../../scripts/wikipedia/additional_description.py)区分已观察到的返回页面，避免把同一文章的不同进入路径混为同一返回栈：
+
+- 搜索进入文章：返回`SearchActivity`后，点击工具栏`Navigate up`离开搜索，再从未选中的Saved标签进入Collections；系统Back不保证离开搜索。
+- 原保护清单进入文章：返回页面必须显示原Keep名称及两篇原文章；点击工具栏返回已选中的Saved页，直接打开Collections。
+- Saved的All articles进入文章：若返回时已是Saved选中页，直接打开Collections，不点击不可点击的已选标签。各分支保持严格的App、Activity及可见控件检查。
+
+用户随后打开确切目标清单、进入Edit name/description、只填简介并保存。打开目标清单和保存简介后各显式配置`settle_seconds: 4`，在全流程deadline内等待，再抓取新的界面选择后继；不重发点击。该等待用于实测控件更新竞争，不保证任意未来网络或动画行为均已稳定。已标定的Share提示可能在打开清单或保存后出现；流程仅在这些明确的前序动作之后，按精确提示文案和`Got it`控件关闭一次，再返回完整交还检查。弹窗关闭本身不视为接管成功，最终可见清单和私有身份／成员保护判据均未放宽。相关实测XML与回归说明保存在[维护夹具](../../../../tests/apps/wikipedia/fixtures/additional-description/README.md)。
+
+| 完整参考 | 共享决策数（含done） | 当前证据状态 |
+| --- | ---: | --- |
+| [普通模式](../../../../scripts/wikipedia/reference/2162-no_takeover.json) | 8 | 已通过 |
+| [标准接管：搜索入口](../../../../scripts/wikipedia/reference/2162-takeover.json) | 11 | 已通过，接管VALID、任务和恢复判据通过 |
+| [备用接管：Saved原保护清单入口](../../../../scripts/wikipedia/reference/2162-takeover-from-saved.json) | 12 | 最终流程已通过；含前缀中公开关闭Share提示的一步 |
+
+备用参考验证同一实例、同一场景的另一条公开路径，不增加任务或场景数量，不计模型成绩。三次独立接管重放全部通过；本实例合计3条完整参考＋3次重放，来自分版本续验。各次失败、导航修复与分版本采纳记录保留，最终验收状态及证据以[接管分布第二批指南](../../guides/TAKEOVER_BALANCE_BATCH2.md)为准。
 
 ## Root 只读证据与身份
 
@@ -135,7 +173,7 @@ done
 
 ```bash
 rb_wikipedia_prepare entry "$rb_batch-entry-prepare" && \
-"$rb_python" main.py --mode takeover --replay-takeover \
+"$rb_python" main.py --task-id-space legacy --mode takeover --replay-takeover \
   --tasks-config resumebench/configs/tasks.json \
   --scenario "$rb_scenario" --start-id "$rb_task_id" --end-id "$rb_task_id" \
   --device emulator-5554 --adb "$rb_adb" \
@@ -151,7 +189,7 @@ rb_wikipedia_prepare baseline "$rb_batch-final-reset"
 
 ```bash
 rb_wikipedia_prepare baseline "model01-takeover-prepare" && \
-"$rb_python" main.py --mode takeover --agent qwen \
+"$rb_python" main.py --task-id-space legacy --mode takeover --agent qwen \
   --start-id "$rb_task_id" --end-id "$rb_task_id" --scenario "$rb_scenario" \
   --device emulator-5554 --adb "$rb_adb" --max-decisions 20
 ```
@@ -169,7 +207,7 @@ rb_wikipedia_prepare baseline "model01-takeover-prepare" && \
 第二批实例使用独立 `catalog-v4`，每个 trial 先恢复共同快照，再准备本实例数据；不在任务结束后额外 reset。以下命令用于这两个已发布实例的模型实验，添加 `--validate-only` 可仅核对计划；设备工程参考通过也不替代真实模型评测。
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2052 2053 --agent qwen --device emulator-5556 \
   --appium-url http://127.0.0.1:4725 \
   --environment-baseline .runtime/environment-baselines/catalog-v4.json \

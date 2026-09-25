@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "task_id": 2159,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "create_task",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/fab",
+          "content-desc": "Create new task"
+        }
+      }
+    },
+    {
+      "name": "enter_title",
+      "action": {
+        "action": "text",
+        "input_text": "ResumeBench submit library request"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/title",
+          "class": "android.widget.EditText"
+        }
+      }
+    },
+    {
+      "name": "dismiss_keyboard",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "open_due_picker",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "text": "No due date"
+        }
+      }
+    },
+    {
+      "name": "select_exact_date",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/tomorrow_button",
+          "text": "Tomorrow"
+        }
+      }
+    },
+    {
+      "name": "confirm_date",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.tasks:id/ok_button"
+        }
+      }
+    },
+    {
+      "name": "set_high_priority",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "class": "android.widget.RadioButton",
+          "index": "4"
+        },
+        "ancestor": {
+          "equals": {
+            "class": "android.view.View"
+          },
+          "descendant": {
+            "equals": {
+              "text": "Priority"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "save_task",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "Save",
+          "class": "android.widget.ImageButton"
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ]
+}

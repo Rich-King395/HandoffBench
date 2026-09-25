@@ -1,0 +1,441 @@
+{
+  "version": 1,
+  "task_id": 2132,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_saved_phrases",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "Saved",
+          "resource-id": "com.google.android.apps.translate:id/phrasebook_button"
+        }
+      },
+      "guards": []
+    },
+    {
+      "name": "open_exact_saved_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/text1",
+          "text": "The bus is late.",
+          "content-desc": "Language English. Text: The bus is late."
+        }
+      },
+      "guards": []
+    },
+    {
+      "name": "leave_other_phrase",
+      "action": {
+        "action": "back"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "class": "android.widget.EditText",
+              "focused": "false",
+              "resource-id": "com.google.android.apps.translate:id/original_text",
+              "text": "Please open the window."
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.apps.translate:id/translated_text",
+              "text": "请打开窗户。"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "English, Translate text from English",
+              "resource-id": "com.google.android.apps.translate:id/language_label",
+              "text": "English"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Chinese (Simplified), Translate text to Chinese (Simplified)",
+              "resource-id": "com.google.android.apps.translate:id/language_label",
+              "text": "Chinese (Simplified)"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.apps.translate:id/offline_translation_label",
+              "text": "Offline translation"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Remove from phrasebook",
+              "resource-id": "com.google.android.apps.translate:id/item_save"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Copy translated text",
+              "resource-id": "com.google.android.apps.translate:id/copy_text_button"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "wait_for_home_after_other_phrase",
+      "action": {
+        "action": "wait",
+        "seconds": 3
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.apps.translate:id/enter_text_label",
+              "text": "Translate text"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Saved",
+              "enabled": "true",
+              "clickable": "true",
+              "resource-id": "com.google.android.apps.translate:id/phrasebook_button"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "English, Translate text from English",
+              "resource-id": "com.google.android.apps.translate:id/language_button_a",
+              "text": "English"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Chinese (Simplified), Translate text to Chinese (Simplified)",
+              "resource-id": "com.google.android.apps.translate:id/language_button_b",
+              "text": "Chinese (Simplified)"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.apps.translate:id/original_text"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.apps.translate:id/esi_custom_header_title"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Saved",
+              "resource-id": "com.google.android.apps.translate:id/collapsingtoolbarlayout"
+            }
+          },
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "reopen_saved_after_other_phrase",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "Saved",
+          "resource-id": "com.google.android.apps.translate:id/phrasebook_button"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.apps.translate:id/enter_text_label",
+              "text": "Translate text"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Saved",
+              "enabled": "true",
+              "clickable": "true",
+              "resource-id": "com.google.android.apps.translate:id/phrasebook_button"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "English, Translate text from English",
+              "resource-id": "com.google.android.apps.translate:id/language_button_a",
+              "text": "English"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Chinese (Simplified), Translate text to Chinese (Simplified)",
+              "resource-id": "com.google.android.apps.translate:id/language_button_b",
+              "text": "Chinese (Simplified)"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.apps.translate:id/original_text"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.apps.translate:id/esi_custom_header_title"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Saved",
+              "resource-id": "com.google.android.apps.translate:id/collapsingtoolbarlayout"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "class": "android.widget.Toast"
+            }
+          },
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "reopen_exact_saved_target",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/text1",
+          "text": "The bus is late.",
+          "content-desc": "Language English. Text: The bus is late."
+        }
+      },
+      "guards": []
+    },
+    {
+      "name": "copy_exact_target_translation",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "Copy translated text",
+          "resource-id": "com.google.android.apps.translate:id/copy_text_button"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "class": "android.widget.EditText",
+              "focused": "false",
+              "resource-id": "com.google.android.apps.translate:id/original_text",
+              "text": "The bus is late."
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.apps.translate:id/translated_text",
+              "text": "El autobús llega tarde."
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "English, Translate text from English",
+              "resource-id": "com.google.android.apps.translate:id/language_label",
+              "text": "English"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Spanish, Translate text to Spanish",
+              "resource-id": "com.google.android.apps.translate:id/language_label",
+              "text": "Spanish"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.apps.translate:id/offline_translation_label",
+              "text": "Offline translation"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Remove from phrasebook",
+              "resource-id": "com.google.android.apps.translate:id/item_save"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Copy translated text",
+              "resource-id": "com.google.android.apps.translate:id/copy_text_button"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "verify_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "class": "android.widget.EditText",
+              "focused": "false",
+              "resource-id": "com.google.android.apps.translate:id/original_text",
+              "text": "The bus is late."
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.apps.translate:id/translated_text",
+              "text": "El autobús llega tarde."
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "English, Translate text from English",
+              "resource-id": "com.google.android.apps.translate:id/language_label",
+              "text": "English"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Spanish, Translate text to Spanish",
+              "resource-id": "com.google.android.apps.translate:id/language_label",
+              "text": "Spanish"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.apps.translate:id/offline_translation_label",
+              "text": "Offline translation"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Remove from phrasebook",
+              "resource-id": "com.google.android.apps.translate:id/item_save"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "Copy translated text",
+              "resource-id": "com.google.android.apps.translate:id/copy_text_button"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "scenario_id": "translate_2132_copy_another_phrase"
+}

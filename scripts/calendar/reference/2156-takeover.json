@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "task_id": 2156,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "open_cancelled_event",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "ResumeBench cancelled laundry, Response: Not responded, 10:00 AM – 10:30 AM"
+        }
+      }
+    },
+    {
+      "name": "close_protected_noted_event",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.calendar:id/cancel",
+          "content-desc": "Close"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.calendar:id/title",
+              "text": "ResumeBench laundry checklist"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.calendar:id/first_line_text",
+              "text": "Bring the laundry checklist."
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "show_whole_current_day",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.calendar:id/action_today",
+          "content-desc": "Jump to Today"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "ResumeBench laundry checklist, Response: Not responded, 2:00 PM – 2:30 PM"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.calendar:id/event_info_overlay_view"
+            }
+          },
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "return_to_cancelled_event",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "ResumeBench cancelled laundry, Response: Not responded, 10:00 AM – 10:30 AM"
+        }
+      }
+    },
+    {
+      "name": "open_cancelled_event_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "content-desc": "More options"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.google.android.calendar:id/title",
+              "text": "ResumeBench cancelled laundry"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "choose_delete",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.calendar:id/title",
+          "text": "Delete"
+        }
+      }
+    },
+    {
+      "name": "confirm_delete",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/button1",
+          "text": "Delete"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "android:id/message",
+              "text": "Delete this event?"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "ResumeBench cancelled laundry, Response: Not responded, 10:00 AM – 10:30 AM"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "content-desc": "ResumeBench laundry checklist, Response: Not responded, 2:00 PM – 2:30 PM"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "scenario_id": "calendar_2156_protect_other_note"
+}

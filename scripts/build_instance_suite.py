@@ -24,13 +24,16 @@ from resumebench.core.config import load_suite, _read
 
 FILES = {name: name + (".json" if name == "tasks" else ".yaml")
          for name in ("tasks", "scenarios", "flows", "locators", "checks", "recipes")}
-BUILDERS = {2008: "clock", 2009: "contacts", 2013: "markor", 2015: "filemanager",
-            2017: "tasks", 2023: "gallery", 157: "maps", 2010: "calendar",
+BUILDERS = {2110: "loop", 2111: "loop", 2018: "gallery", 2022: "gallery",
+            2028: "vlc", 2031: "wikipedia", 2032: "wikipedia", 2001: "clock", 2002: "contacts", 2003: "calendar",
+            2004: "contacts", 2005: "clock", 2006: "calendar", 2012: "markor", 2008: "clock", 2009: "contacts", 2013: "markor", 2015: "filemanager",
+            2016: "tasks", 2143: "filemanager", 2017: "tasks", 2023: "gallery", 157: "maps", 2010: "calendar",
             2025: "vlc", 2026: "wikipedia", 2055: "amazon", 2058: "amazon", 2059: "amazon",
             2057: "youtube", 2060: "youtube", 2061: "youtube",
             2082: "chrome", 2083: "chrome", 2084: "antennapod", 2085: "antennapod",
             2090: "chrome", 2091: "chrome", 2092: "antennapod", 2093: "antennapod",
             2098: "readera", 2099: "readera", 2100: "translate", 2101: "translate",
+            2106: "readera", 2107: "readera", 2108: "translate", 2109: "translate",
             2102: "loop", 2103: "loop", 2105: "breezy", 2113: "breezy"}
 
 

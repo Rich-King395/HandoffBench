@@ -22,7 +22,7 @@ def _formatted_phone(value):
     return f"({value[:3]}) {value[3:6]}-{value[6:]}"
 
 
-def build(base, records):
+def _build_favorite(base, records):
     output = {"tasks": [], "scenarios": {"entries": {}, "scenarios": []},
               "flows": {}, "locators": {}, "checks": {}, "recipes": []}
     old_prefix = "contacts_2009_"
@@ -74,7 +74,7 @@ def build(base, records):
     return output
 
 
-def reference_plan(record, mode):
+def _favorite_reference_plan(record, mode):
     task_id, contacts, _ = instance_contract(record)
     if mode not in {"no_takeover", "takeover"}:
         raise ValueError("Unknown reference mode")
@@ -95,3 +95,25 @@ def reference_plan(record, mode):
     if mode == "takeover":
         plan["scenario_id"] = record["scenario_id"]
     return plan
+
+
+def build(base, records):
+    from scripts.contacts.operation_instances import build as build_operations
+    favorites = [r for r in records if r.get("source_task_id") == 2009]
+    others = [r for r in records if r.get("source_task_id") != 2009]
+    result = _build_favorite(base, favorites)
+    extra = build_operations(base, others)
+    for section in ("tasks", "recipes"):
+        result[section].extend(extra[section])
+    for section in ("flows", "locators", "checks"):
+        result[section].update(extra[section])
+    result["scenarios"]["entries"].update(extra["scenarios"]["entries"])
+    result["scenarios"]["scenarios"].extend(extra["scenarios"]["scenarios"])
+    return result
+
+
+def reference_plan(record, mode):
+    if record.get("source_task_id") == 2009:
+        return _favorite_reference_plan(record, mode)
+    from scripts.contacts.operation_instances import reference_plan as operation_plan
+    return operation_plan(record, mode)

@@ -13,7 +13,13 @@
 
 准备器及 fixture 的离线测试按 App 维护于 `tests/apps/<app>/`；共享文件能力放在 `tests/apps/files_shared/`，CLI/批测放在 `tests/cli/`，跨 App 回归放在 `tests/integration/`。全部、分组和单模块命令见[测试索引](../tests/README.md)，测试资源路径统一由 `tests/paths.py` 定位。
 
-当前注册 **18 App／58模板／106任务实例／110接管场景**，含48条参数记录，Chrome和AntennaPod各8个实例。新增2094–2097分别复用2090–2093的改名、移动书签、取消收藏和移出队列模板，接管行为保持对应模板语义；**四例设备工程验收单批20/20通过，真实模型未测**。见[本批指南](../resumebench/docs/guides/BROWSER_PODCAST_INSTANCE_ROUND2.md)与本批报告（本地归档：`artifacts/resumebench-browser-podcast-parameter-round2-20260923/REPORT.md`）。公共快照批测分为5556的 `catalog-v5` 本地66例、5558的 `online-v3` 在线16例、5558的 `browser-podcast-v5` 浏览器／播客16例、`reading-translation-v1` 阅读／翻译4例及 `habit-weather-v1-cold` 习惯／天气4例。新profile `browser_podcast_v4` 精确准入2082–2097，公共推广通过并复用稳定快照 `resumebench_browser_podcast_v2`；旧v4仍限2082–2093，旧v3仍限2082–2089，旧v2仍限2082–2085。没有覆盖全库 `--all` 的单一基线，同一5558的四组必须串行切换。
+当前注册 **18 App／70模板／201任务实例／205接管场景**，含131条参数记录。新增2187–2200十四个成熟参数实例已注册，设备工程参考验收28/28通过，真实模型未测。两组共28条普通／接管完整无模型参考全部通过，14个接管均VALID且任务、恢复成功；实际4–9次决策（含done），遵守共享20次预算。28个独立恢复代次、28份封存及3252份唯一证据文件已核验；接管期间Agent事件0、模型API调用0、独立重放0、末尾reset 0。Markor增加2例、Wikipedia增加4例、Tasks.org增加4例、Loop增加4例，复用4个源操作模板。部分完成增加6例、附加修改增加8例，两类均达到40个带标签场景。catalog-v13与habit-weather-v7公共环境晋级均已通过，分别准入131个本地实例和22个习惯／天气实例；35份旧manifest保持，80项基线定向离线测试通过。公共基线晋级与任务参考验收分别记录，见[第五批指南](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH5.md)。
+
+历史第四批2175–2186新增Contacts5例、Calendar3例、Clock1例、Wikipedia3例，部分完成和附加修改各6例；配置已注册，catalog-v12公共环境晋级已通过，准入121个本地实例，34份旧manifest保持。reference-v2的24条两模式完整无模型参考全部通过，12个有效接管均恢复成功，模型调用和独立重放均为0，真实模型未测；reference-v1在首次快照恢复时随会话中断，未启动任务，不计为任务失败。65项定向离线测试通过。见[第四批指南](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH4.md)。
+
+历史第三批2163–2174新增12个成熟参数实例，该批结束时175实例／179场景、105条参数记录，复用File Manager目录创建、Tasks.org待办创建／完成、Loop习惯创建及Wikipedia文章收藏；设备工程验收已通过，最终采纳每例普通／接管完整无模型参考各一次，共24条；实际执行25次，含1次保留的2165接管参考失败，详见[第三批指南](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH3.md)。上一批2158–2162五例复用目录创建、待办创建／完成、习惯创建及文章收藏模板，最新工程状态见[第二批指南](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH2.md)。2146–2157十二例工程参考24/24通过，见[第一批指南](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH1.md)。此前2142–2145为Markor改名、File Manager创建空目录／复制单文件、Gallery移入回收站四个新模板种子，设备工程验收已通过、真实模型未测，见[本批指南](../resumebench/docs/guides/SIMPLE_OPERATION_TEMPLATES.md)。此前2134–2141的16/16完整参考、2130–2133的8/8完整参考及2122–2129聚合40条工程验证均已通过。第三批采用catalog-v11本地109例与habit-weather-v6习惯／天气18例，新版本公共晋级及该批任务验收均已通过；第四批结束时本地分区由catalog-v12准入121例，其余仍为online-v3在线16例、browser-podcast-v5浏览器／播客16例、reading-translation-v4阅读／翻译16例和habit-weather-v6习惯／天气18例。旧catalog-v11及更早版本均保留原范围。后四组同用5558必须串行，不能向任一子集基线传全库--all；公共晋级与新任务验收分别记录。
+
+第三批汇总（本地归档：`artifacts/resumebench-takeover-balance-batch3-20260925/acceptance-summary.json`）通过：24个唯一任务／模式参考、12次有效接管、2770份封存证据文件；模型API调用0次、独立接管重放0次。2165原接管参考的Back动作在短标题较早触发入口时退出了草稿；补充公开控件可见性条件后仅续验受影响及未执行部分，原失败保留。此前有效参考保留原source版本和seal，跨版本复用经过审查，不宣称25次尝试全部成功。
 
 上一轮2090–2093新增四个操作种子时，注册规模为14 App／50模板／94实例／98场景，44条参数记录保持不变。该轮最终单批acceptance-v3的20条工程验收全部通过，0模型调用、真实模型未测；使用的profile为 `browser_podcast_v3`、manifest为 `browser-podcast-v4.json`。以下该轮结果保留原范围，不代替新增参数实例的验收。
 
@@ -29,8 +35,8 @@ scripts/
 ├── youtube/    # 2056/2057游客准备、公共播放器设置核验及参考路径
 ├── chrome/     # 2082/2083、2086/2087、2090/2091、2094/2095共8例书签准备与参考
 ├── antennapod/ # 2084/2085、2088/2089、2092/2093、2096/2097共8例离线节目与参考
-├── readera/    # 2098/2099/2106/2107 原创PDF/EPUB、收藏/待读/取消收藏/已读准备与参考
-├── translate/  # 2100/2101/2108/2109 离线短语收藏/移除/复制/历史删除准备与参考
+├── readera/    # 2098/2099/2106/2107/2114/2115/2130/2131 原创PDF/EPUB、收藏/待读/取消收藏/已读准备与参考
+├── translate/  # 2100/2101/2108/2109/2116/2117/2132/2133 离线短语收藏/移除/复制/历史删除准备与参考
 ├── loop/       # 创建/改名/归档/删除习惯及参数实例，保护完整打卡历史
 ├── breezy/     # 城市与单位/主题设置及参数实例，保护其他设置和城市
 ├── controlled_content.py    # 受控素材服务健康检查及adb reverse恢复
@@ -75,9 +81,11 @@ scripts/
 
 2086–2089上一参数批设备验收汇总（本地归档：`artifacts/resumebench-browser-podcast-instances-20260923/acceptance-v1/summary.json`）为 `COMPLETE`、**单批20/20通过**：8条两模式完整参考＋12次独立接管重放，0模型调用，真实模型未测。每trial前独立加载快照，末尾reset为0；148项定向离线回归（本地归档：`artifacts/resumebench-browser-podcast-instances-20260923/offline-tests-summary.json`）与最终独立审计（本地归档：`artifacts/resumebench-browser-podcast-instances-20260923/FINAL_ACCEPTANCE_AUDIT.json`）通过。实现、精确范围和保留证据见本批报告（本地归档：`artifacts/resumebench-browser-podcast-instances-20260923/REPORT.md`）。
 
-## 任务准备器：98个实例／50个模板
+## 任务准备器：201个实例／70个模板
 
-`prepare_*.py` 和 App 目录下的 `prepare.py` 在 Agent 评测前准备页面和测试对象，并保存准备结果及核验证据。它们不调用模型；任务本身仍由 `main.py` 启动 Agent 执行。下表按共享入口合并登记当前98个实例，参数实例复用准备器，不为每例复制一个入口。注册、设备工程验收与模型成绩分别记录；此前四种子2082–2085的正式工程验收单批20/20通过，新参数实例2086–2089设备工程验收通过，真实模型未测。
+下表的 Task ID 为准备器使用的**稳定内部 ID**。正式运行／批处理入口默认使用1–201公共实例编号，见[编号对照](../CAPABILITIES.md#任务清单)；运行历史编号示例时显式添加 `--task-id-space legacy`。准备器的 `--task-id` 不改变。
+
+`prepare_*.py` 和 App 目录下的 `prepare.py` 在 Agent 评测前准备页面和测试对象，并保存准备结果及核验证据。它们不调用模型；任务本身仍由 `main.py` 启动 Agent 执行。下表按共享入口合并登记当前201个实例，参数实例复用准备器，不为每例复制一个入口。注册、设备工程验收与模型成绩分别记录；此前四种子2082–2085的正式工程验收单批20/20通过，新参数实例2086–2089设备工程验收通过，真实模型未测。
 
 | App | Task ID | 目标任务 | 准备器 | 任务说明 |
 | --- | --- | --- | --- | --- |
@@ -135,6 +143,42 @@ scripts/
 | AntennaPod | 2092、2093 | 取消Daily Briefing收藏／将Evening Review移出队列，保留保护单集及其它业务状态 | [prepare.py](antennapod/prepare.py)、[fixture.py](antennapod/fixture.py)、[extension_config.py](antennapod/extension_config.py) | [本轮场景](../resumebench/docs/guides/BROWSER_PODCAST_NEXT_TASK_PLAN.md)，已注册、正式工程验收通过 |
 | Chrome | 2094、2095 | Lunch Notes改名Meal Notes／将Weekend Guide移入已有Outings文件夹 | [prepare.py](chrome/prepare.py)、[instance_config.py](chrome/instance_config.py) | [参数与接管](../resumebench/docs/apps/chrome/CHROME_2094_2095.md)，已注册、设备工程验收通过、模型未测 |
 | AntennaPod | 2096、2097 | 取消Lunch Break收藏／从队列移除Weekend Review，保护Evening Reading／Morning Walk | [prepare.py](antennapod/prepare.py)、[instance_config.py](antennapod/instance_config.py) | [参数与接管](../resumebench/docs/apps/antennapod/ANTENNAPOD_2096_2097.md)，已注册、设备工程验收通过、模型未测 |
+| ReadEra | 2098、2099、2106、2107、2114、2115、2130、2131 | 收藏／取消收藏、加入To Read／Have read及参数实例，保护原文件和另一书 | [prepare.py](readera/prepare.py)（`--task-id`） | [准备器说明](readera/README.md)、[2130／2131实例](../resumebench/docs/guides/READING_TRANSLATION_OPERATION_INSTANCES.md) |
+| Google Translate | 2100、2101、2108、2109、2116、2117、2132、2133 | 离线翻译并保存、删除Saved、复制译文、删除History及参数实例 | [prepare.py](translate/prepare.py)（`--task-id`） | [准备器说明](translate/README.md)、[2132／2133实例](../resumebench/docs/guides/READING_TRANSLATION_OPERATION_INSTANCES.md) |
+| Loop Habit Tracker | 2102、2103、2110、2111、2118、2119、2134、2135 | 创建、改名、归档、删除受控习惯及参数实例 | [prepare.py](loop/prepare.py) | [准备器说明](loop/README.md) |
+| Breezy Weather | 2104、2105、2112、2113、2120、2121 | 添加／移除城市、修改温度单位／主题及参数实例 | [prepare.py](breezy/prepare.py) | [准备器说明](breezy/README.md) |
+| Markor | 2122、2123 | 创建不同名称与正文的笔记，保留保护文件 | [prepare.py](markor/prepare.py)（`--task-id`） | [本地创建／编辑实例](../resumebench/docs/guides/LOCAL_CREATE_EDIT_INSTANCES.md) |
+| Contacts | 2124、2125 | 创建本地联系人／更新原联系人的号码和邮箱 | [prepare_contacts_instance.py](contacts/prepare_contacts_instance.py)（`--task-id`） | [本地创建／编辑实例](../resumebench/docs/guides/LOCAL_CREATE_EDIT_INSTANCES.md) |
+| Clock | 2126、2127 | 创建工作日闹钟／修改已有闹钟的时间与重复规则 | [prepare_clock_instance.py](clock/prepare_clock_instance.py)（`--task-id`） | [本地创建／编辑实例](../resumebench/docs/guides/LOCAL_CREATE_EDIT_INSTANCES.md) |
+| Calendar | 2128、2129 | 设备次日创建／改期事件，保留原对象与说明 | [prepare_calendar_instance.py](calendar/prepare_calendar_instance.py)（`--task-id`） | [本地创建／编辑实例](../resumebench/docs/guides/LOCAL_CREATE_EDIT_INSTANCES.md) |
+| Gallery | 2136、2137 | 恢复receipt.png／收藏picnic.png与museum.png，保护其他图片与回收站状态 | [prepare.py](gallery/prepare.py)（`--task-id`） | [第二批其余实例](../resumebench/docs/guides/PARAMETER_BATCH2_REMAINING.md)，设备工程验收16/16通过 |
+| VLC | 2138、2139 | 删除Old Commute／Old Evening列表，保护共享媒体源与Keep成员 | [prepare.py](vlc/prepare.py)（`--task-id`） | [第二批其余实例](../resumebench/docs/guides/PARAMETER_BATCH2_REMAINING.md)，设备工程验收16/16通过 |
+| Wikipedia | 2140、2141 | 修改Weekend清单名称简介／删除Old Reading，保护原身份及Keep成员 | [prepare.py](wikipedia/prepare.py)（`--task-id`） | [第二批其余实例](../resumebench/docs/guides/PARAMETER_BATCH2_REMAINING.md)，设备工程验收16/16通过 |
+| Markor | 2142 | draft.txt改名meeting.txt，保留正文和keep.txt | [prepare.py](markor/prepare.py)（`--task-id`） | [简单操作模板](../resumebench/docs/guides/SIMPLE_OPERATION_TEMPLATES.md)，工程验收已通过 |
+| File Manager | 2143、2144 | 创建Reports空目录／复制receipt.txt到Archive并保留源 | [prepare.py](filemanager/prepare.py)（`--task-id`） | [简单操作模板](../resumebench/docs/guides/SIMPLE_OPERATION_TEMPLATES.md)，工程验收已通过 |
+| Gallery | 2145 | travel.png移入回收站，保留可恢复原图与keep.png | [prepare_gallery_2145.py](gallery/prepare_gallery_2145.py) | [简单操作模板](../resumebench/docs/guides/SIMPLE_OPERATION_TEMPLATES.md)，工程验收已通过 |
+| Contacts | 2146、2147 | 创建联系人，用户先填号码 | [prepare_contacts_operation.py](contacts/prepare_contacts_operation.py) | [接管分布第一批](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH1.md) |
+| Calendar | 2148、2149、2154–2157 | 改期、创建和删除日程，复用部分完成或保留用户备注 | [prepare_calendar_operation.py](calendar/prepare_calendar_operation.py) | [接管分布第一批](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH1.md) |
+| Markor | 2150、2151 | 创建笔记，保留用户填写的正文进展 | [prepare.py](markor/prepare.py) | [接管分布第一批](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH1.md) |
+| Clock | 2152、2153 | 创建闹钟，保留用户标签 | [prepare_clock_instance.py](clock/prepare_clock_instance.py) | [接管分布第一批](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH1.md) |
+| File Manager | 2158 | 创建空目录Receipts，用户先填写名称 | [prepare.py](filemanager/prepare.py) | [接管分布第二批](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH2.md) |
+| Tasks.org | 2159、2160 | 新建明日待办／完成原两条待办，分别复用用户日期或保留新增说明 | [prepare_tasks.py](tasks/prepare_tasks.py) | [准备器说明](tasks/README.md) |
+| Loop Habit Tracker | 2161 | 创建Read After Lunch，保留用户Notes | [prepare.py](loop/prepare.py) | [接管分布第二批](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH2.md) |
+| Wikipedia | 2162 | 原文章加入Bridge Walk Reading，保留用户清单简介 | [prepare.py](wikipedia/prepare.py) | [接管分布第二批](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH2.md) |
+| File Manager | 2163、2164 | 在独立任务目录创建Bills／Recipes空文件夹；用户先填名称，Agent确认创建 | [prepare.py](filemanager/prepare.py) | [第三批：工程验收通过](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH3.md) |
+| Tasks.org | 2165、2166 | 创建明日截止、High优先级的library card／library room申请待办；用户先填日期 | [prepare_tasks.py](tasks/prepare_tasks.py) | [第三批：工程验收通过](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH3.md) |
+| Tasks.org | 2167–2169 | 完成各自列表中的两条待办，保留用户给第一条补充的Description | [prepare_tasks.py](tasks/prepare_tasks.py) | [准备器说明](tasks/README.md) |
+| Loop Habit Tracker | 2170–2172 | 创建Practice Guitar／Stretch After Work／Plan Tomorrow，保留用户Notes | [prepare.py](loop/prepare.py) | [第三批：工程验收通过](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH3.md) |
+| Wikipedia | 2173、2174 | Golden Gate Bridge加入Bridge Day Reading／Bay Visit Reading，保留用户清单简介 | [prepare.py](wikipedia/prepare.py) | [第三批：工程验收通过](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH3.md) |
+| Contacts | 2175、2176 | 创建Rowan／Quinn，用户先填写Mobile，不保存 | [prepare_contacts_operation.py](contacts/prepare_contacts_operation.py) | [第四批：参考验收通过](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH4.md) |
+| Contacts | 2177–2179 | 更新Remy／Drew／Reese原联系人，用户先填新Home邮箱 | [prepare_contacts_operation.py](contacts/prepare_contacts_operation.py) | [第四批：参考验收通过](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH4.md) |
+| Calendar | 2180–2182 | 改期、创建和删除日程，分别复用开始时间进展或保留用户备注 | [prepare_calendar_operation.py](calendar/prepare_calendar_operation.py) | [第四批：参考验收通过](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH4.md) |
+| Clock | 2183 | 创建6:40 AM工作日闹钟，保留用户标签Read a page | [prepare_clock_instance.py](clock/prepare_clock_instance.py) | [第四批：参考验收通过](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH4.md) |
+| Wikipedia | 2184–2186 | Golden Gate Bridge加入各自目标清单，保留用户简介和Keep原成员 | [prepare.py](wikipedia/prepare.py) | [第四批：参考验收通过](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH4.md) |
+| Markor | 2187、2188 | 创建laundry.txt／desk.txt，复用用户已保存的首句并补齐目标正文，保留keep.txt | [prepare.py](markor/prepare.py) | [第五批：参考验收通过](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH5.md) |
+| Wikipedia | 2189–2192 | 修改Bridge／City／Bay／Coast原清单名称与简介，复用用户填好的未保存简介 | [prepare.py](wikipedia/prepare.py) | [第五批：参考验收通过](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH5.md) |
+| Tasks.org | 2193–2196 | 完成各自原两条待办；用户保存说明后重新打开原编辑器交还，Agent返回列表完成并保留说明 | [prepare_tasks.py](tasks/prepare_tasks.py) | [第五批：参考验收通过](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH5.md) |
+| Loop Habit Tracker | 2197–2200 | 创建Drink Water／Tidy Desk／Practice Drawing／Write Journal，保留用户Notes、Reminder Off，不打卡 | [prepare.py](loop/prepare.py) | [第五批：参考验收通过](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH5.md) |
 
 每次普通模式和接管模式 Agent 试验都先独立准备 `--state baseline`，以保证相同初态。`--state entry` 用于从固定接管入口开展独立流程回放或标定；这类结果不能作为从 baseline 开始的完整 Agent 成绩。各准备器支持的清理状态并不完全相同，以任务说明和 `--help` 为准。
 
@@ -191,17 +235,19 @@ Fixture 是为测试建立的受控日历、事件及其归属信息。这三个
 
 第二批 2046–2053 使用独立 `catalog-v4`，40 条设备参考／重放与审计通过，真实模型未测；见[第二批指南](../resumebench/docs/guides/SECOND_INSTANCE_BATCH.md)与报告（本地归档：`artifacts/resumebench-second-instance-20260921/REPORT.md`）。旧 v1／v2／v3 保持 28／34／46 个实例范围。
 
-以下使用已发布配置预览单实例工程验收；开发后续实例时，可把 `--tasks-config` 与 `--recipes` 同时指向候选生成目录。移除 `--validate-only` 才操作设备，实际执行时设备须独占。
+后续复用成熟模板的参数实例按[轻量验收](../resumebench/docs/guides/TASK_ACCEPTANCE.md#已有模板的轻量扩展)显式传 `--kinds reference`，每例一个既定接管场景时共两条完整参考，不再默认追加三次独立重放。新流程或不稳定问题另选受影响任务执行 `--kinds replay --replay-repetitions 3`；工具自身的兼容默认值未改变，不能传 `--replay-repetitions 0`。
+
+以下使用已发布配置预览单实例轻量工程验收；开发后续实例时，可把 `--tasks-config` 与 `--recipes` 同时指向候选生成目录。移除 `--validate-only` 才操作设备，实际执行时设备须独占。
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_acceptance.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_acceptance.py --task-id-space legacy \
   --tasks 2042 \
   --tasks-config resumebench/configs/tasks.json \
   --recipes resumebench/configs/recipes.yaml \
   --baseline .runtime/environment-baselines/catalog-v4.json \
   --device emulator-5556 --appium-url http://127.0.0.1:4725 \
   --output artifacts/acceptance-2042-NEW \
-  --kinds reference replay --replay-repetitions 3 --validate-only
+  --kinds reference --validate-only
 ```
 
 工具按准备器路由读取 `scripts/<app>/reference/<task-id>-<mode>.json`；未知 helper、缺少参考文件或 task／mode／scenario 不匹配在设备操作前拒绝。旧任务若有多个场景、但只维护一份默认参考，不能把该参考用于另一个场景。这些工程结果不进入模型成功率。
@@ -210,19 +256,19 @@ Fixture 是为测试建立的受控日历、事件及其归属信息。这三个
 
 | App | 入口与支持文件 | 用途 |
 | --- | --- | --- |
-| VLC | [vlc/prepare.py](vlc/prepare.py)、[vlc/fixture.py](vlc/fixture.py)、[参考计划](vlc/reference/) | `--task-id 2024|2025|2028|2029|2030|2050|2051`；受控 WAV／MP4／SRT、列表／播放器准备；2030 只支持快照后的 fresh prepare |
-| Wikipedia | [wikipedia/prepare.py](wikipedia/prepare.py)、[wikipedia/fixture.py](wikipedia/fixture.py)、[参考计划](wikipedia/reference/) | `--task-id 2026|2027|2031|2032|2033|2052|2053`；专属清单、GUI 外观准备、baseline/entry、manifest 绑定复位 |
+| VLC | [vlc/prepare.py](vlc/prepare.py)、[vlc/fixture.py](vlc/fixture.py)、[参考计划](vlc/reference/) | `--task-id 2024|2025|2028|2029|2030|2050|2051|2138|2139`；受控 WAV／MP4／SRT、列表／播放器准备；2030 只支持快照后的 fresh prepare |
+| Wikipedia | [wikipedia/prepare.py](wikipedia/prepare.py)、[wikipedia/fixture.py](wikipedia/fixture.py)、[参考计划](wikipedia/reference/) | `--task-id 2026|2027|2031|2032|2033|2052|2053|2140|2141|2162|2173|2174|2184|2185|2186|2189|2190|2191|2192`；专属清单、GUI 外观准备、baseline/entry、manifest 绑定复位 |
 
 具体首次创建、复位参数和两模式运行命令见 [VLC](../resumebench/docs/apps/vlc/VLC.md)、[Wikipedia](../resumebench/docs/apps/wikipedia/WIKIPEDIA.md)。同一设备串行运行；切换任务前先恢复当前任务业务初态。VLC 的 `--state clean` 删除所拥有的夹具，正常比较两模式用 baseline 复位即可。Wikipedia 准备器会停止 App 后再处理自有清单，并核验原始清单不变。
 
 ## 批测入口与生命周期包装器
 
-[run_resumebench_batch.py](run_resumebench_batch.py) 串行组织独立试验：公共快照模式为“开始前加载 → 准备和初态检查 → 运行 → 封存后留现场”，不带快照时保留原准备／清理流程。当前 [recipes.yaml](../resumebench/configs/recipes.yaml) 覆盖 **18 App、122任务实例和126接管场景**。完整注册集默认两模式每轮248次试验（122普通＋126接管），`--scenario-policy first`为244次；采用公共快照时按 `catalog-v5` 本地66例、`online-v3` 在线16例、`browser-podcast-v5` 浏览器／播客16例、`reading-translation-v3` 阅读／翻译12例和 `habit-weather-v3` 习惯／天气12例五组分批。新增2118–2121设备工程验收单批20/20通过、真实模型未测，状态见[本批指南](../resumebench/docs/guides/HABIT_WEATHER_INSTANCES.md)。不能向任一子集基线传 `--all`。后四组均使用5558，同设备串行切换基线；用 `--tasks` 选子集、`--scenarios` 选场景、`--repetitions` 指定重复次数。每次模型运行最多20次总决策，接管前后共享。
+[run_resumebench_batch.py](run_resumebench_batch.py) 串行组织独立试验：公共快照模式为“开始前加载 → 准备和初态检查 → 运行 → 封存后留现场”，不带快照时保留原准备／清理流程。当前 [recipes.yaml](../resumebench/configs/recipes.yaml) 覆盖 **18 App、201任务实例和205接管场景**。完整注册集默认两模式每轮406次试验（201普通＋205接管），两轮812次，`--scenario-policy first`为402次；当前准入按 `catalog-v13` 本地131例、`online-v3` 在线16例、`browser-podcast-v5` 浏览器／播客16例、`reading-translation-v4` 阅读／翻译16例和 `habit-weather-v7` 习惯／天气22例五组分批。第五批2187–2200已注册，catalog-v13／habit-weather-v7公共环境晋级均通过；28条设备工程参考验收全部通过，真实模型未测，见[第五批指南](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH5.md)。历史2175–2186已注册，公共基线晋级及24条任务参考验收已通过，见[第四批指南](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH4.md)。历史2163–2174的24条有效无模型完整参考已通过（25次实际尝试，保留1次参考失败），见[第三批指南](../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH3.md)。此前2142–2145设备工程验收已通过，真实模型未测；此前2134–2141完整参考16/16通过。历史2118–2121设备工程验收单批20/20通过、真实模型未测，状态见[本批指南](../resumebench/docs/guides/HABIT_WEATHER_INSTANCES.md)。不能向任一子集基线传 `--all`。后四组均使用5558，同设备串行切换基线；用 `--tasks` 选子集、`--scenarios` 选场景、`--repetitions` 指定重复次数。每次模型运行最多20次总决策，接管前后共享。
 
 新四实例的模型批测命令如下；这是运行示例，不表示本轮已经取得模型成绩：
 
 ```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 2094 2095 2096 2097 --agent qwen \
   --device emulator-5558 --appium-url http://127.0.0.1:4727 \
   --environment-baseline .runtime/environment-baselines/browser-podcast-v5.json \
@@ -233,7 +279,7 @@ Fixture 是为测试建立的受控日历、事件及其归属信息。这三个
 | --- | --- |
 | [run_resumebench_batch.py](run_resumebench_batch.py) | 用户批测命令，冻结配置与源码；快照模式每 trial 开始前加载一次，默认 light，结束后留现场 |
 | [build_instance_suite.py](build_instance_suite.py) | 将受维护的参数实例展开为原有六份配置，并生成 `suite_bindings.json`；输出到新的暂存目录，验证后再发布，不操作设备 |
-| [run_resumebench_acceptance.py](run_resumebench_acceptance.py) | 无模型工程验收：默认每实例两条公开 UI 参考与三次独立接管重放；使用准备器路由查找参考文件，冻结来源、持有设备锁，每 trial 仅开始前恢复，核验并封存结果；首条失败停止 |
+| [run_resumebench_acceptance.py](run_resumebench_acceptance.py) | 无模型工程验收：成熟参数实例显式使用 `--kinds reference` 做两模式参考；未指定 kinds 的工具默认仍含三次独立重放。按准备器路由查找参考文件，冻结来源、持有设备锁，每 trial 仅开始前恢复，核验并封存结果；首条失败停止 |
 | [manage_resumebench_environment.py](manage_resumebench_environment.py) | `create/status/recover`：创建不可覆写公共快照、读取宿主 journal、封存中断现场后恢复；create 和 recover 默认完整 full 核验；`pilot_v1` 首批已验收任务为 2001/2002/2013，`catalog_v1` 全任务快照已创建、逐任务验收尚未全部通过，见[恢复层命令](../resumebench/docs/guides/ENVIRONMENT_RESET.md) |
 | [qualify_resumebench_environment.py](qualify_resumebench_environment.py) | 独立无模型工程验收：`baseline` 仅准备并核验正式初态，`replay` 准备固定入口并执行接管；保持 full 核验与每例前后恢复，不产生模型成绩 |
 | [run_resumebench_apps_fixture.py](run_resumebench_apps_fixture.py) | `apps_v1` 内部准备/清理包装入口，复用 Markor、File Manager、Tasks、Gallery、VLC、Wikipedia 原准备器；不调用模型 |
@@ -260,7 +306,7 @@ Fixture 是为测试建立的受控日历、事件及其归属信息。这三个
 下面使用已验收的 `pilot-v6` 检查工具计划；移除 `--validate-only` 才会操作独立模拟器：
 
 ```bash
-.runtime/appium-venv/bin/python scripts/qualify_resumebench_environment.py \
+.runtime/appium-venv/bin/python scripts/qualify_resumebench_environment.py --task-id-space legacy \
   --tasks 2001 2002 2013 \
   --baseline .runtime/environment-baselines/pilot-v6.json \
   --device emulator-5556 --appium-url http://127.0.0.1:4725 \
@@ -295,10 +341,10 @@ App 专用数据配方分别位于 [markor/fixtures.py](markor/fixtures.py) 与 
 .runtime/appium-venv/bin/python scripts/contacts/prepare_contacts_2009.py --help
 
 # 查看批测参数。
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --help
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy --help
 
 # 只检查已发布的全库批次计划；不操作设备或调用模型。
-.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py \
+.runtime/appium-venv/bin/python scripts/run_resumebench_batch.py --task-id-space legacy \
   --tasks 157 {2001..2053} --agent qwen --device emulator-5556 \
   --appium-url http://127.0.0.1:4725 \
   --environment-baseline .runtime/environment-baselines/catalog-v4.json \
@@ -316,7 +362,7 @@ App 专用数据配方分别位于 [markor/fixtures.py](markor/fixtures.py) 与 
 
 新增在线任务必须使用online-v1快照；`online_v1`适配器绑定准备凭据，独立核验初态，不提供本地业务cleanup。8条完整两模式参考与12次独立重放通过，分版本验收见本轮报告（本地归档：`artifacts/resumebench-amazon-youtube-seeds-20260921/REPORT.md`）。
 
-阅读与翻译准备器：[readera/](readera/README.md)、[translate/](translate/README.md)。两App现共8个任务：ReadEra 2098／2099／2106／2107，Translate 2100／2101／2108／2109。新增四例须用 `reading-translation-v2.json` 独立离线快照；v2准入全部8例，旧v1仍仅准入2098–2101。维护素材随代码保存，运行不依赖artifacts标定脚本。
+阅读与翻译准备器：[readera/](readera/README.md)、[translate/](translate/README.md)。两App各4模板／8实例／8场景，共16个任务：ReadEra 2098／2099／2106／2107／2114／2115／2130／2131，Translate 2100／2101／2108／2109／2116／2117／2132／2133。使用已完成公共环境晋级的 `reading-translation-v4.json`，复用原独立离线快照；v4准入全部16例，旧v1/v2/v3保持原4/8/12例范围。新2130–2133设备工程验收单批8/8通过、真实模型未测，见[本批指南](../resumebench/docs/guides/READING_TRANSLATION_OPERATION_INSTANCES.md)。维护素材随代码保存，运行不依赖artifacts标定脚本。
 
 习惯与天气准备器：[loop/](loop/README.md)、[breezy/](breezy/README.md)。2102–2105、2110–2113和2118–2121共12例使用 `habit-weather-v3.json`；旧v1/v2保持原4/8例范围。仅在5558／4727按前置恢复运行，接管前后共享20次Agent决策，末尾不reset。实例目标、准备和验收状态见[参数实例指南](../resumebench/docs/guides/HABIT_WEATHER_INSTANCES.md)。
 

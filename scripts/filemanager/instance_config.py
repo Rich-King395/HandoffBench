@@ -22,6 +22,16 @@ def build(base, records):
     source_scenario = next(s for s in base["scenarios"]["scenarios"] if s["id"] == "filemanager_2015_finish_rename")
     source_recipe = next(r for r in base["recipes"]["recipes"] if r["task_id"] == 2015)
     for record in records:
+        if record["source_task_id"] == 2143:
+            from scripts.filemanager.directory_instances import build as build_directory
+            fragment = build_directory(base, record)
+            result["tasks"].extend(fragment["tasks"])
+            result["recipes"].extend(fragment["recipes"])
+            result["scenarios"]["entries"].update(fragment["scenarios"]["entries"])
+            result["scenarios"]["scenarios"].extend(fragment["scenarios"]["scenarios"])
+            for section in ("checks", "flows", "locators"):
+                result[section].update(fragment[section])
+            continue
         spec = instance_file_spec(record, source_task_id=2015)
         tid, p = record["task_id"], record["parameters"]
         prefix, scenario_id = f"filemanager_{tid}", record["scenario_id"]

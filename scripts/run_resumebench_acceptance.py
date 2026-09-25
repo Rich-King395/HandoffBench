@@ -18,6 +18,7 @@ from scripts import run_resumebench_batch as batch
 from resumebench.batch.planning import adapter, fixture_stage
 from resumebench.environments.manager import EnvironmentError
 from resumebench.environments.journal import JournalError
+from resumebench.core.numbering import NUMBERING_PATH, NUMBERING_VERSION, instance_id, resolve_task_ids
 
 SCOPE = "reference_validation_not_model_evaluation"
 FATAL = (batch.ControlProcessError, batch.SourceIntegrityError,
@@ -106,6 +107,8 @@ def parser():
     result.add_argument("--recipes", type=Path, default=ROOT / "resumebench/configs/recipes.yaml")
     result.add_argument("--output", type=Path, required=True)
     result.add_argument("--tasks", type=batch.positive, nargs="+", required=True)
+    result.add_argument("--task-id-space", choices=("public", "legacy"), default="public",
+                        help="Task selection uses public instance numbers by default; legacy selects stable task IDs")
     result.add_argument("--device", required=True)
     result.add_argument("--adb", default=str(ROOT / ".runtime/android-sdk/platform-tools/adb"))
     result.add_argument("--appium-url", default="http://127.0.0.1:4725")
@@ -140,8 +143,9 @@ def build_plan(args):
     modes = (["no_takeover", "takeover"] if "reference" in args.kinds else [])
     if "replay" in args.kinds:
         modes.append("replay")
+    task_ids = resolve_task_ids(args.tasks, args.task_id_space)
     formal_args = batch.parser().parse_args([
-        "--tasks", *map(str, args.tasks), "--modes", *modes,
+        "--tasks", *map(str, task_ids), "--task-id-space", "legacy", "--modes", *modes,
         "--repetitions", str(args.replay_repetitions if "replay" in args.kinds else 1),
         "--device", args.device, "--adb", args.adb, "--appium-url", args.appium_url,
         "--tasks-config", str(args.tasks_config.resolve()), "--recipes", str(args.recipes.resolve()),
@@ -155,9 +159,13 @@ def build_plan(args):
                       if trial["mode"] == "replay" or trial["repetition"] == 1]
     require(bool(plan["trials"]), "No engineering trials selected")
     plan.update(scope=SCOPE, agent="public_xml_reference", model_calls=0,
-                engineering_kind="task_reference_and_replay", task_error_policy="stop")
-    extras = {Path(__file__).resolve(), ROOT / "scripts/run_resumebench_reference.py"}
+                engineering_kind="task_reference_and_replay", task_error_policy="stop",
+                task_id_space="legacy", selection_id_space=args.task_id_space, numbering_version=NUMBERING_VERSION)
+    extras = {Path(__file__).resolve(), ROOT / "scripts/run_resumebench_reference.py", NUMBERING_PATH}
+    plan["instance_ids"] = [instance_id(tid) for tid in plan["task_ids"]]
     for trial in plan["trials"]:
+        trial["instance_id"] = instance_id(trial["task_id"])
+        trial["numbering_version"] = NUMBERING_VERSION
         trial["kind"] = "replay" if trial["mode"] == "replay" else "reference"
         trial["agent"] = "public_xml_reference" if trial["kind"] == "reference" else "none"
         if trial["kind"] == "reference":
@@ -188,7 +196,8 @@ def run_plan(plan, contexts):
     out.mkdir(parents=True, exist_ok=False)
     batch.write_json(out / "plan.json", plan)
     summary = {"scope": SCOPE, "engineering_kind": "task_reference_and_replay", "model_calls": 0,
-               "status": "RUNNING", "passed": False, "trials": []}
+               "status": "RUNNING", "passed": False, "numbering_version": plan.get("numbering_version"),
+               "task_id_space": "legacy", "selection_id_space": plan.get("selection_id_space", "legacy"), "trials": []}
 
     def save():
         try:
@@ -211,6 +220,8 @@ def run_plan(plan, contexts):
             manager = batch.create_environment(plan["environment"], lock_fd=lock_fd)
             for trial in plan["trials"]:
                 item = {key: trial[key] for key in ("id", "task_id", "mode", "kind", "repetition")}
+                item["instance_id"] = trial.get("instance_id")
+                item["numbering_version"] = trial.get("numbering_version", plan.get("numbering_version"))
                 item.update(passed=False, stages={}, model_calls=0)
                 summary["trials"].append(item)
                 begun = stage_active = fatal = False
@@ -235,6 +246,10 @@ def run_plan(plan, contexts):
                         stage = fixture_stage(trial["stages"][phase], None) if phase == "prepare" else trial["stages"][phase]
                         if phase == "run":
                             manager.assert_manifest(item["binding"])
+                            from resumebench.batch.calendar_date_binding import bind_run_stage
+                            stage = bind_run_stage(stage, task=context["task"], checker=context["suite"].get("checks"),
+                                device=plan["device"], manifest=item["binding"].get("manifest_path"),
+                                manifest_sha256=item["binding"].get("manifest_sha256"))
                             manager.mark_running()
                         started = time.monotonic()
                         item["stages"][phase] = {"status": "RUNNING"}
@@ -314,7 +329,9 @@ def main(argv=None):
     plan, contexts = build_plan(args)
     if args.validate_only:
         print(json.dumps({"configuration": "valid", "scope": SCOPE, "trials": len(plan["trials"]),
-                          "task_ids": plan["task_ids"], "model_calls": 0,
+                          "task_ids": plan["task_ids"], "instance_ids": plan.get("instance_ids"),
+                          "numbering_version": plan.get("numbering_version"), "task_id_space": "legacy",
+                          "selection_id_space": args.task_id_space, "model_calls": 0,
                           "kinds": {kind: sum(t["kind"] == kind for t in plan["trials"])
                                     for kind in ("reference", "replay")}}))
         return 0
