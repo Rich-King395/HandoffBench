@@ -200,10 +200,80 @@ class ChromePreparer:
         return (len(self.nodes(state, **{'resource-id': PREFIX+'url_bar', 'text': obj['url'].removeprefix('http://')})) == 1
                 and len(self.nodes(state, **{'class': 'android.webkit.WebView', 'text': obj['name']})) == 1)
 
+    @staticmethod
+    def new_tab_menu_view(state):
+        """Recognize only the ordinary browser or its exact New tab menu."""
+        root = ET.fromstring(state['xml'])
+        nodes = list(root.iter('node'))
+        if (state.get('activity') != [PACKAGE+'/com.google.android.apps.chrome.Main']
+                or root.tag != 'hierarchy' or len(root) != 1 or not nodes
+                or any(n.get('package') != PACKAGE for n in nodes)):
+            raise PreparationError('chrome_new_tab_unexpected_window')
+        parents = {child: parent for parent in root.iter() for child in parent}
+
+        def only_window_branch(node):
+            # Refuse dialogs/windows beside the browser or its menu.
+            while node is not root:
+                parent = parents[node]
+                if len(parent) != 1:
+                    return False
+                node = parent
+            return True
+
+        menus = [n for n in nodes if n.get('resource-id') == PREFIX+'app_menu_list']
+        if menus:
+            items = [n for n in menus[0].iter('node')
+                     if n.get('resource-id') == PREFIX+'menu_item_text'
+                     and n.get('text') == 'New tab'
+                     and n.get('enabled') == n.get('displayed') == 'true']
+            if len(menus) == len(items) == 1 and only_window_branch(menus[0]):
+                return 'menu', None
+            raise PreparationError('chrome_new_tab_unexpected_menu')
+        browsers = [n for n in nodes if n.get('resource-id') == PREFIX+'coordinator']
+        buttons = [n for n in nodes if n.get('resource-id') == PREFIX+'menu_button'
+                   and n.get('enabled') == n.get('displayed') == 'true']
+        addresses = [n for n in nodes if n.get('resource-id') in
+                     (PREFIX+'url_bar', PREFIX+'search_box_text')]
+        if (len(browsers) != 1 or len(buttons) != 1 or not addresses
+                or not only_window_branch(browsers[0])
+                or [n.get('resource-id') for n in browsers[0]] !=
+                    [PREFIX+'compositor_view_holder', PREFIX+'control_container']):
+            raise PreparationError('chrome_new_tab_not_ordinary_browser')
+        # Compare all content, bounds and structure before a second click.
+        # Focus and window IDs may change after a harmless toolbar click.
+        for node in root.iter():
+            for key in ('focused', 'a11y-focused', 'window-id'):
+                node.attrib.pop(key, None)
+        return 'browser', ET.tostring(root, encoding='unicode')
+
+    def open_new_tab(self):
+        kind, original = self.new_tab_menu_view(self.capture('before_new_tab_menu'))
+        if kind != 'browser':
+            raise PreparationError('chrome_new_tab_requires_ordinary_browser')
+        for _ in range(2):
+            if time.monotonic() >= self.deadline:
+                break
+            self.click('menu_button')
+            ready_deadline = min(self.deadline, time.monotonic() + 2)
+            while time.monotonic() < ready_deadline:
+                kind, signature = self.new_tab_menu_view(self.capture('new_tab_menu_ready'))
+                if time.monotonic() >= self.deadline:
+                    break
+                if kind == 'menu':
+                    self.click(xpath=f"//*[@resource-id='{PREFIX}app_menu_list']"
+                                     f"//*[@resource-id='{PREFIX}menu_item_text' and @text='New tab']")
+                    return
+                if signature != original:
+                    raise PreparationError('chrome_new_tab_browser_changed')
+                remaining = ready_deadline - time.monotonic()
+                if remaining > 0:
+                    time.sleep(min(.2, remaining))
+        raise PreparationError('chrome_new_tab_menu_not_ready')
+
     def open_url(self, obj, *, new_tab=False):
         # Preparation may navigate by intent; evaluated Agent and takeover never do.
         if new_tab:
-            self.click('menu_button'); self.click(text='New tab')
+            self.open_new_tab()
         state=self.capture('address_entry')
         if self.nodes(state, **{'resource-id':PREFIX+'search_box_text'}):
             self.click('search_box_text')
@@ -213,6 +283,42 @@ class ChromePreparer:
         self.device.execute({'action': 'keyevent', 'key': 'ENTER'}, deadline=self.deadline)
         return self.wait(lambda state: self.page(state, obj), 'loaded_' + obj['url'].rsplit('/', 1)[-1])
 
+    def wait_tab_grid(self, label):
+        """Do not infer absent tabs from an empty or changing RecyclerView."""
+        previous = None
+
+        def ready(state):
+            nonlocal previous
+            root = ET.fromstring(state['xml'])
+            nodes = list(root.iter('node'))
+            if (state.get('activity') != [PACKAGE+'/com.google.android.apps.chrome.Main']
+                    or root.tag != 'hierarchy' or len(root) != 1 or not nodes
+                    or any(n.get('package') != PACKAGE for n in nodes)):
+                raise PreparationError('chrome_tab_grid_unexpected_window')
+            grids = [n for n in nodes if n.get('resource-id') == PREFIX+'tab_list_view']
+            toolbars = [n for n in nodes if n.get('resource-id') == PREFIX+'tab_switcher_toolbar']
+            if len(grids) != 1 or len(toolbars) != 1:
+                previous = None
+                return False
+            cards = [n for n in grids[0].iter('node') if n.get('resource-id') == PREFIX+'card_view']
+            titles = [n for n in grids[0].iter('node') if n.get('resource-id') == PREFIX+'tab_title']
+            if (not cards or len(cards) != len(titles)
+                    or any(len([n for n in card.iter('node')
+                                if n.get('resource-id') == PREFIX+'tab_title']) != 1 for card in cards)
+                    or any(not n.get('text')
+                           or n.get('content-desc') != n.get('text')+', tab'
+                           or n.get('enabled') != 'true' or n.get('displayed') != 'true'
+                           for n in titles)):
+                previous = None
+                return False
+            signature = tuple(tuple(n.get(key) for key in
+                              ('text', 'content-desc', 'bounds', 'selected')) for n in titles)
+            stable = signature == previous
+            previous = signature
+            return stable
+
+        return self.wait(ready, label)
+
     def ensure_owned_tabs(self):
         """Keep one reserved fixture tab per URL; preserve every other tab.
 
@@ -220,20 +326,21 @@ class ChromePreparer:
         UI-only tab navigation never mutates persisted bookmark identities.
         """
         self.click('tab_switcher_button')
-        state = self.capture('inspect_owned_tabs')
+        state = self.wait_tab_grid('inspect_owned_tabs')
         for obj in (self.target, self.protected):
             description = obj['name'] + ', tab'
             cards = self.nodes(state, **{'resource-id': PREFIX+'tab_title', 'content-desc': description})
             for _ in range(max(0, len(cards)-1)):
                 self.click(xpath=f"(//*[@resource-id='{PREFIX}action_button' and @content-desc='Close {obj['name']} tab'])[1]")
-                state = self.capture('remove_duplicate_owned_tab')
+                state = self.wait_tab_grid('remove_duplicate_owned_tab')
             cards = self.nodes(state, **{'resource-id': PREFIX+'tab_title', 'content-desc': description})
             if not cards:
                 self.click(description='New tab')
                 self.open_url(obj)
                 self.click('tab_switcher_button')
-                state = self.capture('owned_tab_created')
-        self.click(description=self.target['name']+', tab')
+                state = self.wait_tab_grid('owned_tab_created')
+        self.click(xpath=f"//*[@package='{PACKAGE}' and @resource-id='{PREFIX}tab_title'"
+                         f" and @content-desc='{self.target['name']}, tab']")
         return self.wait(lambda s:self.page(s,self.target),'target_owned_tab')
 
     def open_bookmarks(self):

@@ -42,3 +42,5 @@ python scripts/check_release_tree.py --root . --output-dir artifacts/release-aud
 SDK、AVD、快照、Appium 安装、模型权重、APK、运行结果和原始实验归档留在本地。`.gitignore` 不能移除已跟踪文件，也不能阻止显式强制添加；提交前检查实际候选文件。确有必要的运行素材应经过来源核对后放入维护中的 `scripts/` 或测试目录，不让运行代码依赖维护者的 `artifacts/`。
 
 修改说明应包含具体行为变化、验证范围和已知限制。设备／模型成绩须提供任务、模式、模型配置、源码版本、环境版本、有效接管分母和结果类型；不要把无模型参考成功写成模型成功。发布前步骤见[发布指南](resumebench/docs/guides/PUBLISHING.md)。
+
+任务退役时同步删除正式任务、场景、配方、参数绑定和仅其使用的检查／控件定义，并在`resumebench/configs/retired_instances.json`记录原身份。`instance_ids.json`保持固定映射，不填补空缺、不复用公共编号；下一个新增编号为202。历史实验、基线manifest、快照和必要的回归素材保持原范围。当前目录为177个有效实例，细节见[精简记录](resumebench/docs/guides/TASK_PRUNING_PLAN.md)。

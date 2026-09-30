@@ -14,6 +14,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from resumebench.batch import planning
+from resumebench.core.numbering import retired_instances
 from resumebench.environments import baseline
 from scripts import run_resumebench_batch as batch
 from tests.cli.test_resumebench_batch import RecordedFakeExecutor
@@ -82,11 +83,11 @@ class EnvironmentBatchTests(unittest.TestCase):
         self.addCleanup(guard.stop)
 
     def plan(self, *extra):
-        return batch.build_plan(batch.parser().parse_args(["--task-id-space", "legacy"] + self.base + list(extra)))
+        return batch.build_plan(batch.parser().parse_args(["--save-details", "--task-id-space", "legacy"] + self.base + list(extra)))
 
     def test_offline_pilot_plan_has_fresh_prepare_and_no_legacy_cleanup(self):
         plan, _ = self.plan("--tasks", "2001", "2002", "2013")
-        self.assertEqual(len(plan["trials"]), 7)
+        self.assertEqual(len(plan["trials"]), 6)
         self.assertEqual(plan["environment"]["baseline_id"], "offline-pilot-v1")
         self.assertEqual(plan["task_error_policy"], "continue")
         self.assertIn(str(self.baseline), [source["path"] for source in plan["sources"]])
@@ -135,14 +136,24 @@ class EnvironmentBatchTests(unittest.TestCase):
                 self.plan(*selection, "--modes", "no_takeover")
         self.assertFalse((self.root / "batch").exists())
 
-    def test_catalog_v3_keeps_original_46_instances_with_explicit_selection(self):
+    def test_catalog_v3_preserves_46_admissions_and_runs_42_active_instances(self):
         value = json.loads(self.baseline.read_text())
         value.update(baseline.profile_contract("catalog_v3"))
         value["manifest_sha256"] = baseline.manifest_digest(value)
         self.baseline.write_text(json.dumps(value))
-        plan, _ = self.plan("--tasks", *map(str, baseline.CATALOG_V3_TASK_IDS), "--modes", "no_takeover")
-        self.assertEqual(len(plan["trials"]), 46)
-        self.assertEqual({trial["task_id"] for trial in plan["trials"]}, {157, *range(2001, 2046)})
+        historical_ids = set(baseline.CATALOG_V3_TASK_IDS)
+        self.assertEqual(historical_ids, {157, *range(2001, 2046)})
+        self.assertEqual(len(value["allowed_task_ids"]), 46)
+        self.assertEqual(set(value["allowed_task_ids"]), historical_ids)
+        retired_ids = historical_ids & set(retired_instances())
+        self.assertEqual(retired_ids, {2036, 2037, 2039, 2045})
+        with self.assertRaisesRegex(batch.BatchError, "retired"):
+            self.plan("--tasks", *map(str, sorted(historical_ids)), "--modes", "no_takeover")
+        active_ids = historical_ids - retired_ids
+        plan, _ = self.plan("--tasks", *map(str, sorted(active_ids)), "--modes", "no_takeover")
+        self.assertEqual(len(plan["trials"]), 42)
+        self.assertEqual({trial["task_id"] for trial in plan["trials"]}, active_ids)
+        self.assertEqual(plan["environment"]["baseline"]["allowed_task_ids"], value["allowed_task_ids"])
         self.assertEqual(plan["environment"]["baseline"]["profile"], "catalog_v3")
         for trial in plan["trials"]:
             self.assertEqual(set(trial["stages"]), {"prepare", "run", "environment_restore_before"})
@@ -156,19 +167,31 @@ class EnvironmentBatchTests(unittest.TestCase):
         value.update(baseline.profile_contract("catalog_v3"))
         value["manifest_sha256"] = baseline.manifest_digest(value)
         self.baseline.write_text(json.dumps(value))
+        retired_ids = set(retired_instances())
         for selection in (("--all",), *(("--tasks", str(task)) for task in range(2046, 2054))):
-            with self.subTest(selection=selection), self.assertRaisesRegex(batch.BatchError, "outside.*baseline"):
+            expected = "retired" if selection[0] == "--tasks" and int(selection[1]) in retired_ids else "outside.*baseline"
+            with self.subTest(selection=selection), self.assertRaisesRegex(batch.BatchError, expected):
                 self.plan(*selection, "--modes", "no_takeover")
         self.assertFalse((self.root / "batch").exists())
 
-    def test_catalog_v4_all_54_instances_get_fresh_generations_and_no_after_reset(self):
+    def test_catalog_v4_preserves_54_admissions_and_runs_48_active_instances(self):
         value = json.loads(self.baseline.read_text())
         value.update(baseline.profile_contract("catalog_v4"))
         value["manifest_sha256"] = baseline.manifest_digest(value)
         self.baseline.write_text(json.dumps(value))
-        plan, _ = self.plan("--tasks", *map(str, baseline.CATALOG_V4_TASK_IDS), "--modes", "no_takeover")
-        self.assertEqual(len(plan["trials"]), 54)
-        self.assertEqual({trial["task_id"] for trial in plan["trials"]}, {157, *range(2001, 2054)})
+        historical_ids = set(baseline.CATALOG_V4_TASK_IDS)
+        self.assertEqual(historical_ids, {157, *range(2001, 2054)})
+        self.assertEqual(len(value["allowed_task_ids"]), 54)
+        self.assertEqual(set(value["allowed_task_ids"]), historical_ids)
+        retired_ids = historical_ids & set(retired_instances())
+        self.assertEqual(retired_ids, {2036, 2037, 2039, 2045, 2047, 2053})
+        with self.assertRaisesRegex(batch.BatchError, "retired"):
+            self.plan("--tasks", *map(str, sorted(historical_ids)), "--modes", "no_takeover")
+        active_ids = historical_ids - retired_ids
+        plan, _ = self.plan("--tasks", *map(str, sorted(active_ids)), "--modes", "no_takeover")
+        self.assertEqual(len(plan["trials"]), 48)
+        self.assertEqual({trial["task_id"] for trial in plan["trials"]}, active_ids)
+        self.assertEqual(plan["environment"]["baseline"]["allowed_task_ids"], value["allowed_task_ids"])
         self.assertEqual(plan["environment"]["baseline"]["profile"], "catalog_v4")
         for trial in plan["trials"]:
             self.assertEqual(set(trial["stages"]), {"prepare", "run", "environment_restore_before"})
@@ -268,6 +291,7 @@ class EnvironmentBatchTests(unittest.TestCase):
         def failed(trial, phase, report, config, directory):
             if trial["mode"] == "no_takeover":
                 report.update(agent_done=False, termination_reason="budget_exhausted", task_success=False)
+                report["counts"]["decisions"]["task"] = trial["budgets"]["task"]
                 return 1
             return 0
         code, summary, manager, events, _ = self.execute(run_change=failed)

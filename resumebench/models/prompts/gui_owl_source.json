@@ -1,0 +1,32 @@
+{
+  "repository": "https://github.com/X-PLUG/MobileAgent",
+  "commit": "11cea575561fb7800b5fb6b6cafa56f7a91de11f",
+  "source_path": "Mobile-Agent-v3.5/mobile_use/utils.py",
+  "source_url": "https://github.com/X-PLUG/MobileAgent/blob/11cea575561fb7800b5fb6b6cafa56f7a91de11f/Mobile-Agent-v3.5/mobile_use/utils.py",
+  "prompt_file": "gui_owl_mobile_use.txt",
+  "prompt_sha256": "28235cbaf0bd969239f5cdd3f1fa67a59edf8de4a39c49e96011feac2fbf62fe",
+  "source_copy": "Exact SYSTEM_PROMPT string extracted with ast.literal_eval; UTF-8 bytes, no strip or trailing newline added.",
+  "prompt_loading_rule": "exact_utf8_literal_no_changes",
+  "license_file": "GUI_OWL_LICENSE",
+  "license_sha256": "961819a89dacd1f4f161e1d2ebf616b538bf095a2eecfa3ef40b7ccec633fac4",
+  "license_url": "https://github.com/X-PLUG/MobileAgent/blob/11cea575561fb7800b5fb6b6cafa56f7a91de11f/LICENSE",
+  "checkpoint": "mPLUG/GUI-Owl-1.5-4B-Instruct",
+  "checkpoint_revision": "3f061c2c562cc860c42bf32542a70e07a7ff4840",
+  "generation_config_url": "https://huggingface.co/mPLUG/GUI-Owl-1.5-4B-Instruct/blob/3f061c2c562cc860c42bf32542a70e07a7ff4840/generation_config.json",
+  "generation_parameters": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 40,
+    "max_tokens": 2048
+  },
+  "generation_notes": "Pinned checkpoint defaults supplied explicitly; upstream mobile wrapper omits sampling and token limits. 2048 max_tokens is an explicit ResumeBench budget.",
+  "native_history": "mobile_use/utils.py build_messages(history_n=4): four recent prior images plus current, interleaved full native assistant outputs; older own Action prose summarized as Step N.",
+  "native_image_preprocessing": {
+    "factor": 28,
+    "min_pixels": 3136,
+    "max_pixels": 10035200,
+    "format": "PNG",
+    "resize": "Pillow default resampling"
+  },
+  "upstream_differences": "See GUIOwlAgent.descriptor.upstream_differences; native prompt unchanged. No drag tool. Unsupported key/answer/interact explicitly rejected."
+}

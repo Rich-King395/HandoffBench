@@ -6,12 +6,10 @@ see. Script identifiers, private screenshots and checks are not adapter inputs.
 """
 from __future__ import annotations
 
-import json
 import math
-from pathlib import Path
-from resumebench.models.qwen_model import MODEL_ID, ENABLE_THINKING
 
 from resumebench.devices.android import validate_action
+from resumebench.agents.cloud import CloudScreenshotAgent
 
 
 IMAGE_PIXEL_BUDGET = 1_310_720
@@ -106,58 +104,23 @@ def _audit_json(value):
     return value
 
 
-class QwenAgent:
+class QwenAgent(CloudScreenshotAgent):
+    """Shared English task/history with Qwen's normalized coordinate adapter."""
+    name = "qwen"
+    api_module = "resumebench.models.api_method_qwen"
+    thinking_strategy = "enable_thinking_false"
+    adapter_version = 6
+    coordinate_space = "normalized_1000"
+    image_size = staticmethod(model_image_size)
+    image_resize = "factor32_pixel_budget"
+    image_factor = IMAGE_FACTOR
+    image_pixel_budget = IMAGE_PIXEL_BUDGET
+    image_max_edge = None
+
     @property
     def descriptor(self):
-        return {"name": "qwen", "model": MODEL_ID, "enable_thinking": ENABLE_THINKING,
-                "adapter_version": 4, "action_protocol_version": 3,
-                "long_press_enabled": True,
-                "drag_enabled": True, "drag_backend": "appium_w3c_touch",
-                "image_pixel_budget": IMAGE_PIXEL_BUDGET, "image_factor": IMAGE_FACTOR,
-                "coordinate_space": "normalized_1000",
-                "coordinate_range": [0, COORDINATE_DENOMINATOR - 1],
-                "coordinate_denominator": COORDINATE_DENOMINATOR,
-                "coordinate_mapping": "floor_per_axis", "image_overlay": "none"}
-
-    def validate_configuration(self):
-        from resumebench.models.api_method_qwen import validate_configuration
-        validate_configuration()
-
-    def validate(self):
-        self.validate_configuration()
-
-    def decide(self, observation: dict, goal: str, history: list) -> dict | None:
-        from resumebench.models.api_method_qwen import get_action_and_coordinates
-        from PIL import Image
-
-        # Deliberately enumerate public inputs; never forward the observation
-        # dictionary, which can carry runner-only metadata in other adapters.
-        screenshot = Path(observation["screenshot"])
-        original_size = (observation["width"], observation["height"])
-        model_size = model_image_size(*original_size)
-        model_image = screenshot.with_name(screenshot.stem + "_model.png")
-        with Image.open(screenshot) as image:
-            if image.size != original_size:
-                raise ValueError("Public screenshot dimensions differ from the observation")
-            image.convert("RGB").resize(model_size, Image.Resampling.LANCZOS).save(model_image, "PNG")
-        raw_response = get_action_and_coordinates(
-            str(model_image), goal, *model_size, [],
-            history=history, coordinate_space="normalized_1000", allow_long_press=True, allow_drag=True,
-        )
-        try:
-            result = map_normalized_action(raw_response, original_size)
-            validation = {"valid": True, "reason": None}
-        except ValueError as error:
-            result = None
-            validation = {"valid": False, "reason": str(error)}
-        audit = {
-            "adapter": self.descriptor,
-            "original_size": list(original_size), "model_size": list(model_size),
-            "model_input_file": str(model_image), "raw_response": raw_response,
-            "mapped_decision": result, "validation": validation,
-        }
-        (screenshot.parent / "qwen_coordinates.json").write_text(
-            json.dumps(_audit_json(audit), ensure_ascii=False, indent=2, allow_nan=False) + "\n",
-            encoding="utf-8",
-        )
-        return result
+        descriptor = super().descriptor
+        compatible = bool(descriptor["base_url"])
+        descriptor["api_protocol"] = "openai_compatible" if compatible else "dashscope_native"
+        descriptor["request_timeout_enforced"] = compatible
+        return descriptor

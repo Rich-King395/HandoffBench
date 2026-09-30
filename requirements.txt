@@ -2,13 +2,15 @@
 # Python 3.10-3.12 for the pinned vLLM runtime; local GPU serving uses Linux x86_64.
 # A full install includes the large PyTorch/vLLM inference dependencies.
 
-# Core runtime and model clients (Qwen, DeepSeek, UI-Voyager).
+# Core runtime and model clients (Qwen, DeepSeek, OpenAI, Claude, UI-Voyager, PhoneBuddy, GUI-Owl).
+# PhoneBuddy Qwen3.5 serving needs its isolated scripts/setup_phonebuddy.sh runtime;
+# its Transformers 5 stack cannot share the pinned UI-Voyager vLLM stack below.
 PyYAML==6.0.2
 dashscope==1.24.6
 openai==2.2.0
 python-dotenv==1.1.1
 urllib3==2.8.0
-# Existing model-client tests use httpx directly.
+# OpenAI Responses and Claude Messages use httpx directly; no extra SDK required.
 httpx==0.28.1
 
 # Appium transport, screenshots, and deterministic Gallery image fixtures.

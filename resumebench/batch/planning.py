@@ -14,7 +14,7 @@ from resumebench.core.budgets import BUDGET_POLICY, resolve_budgets
 from resumebench.core.config import _read, load_suite
 from resumebench.paths import PROJECT_ROOT as ROOT, python_sources, SCHEMA_DIR, experiment_name
 from resumebench.core.instances import INSTANCE_PATH, instance_metadata, get_instance
-from resumebench.core.numbering import NUMBERING_PATH, NUMBERING_VERSION, numbering_metadata, resolve_task_ids
+from resumebench.core.numbering import NUMBERING_PATH, RETIRED_PATH, NUMBERING_VERSION, numbering_metadata, resolve_task_ids, ensure_active_task_ids
 
 
 ADAPTER_MODULES = {
@@ -133,7 +133,7 @@ def build_plan(args, registry):
         scenario_id=recipes[0]["scenarios"][0].get("id"), include_all_scenarios=True)
     contexts, scenario_owners = {}, {}
     sources = {args.recipes.resolve(), args.tasks_config.resolve(), ROOT / "scripts/run_resumebench_batch.py",
-               ROOT / "main.py", ROOT / "requirements.txt", INSTANCE_PATH, NUMBERING_PATH, *python_sources(), *SCHEMA_DIR.rglob("*.json")}
+               ROOT / "main.py", ROOT / "requirements.txt", INSTANCE_PATH, NUMBERING_PATH, RETIRED_PATH, *python_sources(), *SCHEMA_DIR.rglob("*.json")}
     sources.update(Path(p) for p in suite["config_paths"])
     for recipe in recipes:
         fields = {"task_id", "adapter", "scenarios", "prepare_timeout_seconds", "run_timeout_seconds", "cleanup_timeout_seconds"}
@@ -176,6 +176,7 @@ def build_plan(args, registry):
         contexts[task_id] = {"recipe": recipe, "task": tasks[task_id], "suite": suite, "suites": scenario_suites}
     id_space = getattr(args, "task_id_space", "legacy")
     selected_ids = list(contexts) if args.all_tasks else resolve_task_ids(args.tasks, id_space)
+    ensure_active_task_ids(selected_ids)
     if id_space == "public" and any(not numbering_metadata(task_id) for task_id in selected_ids):
         raise ValueError("Selected task has no public instance number; use --task-id-space legacy for custom tasks")
     if not selected_ids or len(set(selected_ids)) != len(selected_ids):
@@ -205,6 +206,12 @@ def build_plan(args, registry):
     if args.agent == "ui_voyager":
         sources.update(ROOT / "resumebench/models/prompts" / name for name in (
             "ui_voyager_qwen3vl_instruct.md", "UI_VOYAGER_LICENSE", "ui_voyager_source.json"))
+    if args.agent == "gui_owl":
+        sources.update(ROOT / "resumebench/models/prompts" / name for name in (
+            "gui_owl_mobile_use.txt", "GUI_OWL_LICENSE", "gui_owl_source.json"))
+    if args.agent == "holo":
+        sources.update(ROOT / "resumebench/models/prompts" / name for name in (
+            "holo_mobile_system.txt", "holo_tools.json", "holo_source.json"))
     batch_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ_") + uuid.uuid4().hex[:8]
     directory = (args.output_dir or ROOT / "results" / experiment_name(
         args.agent, args.modes, selected_ids, run_id=batch_id)).resolve()
@@ -251,6 +258,10 @@ def build_plan(args, registry):
                         trial["environment"] = {"baseline_id": environment["baseline_id"],
                                                 "reset_policy": environment["reset_policy"],
                                                 "verification_level": environment["verification_level"]}
+                        if environment["baseline"].get("profile") == "full_suite_v1":
+                            from resumebench.environments.baseline import full_suite_component_for_task
+                            trial["environment"]["task_context"] = {
+                                "task_id": task_id, "component": full_suite_component_for_task(task_id)}
                     for phase in (("prepare",) if environment else ("prepare", "cleanup")):
                         output = directory / name / phase / "results"
                         binding = {"adapter": recipe["adapter"], "task_id": task_id, "phase": phase,

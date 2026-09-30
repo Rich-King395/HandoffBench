@@ -96,11 +96,11 @@ class WikipediaAdditionalDescriptionTests(unittest.TestCase):
 
     def test_legacy_save_instance_does_not_gain_note_permission(self):
         with connection() as db:
-            _,initial=seed(db,2053)
-            destination=evidence.bindings(initial['tables'],2053)['destination']['id']
+            _,initial=seed(db,2052)
+            destination=evidence.bindings(initial['tables'],2052)['destination']['id']
             db.execute('UPDATE ReadingList SET description=? WHERE id=?',('Read before our bridge walk.',destination));db.commit()
-            add_target(db,2053)
-            status=evidence.evaluate_wikipedia(rule(2053),{'wikipedia_snapshot':snapshot(db,2053),
+            add_target(db,2052)
+            status=evidence.evaluate_wikipedia(rule(2052),{'wikipedia_snapshot':snapshot(db,2052),
                 'initial_wikipedia_snapshot':initial,'active_user_effects':evidence.user_description_effect(self.task)})['status']
             self.assertEqual(status,'false')
 

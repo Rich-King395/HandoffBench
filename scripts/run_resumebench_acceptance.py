@@ -18,7 +18,7 @@ from scripts import run_resumebench_batch as batch
 from resumebench.batch.planning import adapter, fixture_stage
 from resumebench.environments.manager import EnvironmentError
 from resumebench.environments.journal import JournalError
-from resumebench.core.numbering import NUMBERING_PATH, NUMBERING_VERSION, instance_id, resolve_task_ids
+from resumebench.core.numbering import NUMBERING_PATH, RETIRED_PATH, NUMBERING_VERSION, instance_id, resolve_task_ids
 
 SCOPE = "reference_validation_not_model_evaluation"
 FATAL = (batch.ControlProcessError, batch.SourceIntegrityError,
@@ -89,7 +89,8 @@ def verify_reference(path, report, code, trial, context):
                 "Normal reference unexpectedly contains takeover results")
 
 
-def verify_restore(receipt, plan):
+def verify_restore(receipt, plan, trial=None):
+    batch.verify_environment_task_context(receipt, plan, trial)
     environment = plan["environment"]
     if (receipt.get("passed") is not True or receipt.get("status") != "ok"
             or receipt.get("scope") != "environment_reset"
@@ -150,7 +151,7 @@ def build_plan(args):
         "--device", args.device, "--adb", args.adb, "--appium-url", args.appium_url,
         "--tasks-config", str(args.tasks_config.resolve()), "--recipes", str(args.recipes.resolve()),
         "--environment-baseline", str(args.baseline.resolve()), "--output-dir", str(args.output.resolve()),
-        "--on-task-error", "stop",
+        "--on-task-error", "stop", "--save-details",
     ])
     plan, contexts = batch.build_plan(formal_args)
     require(plan.get("schema_version") == 2 and plan.get("environment", {}).get("reset_policy") == "before_each_trial",
@@ -161,7 +162,7 @@ def build_plan(args):
     plan.update(scope=SCOPE, agent="public_xml_reference", model_calls=0,
                 engineering_kind="task_reference_and_replay", task_error_policy="stop",
                 task_id_space="legacy", selection_id_space=args.task_id_space, numbering_version=NUMBERING_VERSION)
-    extras = {Path(__file__).resolve(), ROOT / "scripts/run_resumebench_reference.py", NUMBERING_PATH}
+    extras = {Path(__file__).resolve(), ROOT / "scripts/run_resumebench_reference.py", NUMBERING_PATH, RETIRED_PATH}
     plan["instance_ids"] = [instance_id(tid) for tid in plan["task_ids"]]
     for trial in plan["trials"]:
         trial["instance_id"] = instance_id(trial["task_id"])
@@ -229,10 +230,11 @@ def run_plan(plan, contexts):
                 try:
                     progress(item, phase)
                     batch.verify_sources(plan)
+                    batch.select_environment_task_context(manager, plan, trial)
                     item["restore"] = manager.restore(Path(trial["stages"]["environment_restore_before"]["output"]),
                         reason="task_engineering_acceptance",
                         verification_level=plan["environment"].get("verification_level", "light"))
-                    verify_restore(item["restore"], plan)
+                    verify_restore(item["restore"], plan, trial)
                     context = dict(contexts[trial["task_id"]])
                     context["device"] = plan["device"]
                     if trial["scenario_id"]:

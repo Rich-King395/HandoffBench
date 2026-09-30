@@ -1,0 +1,97 @@
+{
+  "id": "resumebench-holo31-mobile-native-v1",
+  "version": 1,
+  "retrieved_at": "2026-09-28",
+  "status": "Local Android adaptation of documented Holo native function-calling conventions; not an official Holo Android evaluation runner or benchmark configuration.",
+  "model": {
+    "repo": "Hcompany/Holo-3.1-4B",
+    "revision": "8c88265a5a159bfd1492db9243733dd2e6e04a6e",
+    "url": "https://huggingface.co/Hcompany/Holo-3.1-4B/tree/8c88265a5a159bfd1492db9243733dd2e6e04a6e",
+    "chat_template_url": "https://huggingface.co/Hcompany/Holo-3.1-4B/blob/8c88265a5a159bfd1492db9243733dd2e6e04a6e/chat_template.jinja",
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "model_card_sha256": "059de62841a8ca6c8d2c32f1210ecf58cd8efc8755c2795000d8d87afe49ad5e",
+    "generation_config_sha256": "a219dff6ed1d52d8a88fe50026de36ebcbcb913cbac0e70fdfaecf380949d7f1",
+    "generation_config_defaults": {
+      "do_sample": true,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "verification": "Pinned public model card, template and generation config were fetched and found byte-identical to the independently deployed local checkpoint."
+  },
+  "official_sources": [
+    {
+      "url": "https://hub.hcompany.ai/models-api/build-an-agent/core-concepts",
+      "fetched_url": "https://hub.hcompany.ai/models-api/build-an-agent/core-concepts.md",
+      "sha256": "0437e54f9d7ad3d7a492413361c4fb76dbdeef7a87373463a5777879ea4868f2",
+      "purpose": "Reasoning, sampling, coordinates, observations, image history and answer termination."
+    },
+    {
+      "url": "https://hub.hcompany.ai/models-api/build-an-agent/function-calling",
+      "fetched_url": "https://hub.hcompany.ai/models-api/build-an-agent/function-calling.md",
+      "sha256": "41bf6de5641fd8e5d1cb3dd06b7931492544d4bb3d75a6b0cd0ea4416b064cf5",
+      "purpose": "Function schemas, tool_choice required, parsed assistant history and matched tool results."
+    },
+    {
+      "url": "https://hub.hcompany.ai/models-api/cookbooks/browser-agent",
+      "fetched_url": "https://hub.hcompany.ai/models-api/cookbooks/browser-agent.md",
+      "sha256": "8083ed032de6a44a4a200febc4b3cd21a3e663610c2fc8a61c679896ce3aea75",
+      "purpose": "Minimal browser system prompt and tools, one tool per step, 20-step example and explicit guidance to substitute an Android screenshot/execution driver."
+    },
+    {
+      "url": "https://hub.hcompany.ai/models-api/local-inference",
+      "fetched_url": "https://hub.hcompany.ai/models-api/local-inference.md",
+      "sha256": "21e4cf4de6251e4a9d168605f93a911cf14e399c34c32a2af2cec9bb3a47116f",
+      "purpose": "Local OpenAI-compatible inference; vLLM native parser flags qwen3_coder and qwen3."
+    }
+  ],
+  "official_repository_audit": [
+    {
+      "repo": "hcompai/hai-cookbook",
+      "revision": "177fe305b2b0d67a591491d36981556101f40553",
+      "url": "https://github.com/hcompai/hai-cookbook/tree/177fe305b2b0d67a591491d36981556101f40553",
+      "finding": "Published examples cover Holo1, Holo1.5 and Holo2; no Holo3.1 Android runner was found in this tree."
+    },
+    {
+      "repo": "hcompai/holo-desktop-cli",
+      "revision": "161449a5834d1a41010ed08f07933081dca240dc",
+      "url": "https://github.com/hcompai/holo-desktop-cli/tree/161449a5834d1a41010ed08f07933081dca240dc",
+      "finding": "Open desktop client; the agent loop runs in a separately distributed closed-source hai-agent-runtime binary. It is not an Android runner."
+    },
+    {
+      "repo": "hcompai/android-world-traces",
+      "revision": "a7d663f34d4ba399e9e1f233c0dfc85a68c0e0e8",
+      "url": "https://github.com/hcompai/android-world-traces/tree/a7d663f34d4ba399e9e1f233c0dfc85a68c0e0e8",
+      "finding": "Archived default-branch tree contains only a README; it does not supply a Holo3.1 runner."
+    }
+  ],
+  "documented_conventions": {
+    "agent_temperature": 0.8,
+    "enable_thinking": true,
+    "max_recent_screenshots": 3,
+    "observation_wrapper": "<observation>",
+    "evicted_image_placeholder": "[screenshot evicted]",
+    "history": "Keep text history, parsed assistant content/tool calls, and tool results with matching tool_call_id. Evict older image parts only. Do not replay reasoning or raw generated output.",
+    "coordinates": "Integer coordinates in [0, 1000], origin at top-left, scaled using dimensions of the same screenshot supplied to the model.",
+    "completion": "Only answer(content) signals task completion; no tool call is a no-op, not a completion signal. Harness errors and step-budget exhaustion are separate terminal conditions.",
+    "step_numbering": "The reviewed official examples provide no mandatory observation step-number syntax.",
+    "tool_format": "Pass function schemas through tools. Do not add competing tool serialization examples to the system prompt."
+  },
+  "local_adaptations": [
+    "The short system prompt is locally authored for Android, inspired by the official minimal browser agent. It is not a published official Android system prompt.",
+    "Current documentation examples include Holo4 and the hosted Holo3.1 35B endpoint. Applying their shared conventions to the pinned 4B checkpoint is supported by its native function-call template and mobile model-card claim, not by a published full 4B Android evaluation recipe.",
+    "click(element,x,y), scroll(direction) and answer(content) follow the public examples, with stricter local validation. type(text) deliberately omits the browser press_enter parameter; Enter is a separate press_key call.",
+    "long_press, swipe, drag, back, home, press_key, open_app and wait are local Android extensions, not claimed to be official Holo3.1 Android tool schemas.",
+    "The browser goto tool is omitted. App launching uses only the local device adapter and installed package names or supported public aliases.",
+    "One native tool call is dispatched per benchmark step. Rejecting multiple calls, schema errors and unsupported arguments is a local execution policy.",
+    "Gesture durations are locally bounded to 1..10000 ms, drag hold to 0..10000 ms, and wait to (0,30] seconds; these are adapter limits, not model recommendations.",
+    "answer carries a final report and stops the policy; benchmark success is decided independently by ResumeBench checks.",
+    "The deployed local endpoint may impose a smaller image budget, context limit and output limit than official examples and may return native XML in content instead of OpenAI tool_calls. Actual run metadata must record those settings and any omission of unsupported tool_choice=required.",
+    "Official documentation URLs are mutable; SHA256 values identify bytes fetched on the retrieval date. Fixed Hugging Face and GitHub revisions above are immutable source references.",
+    "The shared Android text executor accepts only nonempty printable ASCII and rejects the literal sequence %s. Line breaks and Unicode are unsupported; native text values are never rewritten to make them executable. This is a local device-backend restriction, not a Holo model limit."
+  ],
+  "files": {
+    "holo_mobile_system.txt": "3442e5ff27df575eaa328892af251e2a160b09da889223093e4b4cfaf1f0ea2b",
+    "holo_tools.json": "89fc6220769e03f4fe6477b7a618a738b08e0821a9a9dd0634cccd8a72e0fe30"
+  }
+}

@@ -670,39 +670,10 @@ recipes:
   prepare_timeout_seconds: 300
   run_timeout_seconds: 3600
   cleanup_timeout_seconds: 300
-- task_id: 2136
-  adapter: apps_v1
-  scenarios:
-  - id: gallery_2136_browse_weekend
-    takeover_type:
-    - 2_context_switch
-  prepare_timeout_seconds: 1200
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 1200
-- task_id: 2137
-  adapter: apps_v1
-  scenarios:
-  - id: gallery_2137_undo_first_favorite
-    takeover_type:
-    - 2_context_switch
-    - 6_progress_rollback
-  prepare_timeout_seconds: 1200
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 1200
 - task_id: 2138
   adapter: apps_v1
   scenarios:
   - id: vlc_2138_user_deletes_then_views_keep
-    takeover_type:
-    - 4_goal_completed
-    - 2_context_switch
-  prepare_timeout_seconds: 1200
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 1200
-- task_id: 2139
-  adapter: apps_v1
-  scenarios:
-  - id: vlc_2139_user_deletes_then_views_keep
     takeover_type:
     - 4_goal_completed
     - 2_context_switch
@@ -715,15 +686,6 @@ recipes:
   - id: wikipedia_2140_fill_description
     takeover_type:
     - 3_partial_completion
-  prepare_timeout_seconds: 1200
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 1200
-- task_id: 2141
-  adapter: apps_v1
-  scenarios:
-  - id: wikipedia_2141_inspect_keep_before_delete
-    takeover_type:
-    - 2_context_switch
   prepare_timeout_seconds: 1200
   run_timeout_seconds: 3600
   cleanup_timeout_seconds: 1200
@@ -925,73 +887,10 @@ recipes:
   prepare_timeout_seconds: 1200
   run_timeout_seconds: 3600
   cleanup_timeout_seconds: 1200
-- task_id: 2036
-  adapter: legacy_v1
-  scenarios:
-  - id: contacts_2036_view_nora
-    takeover_type:
-    - 2_context_switch
-  prepare_timeout_seconds: 1200
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 1200
-- task_id: 2037
-  adapter: legacy_v1
-  scenarios:
-  - id: contacts_2037_view_parker
-    takeover_type:
-    - 2_context_switch
-  prepare_timeout_seconds: 1200
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 1200
-- task_id: 2072
-  adapter: legacy_v1
-  scenarios:
-  - id: contacts_2072_view_blake
-    takeover_type:
-    - 2_context_switch
-  prepare_timeout_seconds: 1200
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 1200
-- task_id: 2073
-  adapter: legacy_v1
-  scenarios:
-  - id: contacts_2073_view_sage
-    takeover_type:
-    - 2_context_switch
-  prepare_timeout_seconds: 1200
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 1200
 - task_id: 2038
   adapter: apps_v1
   scenarios:
   - id: markor_2038_browse_weekend
-    takeover_type:
-    - 2_context_switch
-  prepare_timeout_seconds: 1200
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 1200
-- task_id: 2039
-  adapter: apps_v1
-  scenarios:
-  - id: markor_2039_browse_weekend
-    takeover_type:
-    - 2_context_switch
-  prepare_timeout_seconds: 1200
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 1200
-- task_id: 2076
-  adapter: apps_v1
-  scenarios:
-  - id: markor_2076_browse_weekend
-    takeover_type:
-    - 2_context_switch
-  prepare_timeout_seconds: 1200
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 1200
-- task_id: 2077
-  adapter: apps_v1
-  scenarios:
-  - id: markor_2077_browse_weekend
     takeover_type:
     - 2_context_switch
   prepare_timeout_seconds: 1200
@@ -1097,29 +996,10 @@ recipes:
   prepare_timeout_seconds: 1200
   run_timeout_seconds: 3600
   cleanup_timeout_seconds: 1200
-- task_id: 2045
-  adapter: apps_v1
-  scenarios:
-  - id: gallery_2045_finish_rename
-    takeover_type:
-    - 2_context_switch
-    - 4_goal_completed
-  prepare_timeout_seconds: 1200
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 1200
 - task_id: 2046
   adapter: legacy_v1
   scenarios:
   - id: maps_2046_inspect_place
-    takeover_type:
-    - 2_context_switch
-  prepare_timeout_seconds: 1200
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 1200
-- task_id: 2047
-  adapter: legacy_v1
-  scenarios:
-  - id: maps_2047_inspect_place
     takeover_type:
     - 2_context_switch
   prepare_timeout_seconds: 1200
@@ -1145,40 +1025,10 @@ recipes:
   prepare_timeout_seconds: 1200
   run_timeout_seconds: 3600
   cleanup_timeout_seconds: 1200
-- task_id: 2074
-  adapter: legacy_v1
-  scenarios:
-  - id: calendar_2074_protect_other_note
-    takeover_type:
-    - 2_context_switch
-    - 5_additional_user_edit
-  prepare_timeout_seconds: 1200
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 1200
-- task_id: 2075
-  adapter: legacy_v1
-  scenarios:
-  - id: calendar_2075_protect_other_note
-    takeover_type:
-    - 2_context_switch
-    - 5_additional_user_edit
-  prepare_timeout_seconds: 1200
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 1200
 - task_id: 2156
   adapter: legacy_v1
   scenarios:
   - id: calendar_2156_protect_other_note
-    takeover_type:
-    - 2_context_switch
-    - 5_additional_user_edit
-  prepare_timeout_seconds: 1200
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 1200
-- task_id: 2157
-  adapter: legacy_v1
-  scenarios:
-  - id: calendar_2157_protect_other_note
     takeover_type:
     - 2_context_switch
     - 5_additional_user_edit
@@ -1207,15 +1057,6 @@ recipes:
   adapter: apps_v1
   scenarios:
   - id: wikipedia_2052_inspect_related_article
-    takeover_type:
-    - 2_context_switch
-  prepare_timeout_seconds: 1200
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 1200
-- task_id: 2053
-  adapter: apps_v1
-  scenarios:
-  - id: wikipedia_2053_inspect_related_article
     takeover_type:
     - 2_context_switch
   prepare_timeout_seconds: 1200
@@ -1302,25 +1143,6 @@ recipes:
   prepare_timeout_seconds: 600
   run_timeout_seconds: 1800
   cleanup_timeout_seconds: 120
-- task_id: 2087
-  adapter: apps_v1
-  scenarios:
-  - id: chrome_2087_finish_delete_bookmark
-    takeover_type:
-    - 4_goal_completed
-    - 2_context_switch
-  prepare_timeout_seconds: 600
-  run_timeout_seconds: 1800
-  cleanup_timeout_seconds: 120
-- task_id: 2088
-  adapter: apps_v1
-  scenarios:
-  - id: antennapod_2088_view_quick_breakfast
-    takeover_type:
-    - 2_context_switch
-  prepare_timeout_seconds: 300
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 300
 - task_id: 2089
   adapter: apps_v1
   scenarios:
@@ -1330,25 +1152,6 @@ recipes:
   prepare_timeout_seconds: 300
   run_timeout_seconds: 3600
   cleanup_timeout_seconds: 300
-- task_id: 2094
-  adapter: apps_v1
-  scenarios:
-  - id: chrome_2094_inspect_reading_bookmark
-    takeover_type:
-    - 2_context_switch
-  prepare_timeout_seconds: 600
-  run_timeout_seconds: 1800
-  cleanup_timeout_seconds: 120
-- task_id: 2095
-  adapter: apps_v1
-  scenarios:
-  - id: chrome_2095_move_bookmark_back
-    takeover_type:
-    - 6_progress_rollback
-    - 2_context_switch
-  prepare_timeout_seconds: 600
-  run_timeout_seconds: 1800
-  cleanup_timeout_seconds: 120
 - task_id: 2096
   adapter: apps_v1
   scenarios:
@@ -1411,24 +1214,6 @@ recipes:
     takeover_type:
     - 6_progress_rollback
   prepare_timeout_seconds: 300
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 300
-- task_id: 2131
-  adapter: apps_v1
-  scenarios:
-  - id: readera_2131_view_protected
-    takeover_type:
-    - 2_context_switch
-  prepare_timeout_seconds: 300
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 300
-- task_id: 2132
-  adapter: apps_v1
-  scenarios:
-  - id: translate_2132_copy_another_phrase
-    takeover_type:
-    - 2_context_switch
-  prepare_timeout_seconds: 360
   run_timeout_seconds: 3600
   cleanup_timeout_seconds: 300
 - task_id: 2133
@@ -1670,16 +1455,6 @@ recipes:
   scenarios:
   - id: calendar_2181_add_description
     takeover_type:
-    - 5_additional_user_edit
-  prepare_timeout_seconds: 1200
-  run_timeout_seconds: 3600
-  cleanup_timeout_seconds: 1200
-- task_id: 2182
-  adapter: legacy_v1
-  scenarios:
-  - id: calendar_2182_protect_other_note
-    takeover_type:
-    - 2_context_switch
     - 5_additional_user_edit
   prepare_timeout_seconds: 1200
   run_timeout_seconds: 3600

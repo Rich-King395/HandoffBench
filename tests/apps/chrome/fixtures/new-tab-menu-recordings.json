@@ -1,0 +1,19 @@
+{
+  "activity": [
+    "com.android.chrome/com.google.android.apps.chrome.Main"
+  ],
+  "width": 1080,
+  "height": 2400,
+  "records": [
+    {
+      "fixture": "new-tab-menu-closed.xml",
+      "source": "artifacts/resumebench-additional-environments-20260926/chrome-menu-diagnosis/ui.xml",
+      "sha256": "8b91a612925989d13d1ed31d570233d991b6f0bc3ac107db4e17eb73677aa7da"
+    },
+    {
+      "fixture": "new-tab-menu-open.xml",
+      "source": "artifacts/resumebench-additional-environments-20260926/chrome-menu-diagnosis/after-click/ui.xml",
+      "sha256": "39d05cb4d954a7546f9a3291a7c0c78e9c16e2b79d7266b5951fbf6adbba0cd8"
+    }
+  ]
+}

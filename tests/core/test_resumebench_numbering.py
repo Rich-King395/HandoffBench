@@ -11,9 +11,14 @@ from unittest.mock import patch
 
 from resumebench import cli
 from resumebench.core import numbering
+from resumebench.core.instances import instance_metadata
 from resumebench.core.runner import run_task
 from resumebench.paths import CONFIG_DIR
 from tests.core.test_resumebench_runner import FakeAgent, FakeChecker, FakeDevice
+
+
+RETIRED_PUBLIC_IDS = {73, 74, 76, 78, 101, 102, 103, 104, 106, 107, 108, 120,
+                      122, 125, 126, 128, 132, 142, 143, 145, 146, 154, 155, 183}
 
 
 class NumberingTests(unittest.TestCase):
@@ -23,8 +28,65 @@ class NumberingTests(unittest.TestCase):
         self.assertEqual(document["version"], 1)
         self.assertEqual(len(document["instances"]), 201)
         self.assertEqual([row["instance_id"] for row in document["instances"]], list(range(1, 202)))
-        self.assertEqual(numbering.resolve_task_ids(range(1, 202)), [task["id"] for task in tasks])
-        self.assertEqual([numbering.instance_id(task["id"]) for task in tasks], list(range(1, 202)))
+        self.assertEqual(numbering.resolve_task_ids(range(1, 202), allow_retired=True),
+                         [row["task_id"] for row in document["instances"]])
+        active_numbers = sorted(set(range(1, 202)) - RETIRED_PUBLIC_IDS)
+        self.assertEqual(len(tasks), 177)
+        self.assertEqual(numbering.resolve_task_ids(active_numbers), [task["id"] for task in tasks])
+        self.assertEqual([numbering.instance_id(task["id"]) for task in tasks], active_numbers)
+
+    def test_retired_identities_remain_queryable_but_cannot_be_selected(self):
+        retired = numbering.retired_instances()
+        self.assertEqual({row["instance_id"] for row in retired.values()}, RETIRED_PUBLIC_IDS)
+        active_ids = {task["id"] for task in json.loads((CONFIG_DIR / "tasks.json").read_text())["tasks"]}
+        for task_id, row in retired.items():
+            with self.subTest(task_id=task_id):
+                self.assertTrue(numbering.is_retired_task(task_id))
+                self.assertEqual(numbering.instance_id(task_id), row["instance_id"])
+                self.assertEqual(numbering.numbering_metadata(task_id),
+                                 {"instance_id": row["instance_id"], "numbering_version": 1})
+                self.assertEqual(instance_metadata(task_id), {key: row[key] for key in
+                                 ("template_id", "source_task_id", "parameters_sha256")})
+                self.assertIn(row["source_task_id"], active_ids)
+                self.assertEqual(numbering.instance_id(row["source_task_id"]), row["source_instance_id"])
+                self.assertEqual(row["retired_on"], "2026-09-26")
+                self.assertTrue(row["reason"])
+                for value, space in ((row["instance_id"], "public"), (task_id, "legacy")):
+                    with self.assertRaisesRegex(ValueError, "retired"):
+                        numbering.resolve_task_id(value, space)
+                    self.assertEqual(numbering.resolve_task_id(value, space, allow_retired=True), task_id)
+        self.assertFalse(numbering.is_retired_task(True))
+        self.assertFalse(numbering.is_retired_task(2001))
+
+    def test_next_public_number_is_appended_after_reserved_history(self):
+        document = json.loads(numbering.NUMBERING_PATH.read_text())
+        document["instances"].append({"instance_id": 202, "task_id": 2201})
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "instance_ids.json"
+            path.write_text(json.dumps(document))
+            with patch.object(numbering, "NUMBERING_PATH", path):
+                self.assertEqual(numbering.resolve_task_id(202), 2201)
+                self.assertEqual(numbering.instance_id(2136), 73)
+
+    def test_malformed_retirement_registry_is_rejected(self):
+        original = json.loads(numbering.RETIRED_PATH.read_text())
+        variants = []
+        for field, value in (("instance_id", 1), ("task_id", True),
+                             ("source_instance_id", 1), ("reason", ""),
+                             ("retired_on", "2026-02-30"), ("parameters_sha256", "bad")):
+            document = deepcopy(original)
+            document["instances"][0][field] = value
+            variants.append(document)
+        duplicate = deepcopy(original)
+        duplicate["instances"].append(duplicate["instances"][0])
+        variants.extend([duplicate, {**original, "version": True}])
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "retired_instances.json"
+            for document in variants:
+                path.write_text(json.dumps(document))
+                with self.subTest(document=document), patch.object(numbering, "RETIRED_PATH", path):
+                    with self.assertRaises(ValueError):
+                        numbering.retired_instances()
 
     def test_collision_requires_an_explicit_namespace(self):
         self.assertEqual(numbering.resolve_task_id(1), 157)
@@ -67,8 +129,9 @@ class NumberingTests(unittest.TestCase):
                 numbering.resolve_task_id(1)
 
     def test_provenance_freezes_numbering_registry(self):
-        source = next(item for item in cli.provenance([]) if item["path"] == str(numbering.NUMBERING_PATH))
-        self.assertEqual(len(source["sha256"]), 64)
+        sources = {item["path"]: item for item in cli.provenance([])}
+        for path in (numbering.NUMBERING_PATH, numbering.RETIRED_PATH):
+            self.assertEqual(len(sources[str(path)]["sha256"]), 64)
 
 
 class NumberingCliTests(unittest.TestCase):
@@ -110,6 +173,59 @@ class NumberingCliTests(unittest.TestCase):
             self.invoke("--start-id", 1, tasks=tasks[:1])
         with self.assertRaises(SystemExit):
             self.invoke("--start-id", 3, "--end-id", 1, tasks=tasks)
+
+    def test_default_and_ranges_skip_retired_numbers_including_range_bounds(self):
+        _, report = self.invoke()
+        self.assertEqual(len(report["task_ids"]), 177)
+        self.assertTrue(RETIRED_PUBLIC_IDS.isdisjoint(report["instance_ids"]))
+        tasks = json.loads((CONFIG_DIR / "tasks.json").read_text())["tasks"]
+        for start, end, expected in ((72, 79, [72, 75, 77, 79]),
+                                     (73, 78, [75, 77]), (74, 75, [75])):
+            for space in ("public", "legacy"):
+                bounds = (start, end) if space == "public" else tuple(
+                    numbering.resolve_task_id(value, allow_retired=True) for value in (start, end))
+                with self.subTest(start=start, end=end, space=space):
+                    _, report = self.invoke("--start-id", bounds[0], "--end-id", bounds[1],
+                                            "--task-id-space", space, tasks=tasks)
+                    self.assertEqual(report["instance_ids"], expected)
+
+    def test_retired_single_selection_and_scenario_fail_before_suite_or_device(self):
+        for number, legacy in ((73, 2136), (101, 2036), (183, 2182)):
+            for value, space in ((number, "public"), (legacy, "legacy")):
+                parser = cli.build_parser()
+                args = parser.parse_args(["--mode", "no_takeover", "--validate-only",
+                                          "--start-id", str(value), "--end-id", str(value),
+                                          "--task-id-space", space])
+                errors = io.StringIO()
+                with self.subTest(value=value, space=space), redirect_stderr(errors), \
+                        patch.object(cli, "load_suite", side_effect=AssertionError("suite accessed")):
+                    with self.assertRaises(SystemExit):
+                        cli.main(args, parser)
+                self.assertIn("retired", errors.getvalue())
+        parser = cli.build_parser()
+        args = parser.parse_args(["--mode", "takeover", "--validate-only", "--scenario",
+                                  "gallery_2136_browse_weekend"])
+        errors = io.StringIO()
+        with redirect_stderr(errors), self.assertRaises(SystemExit):
+            cli.main(args, parser)
+        self.assertIn("retired", errors.getvalue())
+
+    def test_stale_custom_scenario_cannot_restore_retired_identity(self):
+        parser = cli.build_parser()
+        args = parser.parse_args(["--mode", "takeover", "--validate-only", "--scenario", "old_alias"])
+        suite = {"tasks": [{"id": 2136}], "scenario": {"id": "old_alias", "task_id": 2136}}
+        errors = io.StringIO()
+        with redirect_stderr(errors), patch.object(cli, "load_suite", return_value=suite), \
+                self.assertRaises(SystemExit):
+            cli.main(args, parser)
+        self.assertIn("retired", errors.getvalue())
+
+    def test_stale_custom_task_selection_cannot_restore_retired_identity(self):
+        tasks = [{"id": tid, "environment": {}} for tid in (2135, 2136, 2137, 2138)]
+        _, report = self.invoke(tasks=tasks)
+        self.assertEqual(report["instance_ids"], [72, 75])
+        with self.assertRaises(SystemExit):
+            self.invoke("--start-id", 73, "--end-id", 74, tasks=tasks)
 
     def test_unmapped_custom_task_requires_legacy(self):
         tasks = [{"id": 9001, "environment": {}}]

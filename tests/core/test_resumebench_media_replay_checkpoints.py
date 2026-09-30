@@ -59,15 +59,15 @@ class MediaCheckpointTests(unittest.TestCase):
                 validate_replay_checkpoint(scenario, task, checker)
 
 
-class GalleryParameterCheckpointTests(unittest.TestCase):
+class GalleryCheckpointTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         from resumebench.core.config import load_suite
         from resumebench.paths import CONFIG_DIR
         suite = load_suite(CONFIG_DIR / "tasks.json", mode="takeover",
-                           scenario_id="gallery_2137_undo_first_favorite", include_all_scenarios=True)
+                           scenario_id="gallery_2022_undo_first_favorite", include_all_scenarios=True)
         cls.contracts = {}
-        for tid in (2022, 2137):
+        for tid in (2022,):
             task = next(row for row in suite["tasks"] if row["id"] == tid)
             scenario = suite["all_scenarios"][f"gallery_{tid}_undo_first_favorite"]
             names = (task["preparation"]["initial_check"], scenario["replay_initial_check"], task["rule_key"])
@@ -77,7 +77,7 @@ class GalleryParameterCheckpointTests(unittest.TestCase):
                     checks[rule["ui_check"]] = deepcopy(suite["checks"].config["checks"][rule["ui_check"]])
             cls.contracts[tid] = (task, scenario, {"version": 7, "checks": checks})
 
-    def test_legacy_and_parameter_instances_accept_only_the_declared_first_favorite(self):
+    def test_favorite_seed_accepts_only_the_declared_first_favorite(self):
         from resumebench.core.instances import get_instance
         for tid, (task, scenario, config) in self.contracts.items():
             with self.subTest(task_id=tid):
@@ -99,7 +99,7 @@ class GalleryParameterCheckpointTests(unittest.TestCase):
             checkpoint = scenario["replay_initial_check"]
             for stage in (task["preparation"]["initial_check"], checkpoint, task["rule_key"]):
                 changed = deepcopy(original)
-                changed["checks"][stage]["root"] = f"/sdcard/ResumeBench/{2022 if tid == 2137 else 2137}"
+                changed["checks"][stage]["root"] = "/sdcard/ResumeBench/2018"
                 with self.subTest(task_id=tid, wrong_root_stage=stage), self.assertRaises(ReplayCheckpointConfigError):
                     validate_replay_checkpoint(scenario, task, Checker(changed))
             for field, value in (("sha256", "0" * 64), ("rgba_sha256", "0" * 64), ("state", "trash")):
@@ -112,7 +112,7 @@ class GalleryParameterCheckpointTests(unittest.TestCase):
             with self.subTest(task_id=tid, missing_protection=True), self.assertRaises(ReplayCheckpointConfigError):
                 validate_replay_checkpoint(scenario, task, Checker(changed))
 
-    def test_every_other_favorite_subset_is_rejected_for_seed_and_parameter_instance(self):
+    def test_every_other_favorite_subset_is_rejected_for_seed(self):
         from itertools import product
         for tid, (task, scenario, original) in self.contracts.items():
             checkpoint = scenario["replay_initial_check"]
@@ -127,12 +127,12 @@ class GalleryParameterCheckpointTests(unittest.TestCase):
                 with self.subTest(task_id=tid, favorites=favorites), self.assertRaises(ReplayCheckpointConfigError):
                     validate_replay_checkpoint(scenario, task, Checker(changed))
 
-    def test_restore_instance_cannot_inherit_favorite_replay_authorization(self):
-        task, scenario, config = deepcopy(self.contracts[2137])
-        task["id"] = scenario["task_id"] = 2136
+    def test_restore_seed_cannot_inherit_favorite_replay_authorization(self):
+        task, scenario, config = deepcopy(self.contracts[2022])
+        task["id"] = scenario["task_id"] = 2018
         for rule in config["checks"].values():
             if rule.get("source") == "fossify_gallery":
-                rule["root"] = "/sdcard/ResumeBench/2136"
+                rule["root"] = "/sdcard/ResumeBench/2018"
         with self.assertRaises(ReplayCheckpointConfigError):
             validate_replay_checkpoint(scenario, task, Checker(config))
 

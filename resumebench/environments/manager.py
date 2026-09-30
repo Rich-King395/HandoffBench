@@ -24,6 +24,8 @@ JOURNAL_SCOPE = "environment_host_journal"
 RESET_SCOPE = "environment_reset"
 BINDING_SCOPE = "environment_fixture_binding"
 SEAL_SCOPE = "environment_result_seal"
+COMPACT_SEAL_SCOPE = "environment_compact_result_seal"
+MAX_COMPACT_RESULT_BYTES = 64 * 1024
 BASELINE_PHASES = {"BASELINE_READY", "BASELINE_VERIFIED"}
 VERIFICATION_LEVELS = {"light", "full"}
 PHASES = {"UNINITIALIZED", "RESTORING", "RESTORE_FAILED", *BASELINE_PHASES, "PREPARING", "READY", "RUNNING", "RESULT_SAVED"}
@@ -163,7 +165,9 @@ class EnvironmentManager:
         trial = state.get("trial")
         if trial is not None:
             if (not isinstance(trial.get("trial_id"), str) or not trial["trial_id"]
-                    or not isinstance(trial.get("directory"), str) or not Path(trial["directory"]).is_absolute()
+                    or ("compact_result" not in trial and (
+                        not isinstance(trial.get("directory"), str) or not Path(trial["directory"]).is_absolute()))
+                    or ("compact_result" in trial and trial.get("result_saved") is not True)
                     or type(trial.get("result_saved")) is not bool
                     or trial.get("generation") != state.get("generation")
                     or trial.get("baseline_id") != state["baseline_id"]):
@@ -243,6 +247,21 @@ class EnvironmentManager:
         trial = state.get("trial")
         if trial is None or trial.get("result_saved") is not True:
             raise EnvironmentError("Active trial evidence has not been durably sealed")
+        if "compact_result" in trial:
+            seal = trial["compact_result"]
+            if (not isinstance(seal, dict) or type(seal.get("schema_version")) is not int
+                    or seal["schema_version"] != 1 or seal.get("scope") != COMPACT_SEAL_SCOPE
+                    or seal.get("binding") != self._binding(state) or not isinstance(seal.get("result"), dict)
+                    or not isinstance(seal.get("source_seal_sha256"), str)
+                    or len(seal["source_seal_sha256"]) != 64
+                    or any(char not in "0123456789abcdef" for char in seal["source_seal_sha256"])
+                    or not isinstance(seal.get("sealed_at"), str)):
+                raise EnvironmentError("Compact result seal belongs to another trial/generation or is malformed")
+            self._check_compact_size(seal)
+            if _fingerprint(seal) != trial.get("compact_result_sha256"):
+                raise EnvironmentError("Compact result seal changed; preserve the device for audit")
+            self._assert_compact_identity(seal["result"], self._binding(state))
+            return deepcopy(seal)
         seal_path = trial.get("result_seal")
         evidence = _file_evidence(seal_path)
         if evidence["sha256"] != trial.get("result_seal_sha256"):
@@ -254,6 +273,101 @@ class EnvironmentManager:
             if _file_evidence(expected["path"]) != expected:
                 raise EnvironmentError("Sealed evidence changed; do not overwrite the remaining device state")
         return seal
+
+    @staticmethod
+    def _check_compact_size(value):
+        # Never truncate scores or errors to fit the bounded device journal.
+        _fingerprint(value)
+        if len(json.dumps(value, ensure_ascii=False, sort_keys=True,
+                          separators=(",", ":"), allow_nan=False).encode("utf-8")) > MAX_COMPACT_RESULT_BYTES:
+            raise EnvironmentError("Compact result exceeds the 64 KiB journal record limit")
+
+    @staticmethod
+    def _compact_receipt(trial):
+        return {"schema_version": 1, "scope": COMPACT_SEAL_SCOPE,
+                "binding": deepcopy(trial["compact_result"]["binding"]),
+                "sha256": trial["compact_result_sha256"], "storage": JOURNAL_SCOPE}
+
+    @staticmethod
+    def _assert_compact_identity(result, binding):
+        if "id" in result and result["id"] != binding["trial_id"]:
+            raise EnvironmentError("Compact result belongs to another trial")
+        environment = result.get("environment", {})
+        if isinstance(environment, dict) and any(
+                key in environment and environment[key] != binding[key]
+                for key in ("baseline_id", "device_serial", "generation")):
+            raise EnvironmentError("Compact result belongs to another environment generation")
+
+    @staticmethod
+    def _assert_compact_result(original, result, binding):
+        EnvironmentManager._assert_compact_identity(result, binding)
+        # Embedding callers may seal an already minimal score/error object.
+        if _fingerprint(original) == _fingerprint(result):
+            return
+        from resumebench.batch.retention import compact_trial
+        expected = compact_trial(original)
+        # Terminal reporting happens after the original seal. Only these
+        # controller facts may be added; identity, scores, diagnostics, errors,
+        # stage outcomes, and the environment generation remain immutable.
+        if (expected.get("status") == "RUNNING" and result.get("status") == "COMPLETE"
+                and isinstance(original.get("run"), dict) and not original.get("error")):
+            expected["status"] = "COMPLETE"
+        for key in ("started_at", "finished_at"):
+            if key not in expected and isinstance(result.get(key), str) and result[key]:
+                expected[key] = result[key]
+        if ("error_disposition" not in expected and expected.get("status") == "FAILED"
+                and result.get("error_disposition") in {"skip_trial", "stop_batch"}):
+            expected["error_disposition"] = result["error_disposition"]
+        timings = result.get("timings")
+        if isinstance(timings, dict) and "total_seconds" not in expected.get("timings", {}):
+            total = timings.get("total_seconds")
+            if type(total) in {int, float} and total >= 0:
+                expected.setdefault("timings", {})["total_seconds"] = total
+        expected_environment = expected.get("environment")
+        environment = result.get("environment")
+        if isinstance(expected_environment, dict) and isinstance(environment, dict):
+            for key in ("result_saved", "restore_deferred"):
+                if environment.get(key) is True:
+                    expected_environment[key] = True
+        if _fingerprint(expected) != _fingerprint(result):
+            raise EnvironmentError("Compact result does not preserve the immutable sealed trial result")
+
+    def compact_result(self, result):
+        """Replace a verified full seal with one bounded journal record.
+
+        Callers hold the device lock, durably publish the compact summary first,
+        and may remove raw trial evidence only after this method returns. This
+        method does not delete evidence, restore the device, or change a score.
+        Repeating the call with the same record is safe across process restarts.
+        """
+        if not isinstance(result, dict):
+            raise EnvironmentError("A compact result/error object is required")
+        self._check_compact_size(result)
+        state = self._read_state()
+        trial = state.get("trial")
+        if state.get("phase") != "RESULT_SAVED" or trial is None or trial.get("result_saved") is not True:
+            raise EnvironmentError("Only a durably sealed terminal trial can be compacted")
+        sealed = self._verify_seal(state)
+        if "compact_result" in trial:
+            if _fingerprint(sealed["result"]) != _fingerprint(result):
+                raise EnvironmentError("An immutable compact trial result cannot be replaced")
+            # Re-sync an already matching record too: a prior atomic replacement
+            # might have succeeded immediately before directory fsync failed.
+            self._commit(state)
+            return self._compact_receipt(trial)
+        self._assert_compact_result(sealed["result"], result, self._binding(state))
+        compact = {"schema_version": 1, "scope": COMPACT_SEAL_SCOPE,
+                   "binding": self._binding(state), "result": deepcopy(result),
+                   "source_seal_sha256": trial["result_seal_sha256"], "sealed_at": sealed["sealed_at"]}
+        self._check_compact_size(compact)
+        trial["compact_result"] = compact
+        trial["compact_result_sha256"] = _fingerprint(compact)
+        for key in ("directory", "fixture_binding", "result_seal", "result_seal_sha256"):
+            trial.pop(key, None)
+        # One atomic, fsynced replacement changes the authoritative verification
+        # source. Until it succeeds the caller retains all original evidence.
+        self._commit(state)
+        return self._compact_receipt(trial)
 
     def seal_result(self, result, *, evidence_paths=()):
         if not isinstance(result, dict):

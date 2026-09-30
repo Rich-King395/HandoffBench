@@ -503,6 +503,7 @@ def _flows(config, checker, locators):
         # All branches must terminate without revisiting a state. A cycle with
         # an optional exit is still rejected: no hidden action retry loops.
         distances = {state: 0 for state in terminal_states}
+        required_states = {state: {state} for state in terminal_states}
         while len(distances) < len(states):
             previous = len(distances)
             for state_name, state in states.items():
@@ -512,13 +513,15 @@ def _flows(config, checker, locators):
                 successors = following if isinstance(following, list) else [following]
                 if all(successor in distances for successor in successors):
                     distances[state_name] = 1 + max(distances[successor] for successor in successors)
+                    required_states[state_name] = {state_name} | set.intersection(
+                        *(required_states[successor] for successor in successors))
             if len(distances) == previous:
                 raise ConfigError(f"{name}: states without an acyclic path to a terminal state")
         if flow["max_transitions"] < distances[flow["initial_state"]]:
             raise ConfigError(f"{name}: max_transitions cannot reach the terminal state")
-        if any(isinstance(state.get("next"), list) for state in states.values()) and (
-                "change_check" in flow or "preserve_fields" in flow):
-            raise ConfigError(f"{name}: branching flows cannot use change_check or preserve_fields")
+        branching = any(isinstance(state.get("next"), list) for state in states.values())
+        if branching and "preserve_fields" in flow:
+            raise ConfigError(f"{name}: branching flows cannot use preserve_fields")
         if "change_check" in flow:
             change = flow["change_check"]
             keys = {"type", "before_state", "after_state", "container_resource_id", "min_up_fraction"}
@@ -529,6 +532,12 @@ def _flows(config, checker, locators):
                 _reference(change[key], states, f"{name}.change_check.{key}")
             if change["before_state"] == change["after_state"]:
                 raise ConfigError(f"{name}: change_check states must differ")
+            # Both observations must exist whichever declared branch matches.
+            # Keep the adjacent swipe contract below: branches may lead into
+            # or follow this evidence pair, but cannot split it or bypass it.
+            evidence_states = {change["before_state"], change["after_state"]}
+            if branching and not evidence_states <= required_states[flow["initial_state"]]:
+                raise ConfigError(f"{name}: branching flows require change_check states on every terminal path")
             if states[change["before_state"]].get("next") != change["after_state"]:
                 raise ConfigError(f"{name}: change_check requires adjacent ordered states")
             if states[change["before_state"]].get("action", {}).get("op") != "swipe":

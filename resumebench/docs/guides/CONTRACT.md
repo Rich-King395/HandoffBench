@@ -268,7 +268,9 @@ flows 根结构为 `{version:2, locators_file, flows:{id:flow}}`。每个 flow �
 
 `settle_seconds`仅用于已实测的动作后异步界面更新：有限数字0–10秒，不能超过该状态等待上限（缺省15秒）或全流程上限。动作成功且已记录后，执行器在剩余全流程deadline内等待，再重新抓取公开界面选择／检查后继；不沿用动作前截图，不重试点击。等待起止记为evaluator私有事件，既不算GUI动作，也不消耗Agent决策；时间不足则使接管失败。未配置或为0时不增加等待。目前2162及其参数实例2173／2174、2184–2186打开目标清单和保存简介后的状态显式配置4秒；最终UI及私有业务检查不因等待而放宽。
 
-当前只要任一 `next` 采用列表（即使列表仅一项），该流程便不能同时配置 `change_check` 或 `preserve_fields`。这两类端点证据仍仅支持固定状态链；配置加载时直接拒绝不支持的组合，不等执行到被跳过的状态后再推断证据。
+列表 `next` 可与 `thumbnail_scroll` 的 `change_check` 组合，但加载器必须证明所有终止路径都经过 before/after 两个证据状态，且 before 是 swipe、其唯一直接后继就是 after。任一分支可跳过证据、颠倒顺序或在二者之间插入动作时仍拒绝配置。`preserve_fields` 仍仅支持固定状态链。Maps 157 的 PHOTOS／照片轮播 See all 入口在 gallery 汇合，然后执行同一个 gallery→handoff 滚动及位移检查。
+
+状态等待期间，采集异常若发生在原状态截止时间耗尽之后，报告明确的状态等待 `TimeoutError`，并在私有 `flow_wait_failure` 事件与接管结果保留最后检查和底层采集错误类型；截止时间之前的设备故障保留原类别。观察仍使用原剩余预算，不延长 deadline、不重复 GUI 动作，也不影响 Agent 步数。
 
 | action.op | 字段 | 执行 |
 |---|---|---|
@@ -350,23 +352,25 @@ Clock 2005 的接管只取消周六和周日，不重置 Agent 已经修改过�
 
 总额度用尽且未完成时，`task_success=false`；有效接管的 `recovery_success` 也为 false。若末次模型调用、动作执行或终态取证发生错误，失败值仍保留，同时记录对应错误原因；批测仍单独识别基础设施或评估错误，不将其混作正常模型成绩。
 
-有效接管结束后，重新采集当前公开观察，保留 Agent 最近 5 个有效动作的历史。用户动机、流程、私有检查和 gap 中截图均不传给 Agent，也不追加到历史。公开与私有截图独立编号，公开路径不通过编号间隔暴露接管采集次数。不自动返回原页面；即使用户已完成原任务，也须交还 Agent 决策。
+有效接管结束后，重新采集当前公开观察。通用模型Qwen／DeepSeek／OpenAI／Claude使用 `generic_gui_v2`：保留本任务全部自身有效动作的文字历史，仅发送 `action`、`target`、`input_text` 字符串字段，按旧到新排列；接管不清空，下一次任务从空历史开始。专用GUI Agent仍由各自适配器维护原生历史；未声明完整历史需求的自定义适配器保留Runner原有最近5条兼容窗口。用户动机、流程、私有检查和 gap 中截图均不传给 Agent，也不追加到历史。公开与私有截图独立编号，公开路径不通过编号间隔暴露接管采集次数。不自动返回原页面；即使用户已完成原任务，也须交还 Agent 决策。
 
 Agent 接口为同步 `decide(observation,goal,history) -> action`，observation 仅有截图路径、XML、宽高。Qwen 通过 [qwen.py](../../agents/qwen.py) 适配，DeepSeek 通过 [deepseek.py](../../agents/deepseek.py) 适配。UI-Voyager 通过 [ui_voyager.py](../../agents/ui_voyager.py) 适配。CLI 通过 `--agent qwen|deepseek|ui_voyager` 选择，默认 Qwen；两种模式和批测均支持这一选择，并使用同一共享总额度。`metadata.agent` 记录实际提供商、模型与适配器配置。其他同步 Agent 可使用 run_task；自行后台采集或操作的 Agent 仍需独立暂停适配。日志分离是输入边界，不是任意本地代码的文件系统沙箱。
 
-UI-Voyager 使用本地 vLLM 服务，发送原尺寸截图、公开任务与自身最近 5 条历史，每次解析一个 `mobile_use` 或本地扩展 `mobile_drag` 工具调用。原生 prompt 归档、许可证及来源文件保留；运行时追加 `mobile_drag` 签名，记录原生与实际有效 prompt 的哈希。归一坐标闭区间映射、采样设置和扩展差异见 [UI_VOYAGER.md](../agents/UI_VOYAGER.md)。设备执行器支持 `long_press(coords,duration_ms)` 和仅允许 `ENTER/APP_SWITCH` 的 `keyevent(key)`；现有 ASCII 输入限制保持不变。`fail` 只在 Agent 终止动作中有效，消耗一次决策，以 `agent_failed` 结束并记失败，保留独立终态证据，不执行设备动作，也不在其后补触发接管。其失败值在取证错误时仍保留，评估错误另记。
+UI-Voyager 使用本地 vLLM 服务，发送原尺寸截图、公开任务与最多30条自身原生Action摘要历史，保留绝对步号、每次任务重置、接管前后连续；每次解析一个 `mobile_use` 或本地扩展 `mobile_drag` 工具调用。原生 prompt 归档、许可证及来源文件保留；运行时追加 `mobile_drag` 签名，记录原生与实际有效 prompt 的哈希。归一坐标闭区间映射、采样设置和扩展差异见 [UI_VOYAGER.md](../agents/UI_VOYAGER.md)。设备执行器支持 `long_press(coords,duration_ms)` 和仅允许 `ENTER/APP_SWITCH` 的 `keyevent(key)`；现有 ASCII 输入限制保持不变。`fail` 只在 Agent 终止动作中有效，消耗一次决策，以 `agent_failed` 结束并记失败，保留独立终态证据，不执行设备动作，也不在其后补触发接管。其失败值在取证错误时仍保留，评估错误另记。
 
 DeepSeek 使用独立 `DEEPSEEK_API_KEY` 和官方兼容接口，默认 `deepseek-flash`，只发送与 Qwen 同范围的公开截图、任务和自身历史，不发送 XML 或接管私有证据。请求显式关闭思考模式且禁止 SDK 自动重试；无效回答仍消耗一步，不自动改用 Qwen。选择和依赖说明见 [DeepSeek 配置](../agents/DEEPSEEK.md)。
 
-DeepSeek 当前适配器 **v2** 声明 `coordinate_space="image_pixels"`，要求相对于缩放后输入图片的整数坐标：`0 <= x < model_width`、`0 <= y < model_height`。输入图片仍按 32 对齐和 1,310,720 像素预算缩放；1080×2400 对应 768×1696。分别用 `image_x * device_width // model_width`、`image_y * device_height // model_height` 映射，先验证图片坐标，再验证设备像素；不猜测归一化格式、不裁剪、不使用 XML 校正。`deepseek_coordinates.json` 保留原始文本、解析结果、两组尺寸、每轴范围及缩放分子/分母、映射结果和验证原因，descriptor 记录 `adapter_version=2`。此协议由 benchmark 指定，不声称是模型的原生坐标系。
+以下坐标段落归档旧DeepSeek v2／Qwen v4协议；当前Qwen v5、DeepSeek v3、OpenAI／Claude v2共用 [generic_gui_v2](../agents/GENERIC_GUI.md) 的英文提示词、RGB PNG（最长边1568、最多1,150,000像素）与严格图片像素动作协议v4，1080×2400输入为705×1568。
+
+历史DeepSeek适配器 **v2** 声明 `coordinate_space="image_pixels"`，要求相对于缩放后输入图片的整数坐标：`0 <= x < model_width`、`0 <= y < model_height`。输入图片仍按 32 对齐和 1,310,720 像素预算缩放；1080×2400 对应 768×1696。分别用 `image_x * device_width // model_width`、`image_y * device_height // model_height` 映射，先验证图片坐标，再验证设备像素；不猜测归一化格式、不裁剪、不使用 XML 校正。`deepseek_coordinates.json` 保留原始文本、解析结果、两组尺寸、每轴范围及缩放分子/分母、映射结果和验证原因，descriptor 记录 `adapter_version=2`。此协议由 benchmark 指定，不声称是模型的原生坐标系。
 
 DeepSeek v1 的 `normalized_1000` 历史结果及 48 次定位对照（本地归档：`artifacts/deepseek-grounding-20260919T031213Z/REPORT.md`）保留原版本，不按 v2 回算，也不与 v2 的另一模式拼接。该诊断中归一化为 19/24、图片像素为 23/24，属于静态截图定位结果，不代表设备执行或完整任务成功率。DeepSeek 版本号与下述 Qwen 版本号各自独立。
 
-三个 Agent 的底层 API 客户端与提示词统一维护于 [models/](../../models/)，由运行适配器调用，不包含独立设备执行循环。Qwen 适配器 v4 使用 [qwen_model.py](../../models/qwen_model.py) 中的 `qwen3.8-max`，显式关闭思考模式。它只将当前公开截图、原任务及公开约定、自身最近动作传入模型；目前未将 XML 加入模型提示。输入截图按 32 对齐和 1,310,720 像素预算缩放，1080×2400 设备对应 768×1696 的 `screen_model.png`，不绘制像素网格。此预算是实验配置，不代表模型默认上限。
+Agent 的底层 API 客户端与提示词维护于 [models/](../../models/)，由运行适配器调用，不包含独立设备执行循环。历史Qwen适配器 v4 使用 [qwen_model.py](../../models/qwen_model.py) 中的 `qwen3.8-flash`，显式关闭思考模式。它只将当前公开截图、原任务及公开约定、自身最近动作传入模型；目前未将 XML 加入模型提示。输入截图按 32 对齐和 1,310,720 像素预算缩放，1080×2400 设备对应 768×1696 的 `screen_model.png`，不绘制像素网格。此预算是实验配置，不代表模型默认上限。
 
 按 [阿里云视觉定位规范](https://help.aliyun.com/zh/model-studio/vision)，v4 明确要求双轴整数坐标 `[0,999]`，使用 `normalized_x * device_width // 1000` 与对应 y 公式直接映射，不经过模型图片像素的二次取整。先验证归一化值、再验证设备像素；1000、负数、浮点和错误类型被拒绝，不猜测坐标格式、不裁剪、不用 XML 校正。back/home/wait/done 不执行坐标。每条观测的 `qwen_coordinates.json` 保留解析后的原始响应、尺寸、映射结果及验证原因；descriptor 明确记录版本、坐标范围、分母与无网格输入。模型别名可能随服务端更新；正式比较还需固定快照。
 
-之前 Qwen v3 要求图片绝对像素，Clock 实测发现模型混用归一化与像素的迹象。其既有结果和源码保留于 Clock v3 报告（本地归档：`artifacts/resumebench-clock-20260918T110534Z/REPORT.md`），不能与 Qwen v4 的单个模式拼接为同版本配对。当前正式 Qwen 适配器明确选择归一化协议，旧实验按其归档版本解释。
+之前 Qwen v3 要求图片绝对像素，Clock 实测发现模型混用归一化与像素的迹象。其既有结果和源码保留于 Clock v3 报告（本地归档：`artifacts/resumebench-clock-20260918T110534Z/REPORT.md`），不能与 Qwen v4 的单个模式拼接为同版本配对。当时的Qwen v4明确选择归一化协议；当前通用框架已改用输入图片像素坐标，旧实验仍按归档版本解释。
 
 Agent 的 tap/text/swipe/drag/back/home 等计 GUI 动作；wait、done、无效输出计决策但不计 GUI 动作。Agent text 内部可能有聚焦和输入两条 ADB 命令，仍计一个逻辑动作；drag 内部包含按下、保持、移动和松开，也只计一个逻辑动作。普通 Agent 动作缺省等待 3 秒，可由其动作显式 wait_seconds 覆盖。接管流程默认使用上述状态检查等待；已标定的异步界面可显式配置上述有界settle_seconds，等待后仍须重新取证和通过状态检查。
 
@@ -384,7 +388,9 @@ Amazon 的已标定 Filters／Sort by 容器本身是 `android.app.Dialog`，仅
 
 两模式均要求 Agent 在总额度内主动 done 且终态目标核验为 true，才记 `task_success=true`。第 20 次决策为 done 且核验通过可以成功；未 done 而预算耗尽，即使目标已满足也记 false，并标记 `goal_satisfied_without_done=true`。无效模型输出同样消耗预算，最后一次无效输出后仍重新采集终态；终态取证不产生额外 Agent 决策。
 
-`recovery_success=true` 要求有效接管发生、恢复后 Agent done、目标检查与所有 resume_checks 均满足。核验错误不自动转为 false；null 表示不适用或不可评分，须结合原因解释。可以出现 task_success=true 但 NOT_TRIGGERED，表示任务完成但没有产生恢复试验。
+`recovery_success=true` 要求有效接管发生、恢复后 Agent done、目标检查与所有 resume_checks 均满足。核验错误本身不自动转为 false；正常预算耗尽或主动声明失败已确定的 false 则保留，不因后续取证／核验错误撤销。null 表示不适用或不可评分，须结合原因解释。可以出现 task_success=true 但 NOT_TRIGGERED，表示任务完成但没有产生恢复试验。
+
+新批测及直接CLI收集的已验证成绩附 `scoring_policy_version=2`、`score_basis`（`terminal_evaluation`、`budget_exhausted` 或 `agent_declared_failure`）。确定失败须核对正常终止、预算／阶段计数及接管状态；执行中的 API 或设备错误不能仅因用尽20次决策就记为可评分失败。终态错误保留单独计数和简短原因，历史诊断记录不自动补分，详见[结果说明](../../../results/README.md)。
 
 `--replay-takeover` 只允许 takeover 模式。默认从已准备好的有效入口直接重放选定流程，不创建 Agent、不读取 Qwen 配置、不调用模型。场景声明 replay_initial_check 时，先通过上述完整检查点预检；未声明时继续核验原任务初态及允许的入口 UI。有效流程记 `termination_reason: takeover_replay_only`、`takeover_status: VALID`，`task_success` 与 `recovery_success` 均为 null，决策数为零。未声明检查点的场景若仅首页通过初态预检，也不会被自动导航至入口，而是记录 entry_not_ready；声明检查点的场景在错误页面即预检失败。独立重放用于场景验收，不能报告为 Agent 的任务或恢复成绩。
 
@@ -408,7 +414,7 @@ Amazon 的已标定 Filters／Sort by 容器本身是 `android.app.Dialog`，仅
 | `preflight` | 可用时保存 environment、initial_check_name、initial_check、initial_entry_check、scope 和 passed；scope 为 task_initial_state 或 takeover_replay_checkpoint |
 | `session_cleanup` | 实际 Appium CLI 运行的会话清理状态；清理失败单独记录，不改写已经得到的任务评分 |
 
-`main.py` 默认每次命令建立按模型、接管模式、不同任务数、UTC 时间及随机尾码命名的实验目录，每个任务另存独立运行子目录。显式 `--output-dir` 仍直接作为 `<run_id>/` 的父目录，兼容批测收集；命名与批测布局见 [results 说明](../../../results/README.md)。旧结果、baseline 和标定产物不覆盖。以下 `config.json`、`result.json` 是运行输出文件名，不属于 `configs/` 中的可维护配置；历史源码路径和已保存配置快照也不会因包目录迁移而回写：
+`main.py` 默认每次命令建立按模型、接管模式、不同任务数、UTC 时间及随机尾码命名的实验目录，仅保留五个精简文件。以下逐任务目录为 `--save-details` 详细模式布局，此时显式 `--output-dir` 作为 `<run_id>/` 的父目录，兼容批测收集；命名与批测布局见 [results 说明](../../../results/README.md)。旧结果、baseline 和标定产物不覆盖。以下 `config.json`、`result.json` 是运行输出文件名，不属于 `configs/` 中的可维护配置；历史源码路径和已保存配置快照也不会因包目录迁移而回写：
 
 ```text
 results/<模型>_<模式>_<任务数>tasks_<实验ID>/<run_id>/
@@ -441,6 +447,6 @@ results/<模型>_<模式>_<任务数>tasks_<实验ID>/<run_id>/
 
 失败动作不会重试，因为通信失败不能证明远端动作未执行。HTTP 请求超时也不能强制撤销已经在 Appium/设备端执行的命令；应检查设备状态，必要时结束遗留会话，重建声明初态后再开始新的运行，不能把失败现场直接当作原入口继续。截图、XML 和前台状态依次采集，并非原子快照；页面检查和有界等待不能保证所有联网内容、动画与后台数据完全一致。
 
-声明式契约目前可复用定位器和完整流程，并支持由唯一可见证据选择的有限无环分支；不支持循环、参数化子流程、录制器或模型辅助补救。分支不能用于重试失败动作，不能与 change_check/preserve_fields 组合。新 App 仍须安装、准备初态、设计任务专属场景，并验证定位器、页面检查和终态评分；使用通用工具不等于所有 App 无需适配。
+声明式契约目前可复用定位器和完整流程，并支持由唯一可见证据选择的有限无环分支；不支持循环、参数化子流程、录制器或模型辅助补救。分支不能用于重试失败动作；change_check 仅允许所有路径必经的相邻滚动证据对，preserve_fields 仍不能与分支组合。新 App 仍须安装、准备初态、设计任务专属场景，并验证定位器、页面检查和终态评分；使用通用工具不等于所有 App 无需适配。
 
 离线契约/状态机/后端测试与原设备证据回归、Appium 环境及独立重放证据见 迁移报告（本地归档：`artifacts/resumebench-appium-migration-20260918/REPORT.md`）。后续 `qwen3.8-max` 的首页两模式运行与固定入口恢复补充试验见 真实 Agent 联调报告（本地归档：`artifacts/resumebench-real-agent-20260918T083433Z/REPORT.md`）：首页接管运行未触发，只有从标定入口开始的补充试验取得有效恢复成绩，两类初态不能合并统计。

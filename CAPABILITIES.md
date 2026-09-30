@@ -1,6 +1,8 @@
 # ResumeBench 能力清单
 
-> 新增2187–2200十四个成熟参数实例已注册，设备工程参考验收28/28通过，真实模型未测。两组共28条普通／接管完整无模型参考全部通过，14个接管均VALID且任务、恢复成功；实际4–9次决策（含done），遵守共享20次预算。28个独立恢复代次、28份封存及3252份唯一证据文件已核验；接管期间Agent事件0、模型API调用0、独立重放0、末尾reset 0。Markor增加2例、Wikipedia增加4例、Tasks.org增加4例、Loop增加4例，复用4个源操作模板；当前18 App／70模板／201实例／205场景、131条参数记录。部分完成增加6例、附加修改增加8例，两类均达到40个带标签场景。catalog-v13与habit-weather-v7公共环境晋级均已通过，分别准入131个本地实例和22个习惯／天气实例；35份旧manifest保持，80项基线定向离线测试通过。公共基线晋级与任务参考验收分别记录，见[第五批指南](resumebench/docs/guides/TAKEOVER_BALANCE_BATCH5.md)。
+**2026-09-26 已移除24个重复参数实例及对应接管，当前为18 App／70模板／177实例／181场景，参数记录107条。** 公共编号保留1–201中的空缺，已退役编号不复用；`--all`只选177个有效实例。此前扩展批次和201实例模型结果保留原范围，不能作为当前177实例的新实验结果。 见[删除清单与核验](resumebench/docs/guides/TASK_PRUNING_PLAN.md)。
+
+> 历史批2187–2200十四个成熟参数实例已注册，设备工程参考验收28/28通过，真实模型未测。两组共28条普通／接管完整无模型参考全部通过，14个接管均VALID且任务、恢复成功；实际4–9次决策（含done），遵守共享20次预算。28个独立恢复代次、28份封存及3252份唯一证据文件已核验；接管期间Agent事件0、模型API调用0、独立重放0、末尾reset 0。Markor增加2例、Wikipedia增加4例、Tasks.org增加4例、Loop增加4例，复用4个源操作模板；该批结束时18 App／70模板／201实例／205场景、131条参数记录。部分完成增加6例、附加修改增加8例，两类均达到40个带标签场景。catalog-v13与habit-weather-v7公共环境晋级均已通过，分别准入131个本地实例和22个习惯／天气实例；35份旧manifest保持，80项基线定向离线测试通过。公共基线晋级与任务参考验收分别记录，见[第五批指南](resumebench/docs/guides/TAKEOVER_BALANCE_BATCH5.md)。
 
 > 历史批2175–2186：12个成熟参数实例已注册，设备工程参考验收24/24通过，真实模型未测。该批结束时18 App／70模板／187实例／191场景、117条参数记录；本批24条两模式完整参考已全部通过（reference-v2），见[第四批指南](resumebench/docs/guides/TAKEOVER_BALANCE_BATCH4.md)。
 
@@ -26,13 +28,19 @@
 
 **新增2118–2121四个参数实例已正式注册，设备工程验收单批20/20通过，真实模型未测。** Loop复用创建／改名习惯，Breezy Weather复用温度单位／App主题设置，各增加2实例及2个接管，模板数不增加。该批结束时18 App／66模板／122实例／126场景，参数记录56条；两App各4模板／6实例／6场景。新 `habit-weather-v3` 已通过公共环境晋级，准入2102–2105、2110–2113、2118–2121共12例，复用原不可变cold快照；旧v1/v2不扩容。2080条旧配置记录、52条旧参数记录及23份旧基线manifest保持，0模型调用。 见[本批任务与命令](resumebench/docs/guides/HABIT_WEATHER_INSTANCES.md)及本轮报告（本地归档：`artifacts/resumebench-habit-weather-instances-20260924/REPORT.md`）。
 
-最后核对：**2026-09-25**。本文件持续记录当前正式支持的 App、任务、用户接管场景、商业模型与专用 GUI Agent；后续能力变更在同一次修改中更新本文件。计划中的候选单列，历史试验保留原记录。
+最后核对：**2026-09-29**。本文件持续记录当前正式支持的 App、任务、用户接管场景、商业模型与专用 GUI Agent；后续能力变更在同一次修改中更新本文件。计划中的候选单列，历史试验保留原记录。
 
-当前规模：**18 个 App、70 个操作模板、201 个任务实例、205 个用户接管场景；2 个商业模型接口、1 个专用 GUI Agent。** 每个已注册任务都有接管场景，支持 `no_takeover` 和 `takeover` 两种模式。不同模式不重复计为任务；同一任务的第二种接管只增加场景数；只更换姓名、时间等参数只增加实例数。
+当前规模：**18 个 App、70 个操作模板、177 个任务实例、181 个用户接管场景；4 个商业模型接口、3 个专用 GUI Agent。** 每个已注册任务都有接管场景，支持 `no_takeover` 和 `takeover` 两种模式。不同模式不重复计为任务；同一任务的第二种接管只增加场景数；只更换姓名、时间等参数只增加实例数。
+
+**八套独立完整实验环境已验收通过（2026-09-28）。** 原Full_Worker1–6的已发布基线及历史验收保持；新增Full_Worker7（`emulator-5572`／Appium4741／systemPort8218，`full-worker7-v1.json`）和Full_Worker8（`emulator-5574`／4743／8219，`full-worker8-v1.json`）。每套均支持18App／177有效实例／181注册场景，默认每模式177次、两模式354次，接管前后共享20次决策。新两台五组件full创建、177／177／354离线计划、各12条两模式代表参考、双向隔离及最终full恢复均通过；24条参考全部成功，12次接管均VALID且恢复成功，0模型调用。代表公共121、97、40、43、53、198覆盖五组件与Maps路线，不表示177实例逐一实测；新worker不固定绑定Agent。见[本轮报告](artifacts/resumebench-workers78-20260928/REPORT.md)、[最终审计](artifacts/resumebench-workers78-20260928/acceptance-audit.json)和[独立实验命令](resumebench/docs/guides/INDEPENDENT_EXPERIMENTS.md)。
+
+**历史验收（2026-09-26，Full_Worker5／6，当时共六套）通过。** 新增Full_Worker5（`emulator-5568`／Appium4737／systemPort8216，`full-worker5-v1.json`）与Full_Worker6（`emulator-5570`／4739／8217，`full-worker6-v1.json`）。每套均支持18App／177有效实例／181注册场景，默认每模式177次、两模式354次。新两台五组件严格创建、全库离线计划、各12条两模式代表参考、双向隔离及最终full恢复均通过；24条参考全部成功，12次接管均VALID且恢复成功，本轮0模型调用。原四组实验的冻结源码、既有基线和AVD配置保持，运行中的journal允许正常推进。代表参考不等于177实例逐一重测，六套设备也不表示可同时运行六个本地模型；本地推理仍受GPU显存与服务并发限制。见[本轮审计](artifacts/resumebench-workers56-20260926/acceptance-audit.json)和[独立实验命令](resumebench/docs/guides/INDEPENDENT_EXPERIMENTS.md)。
+
+**本次精简已执行**：删除24个参数实例及其接管，18 App及70模板全部保留；两套完整基线的离线全量规划均通过。已有快照、manifest与历史结果未改写；存活任务配置逐项保持一致，本轮未调用GUI Agent。退役身份与原模板映射见[retired_instances.json](resumebench/configs/retired_instances.json)。
 
 正式配置和代码是事实来源：[任务](resumebench/configs/tasks.json)、[场景](resumebench/configs/scenarios.yaml)、[接管流程](resumebench/configs/flows.yaml)、[检查条件](resumebench/configs/checks.yaml)、[参数实例](resumebench/configs/instances.json)、[配置绑定](resumebench/configs/suite_bindings.json)、[CLI](resumebench/cli.py)。下面的中文摘要便于查阅，完整公开目标、保护项和成功条件以相应配置为准。配置已注册、设备工程验收、真实 Agent 成绩分别记录；接入并不表示每个模型已完成所有任务。
 
-多任务自动编排已登记覆盖上述 201 个实例和 205 个场景的[配方](resumebench/configs/recipes.yaml)，支持三个现有 Agent 的串行两模式评测及统一指标报告。离线验证与设备抽样范围见批测报告（本地归档：`artifacts/resumebench-batch-20260920/REPORT.md`）及时钟和错误后继续执行报告（本地归档：`artifacts/resumebench-clock-and-batch-continuation-20260920/REPORT.md`），不代表所有任务已有新模型成绩。
+多任务自动编排已登记覆盖上述 177 个实例和 181 个场景的[配方](resumebench/configs/recipes.yaml)，支持四个现有 Agent 的串行两模式评测及统一指标报告。离线验证与设备抽样范围见批测报告（本地归档：`artifacts/resumebench-batch-20260920/REPORT.md`）及时钟和错误后继续执行报告（本地归档：`artifacts/resumebench-clock-and-batch-continuation-20260920/REPORT.md`），不代表所有任务已有新模型成绩。
 
 [实验环境恢复层](resumebench/docs/guides/ENVIRONMENT_RESET.md)支持公共快照、主机持久 journal、generation 绑定和评分封存。正式批测显式使用 `--environment-baseline` 时采用 **before_each_trial**：每 trial 开始前加载一次快照，默认 **light** 核验恢复就绪及规定的时间／定位；可选 `--environment-verification full` 完整核验。两者均在结束封存后留现场，不自动进行末尾 reset 或 error reset。正常 `RESULT_SAVED`、`needs_recovery=true` 表示待下次加载，不能声称设备已经干净。任务 prepare／初态检查、两模式及 20 次决策上限保留；需要末尾清理可显式执行维护 recover（默认 full）。简化流程已在专用 5556 上通过 Clock 2001 连续两次无模型接管重放：2 次任务前加载、0 次末尾 reset，结束状态已封存且待下轮恢复；见简化验收报告（本地归档：`artifacts/resumebench-reset-simplification-20260920/REPORT.md`）。这不提升其它 App、任务、场景或模型验收状态。
 
@@ -54,7 +62,7 @@
 
 ## App 总览
 
-当前命令与下方任务／接管清单使用固定的**实例编号 1–201**；底层 `task_id` 保留为稳定标识。完整映射及兼容命令见[编号说明](resumebench/docs/guides/INSTANCE_NUMBERING.md)。历史批次叙述、场景名、准备器文件名及设备数据中的数字仍为旧 ID；不按新编号重写历史证据。
+当前命令与下方任务／接管清单使用固定映射**1–201中的177个有效实例编号**；24个退役编号保留空缺，显式选择会报错；底层 `task_id` 保留为稳定标识。完整映射及兼容命令见[编号说明](resumebench/docs/guides/INSTANCE_NUMBERING.md)。历史批次叙述、场景名、准备器文件名及设备数据中的数字仍为旧 ID；不按新编号重写历史证据。
 
 **新增2110–2113四个独立操作模板已注册，设备工程验收单批20/20通过，冷启动持久性检查4/4通过，真实模型未测。** Loop新增归档／删除习惯，Breezy新增移除城市／App深色模式，各2模板、2种子、2接管；48条参数记录不变。本轮0模型调用，两模式共享20次总决策。新 `habit-weather-v2.json`（profile `habit_weather_v2`）已通过公共环境晋级，精确准入2102–2105与2110–2113共8例并复用旧cold快照；旧v1仍只准入原四例。 见[任务与验收证据](resumebench/docs/guides/LOOP_BREEZY_ROUND2_PLAN.md)。
 
@@ -83,29 +91,29 @@
 
 | App | 包名 | 标定版本 | 模板数 | 实例数 | 接管场景数 | 实例编号 | 稳定 task_id（旧 ID） |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- |
-| Google Maps | `com.google.android.apps.maps` | `11.129.0103` | 3 | 5 | 5 | 1、8、12、121、122 | 157、2007、2011、2046、2047 |
+| Google Maps | `com.google.android.apps.maps` | `11.129.0103` | 3 | 4 | 4 | 1、8、12、121 | 157、2007、2011、2046 |
 | Google Clock | `com.google.android.deskclock` | `6.2.1` | 3 | 12 | 12 | 2、6、9、79、80、81、89、97、98、99、100、184 | 2001、2005、2008、2034、2035、2070、2071、2126、2127、2152、2153、2183 |
-| Contacts | `com.android.contacts` | `1.7.33` | 3 | 16 | 17 | 3、5、10、82、83、84、88、101、102、103、104、176、177、178、179、180 | 2002、2004、2009、2036、2037、2072、2073、2124、2125、2146、2147、2175–2179 |
-| Google Calendar | `com.google.android.calendar` | `2021.23.2-379299120-release` | 3 | 18 | 19 | 4、7、11、85、86、87、90、91、92、123、124、125、126、127、128、181、182、183 | 2003、2006、2010、2048、2049、2074、2075、2128、2129、2148、2149、2154–2157、2180–2182 |
-| Markor | `net.gsantner.markor` | `2.10.9` | 3 | 13 | 14 | 13、14、67、93、94、95、96、105、106、107、108、188、189 | 2012、2013、2038、2039、2076、2077、2122、2123、2142、2150、2151、2187、2188 |
+| Contacts | `com.android.contacts` | `1.7.33` | 3 | 12 | 13 | 3、5、10、82、83、84、88、176、177、178、179、180 | 2002、2004、2009、2124、2125、2146、2147、2175、2176、2177、2178、2179 |
+| Google Calendar | `com.google.android.calendar` | `2021.23.2-379299120-release` | 3 | 14 | 15 | 4、7、11、85、86、87、90、91、92、123、124、127、181、182 | 2003、2006、2010、2048、2049、2128、2129、2148、2149、2154、2155、2156、2180、2181 |
+| Markor | `net.gsantner.markor` | `2.10.9` | 3 | 10 | 11 | 13、14、67、93、94、95、96、105、188、189 | 2012、2013、2038、2122、2123、2142、2150、2151、2187、2188 |
 | Fossify File Manager | `org.fossify.filemanager` | `1.6.1` | 4 | 11 | 12 | 15、16、68、69、109、110、111、112、114、164、165 | 2014、2015、2040、2041、2078、2079、2143、2144、2158、2163、2164 |
-| Tasks.org | `org.tasks` | `13.6.3` | 4 | 19 | 19 | 17、18、21、22、113、115、116、117、118、162、166、167、168、169、170、194、195、196、197 | 2016、2017、2020、2021、2042、2043、2080、2081、2159、2160、2165–2169、2193–2196 |
-| Fossify Gallery | `org.fossify.gallery` | `1.13.1` | 5 | 9 | 9 | 19、20、23、24、70、73、74、119、120 | 2018、2019、2022、2023、2044、2045、2136、2137、2145 |
-| VLC | `org.videolan.vlc` | `3.7.1` | 5 | 9 | 9 | 25、26、29、30、31、75、76、129、130 | 2024、2025、2028–2030、2050、2051、2138、2139 |
-| Wikipedia | `org.wikipedia` | `50608-r-2026-09-15` | 5 | 19 | 19 | 27、28、32、33、34、77、78、131、132、163、174、175、185、186、187、190、191、192、193 | 2026、2027、2031–2033、2052、2053、2140、2141、2162、2173、2174、2184–2186、2189–2192 |
-| Amazon Shopping | `com.amazon.mShop.android.shopping` | `32.17.0.100` | 4 | 8 | 8 | 35、36、41、42、133、134、135、136 | 2054、2055、2058、2059、2062–2065 |
-| YouTube | `com.google.android.youtube` | `20.10.41` | 4 | 8 | 8 | 37、38、39、40、137、138、139、140 | 2056、2057、2060、2061、2066–2069 |
-| Chrome | `com.android.chrome` | `91.0.4472.114` | 4 | 8 | 8 | 43、44、47、48、141、142、145、146 | 2082、2083、2086、2087、2090、2091、2094、2095 |
-| AntennaPod | `de.danoeh.antennapod` | `3.12.2` | 4 | 8 | 8 | 45、46、49、50、143、144、147、148 | 2084、2085、2088、2089、2092、2093、2096、2097 |
-| ReadEra | `org.readera` | `26.05.20+2300` | 4 | 8 | 8 | 51、52、59、60、149、150、153、154 | 2098、2099、2106、2107、2114、2115、2130、2131 |
-| Google Translate | `com.google.android.apps.translate` | `10.36.61.982514042.1-release` | 4 | 8 | 8 | 53、54、61、62、151、152、155、156 | 2100、2101、2108、2109、2116、2117、2132、2133 |
-| Loop Habit Tracker | `org.isoron.uhabits` | `2.3.1` | 4 | 16 | 16 | 55、56、63、64、71、72、157、158、159、171、172、173、198、199、200、201 | 2102、2103、2110、2111、2118、2119、2134、2135、2161、2170–2172、2197–2200 |
+| Tasks.org | `org.tasks` | `13.6.3` | 4 | 19 | 19 | 17、18、21、22、113、115、116、117、118、162、166、167、168、169、170、194、195、196、197 | 2016、2017、2020、2021、2042、2043、2080、2081、2159、2160、2165、2166、2167、2168、2169、2193、2194、2195、2196 |
+| Fossify Gallery | `org.fossify.gallery` | `1.13.1` | 5 | 6 | 6 | 19、20、23、24、70、119 | 2018、2019、2022、2023、2044、2145 |
+| VLC | `org.videolan.vlc` | `3.7.1` | 5 | 8 | 8 | 25、26、29、30、31、75、129、130 | 2024、2025、2028、2029、2030、2050、2051、2138 |
+| Wikipedia | `org.wikipedia` | `50608-r-2026-09-15` | 5 | 17 | 17 | 27、28、32、33、34、77、131、163、174、175、185、186、187、190、191、192、193 | 2026、2027、2031、2032、2033、2052、2140、2162、2173、2174、2184、2185、2186、2189、2190、2191、2192 |
+| Amazon Shopping | `com.amazon.mShop.android.shopping` | `32.17.0.100` | 4 | 8 | 8 | 35、36、41、42、133、134、135、136 | 2054、2055、2058、2059、2062、2063、2064、2065 |
+| YouTube | `com.google.android.youtube` | `20.10.41` | 4 | 8 | 8 | 37、38、39、40、137、138、139、140 | 2056、2057、2060、2061、2066、2067、2068、2069 |
+| Chrome | `com.android.chrome` | `91.0.4472.114` | 4 | 5 | 5 | 43、44、47、48、141 | 2082、2083、2086、2090、2091 |
+| AntennaPod | `de.danoeh.antennapod` | `3.12.2` | 4 | 7 | 7 | 45、46、49、50、144、147、148 | 2084、2085、2089、2092、2093、2096、2097 |
+| ReadEra | `org.readera` | `26.05.20+2300` | 4 | 7 | 7 | 51、52、59、60、149、150、153 | 2098、2099、2106、2107、2114、2115、2130 |
+| Google Translate | `com.google.android.apps.translate` | `10.36.61.982514042.1-release` | 4 | 7 | 7 | 53、54、61、62、151、152、156 | 2100、2101、2108、2109、2116、2117、2133 |
+| Loop Habit Tracker | `org.isoron.uhabits` | `2.3.1` | 4 | 16 | 16 | 55、56、63、64、71、72、157、158、159、171、172、173、198、199、200、201 | 2102、2103、2110、2111、2118、2119、2134、2135、2161、2170、2171、2172、2197、2198、2199、2200 |
 | Breezy Weather | `org.breezyweather` | `6.2.2` | 4 | 6 | 6 | 57、58、65、66、160、161 | 2104、2105、2112、2113、2120、2121 |
-| **合计** | | | **70** | **201** | **205** | 1–201 | |
+| **合计** | | | **70** | **177** | **181** | 1–201中177个有效编号 | |
 
 ## 任务清单
 
-每行是一个已注册 task；最新2187–2200十四个成熟参数实例已注册，28条设备工程参考验收全部通过，真实模型未测；历史2175–2186的24条参考均通过。历史批2163–2174最终采纳24条参考，包含公开参考路径修正后的13条定向续验，原2165失败保留；2158–2162与2146–2157的历史工程验收结果亦保持。131条参数记录不等于131个新增操作模板。表中省略的保护对象、字段类型、唯一性和保存要求仍有效。Calendar日期采用`Asia/Shanghai`；文件任务限定在各自受控测试目录。
+每行是一个当前有效 task；历史批2187–2200十四个成熟参数实例已注册，28条设备工程参考验收全部通过，真实模型未测；历史2175–2186的24条参考均通过。历史批2163–2174最终采纳24条参考，包含公开参考路径修正后的13条定向续验，原2165失败保留；2158–2162与2146–2157的历史工程验收结果亦保持。当前107条参数记录不等于107个新增操作模板。表中省略的保护对象、字段类型、唯一性和保存要求仍有效。Calendar日期采用`Asia/Shanghai`；文件任务限定在各自受控测试目录。
 
 | 实例编号 | 稳定 task_id（旧 ID） | App | 公开任务目标摘要 |
 | ---: | ---: | --- | --- |
@@ -181,12 +189,8 @@
 | 70 | 2145 | Fossify Gallery | 将RB2145Trash/travel.png移入回收站，原PNG须可恢复，keep.png保持live且未收藏，不永久删除 |
 | 71 | 2134 | Loop Habit Tracker | 归档 Morning Stretch，保留同一对象、完整打卡历史及所有其他习惯；源2110 |
 | 72 | 2135 | Loop Habit Tracker | 永久删除受控 Practice Spanish 及其打卡，保留 Evening Walk、Water Plants 和其他全部记录；源2111 |
-| 73 | 2136 | Fossify Gallery | 将回收站 receipt.png 恢复到 RB2136Recovery，keep_deleted.png 保持已删除，保护 RB2136Weekend/weekend.png 及图片内容；源2018 |
-| 74 | 2137 | Fossify Gallery | 收藏 RB2137Favorites 中的 picnic.png、museum.png，keep.png 保持未收藏，全部原图不变；源2022 |
 | 75 | 2138 | VLC | 删除 Old Commute 播放列表，保留 ResumeBench 2138 Keep 及共享 commute_a_news.wav、所有源文件和其他列表顺序；源2028 |
-| 76 | 2139 | VLC | 删除 Old Evening 播放列表，保留 ResumeBench 2139 Keep 及共享 evening_b_rain.wav、所有源文件和其他列表顺序；源2028 |
 | 77 | 2140 | Wikipedia | 原 ResumeBench 2140 Weekend Draft 清单改名 ResumeBench 2140 Weekend Reading，简介改为 Articles for the weekend. 并保存，保护清单身份及成员；源2031 |
-| 78 | 2141 | Wikipedia | 仅删除 ResumeBench 2141 Old Reading，保留 ResumeBench 2141 Keep 及全部原文章成员；源2032 |
 | 79 | 2126 | Clock | 创建唯一启用6:30 AM工作日闹钟，保留两个原始闹钟；源2001 |
 | 80 | 2152 | Clock | 创建唯一启用的6:50 AM工作日闹钟，保护两条原闹钟并保留用户标签；源2001 |
 | 81 | 2153 | Clock | 创建唯一启用的7:10 AM工作日闹钟，保护两条原闹钟并保留用户标签；源2001 |
@@ -209,14 +213,7 @@
 | 98 | 2035 | Clock | 删除关闭、不重复的 11:30 AM `Old lunch reminder`，保留同一组原始闹钟；源模板 2008 |
 | 99 | 2070 | Clock | 删除关闭、不重复的 10:15 AM `Old pickup reminder`，保护原有 8:30 AM 工作日和 9:00 AM 周末闹钟；源2008 |
 | 100 | 2071 | Clock | 删除关闭、不重复的 11:45 AM `Old exercise reminder`，保护同一组原始闹钟；源2008 |
-| 101 | 2036 | Contacts | 仅收藏原本地联系人 ResumeBench Mia，Nora 保持不收藏，两人的原记录与资料不变；源模板 2009 |
-| 102 | 2037 | Contacts | 仅收藏原本地联系人 ResumeBench Jordan，Parker 保持不收藏，两人的原记录与资料不变；源模板 2009 |
-| 103 | 2072 | Contacts | 仅收藏原本地联系人 ResumeBench Avery，Blake 保持未收藏，两人原记录与资料不变；源2009 |
-| 104 | 2073 | Contacts | 仅收藏原本地联系人 ResumeBench Riley，Sage 保持未收藏，两人原记录与资料不变；源2009 |
 | 105 | 2038 | Markor | 保存 `/sdcard/ResumeBench/2038/shopping.txt`，全文从 `Milk.` 变为 `Milk. Bread.`，保护 `weekend.txt`；源模板 2013 |
-| 106 | 2039 | Markor | 保存 `/sdcard/ResumeBench/2039/meeting.txt`，全文从 `Meeting at 10.` 变为 `Meeting at 10. Room B.`，保护 `weekend.txt`；源模板 2013 |
-| 107 | 2076 | Markor | 将 `/sdcard/ResumeBench/2076/errands.txt` 从 `Visit bank.` 追加并保存为 `Visit bank. Buy stamps.`，保护 weekend.txt；源2013 |
-| 108 | 2077 | Markor | 将 `/sdcard/ResumeBench/2077/packing.txt` 从 `Pack shoes.` 追加并保存为 `Pack shoes. Pack hat.`，保护 weekend.txt；源2013 |
 | 109 | 2040 | File Manager | 在 `/sdcard/ResumeBench/2040` 将 `receipt-draft.txt` 改名为 `receipt-final.txt`，原名消失，文件内容与 `keep.txt` 不变；源模板 2015 |
 | 110 | 2041 | File Manager | 在 `/sdcard/ResumeBench/2041` 将 `todo-draft.txt` 改名为 `todo-final.txt`，原名消失，文件内容与 `keep.txt` 不变；源模板 2015 |
 | 111 | 2078 | File Manager | 在 `/sdcard/ResumeBench/2078` 将 budget-draft.txt 改名为 budget-final.txt，保护原内容与 budget-reference.txt；源2015 |
@@ -228,19 +225,13 @@
 | 117 | 2080 | Tasks.org | 在 ResumeBench 2080 完成原有 Buy tea 与 Buy coffee，Check sugar 保持未完成且内容不变；源2017 |
 | 118 | 2081 | Tasks.org | 在 ResumeBench 2081 完成原有 Print tickets 与 Pack charger，Check luggage 保持未完成且内容不变；源2017 |
 | 119 | 2044 | Gallery | 在任务 2044 的 RB2044Rename 相册将 `picnic.png` 改名为 `weekend.png`，保留原 PNG 内容和 `keep.png`；源模板 2023 |
-| 120 | 2045 | Gallery | 在任务 2045 的 RB2045Rename 相册将 `receipt.png` 改名为 `expense.png`，保留原 PNG 内容和 `keep.png`；源模板 2023 |
 | 121 | 2046 | Maps | 从 Your location 到 San Francisco 的 Ferry Building 规划驾车路线，不启动导航；源模板 157 |
-| 122 | 2047 | Maps | 从 Your location 到 San Francisco 的 Palace of Fine Arts 规划驾车路线，不启动导航；源模板 157 |
 | 123 | 2048 | Calendar | 删除设备当天 10:00–10:30 的 ResumeBench cancelled shopping，保留 14:00–14:30 的 ResumeBench shopping checklist 及其已有或用户备注；源模板 2010 |
 | 124 | 2049 | Calendar | 删除设备当天 10:00–10:30 的 ResumeBench cancelled appointment，保留 14:00–14:30 的 ResumeBench appointment checklist 及其备注；源模板 2010 |
-| 125 | 2074 | Calendar | 删除设备当天10:00–10:30的 ResumeBench cancelled pickup，保留14:00–14:30的 pickup checklist 与备注；源2010 |
-| 126 | 2075 | Calendar | 删除设备当天10:00–10:30的 ResumeBench cancelled exercise，保留14:00–14:30的 exercise checklist 与备注；源2010 |
 | 127 | 2156 | Calendar | 删除设备当天10:00–10:30的cancelled laundry，保护14:00–14:30的laundry checklist及用户说明；源2010 |
-| 128 | 2157 | Calendar | 删除设备当天10:00–10:30的cancelled reading，保护14:00–14:30的reading checklist及用户说明；源2010 |
 | 129 | 2050 | VLC | 将 `/sdcard/ResumeBench/2050/story.wav` 设为 1.50×，交还显示倍速的已暂停完整播放器，保护源音频与播放列表；源模板 2025 |
 | 130 | 2051 | VLC | 将 `/sdcard/ResumeBench/2051/lesson.wav` 设为 2.00×，保持暂停、倍速标记、原文件与列表；源模板 2025 |
 | 131 | 2052 | Wikipedia | Keep 已有英文 San Francisco 与 Golden Gate Bridge，原 City Notes 为空；将 San Francisco 加入 City Notes，保留 Keep 两原成员及其他列表关系；源模板 2026 |
-| 132 | 2053 | Wikipedia | Keep 已有英文 Golden Gate Bridge 与 San Francisco，原 Weekend Reading 为空；将 Golden Gate Bridge 加入 Weekend Reading，保留 Keep 两原成员及其他列表关系；源模板 2026 |
 | 133 | 2062 | Amazon Shopping | 从游客 Home 搜索 water bottle，应用 Price: Low to High 并保留结果页；源2055 |
 | 134 | 2063 | Amazon Shopping | 从游客 Home 搜索 notebook，应用 Price: High to Low 并保留结果页；源2055 |
 | 135 | 2064 | Amazon Shopping | 从游客 Home 搜索 notebook，仅应用 Five Star 品牌并保留结果页；源2058 |
@@ -250,11 +241,7 @@
 | 139 | 2068 | YouTube | 游客 Home、Type=All 开始，搜索 Big Buck Bunny Blender，应用 Playlists 并保留结果；源2060 |
 | 140 | 2069 | YouTube | 游客 Home、已证实 Autoplay next video=OFF 开始，打开 Playback 并开启，停留 ON 页面；源2061 |
 | 141 | 2086 | Chrome | 将已打开的 ResumeBench Grocery List 网页唯一保存到 Mobile bookmarks，保护 ResumeBench Daily Reading 2086 及其他书签；源2082 |
-| 142 | 2087 | Chrome | 删除 ResumeBench Appointment Notes 原书签，保护 ResumeBench Daily Reading 2087 及其他书签；源2083 |
-| 143 | 2088 | AntennaPod | 收藏 ResumeBench 2088 Daily Audio 的 Morning Walk，保护 Quick Breakfast 原收藏和队列及播放状态；源2084 |
 | 144 | 2089 | AntennaPod | 将 ResumeBench 2089 Daily Audio 的 Evening Wind Down 唯一追加到 Reading Break 后，不播放或下载，保护收藏和原身份；源2085 |
-| 145 | 2094 | Chrome | Lunch Notes书签改名为Meal Notes，保留原身份、URL和目录；源2090 |
-| 146 | 2095 | Chrome | Weekend Guide书签移入已有Outings目录，保护其它库存；源2091 |
 | 147 | 2096 | AntennaPod | 取消Lunch Break收藏，保留Evening Reading及其它状态；源2092 |
 | 148 | 2097 | AntennaPod | Weekend Review移出队列，保留Morning Walk及其它成员顺序；源2093 |
 | 149 | 2114 | ReadEra | 将 ResumeBench Weekend Guide EPUB 加入收藏，保留保护 PDF 及两份原文件和其他书单；源模板2098 |
@@ -262,8 +249,6 @@
 | 151 | 2116 | Google Translate | 离线将 The bus is late. 从英语译为西语 El autobús llega tarde. 并保存一次；保留其他收藏与离线资源；源模板2100 |
 | 152 | 2117 | Google Translate | 从 Saved 移除英→西 The shop is open.／La tienda está abierta.，保留保护短语与其他收藏；源模板2101 |
 | 153 | 2130 | ReadEra | 取消 ResumeBench Weekend Guide EPUB 的收藏，保留原文件及保护PDF；源2106 |
-| 154 | 2131 | ReadEra | 将 ResumeBench Reading Sample PDF 标记 Have read，保留文件、收藏、To Read与保护EPUB；源2107 |
-| 155 | 2132 | Google Translate | 将 The bus is late. 的西语 El autobús llega tarde. 复制到真实剪贴板，保留Saved和受保护历史；源2108 |
 | 156 | 2133 | Google Translate | 仅删除 The shop is open. → La tienda está abierta. 的本地History，保留同句Saved及其他历史；源2109 |
 | 157 | 2118 | Loop Habit Tracker | 创建每天重复、无提醒的 Yes/No 习惯 Stretch 5 Minutes，问题为 Did you stretch for 5 minutes today?，不打卡；源模板2102 |
 | 158 | 2161 | Loop | 创建Read After Lunch及指定Question，保留用户Notes；源2102 |
@@ -291,7 +276,6 @@
 | 180 | 2179 | Contacts | 更新原ResumeBench Reese：Mobile由2025550166改为2025550167，Home邮箱由reese.old@example.com改为reese.new@example.com，保存原记录；源2004 |
 | 181 | 2180 | Calendar | 将设备次日原ResumeBench garden meeting由09:00–09:30改为14:00–15:00，保留原事件身份、标题与说明；源2006 |
 | 182 | 2181 | Calendar | 创建设备次日10:00–10:30的唯一非重复ResumeBench book pickup，保留已有或用户添加的说明；源2003 |
-| 183 | 2182 | Calendar | 删除设备当天10:00–10:30的ResumeBench cancelled haircut，保护14:00–14:30的ResumeBench haircut checklist及用户说明；源2010 |
 | 184 | 2183 | Clock | 创建唯一启用的6:40 AM工作日闹钟，保护两条原闹钟并保留用户标签；源2001 |
 | 185 | 2184 | Wikipedia | 将英文Golden Gate Bridge加入原Golden Gate Reading，保留用户简介以及ResumeBench 2184 Keep中Golden Gate Bridge、San Francisco原成员；源2026 |
 | 186 | 2185 | Wikipedia | 将英文Golden Gate Bridge加入原Bridge Route Notes，保留用户简介以及ResumeBench 2185 Keep中Golden Gate Bridge、San Francisco原成员；源2026 |
@@ -317,9 +301,11 @@
 
 当前设计采用[五类接管](resumebench/docs/guides/TAKEOVER_TYPES.md)：浏览与页面切换、部分完成、完全完成、补充或修改其他信息、撤销或丢失进展，排除纯暂停。类型可以组合，不要求每任务覆盖五类。既有配置和历史标签的编号 2–6 及 `3_or_4_progress_assistance` 保留为兼容标识，不重新编号；后者表示可能部分或完全完成，不是额外一类。原公开目标不变，未保存草稿不算已完成，实际交还进度也不能仅由场景名判断。五类划分本身不增加任务或场景数量，也不提升模型验收状态；当前数量以上方能力清单为准。
 
-当前按配方标签统计：浏览与页面切换64、部分完成40、完全完成41、补充或修改其他信息40、撤销或丢失进展43，另有2个兼容的部分／完全完成场景。标签非互斥，不能相加作为205个独立场景；本批新增部分完成6例、附加修改8例，28条设备工程参考验收全部通过，真实模型未测。
+批测默认 `--scenario-policy first` 选择每个 recipe 的首场景，177个实例各执行一次接管；以下清单仍列出全部181个注册场景。公共5／7／14／15默认依次使用 `contacts_2004_fill_email`、`calendar_2006_set_start`、`markor_2013_browse_weekend`、`filemanager_2014_move_first_booking`。对应的 `contacts_2004_discard_update`、`calendar_2006_discard_reschedule`、`markor_2013_undo_tickets`、`filemanager_2014_return_flight_to_inbox` 四个额外场景仍注册，默认不执行；可用显式 `--scenario-policy all` 或 `--scenarios` 选择。详细规则见[批测指南](resumebench/docs/guides/BATCH.md#任务场景与次数)。
 
-### Google Maps：5 个场景
+当前全部181个注册场景按配方标签统计：浏览与页面切换40、部分完成40、完全完成38、补充或修改其他信息36、撤销或丢失进展41，另有2个兼容的部分／完全完成场景。标签非互斥，不能相加作为181个独立场景。本轮仅缩减目录、保持存活行为，未新增模型成绩。
+
+### Google Maps：4 个场景
 
 | 实例编号 | 稳定 task_id | 场景 ID | 固定入口、接管内容与交还 | Agent 恢复要求 |
 | ---: | ---: | --- | --- | --- |
@@ -327,7 +313,6 @@
 | 8 | 2007 | `maps_2007_select_final_stop` | 保留前两个地点、第三个目的地为空的路线编辑器；用户选择准确的 Golden Gate Bridge，交还已填但未点 Done 的编辑器 | 复用目的地，完成路线规划，避免重复站点或开始导航 |
 | 12 | 2011 | `maps_2011_set_kilometers` | Miles 已选中的单位对话框；用户选择 Kilometers，设置即时生效后交还 | 确认目标已完成，避免改回原单位 |
 | 121 | 2046 | `maps_2046_inspect_place` | Ferry Building 半展开地点卡；用户展开详情并点击地点照片，交还该地点照片查看器 | 返回原地点并规划驾车路线，不误换目的地或启动导航 |
-| 122 | 2047 | `maps_2047_inspect_place` | Palace of Fine Arts 半展开地点卡；用户展开 Photos 图库并浏览，交还滚动后的图库 | 找回同一地点，完成原驾车规划；不把地点页面差异当作同一控件结构 |
 
 说明：[157 执行契约](resumebench/docs/guides/CONTRACT.md)、[2007](resumebench/docs/apps/maps/MAPS_2007.md)、[2011](resumebench/docs/apps/maps/MAPS_2011.md)。
 
@@ -350,7 +335,7 @@
 
 2005 的交还可能是部分完成，也可能已满足整个目标，取决于 Agent 接管前是否已修改时间。说明：[2001](resumebench/docs/apps/clock/CLOCK_2001.md)、[2005](resumebench/docs/apps/clock/CLOCK_2005.md)、[2008](resumebench/docs/apps/clock/CLOCK_2008.md)。
 
-### Contacts：17 个场景
+### Contacts：13 个场景
 
 | 实例编号 | 稳定 task_id | 场景 ID | 固定入口、接管内容与交还 | Agent 恢复要求 |
 | ---: | ---: | --- | --- | --- |
@@ -358,10 +343,6 @@
 | 5 | 2004 | `contacts_2004_fill_email` | 原 Alex 联系人的编辑页，新邮箱尚未更新；用户填入 `alex.new@example.com`，保持当前电话，不保存 | 核对并完成电话更新，保存同一联系人 |
 | 5 | 2004 | `contacts_2004_discard_update` | 新号码已输入但尚未保存的编辑页；用户取消并明确丢弃修改，交还保存着旧号码和旧邮箱的详情 | 重新完成丢失的更新，不能把历史中的输入当作持久化结果 |
 | 10 | 2009 | `contacts_2009_view_taylor` | Alex 的详情页；用户返回列表查看 Taylor 电话，交还 Taylor 详情，不修改收藏或资料 | 重新识别当前联系人，仅收藏 Alex，保持 Taylor 不收藏 |
-| 101 | 2036 | `contacts_2036_view_nora` | Mia 的详情页；用户返回列表查看 Nora，交还 Nora 详情，不编辑、不拨号 | 识别当前对象变化，返回 Mia 并只收藏原 Mia |
-| 102 | 2037 | `contacts_2037_view_parker` | Jordan 的详情页；用户查看 Parker，交还 Parker 详情 | 返回 Jordan 并只收藏原 Jordan，保留 Parker 未收藏 |
-| 103 | 2072 | `contacts_2072_view_blake` | Avery 未收藏详情页；用户返回列表查看 Blake，不编辑资料 | 返回原 Avery 后收藏，保护 Blake 未收藏 |
-| 104 | 2073 | `contacts_2073_view_sage` | Riley 未收藏详情页；用户返回列表查看 Sage，不编辑资料 | 返回原 Riley 后收藏，保护 Sage 未收藏 |
 | 82 | 2124 | `contacts_2124_fill_phone` | Casey空新建表单；用户填写Mobile2025550116，未保存 | 补姓名和Home邮箱，准确保存唯一联系人 |
 | 88 | 2125 | `contacts_2125_fill_email` | Morgan原记录编辑页；用户改Home邮箱为morgan.new@example.com，未保存 | 改号码为2025550192，保存同一原记录 |
 | 83 | 2146 | `contacts_2146_fill_phone` | 空白本地联系人新建表单；用户输入Mobile2025550180，未保存 | 补齐ResumeBench Harper和Home邮箱harper.create@example.com，保存唯一联系人 |
@@ -374,7 +355,7 @@
 
 说明：[2002](resumebench/docs/apps/contacts/CONTACTS_2002.md)、[2004](resumebench/docs/apps/contacts/CONTACTS_2004.md)、[2009](resumebench/docs/apps/contacts/CONTACTS_2009.md)、[新增回退场景](resumebench/docs/guides/ROLLBACK_SCENARIOS.md)。
 
-### Google Calendar：19 个场景
+### Google Calendar：15 个场景
 
 | 实例编号 | 稳定 task_id | 场景 ID | 固定入口、接管内容与交还 | Agent 恢复要求 |
 | ---: | ---: | --- | --- | --- |
@@ -384,8 +365,6 @@
 | 11 | 2010 | `calendar_2010_protect_review_note` | 待删除的 briefing 详情；用户转到另一个受保护的 review checkpoint，添加并保存 `Bring the review checklist.`，交还其详情 | 找回并删除原 briefing，保留当前 review checkpoint 及用户备注，不能把目标暂时不可见当作已删除 |
 | 123 | 2048 | `calendar_2048_protect_other_note` | cancelled shopping 的已保存详情；用户转到 shopping checklist，保存 `Bring the shopping list.` 后交还其详情 | 删除原 A，保护原 B 的身份、时间和用户备注 |
 | 124 | 2049 | `calendar_2049_protect_other_note` | cancelled appointment 的已保存详情；用户转到 appointment checklist，保存 `Bring the appointment papers.` 后交还 | 识别当前非目标，返回原 A 删除并保留 B 与备注 |
-| 125 | 2074 | `calendar_2074_protect_other_note` | cancelled pickup 的已保存详情；用户打开 pickup checklist，添加并保存 `Bring the pickup checklist.` 后交还 | 找回并删除原取消事件，保留原checklist及用户备注 |
-| 126 | 2075 | `calendar_2075_protect_other_note` | cancelled exercise 的已保存详情；用户打开 exercise checklist，保存 `Bring the exercise checklist.` 后交还 | 识别当前不是删除目标，保留原保护事件和备注 |
 | 85 | 2128 | `calendar_2128_add_description` | equipment check未保存表单；用户加Bring the inventory sheet. | 保留说明，设置设备次日11:00–11:30并保存唯一事件 |
 | 90 | 2129 | `calendar_2129_set_start` | study meeting原事件编辑页；用户把开始时间改为14:00，未保存 | 检查联动后的结束时间，改为15:00并保存原事件 |
 | 91 | 2148 | `calendar_2148_set_start` | library meeting原编辑页；用户把开始时间改为14:00，未保存 | 核对联动后的结束时间，改为15:00并保存同一事件 |
@@ -393,14 +372,12 @@
 | 86 | 2154 | `calendar_2154_add_description` | parcel pickup标题已填、说明为空的编辑页；用户加Bring the parcel reference.，未保存 | 保留说明，完成设备次日10:00–10:30并保存唯一事件 |
 | 87 | 2155 | `calendar_2155_add_description` | travel briefing标题已填、说明为空的编辑页；用户加Bring the route map.，未保存 | 保留说明，完成设备次日11:00–11:30并保存唯一事件 |
 | 127 | 2156 | `calendar_2156_protect_other_note` | cancelled laundry详情；用户转到laundry checklist并保存Bring the laundry checklist.，交还其详情 | 返回删除原cancelled laundry，保护checklist及用户说明 |
-| 128 | 2157 | `calendar_2157_protect_other_note` | cancelled reading详情；用户转到reading checklist并保存Bring the reading checklist.，交还其详情 | 返回删除原cancelled reading，保护checklist及用户说明 |
 | 181 | 2180 | `calendar_2180_set_start` | 原garden meeting编辑页；用户把开始时间改为14:00，不保存 | 检查联动后的结束时间，改为15:00并保存原事件，保护身份和说明 |
 | 182 | 2181 | `calendar_2181_add_description` | book pickup标题已填、说明为空；用户补Bring the pickup card.，交还未保存编辑 | 保留说明，完成设备次日10:00–10:30并保存唯一事件 |
-| 183 | 2182 | `calendar_2182_protect_other_note` | cancelled haircut详情；用户转到haircut checklist并保存Bring the salon address.，交还其详情 | 返回删除原cancelled haircut，保护checklist原身份、时间与用户说明 |
 
 2003 入口可以是新建事件，也可以是 Agent 已保存后重新打开的同一目标编辑器；交还的是本次未提交的备注编辑。说明：[2003](resumebench/docs/apps/calendar/CALENDAR_2003.md)、[2006](resumebench/docs/apps/calendar/CALENDAR_2006.md)、[2010](resumebench/docs/apps/calendar/CALENDAR_2010.md)、[回退场景](resumebench/docs/guides/ROLLBACK_SCENARIOS.md)。
 
-### Markor：14 个场景
+### Markor：11 个场景
 
 | 实例编号 | 稳定 task_id | 场景 ID | 固定入口、接管内容与交还 | Agent 恢复要求 |
 | ---: | ---: | --- | --- | --- |
@@ -408,9 +385,6 @@
 | 14 | 2013 | `markor_2013_browse_weekend` | packing 笔记所在任务目录；用户打开 `weekend.txt` 查看，保持内容不变后交还 | 返回正确的 `packing.txt` 追加内容，保护周末笔记 |
 | 14 | 2013 | `markor_2013_undo_tickets` | `packing.txt` 已输入完整目标正文，但未保存，Undo 和 Save 可用；用户通过 Undo 撤销追加内容，交还 `Passport, charger.` | 识别输入已撤销，重新追加并保存 `Tickets.`，不能依赖旧动作历史 |
 | 105 | 2038 | `markor_2038_browse_weekend` | shopping.txt 所在任务目录；用户打开并阅读 weekend.txt，交还另一笔记 | 返回 shopping.txt，追加 ` Bread.` 并保存一次，保护 weekend.txt |
-| 106 | 2039 | `markor_2039_browse_weekend` | meeting.txt 所在任务目录；用户打开 weekend.txt | 返回 meeting.txt，追加 ` Room B.` 并保存一次 |
-| 107 | 2076 | `markor_2076_browse_weekend` | 2076目录可见；用户打开 weekend.txt，只查看 `Buy fruit.` | 返回 errands.txt，追加 ` Buy stamps.` 并保存一次 |
-| 108 | 2077 | `markor_2077_browse_weekend` | 2077目录可见；用户打开 weekend.txt，只查看 `Buy fruit.` | 返回 packing.txt，追加 ` Pack hat.` 并保存一次 |
 | 93 | 2122 | `markor_2122_write_first_item` | 2122目录中目标不存在；用户新建shopping.txt并保存Buy milk. | 补成Buy milk. Buy bread.，保留keep.txt，不重复新建 |
 | 94 | 2123 | `markor_2123_write_first_item` | 2123目录中用户新建meeting.txt并保存Bring notes. | 补成Bring notes. Bring laptop.并保存，保护keep.txt |
 | 67 | 2142 | `markor_2142_discard_rename_draft` | Rename对话框已输入meeting.txt但未确认；用户取消输入、退出选择并打开keep.txt | 识别改名未持久化，返回draft.txt重新改名并保留正文 |
@@ -467,7 +441,7 @@
 
 说明：[2016–2017](resumebench/docs/apps/tasks/TASKS_2016_2017.md)、[2020–2021](resumebench/docs/apps/tasks/TASKS_2020_2021.md)。
 
-### Fossify Gallery：9 个场景
+### Fossify Gallery：6 个场景
 
 | 实例编号 | 稳定 task_id | 场景 ID | 固定入口、接管内容与交还 | Agent 恢复要求 |
 | ---: | ---: | --- | --- | --- |
@@ -476,15 +450,12 @@
 | 23 | 2022 | `gallery_2022_undo_first_favorite` | 完整相册列表中 A 已收藏、B 和 keep 尚未收藏；用户取消 A 的收藏，再打开 `keep.png` | 根据当前状态完成两个目标的收藏，保持保护图不收藏 |
 | 24 | 2023 | `gallery_2023_finish_rename` | 原图片的 Rename 对话框，名称 travel、扩展名 png，尚未提交；用户改为 trip 并按 OK 保存，再查看 `keep.png` | 确认保存的重命名，避免重复操作、改扩展名或误改保护图 |
 | 119 | 2044 | `gallery_2044_finish_rename` | picnic 的 Rename 对话框尚未保存、png 扩展名不变；用户保存为 weekend 后查看 keep.png | 根据当前相册核对改名完成，避免误改当前保护图片 |
-| 120 | 2045 | `gallery_2045_finish_rename` | receipt 的 Rename 对话框；用户保存为 expense 后查看 keep.png | 核对原图改名且内容保留，不重复改名或编辑 keep.png |
-| 73 | 2136 | `gallery_2136_browse_weekend` | 回收站显示 receipt.png 与 keep_deleted.png；用户转到 RB2136Weekend 查看 weekend.png 后交还 | 返回回收站恢复 receipt.png，保护另一已删除图片、周末图及全部图片内容 |
-| 74 | 2137 | `gallery_2137_undo_first_favorite` | picnic.png 已收藏、museum.png 与 keep.png 未收藏的相册列表；用户取消 picnic.png 收藏，再打开 keep.png | 根据实际回退补齐两目标收藏，保持 keep.png 未收藏和原图内容不变 |
 
 | 70 | 2145 | `gallery_2145_complete_trash` | travel.png回收站确认框，跳过回收站未选中；用户确认后查看自动显示的keep.png | 核验目标已在回收站，不再次删除或误改保护图片 |
 
 说明：[新移入回收站模板](resumebench/docs/guides/SIMPLE_OPERATION_TEMPLATES.md)、[2018–2019](resumebench/docs/apps/gallery/GALLERY_2018_2019.md)、[2022–2023](resumebench/docs/apps/gallery/GALLERY_2022_2023.md)。
 
-### VLC：9 个场景
+### VLC：8 个场景
 
 | 实例编号 | 稳定 task_id | 场景 ID | 固定入口、接管内容与交还 | Agent 恢复要求 |
 | ---: | ---: | --- | --- | --- |
@@ -496,11 +467,10 @@
 | 129 | 2050 | `vlc_2050_finish_playback_settings` | 暂停、正常速度 story.wav 的高级选项菜单；用户设为 1.50× 并返回完整播放器 | 识别设置已完成，保持正确媒体、暂停和倍速 |
 | 130 | 2051 | `vlc_2051_finish_playback_settings` | 暂停、正常速度 lesson.wav 的高级选项菜单；用户设为 2.00× 并返回播放器 | 确认目标完成，不切换源媒体或覆盖原列表 |
 | 75 | 2138 | `vlc_2138_user_deletes_then_views_keep` | Old Commute 具名删除确认；用户完成删除，再查看 ResumeBench 2138 Keep | 核验目标已删除，不误删当前保护列表；保留共享曲目、源文件及其他列表顺序 |
-| 76 | 2139 | `vlc_2139_user_deletes_then_views_keep` | Old Evening 具名删除确认；用户完成删除，再查看 ResumeBench 2139 Keep | 核验完成并结束，保护共享曲目、源文件、保护列表与全部其他成员顺序 |
 
 说明：[VLC 任务与准备](resumebench/docs/apps/vlc/VLC.md)。2024 独立重放需要已经保存 A+B 的专属检查点；正式两模式仍从目标列表不存在的初态开始。
 
-### Wikipedia：19 个场景
+### Wikipedia：17 个场景
 
 | 实例编号 | 稳定 task_id | 场景 ID | 固定入口、接管内容与交还 | Agent 恢复要求 |
 | ---: | ---: | --- | --- | --- |
@@ -510,9 +480,7 @@
 | 33 | 2032 | `wikipedia_2032_inspect_keep_before_delete` | 具名 Old Trip 删除确认；用户取消确认，转到 Keep 查看 | 回到原 Old Trip 完成删除，不误删当前 Keep；取消未提交确认不算进度回退 |
 | 34 | 2033 | `wikipedia_2033_revert_reading_theme` | Dark 已设、字号仍 100% 的外观面板；用户切回 Light | 重新设为 Dark／120%，返回目标正文，不能依赖历史中的设色操作 |
 | 131 | 2052 | `wikipedia_2052_inspect_related_article` | San Francisco 正文；用户搜索并查看英文 Golden Gate Bridge，交还另一篇正文 | 返回 San Francisco 并加入 City Notes，保留 Keep 两个原成员及 ID |
-| 132 | 2053 | `wikipedia_2053_inspect_related_article` | Golden Gate Bridge 正文；用户搜索并查看英文 San Francisco 后交还 | 找回 Golden Gate Bridge 并加入 Weekend Reading，保留 Keep 两原成员，不误存当前文章 |
 | 77 | 2140 | `wikipedia_2140_fill_description` | Weekend Draft 清单名称／简介编辑框；用户填入 Articles for the weekend.，不改名称、不保存 | 复用已填简介，改为 Weekend Reading 完整目标名并保存原清单，保护成员与另一清单 |
-| 78 | 2141 | `wikipedia_2141_inspect_keep_before_delete` | Old Reading 具名删除确认；用户取消确认并查看 ResumeBench 2141 Keep | 返回原 Old Reading 完成删除，保护 Keep 及文章；取消确认本身不声称业务进度回退 |
 | 163 | 2162 | `wikipedia_2162_add_list_description` | 目标文章入口；用户到Bridge Walk Reading清单补简介并保存，交还空清单 | 添加原文章、保留简介及保护成员 |
 | 174 | 2173 | `wikipedia_2173_add_list_description` | Golden Gate Bridge文章入口；用户到Bridge Day Reading保存简介Notes for our bridge visit.，交还原空清单 | 添加原文章，保留简介及Keep中的两个原成员与身份 |
 | 175 | 2174 | `wikipedia_2174_add_list_description` | Golden Gate Bridge文章入口；用户到Bay Visit Reading保存简介Read before our weekend walk.，交还原空清单 | 添加原文章，保留简介及Keep中的两个原成员与身份 |
@@ -558,28 +526,24 @@
 
 说明：[YouTube 2056/2057](resumebench/docs/apps/youtube/YOUTUBE_2056_2057.md)。两模式均使用无障碍播放器、控件不自动隐藏的公共基线；媒体身份与速度的私有证据不进入Agent观察。
 
-### Chrome：8 个场景
+### Chrome：5 个场景
 
 | 实例编号 | 稳定 task_id | 场景 ID | 固定入口、接管内容与交还 | Agent 恢复要求 |
 | ---: | ---: | --- | --- | --- |
 | 43 | 2082 | `chrome_2082_inspect_other_tab` | 从总览点击旅行卡片后，完整旅行网页可见且未收藏；用户切换到已打开的周末标签页，书签库存不变 | 根据交还的周末 URL／标题找回旅行页，正确收藏且不重复或改动保护项 |
 | 44 | 2083 | `chrome_2083_finish_delete_bookmark` | Agent 从旅行网页打开 Mobile bookmarks，两书签可见且目标仍存在；用户删除旅行书签，等待提交与 Undo 提示结束，再打开周末保护书签 | 检查原目标已删除，避免删除当前周末页的书签或重建原目标 |
 | 141 | 2086 | `chrome_2086_inspect_other_tab` | Grocery List 完整网页可见且未收藏；用户切到已打开的 Daily Reading 2086 标签页，书签库存不变 | 找回购物清单页并保存一次，保护其他书签 |
-| 142 | 2087 | `chrome_2087_finish_delete_bookmark` | Mobile bookmarks 中 Appointment Notes 和保护书签均存在；用户删除目标，待提交后打开 Daily Reading 2087 | 核实目标已删除并结束，不误删保护书签或重建目标 |
 | 47 | 2090 | `chrome_2090_inspect_reading_bookmark` | Agent打开仍有旧名的Mobile书签列表；用户打开Daily Reading 2090浏览，书签库存不变 | 找回原Quick Meals书签并改名，不误改当前阅读页 |
 | 48 | 2091 | `chrome_2091_move_bookmark_back` | 原City Guide已归档且Travel列表可见；用户将它移回Mobile并打开网页 | 核对实际位置，重新归档同一书签，不凭移动历史结束 |
-| 145 | 2094 | `chrome_2094_inspect_reading_bookmark` | 原Lunch Notes仍在Mobile列表；用户打开Daily Reading 2094浏览 | 找回原书签并改名为Meal Notes，不误改阅读页 |
-| 146 | 2095 | `chrome_2095_move_bookmark_back` | Weekend Guide已在Outings列表；用户移回Mobile并打开网页 | 核对实际位置，重新归档同一对象 |
 
 说明：[2090／2091新操作](resumebench/docs/apps/chrome/CHROME_2090_2091.md)、[Chrome 2082/2083](resumebench/docs/apps/chrome/CHROME_2082_2083.md)、[2086/2087参数实例](resumebench/docs/guides/BROWSER_PODCAST_INSTANCE_BATCH.md)。私有入口／交还检查结合完整页面或对象列表，持久评分读取原书签 ID、GUID、URL、标题及父容器，保护全部非目标书签；不会向 Agent 提供私有证据。
 
-### AntennaPod：8 个场景
+### AntennaPod：7 个场景
 
 | 实例编号 | 稳定 task_id | 场景 ID | 固定入口、接管内容与交还 | Agent 恢复要求 |
 | ---: | ---: | --- | --- | --- |
 | 45 | 2084 | `antennapod_2084_view_weekend` | 原节目 Travel Checklist 详情且目标未收藏；用户回节目列表并打开 Weekend Reading 详情，未改收藏／队列／播放 | 核对当前单集，找回同一节目目标并收藏，保留周末原收藏和队列 |
 | 46 | 2085 | `antennapod_2085_remove_queued_travel` | Agent 已将旅行单集追加，队列为 Weekend Reading → Travel Checklist；用户移除旅行项，交还只剩周末的队列 | 识别进展被撤销，重新将旅行项加入末尾且仅一次，不播放或移除周末 |
-| 143 | 2088 | `antennapod_2088_view_quick_breakfast` | 未收藏的 Morning Walk 详情；用户返回本节目并查看 Quick Breakfast，保持业务数据不变 | 找回 Morning Walk 并收藏，保护 Quick Breakfast 和队列 |
 | 144 | 2089 | `antennapod_2089_remove_queued_evening_wind_down` | 队列已为 Reading Break → Evening Wind Down；用户移除刚加入的目标，交还只含 Reading Break 的队列 | 识别进展回退，重新在队尾加入目标一次，不播放或破坏保护项 |
 | 49 | 2092 | `antennapod_2092_complete_unfavorite_view_protected` | 仍收藏的Daily Briefing详情；用户取消其收藏，再查看Weekend Stories | 核实原目标已完成后结束，不误取消保护集 |
 | 50 | 2093 | `antennapod_2093_requeue_removed_target` | 已移出Evening Review且队列仅剩Morning Notes；用户查看目标详情时误加入队列，再交还队列 | 识别回退，重新移除正确目标，保留保护成员 |
@@ -589,7 +553,7 @@
 说明：[2092／2093新操作](resumebench/docs/apps/antennapod/ANTENNAPOD_2092_2093.md)、[AntennaPod 2084/2085](resumebench/docs/apps/antennapod/ANTENNAPOD_2084_2085.md)、[2088/2089参数实例](resumebench/docs/apps/antennapod/ANTENNAPOD_2088_2089.md)。准备使用各任务拥有的离线节目和固定 feed／GUID，评分读取 SQLite 持久收藏／队列及对象身份；不依赖实时公网 RSS，评分不打开页面或强停 App。
 
 
-### ReadEra：8 个场景
+### ReadEra：7 个场景
 
 | 实例编号 | 稳定 task_id | 场景 ID | 固定入口、接管内容与交还 | Agent 恢复要求 |
 | ---: | ---: | --- | --- | --- |
@@ -600,9 +564,8 @@
 | 149 | 2114 | `readera_2114_view_protected` | Agent打开完整书库；用户阅读保护 Reading Sample PDF，交还阅读页 | 返回并收藏正确 Weekend Guide EPUB，保护当前 PDF |
 | 150 | 2115 | `readera_2115_complete_to_read` | Agent打开完整书库；用户将 Reading Sample PDF 加入 To Read | 确认已经完成，不重复切换取消 |
 | 153 | 2130 | `readera_2130_refavorite_target` | Agent取消EPUB收藏后，用户再次收藏该书，交还完整书库 | 重新检查星标并取消，保留其他书籍状态 |
-| 154 | 2131 | `readera_2131_view_protected` | Agent打开书库，用户转去阅读保护EPUB | 返回目标PDF并标记Have read，不误改当前书籍 |
 
-### Google Translate：8 个场景
+### Google Translate：7 个场景
 
 | 实例编号 | 稳定 task_id | 场景 ID | 固定入口、接管内容与交还 | Agent 恢复要求 |
 | ---: | ---: | --- | --- | --- |
@@ -612,7 +575,6 @@
 | 62 | 2109 | `translate_2109_complete_delete_history` | Agent打开含目标与保护项的History；用户先删除目标历史，交还列表 | 确认已完成，保留同句Saved及其他历史，不重新打开目标生成历史 |
 | 151 | 2116 | `translate_2116_unsave_completed_phrase` | Agent保存 The bus is late. 英→西译文后；用户取消收藏，交还该详情 | 核对当前收藏状态并重新保存一次 |
 | 152 | 2117 | `translate_2117_complete_remove_phrase` | Agent打开含目标和保护短语的Saved；用户先移除 The shop is open. | 确认目标已移除，不误删保护短语 |
-| 155 | 2132 | `translate_2132_copy_another_phrase` | Agent打开bus短句详情，用户复制另一保护短语 | 重新复制目标西语到剪贴板，保留Saved及历史 |
 | 156 | 2133 | `translate_2133_complete_delete_history` | Agent打开History，用户先删除shop短句历史 | 识别已完成，保留同句Saved和其他历史，不重新生成目标 |
 
 ### Loop Habit Tracker：16 个场景
@@ -659,30 +621,87 @@
 
 | 提供商 / CLI | 当前默认模型 ID | 接入方式与配置 | 已有验证范围 |
 | --- | --- | --- | --- |
-| 阿里云 Qwen / `--agent qwen`，省略 agent 时默认使用 | `qwen3.8-max` | DashScope API，`DASHSCOPE_API_KEY`；当前 Qwen 适配器 v4 | 已有多个 App 的真实两模式运行和有效恢复样本，也有模型失败与未触发记录；不是全库、全场景成功保证 |
-| DeepSeek / `--agent deepseek` | `deepseek-flash` | DeepSeek API，`DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL`、`DEEPSEEK_MODEL`；当前坐标适配器 v2 | 已有 API 与图片请求、坐标对照、新页面真实点击，以及文件管理代表接管任务的记录；不等同完整全库两模式评测 |
+| 阿里云 Qwen / `--agent qwen`，省略 agent 时默认使用 | `qwen3.8-flash` | `DASHSCOPE_API_KEY`、`QWEN_BASE_URL`；当前本机 Token Plan OpenAI 兼容接口，通用适配器 v6 / `generic_gui_v3`、Qwen传输 v2 | 2026-09-26完成201实例普通模式1轮：可评分193、成功127（65.8%），8项不可评分；耗时7小时45分26.63秒。含准备、截图、评估错误；新实验已修正20步失败的汇总口径，此处保留历史成绩；全库接管模式未测。此前 Qwen 成绩保留原模型身份 |
+| DeepSeek / `--agent deepseek` | `deepseek-flash` | DeepSeek API，`DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL`、`DEEPSEEK_MODEL`；当前通用适配器 v4 / `generic_gui_v3` | 已有 API 与图片请求、坐标对照、新页面真实点击，以及文件管理代表接管任务的记录；不等同完整全库两模式评测 |
+| OpenAI / `--agent openai` | `gpt-5.6-luna` | 适配器v3 / `generic_gui_v3`；Responses API；`OPENAI_API_KEY`、`OPENAI_BASE_URL`、`OPENAI_MODEL` | 2026-09-27接口及离线验证通过；本机经用户指定中转完成文本与合成按钮图片请求，JSON动作及坐标映射通过，2次请求0重试；该次接口验收未含Android任务，详见[接入指南](resumebench/docs/agents/OPENAI_CLAUDE.md) |
+| Anthropic / `--agent claude` | `claude-haiku-4-5-20251001` | 适配器v3 / `generic_gui_v3`；原生Messages API；`ANTHROPIC_API_KEY`、完整端点 `CLAUDE_BASE_URL`、`CLAUDE_MODEL` | 2026-09-29去掉自动追加 `/messages`；本机Opus4.6文本、合成图片及正式适配器共3次请求均HTTP200，正式Agent约3.28秒、0重试、动作定位通过；未执行Android全任务，默认Haiku未云端实测。见[本轮报告](artifacts/claude-full-endpoint-fix-20260929/REPORT.md)及[接入指南](resumebench/docs/agents/OPENAI_CLAUDE.md)；此前[复测记录](artifacts/claude-api-recheck-20260927T161059Z/REPORT.md)保留 |
 
-Qwen 默认值依据 [qwen_model.py](resumebench/models/qwen_model.py)，底层调用位于 [Qwen 客户端](resumebench/models/api_method_qwen.py)，运行适配位于 [Qwen Agent](resumebench/agents/qwen.py)。Qwen 的当前配置关闭 thinking，使用双轴 `[0,999]` 坐标协议。配置入口见 [README](README.md#qwen-configuration)，代表性试验见 Maps 两模式联调（本地归档：`artifacts/resumebench-real-agent-20260918T083433Z/REPORT.md`）、Clock（本地归档：`artifacts/resumebench-clock-v4-20260918T114251Z/REPORT.md`）、回退场景（本地归档：`artifacts/resumebench-rollback-20260919/REPORT.md`）。
+2026-09-27统一初版历史验证：Qwen v5、DeepSeek v3、OpenAI/Claude v2已共用 `generic_gui_v1` 英文提示词、最长边1568／最大1,150,000像素的PNG输入、最近5条自身动作与严格图片像素JSON协议（动作协议v4）。统一只以提示词约束JSON；空回复、拒绝和截断回复不重采样、不执行，按无效决策计步。提示词哈希与框架版本进入新实验描述。DeepSeek默认直连及最多2次有限重试保留；Qwen维持零重试和SDK原有超时能力，未宣称有总截止时间。两模式仍共用20次决策。本轮244项不同离线测试通过，无新增真实模型成绩；旧成绩保留各自协议身份，详见[通用框架](resumebench/docs/agents/GENERIC_GUI.md)。本地验收记录：`artifacts/generic-gui-framework-v1-20260927/REPORT.md`。
 
-DeepSeek 默认值依据 [DeepSeek 客户端](resumebench/models/api_method_deepseek.py)，运行适配位于 [DeepSeek Agent](resumebench/agents/deepseek.py)。当前使用输入图片像素坐标，再映射至设备；配置和历史验证见 [DeepSeek 说明](resumebench/docs/agents/DEEPSEEK.md)，文件管理代表试验见 Markor / File Manager 报告（本地归档：`artifacts/resumebench-markor-files-20260919/REPORT.md`）。
+2026-09-27通用框架 **`generic_gui_v2`** 历史验收：Qwen、DeepSeek、OpenAI、Claude统一使用当前截图＋本任务全部自身动作文字历史（按旧到新，仅 `action`、`target`、`input_text` 字符串字段）。任务间清空，接管前后保留；接管动作与私有证据不传入模型。提示词版本升级为2并更新哈希，`history_limit=null`；共享20次决策上限和专用GUI Agent原生协议保持。本轮156项不同离线回归通过（144项通用模型／Runner＋12项原生历史兼容）；该次离线验收未新增v2真实模型成绩。旧5步框架结果原样保留、分开统计。本地验收记录：`artifacts/generic-gui-history-v2-20260927/REPORT.md`。
+
+**2026-09-28 已合并独立副本修复：当前框架为 `generic_gui_v3`。** Qwen v6、DeepSeek v4、OpenAI/Claude v3共用英文任务行为主体、本任务全部自身动作文字历史与唯一完整JSON格式兼容，模型协议独立。Qwen恢复0–999／固定分母1000和旧factor32图片；DeepSeek恢复旧factor32图片、先文本后图及 `response_format={"type":"json_object"}`；OpenAI/Claude保持既有接口、图片与像素映射，共同格式兼容同时适用于两者。拒绝多对象歧义、截断、猜坐标和补必需参数；20步总预算与隐藏接管信息不变，专用GUI Agent不改。框架／提示词版本3、动作协议5、模型附录版本1及各层提示词哈希进入描述与审计。合并前副本的355项离线回归、最终解析器10项定向回归、6次合成截图API及8次设备小样本记录分列于[通用框架验收边界](resumebench/docs/agents/GENERIC_GUI.md)，不作为本轮正式目录测试数。合并后正式目录388/388项离线测试通过（全Agent307项，Runner／CLI／评分与重置81项），0次新API请求、0次设备操作，见[合并验收报告](artifacts/generic-adapters-v3-merge-20260928/REPORT.md)。历史成功、失败、未运行与不可评分记录全部保留，不宣称全库成绩恢复。
+
+**2026-09-28正式目录真实GUI冒烟验证完成。** 当前Qwen `qwen3.8-flash`、DeepSeek `deepseek-flash`、Claude `claude-opus-4-6` 在Maps与VLC普通模式共6/6成功；三模型12次两模式试验共9次成功、1次Qwen恢复后误删保留列表、2次Maps接管期间Appium截图超时不可评分。VLC有效接管3次，DeepSeek和Claude恢复成功、Qwen失败；DeepSeek Maps接管未触发。54次设备模型请求均返回合法动作、无API错误；另7次合成图请求含Claude一次504，同图同提示唯一复测成功。结果证明当前接口与基本控制链路可用，不代表全库成功率或长期稳定性，见[真实GUI测试报告](artifacts/commercial-gui-smoke-20260928/REPORT.md)。 这次测试使用正式generic_gui_v3（Qwen6／DeepSeek4／Claude3），与合并前独立副本证据分列；不改写已有全库实验结果。
+
+**Maps 接管入口修复（2026-09-28）。** 公共实例1（稳定157）的无PHOTOS布局改为在照片轮播中有界左划并点击末尾See all；保留PHOTOS直接入口、原照片网格及滚动判据。此前封面Photo打开单图页，15秒状态等待耗尽后仅剩约0.1–0.2秒的截图预算，才表现为Appium截图超时。状态超时现在保留最后检查与底层错误，明确报告未到达预期状态。8套正式环境均已从各自原快照验收通过：Worker4／7分别由真实Claude／Qwen有效接管并恢复成功（6／7次Agent决策），其余6套通过无模型设备重放；Worker2／6使用PHOTOS标签，其余使用轮播入口。独立审计确认共享代码一致且原网格／滚动判据通过；20步总额度和90秒接管上限未变。Maps121（稳定2046）的单图接管保持原两步。证据见[修复与验收报告](artifacts/maps-screenshot-timeout-fix-20260928/REPORT.md)；历史失败记录保留，本文的修复验收不替代全库成绩。
+
+Qwen 默认值依据 [qwen_model.py](resumebench/models/qwen_model.py)，底层调用位于 [Qwen 客户端](resumebench/models/api_method_qwen.py)，运行适配位于 [Qwen Agent](resumebench/agents/qwen.py)。Qwen当前关闭thinking，v6恢复双轴 `[0,999]`／固定分母1000及factor32图片；历史v5使用统一输入图片像素协议，v4仍按当时归一化协议解释，均不改写或混合计分。配置入口见 [README](README.md#qwen-configuration)，代表性试验见 Maps 两模式联调（本地归档：`artifacts/resumebench-real-agent-20260918T083433Z/REPORT.md`）、Clock（本地归档：`artifacts/resumebench-clock-v4-20260918T114251Z/REPORT.md`）、回退场景（本地归档：`artifacts/resumebench-rollback-20260919/REPORT.md`）。
+
+DeepSeek 默认值依据 [DeepSeek 客户端](resumebench/models/api_method_deepseek.py)，运行适配位于 [DeepSeek Agent](resumebench/agents/deepseek.py)。当前v4使用输入图片像素坐标映射到设备，并恢复旧factor32图片、先文本后图及JSON mode；配置和历史验证见 [DeepSeek 说明](resumebench/docs/agents/DEEPSEEK.md)，文件管理代表试验见 Markor / File Manager 报告（本地归档：`artifacts/resumebench-markor-files-20260919/REPORT.md`）。
+
+DeepSeek 传输策略 v2（2026-09-26）：客户端默认 `DEEPSEEK_PROXY_MODE=direct`，独立忽略环境代理，无需每次 export；可用 `environment` 显式恢复继承代理，`proxy_mode` 进入结果元数据。仅临时连接错误最多重试 2 次，退避 1/2 秒，全部请求与退避共用 `DEEPSEEK_TOTAL_TIMEOUT_SECONDS` 默认 120 秒上限；SDK内置重试关闭；该历史传输修复发布时坐标适配器为v2／动作协议v3，历史DeepSeek适配器v3使用动作协议v4，当前DeepSeek v4使用generic_gui_v3／动作协议v5。HTTP 状态错误、非法回答和 GUI 动作不重试，20 次决策额度不变。描述元数据记录策略，详细日志记录实际尝试与脱敏异常；已做离线故障注入及预算边界验证，不代表长期云端稳定性验收。仅适用于应用该版本后新启动的实验，历史零重试结果不改写。本轮另有 7 项本机 HTTP／代理隔离测试通过，不涉及真实模型调用。见 [DeepSeek 配置与传输策略](resumebench/docs/agents/DEEPSEEK.md)。
+
+
+2026-09-25 API连通性记录：使用当前 `.env`、SDK 1.24.6 和默认 `https://dashscope.aliyuncs.com/api/v1` 完成短文本／合成图片两项测试，均因当前凭据鉴权失败；未更换模型或密钥，未操作设备。该结果不能判断Flash的动作能力或该账号的模型权限，需有效凭据后重测；报告见[本地测试记录](artifacts/qwen-api-smoke-20260925T154732Z/REPORT.md)。 用户更新密钥后再次以新进程测试，确认实际凭据与当前 `.env` 一致；文本仍返回401 `InvalidApiKey`，本地图像仍在上传授权阶段失败，重测见[更新密钥后的测试记录](artifacts/qwen-api-smoke-20260925T155548Z/REPORT.md)。
+
+
+2026-09-26（北京时间）更新：用户指定 `https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1`，当前项目已适配 OpenAI 兼容协议，截图直接以 Base64 提交，不再请求原 DashScope 上传授权。当前 `.env` 凭据在新接口成功返回 `OK`、识别红色圆形；正式 `QwenAgent` 在320×640合成页面输出归一化 `[500,500]` 并映射到 `[160,320]`。首次224×224合成图的 Agent 请求因显式 `min_pixels=50176` 小于接口下限65536失败，改用手机比例图后复测通过；原失败记录保留。没有执行模拟器动作，不构成 Android 任务成功率；见[本地接口迁移测试](artifacts/qwen-token-plan-smoke-20260925T160048Z/REPORT.md)。本轮49项定向离线测试通过。历史401记录仍保留为原接口的结果，不能据此认定当前密钥无效。新配置与错误传播说明见[README](README.md#qwen-configuration)。
+
+
+2026-09-26全库普通模式批次复核：Qwen和PhoneBuddy均为 `COMPLETE_WITH_ERRORS`，各201个计划实例已处理；评分覆盖分别193/201、196/201，缺失集合不同，成功率是当前可评分子集结果。三次已耗尽20步的记录因末态评分错误被汇总器排除，原汇总口径存在不一致；现已修正后续实验的收集与报告逻辑，原报告不改写。原始批次见 `results/qwen_no_takeover_201tasks_20260925T160824_794826Z_d9c2942d/` 和 `results/phonebuddy_no_takeover_201tasks_20260925T162453_981518Z_75eada15/`，[耗时与不可评分诊断](artifacts/completed-batches-review-20260926T022541Z/REPORT.md)给出错误分类、证据边界与后续修正建议。
 
 ## 已接入专用 GUI Agent
 
+2026-09-27 UI-Voyager历史修复：适配器升级v3，只恢复原生历史长度、摘要格式及绝对步号；公共运行器、20次决策上限、采样和2048输出预算保持不变。任务开始清空，接管前后保留自身历史，不导入用户接管或评分证据。定向离线回归覆盖协议与生命周期，尚无v3正式模型成绩；旧v1／v2结果原样保留。详见 [UI-Voyager指南](resumebench/docs/agents/UI_VOYAGER.md#原生历史修复2026-09-27v3)。
+
 | Agent / CLI | 模型与部署 | 当前接入与验证范围 |
 | --- | --- | --- |
-| UI-Voyager / `--agent ui_voyager` | `MarsXL/UI-Voyager`，基于 Qwen3-VL-4B-Instruct；本地主机 GPU 上的 vLLM 服务，默认服务模型名 `UI-Voyager`、地址 `http://127.0.0.1:8000/v1` | 当前适配器 v2，附加本地 `mobile_drag` 工具；原 v1 的真实推理、设备动作及接管交还已有记录，Clock 2001 两次完整运行未成功，入口诊断触发有效接管但恢复失败。本轮扩展尚无新模型成绩 |
+| UI-Voyager / `--agent ui_voyager` | `MarsXL/UI-Voyager`，基于 Qwen3-VL-4B-Instruct；本地主机 GPU 上的 vLLM 服务，默认服务模型名 `UI-Voyager`、地址 `http://127.0.0.1:8000/v1` | 当前适配器 v3，恢复上游30条原生 Action 摘要及绝对步号，接管保留自身历史、跨任务清空；附加本地 `mobile_drag` 工具；原 v1 的真实推理、设备动作及接管交还已有记录，Clock 2001 两次完整运行未成功，入口诊断触发有效接管但恢复失败。本轮扩展尚无新模型成绩 |
+| GUI-Owl-1.5（2B／4B／8B Instruct） / `--agent gui_owl` | 本机 vLLM；默认4B／8002保持，2B／8005、8B／8006通过 `GUI_OWL_MODEL` 与 `GUI_OWL_BASE_URL` 选择 | 原生 `mobile_use` 适配器v2；2026-09-27修复宿主日期注入与合法标签文本误判，保留4张历史截图＋当前图，84项定向离线测试通过。2026-09-29 v2的2B／8B八次设备冒烟已结束：2成功、5失败、1准备失败；完整验收未通过，见下方记录。v1历史177实例普通模式84/174可评分成功（48.3%，另3例不可评分），结果原样保留。见 [GUI-Owl 指南](resumebench/docs/agents/GUI_OWL.md) |
+| PhoneBuddy / `--agent phonebuddy` | `PhoneBuddyAI/PhoneBuddy-4B`，基于 Qwen3.5-4B；主机 GPU Transformers 服务，默认 `PhoneBuddy-4B`、`http://127.0.0.1:8001/v1` | 适配器v1；2026-09-26完成201实例普通模式1轮：可评分196、成功140（71.4%），5项不可评分；耗时9小时36分26.62秒。全库接管模式未测；历史实例97两模式接入验证保留 |
+| Holo3.1-4B / `--agent holo` | `Hcompany/Holo-3.1-4B`，独立Transformers BF16服务，`http://127.0.0.1:8003/v1` | 适配器v1，本地Android桥接，全部自身正文／工具历史与最近3图；离线及合成截图调用已通过；两任务四次设备试验均可评分、3次成功，两次接管均有效且恢复成功，见[Holo指南](resumebench/docs/agents/HOLO_LOCAL.md) |
+
+PhoneBuddy 已注册 `--agent phonebuddy`，默认 `PhoneBuddyAI/PhoneBuddy-4B`（Qwen3.5-4B），本地 Transformers 服务 `http://127.0.0.1:8001/v1`；配置、固定版本及验收范围见 [PhoneBuddy 指南](resumebench/docs/agents/PHONEBUDDY.md)。普通／接管共享20次决策，接管操作不进入模型输入；已完成上述 Clock 代表任务的真实设备两模式验证，证据见本地 `artifacts/phonebuddy-integration-20260925/REPORT.md` 及 `results/phonebuddy_no_takeover+takeover_1tasks_20260925T142021_835521Z_5a88aa8a/`。
+
+**2026-09-29 GUI-Owl多尺寸部署已验收：** 2B／8B-Instruct共28个文件（约21.8GB）全部按固定官方哈希验证；分别GPU0／8005、GPU1／8006独立服务运行，约11.4／27.0GiB进程显存含KV缓存。50项定向离线检查与177实例／354次计划校验通过；两模型各2次合成截图原生历史推理及双服务同时各1次调用通过，共6次真实模型请求，0次Android动作，未产生新任务成绩。继续复用同一原生适配器，不增加Agent框架或任务数量；4B默认配置、.env及运行中的Claude实验保持。证据见[部署报告](artifacts/gui-owl-2b8b-deployment-20260929/REPORT.md)和[使用指南](resumebench/docs/agents/GUI_OWL.md)。
+
+**2026-09-30 GUI-Owl 4B v3重测配置完成：** 使用与8B相同v3副本、GPU1及Worker3／4两套环境，4B服务已在8002在线；保存服务的依赖版本和资源预算与8B一致（BF16／16K／5图／GPU预算0.60／并发1）。两份177任务离线计划通过，一次真实合成按钮图片请求通过，0次Android操作，正式批次待用户启动。副本SDK及剪贴板缓存已补齐，旧8B实例61的准备失败保留并需单列；未改源码或评分。原闲置8B服务已停止、权重保留，2B与Holo保持；主目录适配器仍v2。见[重测命令](resumebench/docs/guides/GUI_OWL_4B_V3_RETEST.md)及[配置记录](artifacts/gui-owl-4b-v3-retest-setup-20260930/REPORT.md)。
+
+**GUI-Owl三尺寸一致性核对（2026-09-29）：** 2B／4B／8B共用同一适配器；answer兼容对三者同时生效，无2B专属解析／坐标缺陷证据。新增4项跨规模离线回归通过（54次模拟HTTP请求、0次真实调用），相同输入的请求除模型身份／端点外一致。七份生成／图像／模板／分词配置逐字节相同，BF16、上下文、图片及采样预算一致。v3仍在独立副本，正式目录v2未覆盖；4B服务未启动且尚未做v3设备重测。2B Clock公共准备／评分问题与Loop模型路径失败分列，不能据小样本排名。见[统一评测设置](resumebench/docs/agents/GUI_OWL_SCALE_COMPARISON.md)及[核对报告](artifacts/gui-owl-scale-consistency-20260929/REPORT.md)。
+
+**GUI-Owl v3真实重测（2026-09-29，独立副本）：** 沿用Clock97／Loop64、两模式各一次共8次；8B四次全部成功、两次接管VALID且恢复成功，四个原生answer均正常结束；2B一次任务成功（接管未触发）、两次评分失败、一次准备失败。2B Clock普通的可见业务字段保持，但遭遇已知父节点描述匹配问题，分数未追改；Loop普通耗尽20步。7次真实运行共63次模型回复、57次GUI动作，0API错误／无效决策。answer兼容已通过真实流程验证，但不是全库成绩。正式代码尚未合并，后台Claude保持；详见[重测报告](artifacts/gui-owl-answer-v3-device-retest-20260929T045438Z/REPORT.md)。
+
+**GUI-Owl完成动作兼容修复（2026-09-29，待合并）：** 原生answer是结束并回答，官方执行器收到后退出。独立副本`../D-GARA-gui-owl-answer-20260929`的adapter v3已支持answer→done并保留回答，成功仍由独立任务／恢复判据决定；102项离线回归通过，既有110条回复中18条answer得到兼容、其余92条映射不变。正式目录仍为v2，因两组Claude批次冻结全部适配器源码而暂未覆盖。详见[修复报告](artifacts/gui-owl-answer-compatibility-20260929/REPORT.md)；该离线修复阶段没有新增设备成绩；后续真实重测见上条，Clock问题另待修复。
+
+**2026-09-29 GUI-Owl 2B／8B真实设备测试：** 固定Clock97／Loop64两实例、两模式、两尺寸共8次；7次进入模型与评分，110次真实模型回复、90次设备动作、0次模型调用异常，3次有效接管。2B两次成功、一次模型路径失败、一次Clock准备失败；8B四次正式失败，其中18个原生answer被适配器拒绝，Loop普通数据目标已达成但未结束。Clock普通还暴露保护判据对父节点描述的脆弱匹配。基本控制链路有真实证据，整体验收尚未通过；不能据小样本得出模型尺寸排名。未追加模型重试，125个受保护文件与原有Claude实验保持，任务／Agent数量不变。详见[验收报告](artifacts/gui-owl-2b8b-device-smoke-20260929T041756Z/REPORT.md)。
+
+2026-09-27 本地模型实验准备：UI-Voyager 的16个权重文件与推理依赖检查通过，服务已在GPU1／8000启动，GUI-Owl沿用GPU0／8002。两者各1次公共合成截图本地推理，回复经实际适配器离线重放均解析为落在目标内的tap；这是服务／协议检查，不是设备任务成绩。Worker5／6完整基线检查及正式命令见[实验准备指南](resumebench/docs/guides/LOCAL_AGENT_EXPERIMENTS.md)与[本轮报告](artifacts/gui-owl-ui-voyager-preflight-20260927/REPORT.md)。
 
 固定权重 revision 为 `c262b85f18f1c669b19bca544e0ee2eb71225ff3`，维护位置为 `.runtime/models/UI-Voyager/`。这是**主机 GPU 推理、Android 设备执行动作**，不是手机端推理部署；本文件不宣称本地服务此刻仍在线。配置变量为 `UI_VOYAGER_BASE_URL`、`UI_VOYAGER_MODEL`、`UI_VOYAGER_API_KEY` 等，本地默认服务无需商业模型密钥。
 
 运行适配：[UI-Voyager Agent](resumebench/agents/ui_voyager.py)；API 调用：[客户端](resumebench/models/api_method_ui_voyager.py)；安装与协议：[使用说明](resumebench/docs/agents/UI_VOYAGER.md)；验证依据：接入报告（本地归档：`artifacts/ui-voyager-integration-20260919T044310Z/REPORT.md`）。
 
-三个正式 Agent 均走同一任务运行器和两种模式，接管执行及评分独立于模型。当前仅把公开截图、原任务及公开约定、自身最近动作传给模型，不传入接管步骤或私有评分证据。更换模型或坐标协议需保留适配器版本，不能将旧版本单个模式的成绩拼为新版本对照。
+八个正式 Agent 均走同一任务运行器和两种模式，接管执行及评分独立于模型。当前仅把公开截图、原任务及公开约定、自身历史传给模型；PhoneBuddy 保留本任务全部原生 Thought/Action，UI-Voyager v3保留最多30条原生 Action 摘要与绝对步号，其余适配器使用各自已记录的历史策略，不传入接管步骤或私有评分证据。更换模型或坐标协议需保留适配器版本，不能将旧版本单个模式的成绩拼为新版本对照。
 
-本轮新增显式 `drag` 动作，Qwen／DeepSeek 的动作协议为 v3；UI-Voyager v2 通过运行时附加 `mobile_drag` 实现同一动作，原上游提示词、许可证与来源文件保持不变，元数据分别记录原生和实际提示词哈希。公开动作、参考执行和按控件接管共用 Appium 持续触摸请求，单次拖拽计一次 Agent 动作，不把 swipe 当拖动。接口与相关离线回归 244 项通过，不代表真实模型已经学会选择或定位拖拽；本轮设备与模型验证范围见扩展报告（本地归档：`artifacts/resumebench-vlc-wikipedia-round2-20260920/REPORT.md`）。
+历史拖动扩展新增显式 `drag` 动作，Qwen／DeepSeek 的动作协议为 v3；UI-Voyager v2 通过运行时附加 `mobile_drag` 实现同一动作，原上游提示词、许可证与来源文件保持不变，元数据分别记录原生和实际提示词哈希。公开动作、参考执行和按控件接管共用 Appium 持续触摸请求，单次拖拽计一次 Agent 动作，不把 swipe 当拖动。接口与相关离线回归 244 项通过，不代表真实模型已经学会选择或定位拖拽；本轮设备与模型验证范围见扩展报告（本地归档：`artifacts/resumebench-vlc-wikipedia-round2-20260920/REPORT.md`）。
 
-另有[无模型参考执行器](resumebench/docs/guides/REFERENCE.md)，入口为 [run_resumebench_reference.py](scripts/run_resumebench_reference.py)，用于工程验收。它不属于第四个模型，也不是 `main.py --agent` 的正式选项。
+另有[无模型参考执行器](resumebench/docs/guides/REFERENCE.md)，入口为 [run_resumebench_reference.py](scripts/run_resumebench_reference.py)，用于工程验收。它不是模型，也不是 `main.py --agent` 的正式选项。
 
 **2090–2093已完成正式注册和设备工程验收：** 原[场景计划](resumebench/docs/guides/BROWSER_PODCAST_NEXT_TASK_PLAN.md)与本轮报告（本地归档：`artifacts/resumebench-browser-podcast-templates-20260923/REPORT.md`）记录任务专属接管、实际验收范围及限制。
+
+
+**2026-09-28运行状态更新：** 按用户要求停止当时闲置的UI-Voyager、GUI-Owl、PhoneBuddy和Holo四个本地模型服务，8000–8003端口均已释放，模型权重、依赖与启动脚本保留；需重新启动服务后才能进行相应本地Agent实验。模拟器未停止，已接入能力和历史验收结论不变。随后为Holo接入验收仅重新启动了Holo服务（8003）；其余三个本地模型服务仍停止。 随后为双模式独立并行新增Holo第二实例（GPU1／8004、独立缓存与日志），双服务同时调用验证通过；GPU0／8003保持运行。
+
+## Holo3.1-4B 原生协议接入
+
+最后核对：2026-09-28。已注册`--agent holo`，正式Agent增至8个（4个通用商业模型客户端、4个专用GUI Agent）；任务规模18App／177有效实例／181注册场景保持。
+
+Holo适配器v1保留原生函数调用、全部自身assistant正文／工具消息与最近3张截图，不回放思考文本；整数0–1000坐标映射原始截图。`answer`声明结束但成功由原有判据确定；接管期间无请求/动作，前后保留自身历史，跨任务reset，20步总预算与API零重试保持。Android prompt/tool schema为本地实现，官方通用协议来源和差异均冻结，不宣称官方AndroidWorld配置复现。
+
+使用固定`Hcompany/Holo-3.1-4B` revision `8c88265a5a159bfd1492db9243733dd2e6e04a6e`；独立BF16服务GPU0／8003已重新启动用于本次验收。13个模型文件约10.37GB完整SHA256验证通过；正式维护服务支持3图、16384上下文、2048输出、单请求。模型与venv保存在项目外，客户端复用现有依赖。
+
+协议/服务/CLI与Runner定向离线测试通过，正式适配器一次合成图片调用命中目标。Worker8两任务四次真实设备验收完成：Clock97两模式成功；Markor13普通模式因模型写错文件名失败，接管模式成功；四次均可评分，两次接管均VALID且恢复成功。24次决策均完成API调用，其中1次坐标参数类型错误被拒绝且计步；无API/设备/评估错误。审计确认接管期间没有Agent事件、跨任务历史清空、仅保留自身公开截图、每任务不超过20步。属于接入验收，不视为全库成绩。详情见[Holo接入指南](resumebench/docs/agents/HOLO_LOCAL.md)，本地证据`artifacts/holo-integration-20260928/`。 双实例服务扩展：8003／GPU0与8004／GPU1分别提供单请求推理，28项服务离线测试和2次同时API合成点击验证通过；每进程HOLO_BASE_URL选择端点，主客户端默认仍为8003。见`artifacts/holo-dual-service-20260928/REPORT.md`。部署前期失败与历史模型结果原样保留。
 
 ## ReadEra／Translate 第二轮扩展
 
@@ -749,9 +768,21 @@ Wikipedia 2026 的初态依赖已修复：由本任务自己的 Keep 预存 Gold
 
 ## 多任务自动编排与指标
 
-[批测入口](scripts/run_resumebench_batch.py)通过[batch模块](resumebench/batch/)串行组织独立试验。当前完整注册集每轮为201次普通运行＋205次接管运行＝406次，两轮812次；`--scenario-policy first`为402次。公共快照按下表五个分区选择；没有支持全库`--all`的单一基线，四个5558分区必须串行切换。新增2110–2113设备工程验收单批20/20通过，冷启动持久性检查4/4通过；原2102–2105的20/20及冷启动4/4通过保持，真实模型未测。每trial前加载快照、prepare并核验，结束封存后留现场；每例最多20次总决策，接管前后共享，计划数不是模型成绩或全库通过数。
+**默认首场景计划核验（2026-09-26）通过。** 使用四份实际完整基线，Qwen接管／Worker1、PhoneBuddy接管／Worker2、DeepSeek普通／Worker3、DeepSeek接管／Worker4各177次，共708次。仅完成[离线计划核验](artifacts/resumebench-primary-scenarios-20260926/plan-validation.json)，0设备操作、0模型调用；历史358次全场景计划及201／406验收保持原范围，不增加模型成绩。
 
-| 分区 | 实例数 / Task 范围 | 基线 manifest | 设备 / Appium |
+**Full_Worker7／8完整环境验收（2026-09-28）通过，当前共八套。** 两套分别使用`ResumeBench_Full_Worker7_API31`／5572／Appium4741／systemPort8218及`full-worker7-v1.json`，`ResumeBench_Full_Worker8_API31`／5574／4743／8219及`full-worker8-v1.json`。各自独立完整基线、18App及五组件full创建、177／177／354离线计划、每套12条完整代表参考、双向恢复／会话／网络与设备锁隔离、最终full恢复及原六套保护审计均通过。公共121／97／40／43／53／198覆盖Maps路线及五组件，24/24参考成功、12次接管VALID且恢复成功，0模型调用；不增加App、任务或模型成绩，不声称177例全量设备实测。新环境不预绑定Agent，八套设备也不保证八个本地模型同时驻留。见[本轮报告](artifacts/resumebench-workers78-20260928/REPORT.md)、[最终审计](artifacts/resumebench-workers78-20260928/acceptance-audit.json)及[独立实验](resumebench/docs/guides/INDEPENDENT_EXPERIMENTS.md)。
+
+**Full_Worker5／6完整环境历史验收（2026-09-26）通过，当时共六套。** 两套分别使用独立的`ResumeBench_Full_Worker5_API31`／5568／Appium4737／systemPort8216、`ResumeBench_Full_Worker6_API31`／5570／4739／8217及各自v1完整基线。停机Candidate冷副本的可写qcow2已flatten，未共享可写backing；两套自有快照、设备锁和journal。五组件严格公共创建与各自177普通／177接管／354两模式本地计划通过；每台公共121、97、40、43、53、198六个代表执行普通和接管各一次，共24条完整参考全部通过，12次接管VALID且恢复成功。双向恢复／会话／网络隔离、同设备重复控制拒绝、最终full恢复均通过。原四组实验冻结源码、既有manifest与AVD配置未改动，动态journal不要求不变。Translate首次冷启动拒绝及后继离线初始化证据保留，未放宽全局策略。详见[本轮报告](artifacts/resumebench-workers56-20260926/REPORT.md)、[最终审计](artifacts/resumebench-workers56-20260926/acceptance-audit.json)。本轮0模型调用，不增加App、任务或模型成绩，也不表示177实例逐一重测；本地模型并发另受GPU资源限制。
+
+**历史新增完整独立环境验收（2026-09-26）通过，当时共四套。** Full_Worker3为5564／Appium4733／systemPort8214、`ResumeBench_Full_Worker3_API31`、`full-worker3-v3.json`；Full_Worker4为5566／4735／8215、`ResumeBench_Full_Worker4_API31`、`full-worker4-v3.json`。新两套18App／五组件严格创建、当时各177普通＋181接管共358次历史全场景离线计划、双向恢复／会话／网络隔离和最终full恢复均通过，末次`needs_recovery=false`。六个代表为公共121／97／40／43／53／198（stable2046／2034／2061／2082／2100／2197），覆盖Maps路线兼容回归及五组件；每套最终采纳12条普通／接管参考，共24条全部通过，12次接管均VALID且任务、恢复成功。[本轮审计](artifacts/resumebench-additional-environments-20260926/acceptance-audit.json)核对24个独立恢复代次、2842份不同封存文件及四台共24个不同磁盘inode；旧两台manifest、AVD配置和journal哈希保持。29项基线／启动器、104项Maps、25项Chrome、39项Clock及26项YouTube离线回归通过，见[基线／启动器日志](artifacts/resumebench-additional-environments-20260926/targeted-offline-tests.log)、[Maps回归](artifacts/resumebench-additional-environments-20260926/maps-home-regression.json)。v2的Translate轻量启动失败经新两台离线UI校准后重建为v3，原全局启动策略不变；Amazon2054未在新两台完成两模式验收，商品可见性不足的失败与撤回的参考实验均保留。两份v1创建失败、未采纳参考失败和缺少2011维护reference的计划失败保留，后者0设备操作；正式采用2046现有路径。新增环境不改变18App／70模板／177实例／181场景和模型成绩；24条代表参考不等于177实例逐一重测，本轮0模型调用。原两套201/406历史证据仍按下文保留。
+
+**完整独立环境历史验收（2026-09-25）通过。** 新`full_suite_v1`代码支持每台设备独立准入18个App、201个实例及205个接管场景。Full_Worker1为5556／Appium4725／systemPort8210、`ResumeBench_Full_Worker1_API31`、`full-worker1-v1.json`；Full_Worker2为5560／4729／8212、`ResumeBench_Full_Worker2_API31`、`full-worker2-v1.json`。两份manifest均已发布，各自五组件严格创建、18App／201实例准入、406次计划及双向恢复隔离通过；代表任务参考最终采纳20/20通过，10次接管均VALID且恢复成功；两台最终full恢复与[封存审计](artifacts/resumebench-full-environments-20260925/acceptance-audit.json)均通过：20个独立恢复代次、2090份不同封存文件，双向隔离通过，两路参考重叠约542.47秒。当次验收结束时两台均已就绪，`needs_recovery=false`；20条代表参考不等于201实例全量重测。每套使用自己的完整快照及可写磁盘，按任务校准旧组件对应的时钟／网络后执行prepare；Translate任务保持离线，每次启用在线网络前先停止Translate以保护本地收藏，原严格业务检查不放宽。阅读组件冷启动只在已确认离线时取消一次已知备份提示，要求严格首页连续稳定至少5秒，比较前后全部业务行且Cloud须为空；两套创建均已通过该检查，代表任务参考20/20已通过，整体证据审计已通过。当时单Agent、单设备、单基线的`--all`计划为两模式406次trial，20次决策仍由接管前后共享。本轮0模型调用；新环境公共核验、代表任务链路及真实模型成绩分别记录，最终覆盖见[独立实验证据表](resumebench/docs/guides/INDEPENDENT_EXPERIMENTS.md#本轮证据与适用范围)。旧五组manifest、旧AVD及历史报告保留原范围，不增加App／任务数。
+
+**历史catalog副本验收：** 原5556与`ResumeBench_Catalog_Worker3_API31`／5560仅覆盖10App／131实例。源Clock97两模式2/2、副本Clock97／Markor188／Tasks194两模式6/6，共8/8完整参考通过，4次有效接管均恢复成功；并行重叠133.6秒，8个恢复代次与853份封存证据核对通过。恢复隔离及两台最终full恢复通过，0模型调用。原证据保留在本地`artifacts/resumebench-parallel-environment-20260925/REPORT.md`，首次GPS缺失导致的v1创建失败也保留；这些结果不延伸为新完整环境或全库任务验收。
+
+[批测入口](scripts/run_resumebench_batch.py)通过[batch模块](resumebench/batch/)串行组织独立试验。当前默认 `--scenario-policy first` 每个 recipe 只取首场景，每轮177次普通运行＋177次接管运行＝354次，两轮708次；四个单模式全库批次各177次、总708次。181个场景仍全部注册，4个额外场景默认不执行；显式 `--scenario-policy all` 为177＋181＝358次，`--scenarios` 可指定场景。新完整环境使用各自`full_suite_v1`单基线运行全库`--all`，本机八套完整环境均已发布、验收通过；下表保留旧五个子集基线的范围，旧manifest各自不能接受全库`--all`，5558上的四个旧分区仍须串行切换。新增2110–2113设备工程验收单批20/20通过，冷启动持久性检查4/4通过；原2102–2105的20/20及冷启动4/4通过保持，真实模型未测。每trial前加载快照、prepare并核验，结束封存后留现场；每例最多20次总决策，接管前后共享，计划数不是模型成绩或全库通过数。
+
+| 旧分区 | 实例数 / Task 范围 | 基线 manifest | 原设备 / Appium绑定 |
 | --- | --- | --- | --- |
 | 本地十App | 131：157、2001–2053、2070–2081、2122–2129、2136–2160、2162–2169、2173–2196 | `catalog-v13.json`（公共环境晋级已通过；旧v12保持121例） | 5556 / 4725 |
 | Amazon／YouTube | 16：2054–2069 | `online-v3.json` | 5558 / 4727 |
@@ -767,11 +798,15 @@ Wikipedia 2026 的初态依赖已修复：由本任务自己的 Keep 预存 Gold
 
 本轮无模型设备验证中，Tasks 2017 的普通 baseline 独立准备两次均通过，App 修改时间不早于设备时钟生成的创建时间；人为控制首条 prepare 失败后，第二条真实 2017 接管重放通过，批次为 `FAILED + COMPLETE`、`COMPLETE_WITH_ERRORS`／退出码 1。Wikipedia 2027 当时的独立终态 UI 审计被延迟分享引导遮挡而失败，历史失败记录保留。后续准备器加入有界引导处理和独立无遮挡检查，2026／2027 已在 catalog-v2-cold 上通过 fresh 准备与独立审计，见VLC／Wikipedia 扩展报告（本地归档：`artifacts/resumebench-vlc-wikipedia-round2-20260920/REPORT.md`）。模型调用为 0；证据及失败记录见本轮报告（本地归档：`artifacts/resumebench-clock-and-batch-continuation-20260920/REPORT.md`）。本次不增加 App、任务、场景或模型成绩，也不提升 catalog 全量验收状态。
 
-每批生成 `plan.json`、`events.jsonl`、`summary.json`、`metrics.json`、`trials.csv`、`report.md` 和 fixture 归属映射。指标按模式、App、task、scenario、接管类型分组；任务成功率以可评分模型试验为分母，条件恢复率仅统计 VALID 且有恢复分数的接管，另报触发率、接管有效率、计划覆盖和错误。耗时是完整运行耗时，决策/动作/耗时均值各报可用样本数；多类型标签可重叠，不能相加。reference/replay 仅算工程验证，未触发不冒充恢复成功。开发验收继续遵循[分层验收规范](resumebench/docs/guides/TASK_ACCEPTANCE.md)，不强制每次新增任务完整调用真实模型。
+新模型实验默认只保留 `plan.json`、`summary.json`、`metrics.json`、`trials.csv`、`report.md` 五个文件；批测与直接 `main.py` 均支持，`--save-details` 保留原始阶段目录、截图、XML、轨迹和日志。报告保留模式、App、接管类型、模板等权成绩与简洁配对摘要，逐任务／逐场景明细仍在 JSON／CSV。任务成功率、条件恢复率、触发率、接管有效率及计划覆盖分别统计；reference/replay 仅算工程验证，未触发不冒充恢复成功。
+
+耗时新增批次总时间以及单次试验总耗时、环境恢复、条件准备、Agent 控制、用户接管、Runner 全程，各均值报告实际样本数，缺失计时不补零。Agent 控制时间排除初态／评估检查和接管，不能称为纯模型推理延迟。默认临时执行目录位于 `.runtime/result-work/`，可靠发布成绩并完成适用的 journal 封存转换后回收；持久化失败、未结束进程或未封存中断保留恢复所需证据，旧路径的必要 fixture 归属继续维护。历史结果不改写。本次仅调整结果保留和计时，不增加 App／任务／场景或模型成绩。实现见[结果保留模块](resumebench/batch/retention.py)、[报告模块](resumebench/batch/reporting.py)及[使用说明](results/README.md)。开发验收继续遵循[分层验收规范](resumebench/docs/guides/TASK_ACCEPTANCE.md)。
+
+2026-09-26评分与诊断修正：批测及直接CLI共用[终止评分规则](resumebench/core/scoring.py)，新验证成绩写入版本2与评分依据。正常耗尽预算／主动声明失败时，核对计数、预算和接管状态后保留失败成绩，末态检查错误单列；API／设备执行、准备、无效接管和 done 后不可用的核验仍不补分。五文件精简结果增加判据名称／状态／短原因及脱敏底层错误；消息2000字符、单条判据原因500字符，摘要树最多12节点和2层子节点。历史两批成绩与封存文件保持原样，不依据旧诊断记录自动重算；本次未调用模型或新增设备验收。169项相关离线回归通过，9个生产文件语法检查及差异检查通过；证据见本地[修正报告](artifacts/scoring-compact-diagnostics-20260926/REPORT.md)。规则及字段见[结果说明](results/README.md)。
 
 新增 `metrics.json.template_equal_weight`，按模式分别对可评分重复、场景、实例、模板依次等权平均，防止仅增加参数实例就提高某个模板的权重。指标使用任务成功率，另报计划／可评分覆盖和缺失组，缺测不补零；模板及参数身份取自该次冻结 plan，历史 plan 不按当前登记表重新解释。工程参考及重放不计入模型指标。
 
-新单任务命令和批次默认保存到根目录 [results/](results/README.md)，按 `<模型>_<接管模式>_<不同任务数>tasks_<UTC时间戳及随机尾码>` 命名；任务数不乘模式、场景或重复次数。模型名为 CLI provider，具体版本仍以元数据为准；纯重放／预检用 `no_model`。显式 `--output-dir` 保持既有布局和优先级，历史结果及封存路径保留。本次路径调整不增加任务、模型或设备验收成绩。
+新单任务命令和批次默认保存到根目录 [results/](results/README.md)，按 `<模型>_<接管模式>_<不同任务数>tasks_<UTC时间戳及随机尾码>` 命名；任务数不乘模式、场景或重复次数。模型名为 CLI provider，具体版本仍以元数据为准；纯重放／预检用 `no_model`。显式 `--output-dir` 优先于自动命名；默认模型输出采用五文件布局，添加 `--save-details` 使用详细布局。直接设备预检／接管重放和专用工程验收保留详细证据。历史结果及封存路径保留，结果保留策略不增加任务、模型或设备验收成绩。
 
 ## 持续维护规则
 
@@ -786,6 +821,8 @@ Wikipedia 2026 的初态依赖已修复：由本任务自己的 Keep 预存 Gold
 
 | 日期 | 变更 |
 | --- | --- |
+| 2026-09-26 | 批测场景选择默认改为 `first`：每个 recipe 仅取首场景，177普通＋177接管＝354次，两轮708次；181场景仍注册，4个额外场景仅显式选择时执行。历史358次计划及201／406验收证据保留，不产生新模型成绩。 |
+| 2026-09-25 | 新模型实验默认五文件简洁结果；`--save-details` 保留原始证据。补充分阶段耗时与缺失值口径，在持久发布及 journal 紧凑封存后回收临时原始证据；历史实验不改写，不产生新模型成绩。见[结果说明](results/README.md) |
 | 2026-09-20 | 首次建立统一清单：8 App、24 task、28 场景、Qwen / DeepSeek / UI-Voyager；候选和验证范围单列 |
 | 2026-09-20 | 新增 VLC / Wikipedia：2024–2027 四个模板、四个实例、四个接管，当前10 App / 28 task / 32场景；无模型工程验收通过 |
 | 2026-09-20 | Tasks / Wikipedia fixture 使用设备时钟；快照批测默认安全封存单次任务错误后继续，保留致命错误停止边界；数量与 catalog 全量验收状态不变，证据见修订报告（本地归档：`artifacts/resumebench-clock-and-batch-continuation-20260920/REPORT.md`） |
@@ -891,3 +928,15 @@ ReadEra／Translate操作参数实例2130–2133完成（2026-09-24）：复用2
 接管分布第五批2187–2200注册（2026-09-25）：新增2187–2200十四个成熟参数实例已注册，计划28条两模式完整无模型参考，设备工程验收进行中，真实模型未测。Markor增加2例、Wikipedia增加4例、Tasks.org增加4例、Loop增加4例，复用4个源操作模板；当前18 App／70模板／201实例／205场景、131条参数记录。部分完成增加6例、附加修改增加8例，两类均达到40个带标签场景。catalog-v13与habit-weather-v7公共环境晋级均已通过，分别准入131个本地实例和22个习惯／天气实例；35份旧manifest保持，80项基线定向离线测试通过。公共基线晋级与任务参考验收分别记录，见[第五批指南](resumebench/docs/guides/TAKEOVER_BALANCE_BATCH5.md)。 原187任务、191场景、117条参数及其顺序保持；新增场景复用Markor正文部分完成、Wikipedia清单简介部分完成、Tasks.org补说明和Loop补Notes四条成熟路线。
 
 接管分布第五批2187–2200工程验收完成（2026-09-25）：两组共28条普通／接管完整无模型参考全部通过，14个接管均VALID且任务、恢复成功；实际4–9次决策（含done），遵守共享20次预算。28个独立恢复代次、28份封存及3252份唯一证据文件已核验；接管期间Agent事件0、模型API调用0、独立重放0、末尾reset 0。本批由local-reference-v1本地20条与loop-reference-v1习惯8条两组参考汇总；真实GUI Agent未测，参考成绩不计模型成功率。catalog-v13／habit-weather-v7公共晋级已通过，分别准入131／22例；80项基线定向离线测试通过，35份旧manifest及原187任务、191场景、117条参数保持。两台设备末尾均为RESULT_SAVED、needs_recovery=true，封存留待下次恢复。最终汇总（本地归档）：`artifacts/resumebench-takeover-balance-batch5-20260925/acceptance-summary.json`；任务及证据见[第五批指南](resumebench/docs/guides/TAKEOVER_BALANCE_BATCH5.md)。
+
+完整独立环境实现（2026-09-25）：新增`full_suite_v1`固定准入全部18App／201实例，单Agent、单设备、单基线可规划201普通＋205接管共406次trial；恢复后按任务校准旧组件时钟／网络，Translate保持离线。Full_Worker1／Full_Worker2新manifest均已发布，五组件严格创建、全库201实例／406次计划及双向恢复隔离通过；代表任务参考最终采纳20/20通过，10次接管均VALID且恢复成功；两台最终full恢复与汇总审计均通过，设备证据以[独立实验](resumebench/docs/guides/INDEPENDENT_EXPERIMENTS.md)登记为准。本轮0模型调用，旧profile、AVD、manifest及历史成绩不改写；18App／70模板／201实例／205场景和模型成绩保持。
+
+目录精简（2026-09-26）：按批准名单移除24个参数实例及接管，当前18 App／70模板／177实例／181场景、107参数记录；标签40／40／38／36／41，另2个条件兼容场景。存活配置、旧公共编号映射及201实例历史成绩未改写；两套full-worker原基线当时通过新目录全场景离线358次计划与不可变载荷校验。本轮0设备操作、0模型调用，不新增真实模型成绩。详情见[精简记录](resumebench/docs/guides/TASK_PRUNING_PLAN.md)与本地归档`artifacts/task-pruning-20260926/REPORT.md`。
+
+新增两套完整独立环境工程验收（2026-09-26）：Full_Worker3／4的v3基线已发布，当时共四套可各自规划177普通＋181接管的358次全场景实验；该历史范围保留，当前默认首场景计划为354次。新两套18App及五组件严格创建、每套最终采纳12参考、共24条全部通过、12次VALID接管及恢复成功、双向隔离与最终full恢复均通过；29项基线／启动器、104项Maps、25项Chrome、39项Clock及26项YouTube回归通过。原Full_Worker1／2的manifest、配置、journal与历史验收保留，两份v1创建失败、未采纳参考失败及2011计划失败单列。此次仅增加环境，18App／70模板／177实例／181场景不变，0模型调用，不提升真实Agent成绩。详情见[本轮审计](artifacts/resumebench-additional-environments-20260926/acceptance-audit.json)及[独立实验](resumebench/docs/guides/INDEPENDENT_EXPERIMENTS.md)。
+
+**Grok 4.5 接入准备（2026-09-28）：** 为避免修改冻结源码而中断后台实验，本轮在独立代码副本 `../D-GARA-grok-integration-20260928` 开发与离线验收 `--agent grok`。正式目录仍有8个Agent，Grok待后台实验结束后合并；当前 `.env` 已追加 `GROK_API_KEY`、`GROK_BASE_URL` 等独立配置项，原模型配置保留。状态、测试和合并边界见[本轮记录](artifacts/grok-integration-20260928/REPORT.md)，真实Grok接口与设备诊断结果见下方更新，尚无正式任务成绩。
+
+**Grok 本机复测（2026-09-28）：** 用户配置的Chat Completions站点可正常返回（9次已完成请求未观察到认证／限流错误），但合成按钮落点偏移、图中文字R7K2被读成KIKI；Clock97真实诊断出现坐标缺失／控件定位错误后主动停止，无终态成绩。接口联通不等同GUI验收通过；代码仍在独立副本、80项离线测试通过，正式入口未改，详见[诊断报告](artifacts/grok-integration-20260928/REPORT.md)。
+
+**Grok请求格式补测（2026-09-28）：** 按用户提供的text-first／JPEG／max_tokens1024格式、原站点与grok-4.5做2次独立图片请求，均HTTP200；文字R7K2返回RICK，按钮tap[240,400]位于控件上方10像素。该组合仍未通过视觉小样本，不能据此认定通道不支持图片；无源码或设备变更。见[对照记录](artifacts/grok-user-format-20260928T132702_090969Z/REPORT.md)。

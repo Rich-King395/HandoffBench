@@ -5,11 +5,14 @@ a selected/custom suite: the same instance keeps its number in every subset.
 """
 
 import json
+from datetime import date
+import re
 
 from resumebench.paths import CONFIG_DIR
 
 
 NUMBERING_PATH = CONFIG_DIR / "instance_ids.json"
+RETIRED_PATH = CONFIG_DIR / "retired_instances.json"
 NUMBERING_VERSION = 1
 
 
@@ -48,26 +51,79 @@ def instance_id(task_id):
     return _mapping()[1].get(task_id)
 
 
-def resolve_task_ids(values, id_space="public"):
-    """Resolve CLI numbers once; legacy IDs always require an explicit space."""
+def retired_instances():
+    """Read the permanent retirement ledger, keyed by stable task identity.
+
+    Numbering remains an append-only identity registry. Retirement never removes
+    an old number or makes it available for another task.
+    """
+    document = json.loads(RETIRED_PATH.read_text(encoding="utf-8"), object_pairs_hook=_unique_pairs)
+    if (not isinstance(document, dict) or set(document) != {"version", "instances"}
+            or type(document["version"]) is not int or document["version"] != 1
+            or not isinstance(document["instances"], list)):
+        raise ValueError("Invalid retired instance registry")
+    public, _ = _mapping()
+    identity_fields = {"instance_id", "task_id", "source_instance_id", "source_task_id"}
+    fields = identity_fields | {"scenario_id", "source_scenario_id", "template_id", "app",
+                                "parameters_sha256", "retired_on", "reason"}
+    result, scenarios = {}, set()
+    for row in document["instances"]:
+        if (not isinstance(row, dict) or set(row) != fields
+                or any(type(row[key]) is not int or row[key] <= 0 for key in identity_fields)
+                or any(not isinstance(row[key], str) or not row[key].strip()
+                       for key in fields - identity_fields)
+                or public.get(row["instance_id"]) != row["task_id"]
+                or public.get(row["source_instance_id"]) != row["source_task_id"]
+                or row["task_id"] == row["source_task_id"]
+                or row["task_id"] in result or row["scenario_id"] in scenarios
+                or not re.fullmatch(r"[0-9a-f]{64}", row["parameters_sha256"])):
+            raise ValueError("Invalid retired instance identity or metadata")
+        try:
+            if date.fromisoformat(row["retired_on"]).isoformat() != row["retired_on"]:
+                raise ValueError
+        except ValueError as exc:
+            raise ValueError("Invalid retired instance date") from exc
+        result[row["task_id"]] = row
+        scenarios.add(row["scenario_id"])
+    return result
+
+
+def is_retired_task(task_id):
+    return type(task_id) is int and task_id in retired_instances()
+
+
+def ensure_active_task_ids(values):
+    """Reject new execution of retired stable identities, including old suites."""
+    retired = retired_instances()
+    selected = [retired[value] for value in values if value in retired]
+    if selected:
+        detail = "; ".join(f"public {row['instance_id']} / task {row['task_id']} "
+                           f"(retired {row['retired_on']})" for row in selected)
+        raise ValueError(f"Selected instance(s) are retired and cannot run: {detail}")
+
+
+def resolve_task_ids(values, id_space="public", *, allow_retired=False):
+    """Resolve selections; allow_retired is only for history or range bounds."""
     if id_space not in {"public", "legacy"}:
         raise ValueError(f"Unknown task ID space: {id_space}")
     values = list(values)
     if any(type(value) is not int or value <= 0 for value in values):
         raise ValueError("Task/instance IDs must be positive integers")
-    if id_space == "legacy":
-        return values
-    public, _ = _mapping()
-    unknown = [value for value in values if value not in public]
-    if unknown:
-        raise ValueError(f"Unknown public instance ID(s): {unknown}; use 1–{len(public)}, "
-                         "or --task-id-space legacy for internal task IDs")
-    return [public[value] for value in values]
+    if id_space == "public":
+        public, _ = _mapping()
+        unknown = [value for value in values if value not in public]
+        if unknown:
+            raise ValueError(f"Unknown public instance ID(s): {unknown}; use 1–{len(public)}, "
+                             "or --task-id-space legacy for internal task IDs")
+        values = [public[value] for value in values]
+    if not allow_retired:
+        ensure_active_task_ids(values)
+    return values
 
 
-def resolve_task_id(value, id_space="public"):
+def resolve_task_id(value, id_space="public", *, allow_retired=False):
     """Resolve one public instance number or explicit legacy task ID."""
-    return resolve_task_ids([value], id_space)[0]
+    return resolve_task_ids([value], id_space, allow_retired=allow_retired)[0]
 
 
 def numbering_metadata(task_id):

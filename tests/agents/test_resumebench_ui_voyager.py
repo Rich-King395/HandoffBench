@@ -243,11 +243,17 @@ assert UIVoyagerAgent().descriptor["configuration_validated"] is False
 
     def test_original_image_native_prompt_history_isolation_and_audit(self):
         os.environ["UI_VOYAGER_API_KEY"] = "unit-test-secret"
+        agent = UIVoyagerAgent()
+        self.reply(completion("click", coordinate=[1, 1]).replace(
+            "Tap the requested control.", "Open the public menu."))
+        with patch("sys.stdout", new_callable=io.StringIO):
+            agent.decide(self.observation, "Open public Settings", [])
+        self.factory.reset_mock()
         self.reply(completion("click", coordinate=[999, 999]))
         history = [{"action": "tap", "coords": [1000, 2399], "target": f"public-own-{index}",
                     "xml": "PRIVATE_XML", "takeover": "PRIVATE_HISTORY"} for index in range(7)]
         with patch("sys.stdout", new_callable=io.StringIO) as stdout:
-            result = UIVoyagerAgent().decide(self.observation, "Open public Settings", history)
+            result = agent.decide(self.observation, "Open public Settings", history)
         self.assertEqual(result["coords"], [1079, 2399])
         self.assertIn("<tool_call>", stdout.getvalue())
         self.assertNotIn("unit-test-secret", stdout.getvalue())
@@ -268,10 +274,9 @@ assert UIVoyagerAgent().descriptor["configuration_validated"] is False
         self.assertNotIn('"coords"', public_prompt)
         self.assertNotIn("2399", public_prompt)
         self.assertIn("Open public Settings", public_prompt)
-        self.assertNotIn("public-own-0", public_prompt)
-        self.assertNotIn("public-own-1", public_prompt)
-        for index in range(2, 7):
-            self.assertIn(f"public-own-{index}", public_prompt)
+        self.assertIn("Step1: Open the public menu.", public_prompt)
+        for index in range(7):
+            self.assertNotIn(f"public-own-{index}", public_prompt)
         for private in ("PRIVATE_XML", "PRIVATE_TAKEOVER", "PRIVATE_HISTORY", "unit-test-secret"):
             self.assertNotIn(private, json.dumps(payload))
         audit = self.audit()
@@ -314,10 +319,11 @@ assert UIVoyagerAgent().descriptor["configuration_validated"] is False
         self.client.chat.completions.create.assert_not_called()
 
     def test_configuration_does_not_cache_previous_task_history(self):
-        self.reply(completion("terminate", status="success"))
+        self.reply(completion("terminate", status="success").replace(
+            "Tap the requested control.", "old-task-only"))
         agent = UIVoyagerAgent()
         with patch("sys.stdout", new_callable=io.StringIO):
-            agent.decide(self.observation, "First task", [{"action": "tap", "target": "old-task-only"}])
+            agent.decide(self.observation, "First task", [])
             agent.decide(self.observation, "Second task", [])
         prompt = self.client.chat.completions.create.call_args.kwargs["messages"][1]["content"][0]["text"]
         self.assertNotIn("old-task-only", prompt)
@@ -375,20 +381,21 @@ assert UIVoyagerAgent().descriptor["configuration_validated"] is False
             received.append(request)
             return httpx.Response(200, json={"id": "mock-completion", "object": "chat.completion", "created": 1,
                 "model": "UI-Voyager", "choices": [{"index": 0, "finish_reason": "stop", "message": {
-                    "role": "assistant", "content": completion("terminate", status="success")}}]})
+                    "role": "assistant", "content": completion("type", text="<image>").replace(
+                        "Tap the requested control.", "Type literal <image> in the search field.")}}]})
         def factory(**kwargs):
             return OpenAI(http_client=httpx.Client(transport=httpx.MockTransport(handler)), **kwargs)
         goal = 'Type the literal <image> into the search field.'
-        history = [{"action": "text", "input_text": "<image>", "target": "Search field"}]
         agent = UIVoyagerAgent()
         agent._configuration = api.UIVoyagerConfiguration()
         with patch.object(api, "_openai_class", return_value=factory), patch("sys.stdout", new_callable=io.StringIO):
-            agent.decide(self.observation, goal, history)
-        self.assertEqual(len(received), 1)
-        content = json.loads(received[0].content)["messages"][1]["content"]
+            action = agent.decide(self.observation, goal, [])
+            agent.decide(self.observation, goal, [action])
+        self.assertEqual(len(received), 2)
+        content = json.loads(received[-1].content)["messages"][1]["content"]
         self.assertEqual([part["type"] for part in content], ["text", "image_url", "text"])
         self.assertIn(goal, content[0]["text"])
-        self.assertIn('"input_text": "<image>"', content[0]["text"])
+        self.assertIn("Step1: Type literal <image> in the search field.", content[0]["text"])
         self.assertEqual(content[0]["text"].count("<image>"), 2)
         self.assertTrue(content[0]["text"].endswith("Current Screenshot: "))
         self.assertEqual(content[2]["text"],

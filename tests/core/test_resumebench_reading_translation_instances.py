@@ -17,7 +17,7 @@ from resumebench.paths import CONFIG_DIR
 from tests.core.test_resumebench_runner import FakeAgent, FakeChecker, FakeDevice
 
 SOURCES = {2114: 2098, 2115: 2099, 2116: 2100, 2117: 2101,
-           2130: 2106, 2131: 2107, 2132: 2108, 2133: 2109}
+           2130: 2106, 2133: 2109}
 
 
 def app_for(task_id):

@@ -5,12 +5,14 @@ import json
 import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 import yaml
 
 from resumebench.core.instances import get_instance, semantic_digest
 from resumebench.evaluation.apps import vlc_evidence as vlc
-from resumebench.schemas.vlc import deletion_parameters, validate_record
+from resumebench.evaluation.apps.vlc_collections import CONTRACTS
+from resumebench.schemas.vlc import AUDIO_DIGESTS, deletion_parameters, validate_record
 from scripts.vlc.deletion_config import instance_records, reference_plan_from_record
 from scripts.vlc.fixture import media_assets, playlist_inventory
 from scripts.vlc.instance_config import build
@@ -21,7 +23,7 @@ from tests.paths import PROJECT_ROOT
 
 def baseline(task_id):
     result = snapshot(task_id)
-    p = deletion_parameters(task_id)
+    p = CONTRACTS[task_id]
     shared_id = p["members"].index(p["keep_members"][0]) + 1
     result["tables"]["PlaylistMediaRelation"][0]["media_id"] = shared_id
     result["tables"]["Playlist"].append({"id_playlist": 3, "name": "Unrelated ordered list",
@@ -52,7 +54,7 @@ def owner_manifest(task_id):
 
 class DeletionInstanceEvidenceTests(unittest.TestCase):
     def test_two_combinations_are_unfinished_initially_and_only_target_deletion_completes(self):
-        for tid in (2138, 2139):
+        for tid in (2028, 2138):
             with self.subTest(task_id=tid):
                 before = baseline(tid)
                 self.assertEqual(score(before, kind="initial"), "true")
@@ -62,14 +64,19 @@ class DeletionInstanceEvidenceTests(unittest.TestCase):
                 self.assertEqual(score(remove_playlist(before), kind="initial"), "false")
 
     def test_second_shared_track_and_other_list_order_are_protected(self):
-        before = baseline(2139)
+        variant = deepcopy(CONTRACTS[2138])
+        variant["keep_members"] = (variant["members"][1],)
+        scope = patch.dict(CONTRACTS, {2138: variant})
+        scope.start()
+        self.addCleanup(scope.stop)
+        before = baseline(2138)
         self.assertEqual(before["tables"]["PlaylistMediaRelation"][0]["media_id"], 2)
         mutations = [
             lambda s: s["tables"]["PlaylistMediaRelation"][0].update(media_id=1),
             lambda s: [row.update(media_id=3 - row["media_id"]) for row in s["tables"]["PlaylistMediaRelation"]
                        if row["playlist_id"] == 3],
             lambda s: s["tables"]["Playlist"][0].update(name="Changed protected list"),
-            lambda s: s["files"]["files"]["evening_b_rain.wav"].update(sha256="f" * 64),
+            lambda s: s["files"]["files"][variant["keep_members"][0]].update(sha256="f" * 64),
             lambda s: s["tables"]["File"][1].update(mrl="file:///storage/emulated/0/ResumeBench/2028/rb2028_b.wav"),
         ]
         for mutate in mutations:
@@ -88,26 +95,35 @@ class DeletionInstanceEvidenceTests(unittest.TestCase):
         self.assertEqual(score(replaced, before), "false")
 
     def test_cross_instance_seed_and_missing_evidence_are_errors(self):
-        for original in (None, snapshot(2028), baseline(2138)):
+        for original in (None, snapshot(2028)):
             with self.subTest(original=original and original["task_id"]), self.assertRaises(vlc.VlcEvidenceError):
-                score(remove_playlist(baseline(2139)), original)
+                score(remove_playlist(baseline(2138)), original)
         with self.assertRaises(vlc.VlcEvidenceError):
             vlc.evaluate_vlc({"source": vlc.SOURCE, "package": vlc.PACKAGE, "task_id": 2138, "kind": "goal"},
-                             {"vlc_snapshot": remove_playlist(baseline(2139)), "initial_vlc_snapshot": baseline(2138)})
+                             {"vlc_snapshot": remove_playlist(baseline(2028)), "initial_vlc_snapshot": baseline(2138)})
 
 
 class DeletionInstancePreparationTests(unittest.TestCase):
     def test_owned_files_have_the_parameterized_pinned_bytes(self):
-        for tid in (2138, 2139):
+        for tid in (2028, 2138):
             with self.subTest(task_id=tid):
                 assets = media_assets(tid)
                 self.assertEqual({name: {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
                                   for name, data in assets.items()}, vlc.FILE_SPECS[tid])
-        self.assertNotEqual(list(vlc.FILE_SPECS[2138].values()), list(vlc.FILE_SPECS[2139].values()))
+        self.assertNotEqual(set(vlc.FILE_SPECS[2138]), set(vlc.FILE_SPECS[2028]))
+        variant = deletion_parameters(2138)
+        variant["frequencies_hz"] = [440, 550]
+        expected = {name: AUDIO_DIGESTS[frequency] for name, frequency in
+                    zip(variant["members"], variant["frequencies_hz"])}
+        with patch("scripts.vlc.fixture.deletion_parameters", return_value=variant), \
+                patch.dict(vlc.FILE_SPECS, {2138: expected}):
+            assets = media_assets.__wrapped__(2138)
+        self.assertEqual({name: {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+                          for name, data in assets.items()}, expected)
 
     def test_manifest_binds_instance_device_and_parameters_before_mutation(self):
         with tempfile.TemporaryDirectory() as directory:
-            for tid in (2138, 2139):
+            for tid in (2138,):
                 worker = VlcCollectionPreparer(SimpleNamespace(serial="offline"), tid, directory, {})
                 manifest = owner_manifest(tid)
                 worker.validate_manifest(manifest)
@@ -119,7 +135,7 @@ class DeletionInstancePreparationTests(unittest.TestCase):
 
     def test_owned_reset_allows_completed_deletion_but_not_protected_damage(self):
         with tempfile.TemporaryDirectory() as directory:
-            for tid in (2138, 2139):
+            for tid in (2138,):
                 worker = VlcCollectionPreparer(SimpleNamespace(serial="offline"), tid, directory, {})
                 manifest = owner_manifest(tid)
                 after = remove_playlist(manifest["baseline_snapshot"])
@@ -137,8 +153,8 @@ class DeletionInstancePreparationTests(unittest.TestCase):
                     worker.assert_prepared_preservation(recreated, manifest)
 
     def test_shared_member_binding_is_used_in_preparation_and_handoff(self):
-        for tid in (2138, 2139):
-            p = deletion_parameters(tid)
+        for tid in (2028, 2138):
+            p = CONTRACTS[tid]
             conditions = collection_ui_rules(tid)["keep_detail"]["conditions"]
             shared = next(row for row in conditions if row["name"] == "shared_media_preserved")
             self.assertEqual(shared["equals"]["text"], p["keep_members"][0])
@@ -173,7 +189,7 @@ class DeletionInstanceConfigurationTests(unittest.TestCase):
         self.assertNotIn("Finished Lessons", repr(result))
 
     def test_unsupported_names_media_and_cross_task_parameters_rejected(self):
-        record = instance_records()[1]
+        record = instance_records()[0]
         for change in ({"root": "/sdcard/ResumeBench/2028"}, {"target_playlist": "Wrong' XPath"},
                        {"target_playlist": record["parameters"]["keep_playlist"]},
                        {"members": ["../other.wav", "rain.wav"]},

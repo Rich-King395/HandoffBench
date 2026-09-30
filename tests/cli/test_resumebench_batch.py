@@ -105,7 +105,7 @@ class BatchTests(unittest.TestCase):
         self.addCleanup(self.process.stop)
 
     def plan(self, *extra):
-        return batch.build_plan(batch.parser().parse_args(["--task-id-space", "legacy"] + self.base + list(extra)))
+        return batch.build_plan(batch.parser().parse_args(["--save-details", "--task-id-space", "legacy"] + self.base + list(extra)))
 
     def execute(self, *extra, change=None):
         plan, contexts = self.plan(*extra)
@@ -150,7 +150,7 @@ class BatchTests(unittest.TestCase):
             self.assertNotIn("--reset-test-alarm", trial["stages"]["run"]["argv"])
 
     def test_default_output_name_keeps_provider_modes_task_count_and_original_batch_id(self):
-        args = batch.parser().parse_args(["--task-id-space", "legacy"] + self.base[:-2] + [
+        args = batch.parser().parse_args(["--save-details", "--task-id-space", "legacy"] + self.base[:-2] + [
             "--agent", "ui_voyager", "--modes", "replay", "takeover", "no_takeover", "--repetitions", "3"])
         with patch.object(Path, "mkdir", side_effect=AssertionError("Planning created a directory")):
             plan, _ = batch.build_plan(args)

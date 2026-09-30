@@ -187,6 +187,34 @@ class YoutubePreparer:
             page = self.click(ui.selector("apply"), before="filter_" + value.lower(), after="results")
         return page
 
+    def wait_stable_autoplay(self):
+        """Require two exact row reads spanning one second, within the deadline."""
+        end = min(self.deadline, time.monotonic() + 15)
+        previous, since, count = None, None, 0
+        while time.monotonic() < end:
+            page = self.capture("autoplay_stable")
+            now = time.monotonic()
+            if now >= end:
+                break
+            phases = [name for name in ("autoplay_on", "autoplay_off") if self.matches(name, page)]
+            if len(phases) > 1:
+                raise PreparationError("ambiguous_youtube_autoplay_state")
+            phase = phases[0] if phases else None
+            if phase is None or phase != previous:
+                previous, since, count = phase, now, int(phase is not None)
+            else:
+                count += 1
+            if phase is not None and count >= 2 and now - since >= 1:
+                return phase, page
+            time.sleep(min(.3, max(0, end - time.monotonic())))
+        raise PreparationError("youtube_autoplay_initial_value_not_proven: unstable_row")
+
+    def open_autoplay_page(self):
+        self.click(ui.selector(description="You"), before="home", after="you")
+        self.click(ui.selector(description="Settings"), before="you", after="settings")
+        self.click(templates_config.TITLE_SELECTOR("Playback"), before="settings")
+        return self.wait_stable_autoplay()
+
     def run_template(self, state):
         page = self.home()
         if self.source_task == 2060:
@@ -206,14 +234,29 @@ class YoutubePreparer:
             if state == "baseline":
                 page = self.home()
         else:
-            self.click(ui.selector(description="You"), before="home", after="you")
-            self.click(ui.selector(description="Settings"), before="you", after="settings")
-            self.click(templates_config.TITLE_SELECTOR("Playback"), before="settings")
-            phase, page = self.wait(["autoplay_on", "autoplay_off"])
+            phase, page = self.open_autoplay_page()
             wanted = "autoplay_on" if self.parameters["initial_enabled"] else "autoplay_off"
+            opposite = "autoplay_off" if self.parameters["initial_enabled"] else "autoplay_on"
+            # A matching first read can reflect a transient default. Explicitly
+            # write the required fixture value, with at most two public toggles.
+            writes = (opposite, wanted) if phase == wanted else (wanted,)
+            for expected in writes:
+                self.click(templates_config.TITLE_SELECTOR("Autoplay next video"), before=phase)
+                phase, page = self.wait_stable_autoplay()
+                if phase != expected:
+                    raise PreparationError("youtube_autoplay_initial_value_not_proven: write")
+            written_evidence = str(Path(page["directory"]) / "state.json")
+            self.home()
+            phase, page = self.open_autoplay_page()
             if phase != wanted:
-                page = self.click(templates_config.TITLE_SELECTOR("Autoplay next video"), before=phase, after=wanted)
+                raise PreparationError("youtube_autoplay_initial_value_not_proven: cold_restart")
             verdict = self.checker.check(wanted, page)
+            self.report["autoplay_persistence"] = {
+                "wanted": wanted, "write_toggle_count": len(writes),
+                "written_evidence": written_evidence,
+                "cold_restart_evidence": str(Path(page["directory"]) / "state.json"),
+                "verified": verdict["status"] == "true",
+            }
             self.report["autoplay_initial_evidence"] = str(Path(page["directory"]) / "state.json")
             self.report["autoplay_initial_check"] = f"youtube_{self.task_id}_{wanted}"
             self.report["autoplay_initial_enabled"] = self.parameters["initial_enabled"]

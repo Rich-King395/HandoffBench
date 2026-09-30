@@ -28,7 +28,7 @@ class HabitWeatherBaselineTests(unittest.TestCase):
             value = baseline.load_baseline(baseline_file(Path(directory), profile="habit_weather_v1"),
                                            task_ids=[2102, 2103, 2104, 2105])
         for profile in baseline.BASELINE_PROFILES:
-            if profile not in baseline.HABIT_WEATHER_PROFILES:
+            if profile not in (*baseline.HABIT_WEATHER_PROFILES, *baseline.FULL_SUITE_PROFILES):
                 self.assertFalse(set(baseline.profile_contract(profile)["allowed_task_ids"]) & {2102, 2103, 2104, 2105})
         for task in [2098, 157, 2106]:
             with self.assertRaises(baseline.BaselineError):

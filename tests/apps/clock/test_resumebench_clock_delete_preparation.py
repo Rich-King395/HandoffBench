@@ -161,6 +161,82 @@ class ClockDeletePreparationTests(unittest.TestCase):
             self.assertEqual(actions[1]["text"], prep.LABEL)
             self.assertNotIn("coords", str(actions))
 
+    def incomplete_label_saved(self):
+        def remove_lower_controls(root):
+            target = node(root, "alarm_recycler_view")[0]
+            parents = {child: parent for parent in target.iter() for child in parent}
+            for resource in ("delete", "arrow"):
+                item = node(target, resource)
+                parents[item].remove(item)
+        return mutate(fixture(enabled=True), remove_lower_controls)
+
+    def test_label_dismissal_recaptures_without_repeating_any_mutation(self):
+        incomplete = self.incomplete_label_saved()
+        with self.assertRaisesRegex(prep.PreparationError, "arrow; found 0"):
+            prep.inspect_alarm_list(incomplete, allow_created_enabled=True)
+        label_filled = mutate(recorded("label_editor_filled"), lambda r: node(r, "label_input_field").set("text", prep.LABEL))
+        states = [recorded("entry"), recorded("label_editor_empty"), label_filled,
+                  incomplete, fixture(enabled=True), fixture()]
+        with tempfile.TemporaryDirectory() as directory:
+            helper, device, report = self.helper(directory, states)
+            with patch.object(prep.ClockPreparer, "run", autospec=True), \
+                    patch("scripts.clock.prepare_clock_2001.time.sleep"):
+                final = helper.create()
+            self.assertFalse(prep.inspect_alarm_list(final)[prep.TARGET_TIME]["enabled"])
+            self.assertEqual(device.capture.call_count, 6)
+            actions = [call.args[0] for call in device.execute_control.call_args_list]
+            self.assertEqual([action["op"] for action in actions], ["click", "input", "click", "click"])
+            self.assertEqual([action["target"]["value"] for action in actions],
+                             [PREFIX + "edit_label", PREFIX + "label_input_field", "android:id/button1", PREFIX + "onoff"])
+            self.assertEqual(len(report["inventory_recaptures"]), 1)
+            self.assertEqual(report["inventory_recaptures"][0]["wait"], "label_saved")
+            self.assertTrue(report["inventory_recaptures"][0]["capture"].endswith("003_label_saved"))
+
+    def test_persistent_incomplete_label_frame_times_out_without_actions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            helper, device, report = self.helper(directory, None)
+            device.capture.return_value = self.incomplete_label_saved()
+            report["created_during_this_preparation"] = True
+            helper.deadline = 1.2
+            clock = [0.0]
+            with patch("scripts.clock.prepare_clock_2001.time.monotonic", side_effect=lambda: clock[0]), \
+                    patch("scripts.clock.prepare_clock_2001.time.sleep", side_effect=lambda seconds: clock.__setitem__(0, clock[0] + seconds)):
+                with self.assertRaisesRegex(prep.PreparationError, "Timed out waiting for label_saved"):
+                    helper.wait_inventory("label_saved", lambda inv: True, allow_created_enabled=True)
+            self.assertEqual(device.capture.call_count, 4)
+            self.assertEqual(len(report["inventory_recaptures"]), 4)
+            device.execute_control.assert_not_called()
+
+    def test_incomplete_initial_or_unowned_wait_never_retries(self):
+        incomplete = self.incomplete_label_saved()
+        with tempfile.TemporaryDirectory() as directory:
+            helper, device, report = self.helper(directory, [incomplete])
+            with self.assertRaisesRegex(prep.PreparationError, "arrow; found 0"):
+                helper.run("baseline")
+            self.assertEqual(device.capture.call_count, 1)
+            self.assertNotIn("inventory_recaptures", report)
+            device.execute_control.assert_not_called()
+        for owned, label in ((False, "label_saved"), (True, "created_unlabelled")):
+            with self.subTest(owned=owned, label=label), tempfile.TemporaryDirectory() as directory:
+                helper, device, report = self.helper(directory, [incomplete])
+                report["created_during_this_preparation"] = owned
+                with self.assertRaisesRegex(prep.PreparationError, "arrow; found 0"):
+                    helper.wait_inventory(label, lambda inv: True, allow_created_enabled=True)
+                self.assertEqual(device.capture.call_count, 1)
+                self.assertNotIn("inventory_recaptures", report)
+                device.execute_control.assert_not_called()
+
+    def test_protected_alarm_change_still_fails_during_owned_label_wait(self):
+        changed = mutate(fixture(enabled=True), lambda r: node(node(r, "alarm_recycler_view")[1], "onoff").set("checked", "true"))
+        with tempfile.TemporaryDirectory() as directory:
+            helper, device, report = self.helper(directory, [changed, fixture(enabled=True)])
+            report["created_during_this_preparation"] = True
+            with self.assertRaisesRegex(prep.PreparationError, "original alarm differs"):
+                helper.wait_inventory("label_saved", lambda inv: True, allow_created_enabled=True)
+            self.assertEqual(device.capture.call_count, 1)
+            self.assertNotIn("inventory_recaptures", report)
+            device.execute_control.assert_not_called()
+
     def test_registration_contract_cannot_relax_environment_or_goal(self):
         expected = prep.fixture_task()
         self.assertEqual(expected["environment"], prep.ENVIRONMENT)

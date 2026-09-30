@@ -103,15 +103,50 @@ def execute_takeover(*, device, checker, flow, recorder):
         if verdict["status"] != "true":
             raise ValueError(f"{label}: {name} returned {verdict['status']}")
 
+    def error_details(exc):
+        details = {"type": type(exc).__name__, "message": str(exc)}
+        if exc.__cause__ is not None:
+            # Appium's wrapper message is safe to record; its underlying error
+            # may contain remote paths or entered text, so retain only the type.
+            details["cause_type"] = type(exc.__cause__).__name__
+        return details
+
+    def record_wait_failure(limit, label, last_checks, expired, capture_error=None):
+        record = {"label": label, "deadline": limit, "deadline_exceeded": expired,
+                  "last_checks": deepcopy(last_checks)}
+        if capture_error is not None:
+            record["capture_error"] = error_details(capture_error)
+        result["wait_failure"] = record
+        recorder.event("flow_wait_failure", record, actor="evaluator", phase="takeover")
+
+    def guard_wait(limit, label, last_checks):
+        if time.monotonic() >= limit:
+            record_wait_failure(limit, label, last_checks, True)
+            raise TimeoutError(f"{label} exceeded its deadline")
+
+    def capture_wait(limit, label, last_checks):
+        try:
+            return recorder.capture(device, actor="evaluator", phase="takeover", deadline=limit)
+        except Exception as exc:
+            expired = time.monotonic() >= limit
+            record_wait_failure(limit, label, last_checks, expired, exc)
+            if expired:
+                # A capture still gets the full remaining budget. Only after
+                # that budget is spent does its failure become a wait timeout.
+                raise TimeoutError(f"{label} exceeded its deadline") from exc
+            raise
+
     def await_state(name, configured, initial=None):
         limit = min(deadline, time.monotonic() + configured.get("timeout_seconds", 15))
         state = initial
+        label, last_checks = f"State {name} wait", {}
         while True:
-            guard_time(limit, f"State {name} wait")
+            guard_wait(limit, label, last_checks)
             if state is None:
-                state = recorder.capture(device, actor="evaluator", phase="takeover", deadline=limit)
+                state = capture_wait(limit, label, last_checks)
             verdict = verify(configured["check"], state, name)
-            guard_time(limit, f"State {name} wait")
+            last_checks[configured["check"]] = verdict
+            guard_wait(limit, label, last_checks)
             if verdict["status"] == "true":
                 change = flow.get("change_check")
                 if not change or name != change["after_state"]:
@@ -132,12 +167,14 @@ def execute_takeover(*, device, checker, flow, recorder):
         # The action's source state owns this shared transition wait. Candidate
         # timeouts apply after selection and must not shorten other branches.
         limit = min(deadline, time.monotonic() + source.get("timeout_seconds", 15))
+        label, last_checks = "Successor selection", {}
         while True:
-            guard_time(limit, "Successor selection")
-            state = recorder.capture(device, actor="evaluator", phase="takeover", deadline=limit)
+            guard_wait(limit, label, last_checks)
+            state = capture_wait(limit, label, last_checks)
             results = {name: verify(flow["states"][name]["check"], state, f"next:{name}")
                        for name in candidates}
-            guard_time(limit, "Successor selection")
+            last_checks = results
+            guard_wait(limit, label, last_checks)
             if any(value["status"] == "error" for value in results.values()):
                 raise ValueError("Cannot verify a declared successor")
             matching = [name for name, value in results.items() if value["status"] == "true"]
@@ -231,7 +268,7 @@ def execute_takeover(*, device, checker, flow, recorder):
         guard_time()
         result["status"] = "VALID"
     except Exception as exc:
-        result["error"] = {"type": type(exc).__name__, "message": str(exc)}
+        result["error"] = error_details(exc)
     result["seconds"] = round(time.monotonic() - start, 6)
     recorder.event("takeover_end", result, actor="takeover", phase="takeover")
     return result

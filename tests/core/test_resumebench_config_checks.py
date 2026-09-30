@@ -464,7 +464,7 @@ class RegistryContractTests(unittest.TestCase):
             }
             flow["states"]["other_app"] = {"check": "other_home", "terminal": True}
             flow["after_check"] = "other_home"
-            flow["max_transitions"] = 4
+            flow["max_transitions"] += 1
 
         self.mutate("checks.yaml", add_check)
         self.mutate("flows.yaml", add_switch)

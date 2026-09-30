@@ -160,7 +160,12 @@ def classify_maps_page(state):
     # (5554 calibration) and an already-centered map (5556 calibration).
     # The accessible label changes without changing the page or saved units.
     location_buttons = _nodes(tree, **{"resource-id": PREFIX + "mylocation_button"})
-    if (_has_one(tree, **{"resource-id": PREFIX + "search_omnibox_text_box", "content-desc": "Search here"})
+    # The same pinned Maps build also shows this recorded Explore suggestion.
+    # Keep the measured labels and all home/window guards: arbitrary nonempty
+    # text could instead be a place query on a search-result or detail page.
+    search_boxes = _nodes(tree, **{"resource-id": PREFIX + "search_omnibox_text_box"})
+    if (len(search_boxes) == 1 and search_boxes[0].get("content-desc") in {
+                "Search here", "Try gas stations, ATMs"}
             and _has_one(tree, **{"resource-id": PREFIX + "selected_account_disc", "content-desc": "Sign in", "clickable": "true"})
             and _has_one(tree, **{"resource-id": PREFIX + "explore_tab_strip_button", "selected": "true"})
             and len(location_buttons) == 1 and location_buttons[0].get("content-desc") in {

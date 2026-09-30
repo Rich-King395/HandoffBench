@@ -100,12 +100,17 @@ class BranchTests(unittest.TestCase):
         with self.assertRaisesRegex(ConfigError, 'max_transitions'):
             self.validate(flow)
 
-    def test_branch_cannot_skip_required_cross_state_evidence(self):
-        for field in ('change_check', 'preserve_fields'):
-            flow = deepcopy(self.flow)
-            flow[field] = {}
-            with self.subTest(field=field), self.assertRaisesRegex(ConfigError, 'branching flows'):
-                self.validate(flow)
+    def test_branch_cannot_use_preserve_fields(self):
+        flow = deepcopy(self.flow)
+        flow['preserve_fields'] = {}
+        with self.assertRaisesRegex(ConfigError, 'branching flows'):
+            self.validate(flow)
+
+    def test_branch_change_check_still_requires_valid_configuration(self):
+        flow = deepcopy(self.flow)
+        flow['change_check'] = {}
+        with self.assertRaises(ConfigError):
+            self.validate(flow)
 
     def test_short_alternative_timeout_does_not_shorten_transition_wait(self):
         flow = deepcopy(self.flow)

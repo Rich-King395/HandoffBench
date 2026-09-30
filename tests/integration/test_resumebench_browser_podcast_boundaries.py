@@ -63,14 +63,14 @@ class NewAppObservationBoundaryTests(unittest.TestCase):
         return result, agent
 
     def test_all_new_capture_hooks_keep_private_rows_out_of_resumed_observations_and_history(self):
-        for task_id in range(2082, 2094):
+        for task_id in (2082, 2083, 2084, 2085, 2086, 2089, 2090, 2091, 2092, 2093):
             with self.subTest(task_id=task_id):
                 result, agent = self.run_with_takeover(task_id)
                 self.assertTrue(result["task_success"])
                 self.assertEqual(len(agent.requests), 2)
 
     def test_new_apps_cannot_request_decision_21_after_takeover(self):
-        for task_id in range(2082, 2094):
+        for task_id in (2082, 2083, 2084, 2085, 2086, 2089, 2090, 2091, 2092, 2093):
             with self.subTest(task_id=task_id):
                 result, agent = self.run_with_takeover(task_id, exhaust=True)
                 self.assertEqual(result["termination_reason"], "budget_exhausted")
@@ -230,7 +230,7 @@ class PrivateTakeoverBoundaryTests(unittest.TestCase):
         _private_app_evidence_binding(task, checker, ["checkpoint", "handoff"])
         _, _, seed_initial = seeded(2085)
         self.assertEqual(checker.check("checkpoint", {"antennapod_snapshot": queued(seed_initial)})["status"], "error")
-        for foreign in (2085, 2088):
+        for foreign in (2085, 2096):
             rules = deepcopy(checker.config)
             rules["checks"]["foreign"] = {**rules["checks"]["handoff"], "task_id": foreign}
             foreign_checker = Checker(rules)
@@ -247,7 +247,7 @@ class PrivateTakeoverBoundaryTests(unittest.TestCase):
             _private_app_evidence_binding(task, Checker(altered), ["initial", "goal"])
 
     def test_numeric_neighbors_and_wrong_source_do_not_gain_private_boundary_permissions(self):
-        for task_id, source in ((2098, "android_chrome"), (2088, "android_chrome"),
+        for task_id, source in ((2098, "android_chrome"), (2096, "android_chrome"),
                                 (2086, "android_antennapod")):
             checker = Mock()
             checker.names = {"guard", "ui"}

@@ -15,6 +15,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+import time
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -157,6 +158,36 @@ def inspect_alarm_list(state, *, allow_created_unlabelled=False, allow_created_e
     return inventory
 
 
+def _empty_initial_alarm_list(state):
+    """Recognize only the measured Alarm shell before its rows have loaded."""
+    if state.get("activity") != [PACKAGE + "/com.android.deskclock.DeskClock"]:
+        return False
+    root = _tree(state)
+    if (root.tag != "hierarchy" or len(root) != 1
+            or root[0].get("class") != "android.widget.FrameLayout"
+            or any(node.get("package") != PACKAGE for node in root.iter() if node is not root)
+            or any("Dialog" in node.get("class", "") for node in root.iter())):
+        return False
+    try:
+        _no_dialog(state)
+        tabs = _one(root, PREFIX + "tabs")
+        selected = [node for node in tabs.iter() if node.get("content-desc") == "Alarm"]
+        listing = _one(root, PREFIX + "alarm_recycler_view")
+        add = _one(root, PREFIX + "fab")
+    except PreparationError:
+        return False
+    return (len(selected) == 1
+            and all(selected[0].get(key) == value for key, value in {
+                "selected": "true", "displayed": "true", "enabled": "true"}.items())
+            and len(listing) == 0
+            and all(listing.get(key) == value for key, value in {
+                "class": "android.support.v7.widget.RecyclerView", "displayed": "true",
+                "enabled": "true", "scrollable": "false"}.items())
+            and all(add.get(key) == value for key, value in {
+                "class": "android.widget.ImageButton", "content-desc": "Add alarm",
+                "displayed": "true", "enabled": "true", "clickable": "true"}.items()))
+
+
 class ClockDeletePreparer(ClockPreparer):
     def __init__(self, device, checker, directory, report, timeout=180, *, instance=None):
         self.task_id, self.target = instance_contract(instance)
@@ -175,6 +206,31 @@ class ClockDeletePreparer(ClockPreparer):
         if result is False or (isinstance(result, dict) and result.get("success") is False):
             raise PreparationError("Clock preparation action failed; no retry")
         record["status"] = "completed"
+
+    def wait_initial_inventory(self, state):
+        """Wait at most five seconds for the known empty startup list, read-only."""
+        deadline = min(self.deadline, time.monotonic() + 5)
+        while True:
+            try:
+                self.inventory(state)
+                return state
+            except PreparationError:
+                if not _empty_initial_alarm_list(state):
+                    raise
+            self.report.setdefault("inventory_recaptures", []).append({
+                "wait": "initial_alarm_inventory", "reason": "known_empty_alarm_startup_list",
+                "capture": self.report["captures"][-1]})
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise PreparationError("Timed out waiting for initial alarm inventory; inspect retained captures")
+            time.sleep(min(.2, remaining))
+            if time.monotonic() >= deadline:
+                raise PreparationError("Timed out waiting for initial alarm inventory; inspect retained captures")
+            path = self.directory / "captures" / f'{len(self.report["captures"]):03d}_initial_alarm_inventory'
+            self.report["captures"].append(str(path))
+            state = self.device.capture(path, deadline=deadline)
+            if time.monotonic() >= deadline:
+                raise PreparationError("Timed out waiting for initial alarm inventory; inspect retained captures")
 
     def create_time(self):
         """Create this instance's time without running the fixed 2001 task."""
@@ -201,7 +257,22 @@ class ClockDeletePreparer(ClockPreparer):
         self.click("android:id/button1")
 
     def wait_inventory(self, label, predicate, **kwargs):
-        return self.wait(label, lambda state: predicate(self.inventory(state, **kwargs)))
+        def complete_inventory(state):
+            try:
+                inventory = self.inventory(state, **kwargs)
+            except PreparationError as exc:
+                # The first frame after saving a newly created alarm's label
+                # can race dialog/IME dismissal and omit its lower controls.
+                # Recapture only this measured incomplete evidence; no action
+                # is retried and a complete strict inventory remains mandatory.
+                if (label != "label_saved" or self.report.get("created_during_this_preparation") is not True
+                        or str(exc) != f"Expected exactly one {PREFIX}arrow; found 0"):
+                    raise
+                self.report.setdefault("inventory_recaptures", []).append({
+                    "wait": label, "reason": str(exc), "capture": self.report["captures"][-1]})
+                return False
+            return predicate(inventory)
+        return self.wait(label, complete_inventory)
 
     def create(self):
         # Preserve the original 2008 path. Parameter instances use a separate
@@ -242,6 +313,7 @@ class ClockDeletePreparer(ClockPreparer):
         if tabs[0].get("selected") != "true":
             self.act({"op": "click", "target": {"by": "accessibility_id", "value": "Alarm"}})
             state = self.wait("alarm_list", lambda s: bool(_nodes(_tree(s), PREFIX + "alarm_recycler_view")))
+        state = self.wait_initial_inventory(state)
         initial = self.inventory(state)
         self.report["initial_inventory"] = deepcopy(initial)
         guard_initial(self.task_id, initial)

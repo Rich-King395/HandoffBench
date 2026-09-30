@@ -18,8 +18,8 @@ class DragProtocolTests(unittest.TestCase):
         self.assertEqual(action["coords"], [250, 200, 750, 800])
         self.assertTrue(QwenAgent().descriptor["drag_enabled"])
         self.assertTrue(DeepSeekAgent().descriptor["drag_enabled"])
-        self.assertIn("'drag'", _prompt("reorder", 1000, 1000, [], allow_drag=True))
-        self.assertNotIn("'drag'", _prompt("reorder", 1000, 1000, []))
+        self.assertIn('"drag"', _prompt("reorder", 1000, 1000, [], allow_drag=True))
+        self.assertNotIn('"drag"', _prompt("reorder", 1000, 1000, [], allow_drag=False))
 
     def test_ui_voyager_extension_preserves_native_swipe_and_archive(self):
         args = {"coordinate": [999, 250], "coordinate2": [0, 750], "duration_ms": 800, "hold_ms": 0}

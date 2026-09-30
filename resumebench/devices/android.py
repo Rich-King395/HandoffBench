@@ -52,11 +52,13 @@ def validate_action(action: dict, width: int, height: int, allow_done=False) -> 
     kind = {"click": "tap", "input": "text", "type": "text"}.get(kind, kind)
     fields = {
         "tap": {"coords"}, "text": {"coords", "input_text"},
+        "double_tap": {"coords", "interval_ms"},
         "swipe": {"coords", "duration_ms"}, "back": {"coords"},
         "drag": {"coords", "duration_ms", "hold_ms"},
         "long_press": {"coords", "duration_ms"}, "keyevent": {"coords", "key"},
         "home": {"coords"}, "wait": {"coords", "seconds"},
         "launch_app": {"coords", "package"},
+        "close_app": {"coords", "package"},
     }
     if allow_done:
         fields["done"] = {"coords"}
@@ -73,7 +75,7 @@ def validate_action(action: dict, width: int, height: int, allow_done=False) -> 
         result[key] = action[key]
     result["wait_seconds"] = _number(action.get("wait_seconds", 0), "wait_seconds")
     coords = action.get("coords", [])
-    count = {"tap": 2, "long_press": 2, "swipe": 4, "drag": 4}.get(kind, 0)
+    count = {"tap": 2, "double_tap": 2, "long_press": 2, "swipe": 4, "drag": 4}.get(kind, 0)
     if kind == "text" and coords:
         count = 2
     if not isinstance(coords, (list, tuple)) or len(coords) != count:
@@ -107,6 +109,11 @@ def validate_action(action: dict, width: int, height: int, allow_done=False) -> 
             if result["coords"][:2] == result["coords"][2:]:
                 raise ValueError("drag requires distinct start and end points")
             result["hold_ms"] = hold
+    elif kind == "double_tap":
+        interval = action.get("interval_ms", 100)
+        if type(interval) is not int or not 1 <= interval <= 1000:
+            raise ValueError("double_tap interval_ms must be an integer from 1 to 1000")
+        result["interval_ms"] = interval
     elif kind == "keyevent":
         key = action.get("key")
         if not isinstance(key, str) or key not in _KEYEVENTS:
@@ -114,10 +121,10 @@ def validate_action(action: dict, width: int, height: int, allow_done=False) -> 
         result["key"] = key
     elif kind == "wait":
         result["seconds"] = _number(action.get("seconds", 1), "seconds", positive=True)
-    elif kind == "launch_app":
+    elif kind in ("launch_app", "close_app"):
         package = action.get("package")
         if not isinstance(package, str) or not _PACKAGE.fullmatch(package):
-            raise ValueError("launch_app requires a valid dotted package name")
+            raise ValueError(f"{kind} requires a valid dotted package name")
         result["package"] = package
     return result
 
@@ -217,12 +224,16 @@ class AndroidDevice:
             minimum_seconds += action["duration_ms"] / 1000
         elif kind == "drag":
             minimum_seconds += (action["duration_ms"] + action["hold_ms"]) / 1000
+        elif kind == "double_tap":
+            minimum_seconds += (action["interval_ms"] + 100) / 1000
         elif kind == "text" and coords:
             minimum_seconds += self.TEXT_FOCUS_SECONDS
         if minimum_seconds > self._remaining(deadline):
             raise DeviceError("Remaining deadline is too short for this action and its wait")
         if kind == "tap":
             self._shell("input", "tap", *coords, deadline=deadline)
+        elif kind == "double_tap":
+            self._execute_double_tap(action, deadline)
         elif kind == "text":
             if coords:
                 self._shell("input", "tap", *coords, deadline=deadline)
@@ -242,6 +253,10 @@ class AndroidDevice:
             self._shell("input", "keyevent", "KEYCODE_BACK" if kind == "back" else "KEYCODE_HOME", deadline=deadline)
         elif kind == "wait":
             self._wait(action["seconds"], deadline)
+        elif kind == "close_app":
+            output = self._shell("am", "force-stop", action["package"], deadline=deadline).decode("utf-8", errors="replace")
+            if re.search(r"(?im)^\s*(?:error\b|exception\b|failure\b)", output):
+                raise DeviceError(f"App close failed: {output[:1000]}")
         elif kind == "launch_app":
             output = self._shell("cmd", "package", "resolve-activity", "--brief", "-a",
                                  "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER",
@@ -259,6 +274,10 @@ class AndroidDevice:
         result = {"success": True, "action": action, "elapsed_seconds": time.monotonic() - started}
         self._emit("device_action", **result)
         return result
+
+    def _execute_double_tap(self, action, deadline):
+        # Separate ADB input processes cannot guarantee the inter-tap timing.
+        raise DeviceError("double_tap requires the Appium backend's timed pointer action")
 
     def _execute_drag(self, action, deadline):
         # A stationary long_press followed by swipe lifts the finger between

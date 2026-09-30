@@ -256,16 +256,27 @@ def read_vlc_catalog_snapshot(controller):
     cannot parse. The existing host reader opens the immutable copy read-only
     and verifies schema, columns and relationships without executing triggers.
     """
-    from resumebench.evaluation.apps.vlc_evidence import VlcReader, _read_database, DATABASE
+    from resumebench.evaluation.apps.vlc_evidence import VlcReader, VlcReadError, _read_database, DATABASE
     deadline = time.monotonic() + 90
     reader = VlcReader(controller.adb_path, controller.serial, "/sdcard/ResumeBench/2024", deadline=deadline)
     for attempt in range(1, 4):
-        before = reader.database_fingerprint()
-        with tempfile.TemporaryDirectory(prefix="resumebench-catalog-vlc-") as temporary:
-            reader.copy_database(temporary, before)
-            tables = _read_database(Path(temporary) / "vlc_media.db", deadline=deadline)
-        if reader.database_fingerprint() != before:
+        if time.monotonic() >= deadline:
+            raise VlcReadError("vlc_read_deadline_expired")
+        try:
+            before = reader.database_fingerprint()
+            with tempfile.TemporaryDirectory(prefix="resumebench-catalog-vlc-") as temporary:
+                reader.copy_database(temporary, before)
+                tables = _read_database(Path(temporary) / "vlc_media.db", deadline=deadline)
+            if reader.database_fingerprint() != before:
+                continue
+        except VlcReadError as exc:
+            # Startup can checkpoint the DB/WAL during the copy itself. Retry
+            # only that observed race, using the same bounded read deadline.
+            if str(exc) != "vlc_evidence_changed_during_read" or attempt == 3:
+                raise
             continue
+        if time.monotonic() >= deadline:
+            raise VlcReadError("vlc_read_deadline_expired")
         counts = {table: len(tables[table]) for table in ("Playlist", "PlaylistMediaRelation", "Media", "File")}
         return {"status": "ok", "source": "android_vlc", "scope": "all_vlc_playlists_and_media_inventory",
                 "tables": tables, "database": DATABASE, "schema_version": 38, "counts": counts,

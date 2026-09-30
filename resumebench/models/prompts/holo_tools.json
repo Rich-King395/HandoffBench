@@ -1,0 +1,339 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "click",
+      "description": "Tap the specified visible UI element.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "element": {
+            "type": "string",
+            "description": "Description of the target visible UI element."
+          },
+          "x": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "description": "X coordinate normalized to the screenshot, from 0 to 1000."
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "description": "Y coordinate normalized to the screenshot, from 0 to 1000."
+          }
+        },
+        "required": [
+          "element",
+          "x",
+          "y"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "type",
+      "description": "Enter nonempty printable ASCII text exactly into the focused field without pressing Enter.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Literal nonempty printable ASCII text. Preserve spaces and punctuation. Line breaks, Unicode, and the literal sequence %s are unsupported by the local Android input backend and are rejected without changing the text."
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "scroll",
+      "description": "Scroll the content vertically using a centered swipe.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "direction": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down"
+            ],
+            "description": "Down reveals content below; up reveals content above."
+          }
+        },
+        "required": [
+          "direction"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "answer",
+      "description": "Finish the task and report its result or why it could not be completed.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "Final report to the user."
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "long_press",
+      "description": "Press and hold a visible Android UI element.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "element": {
+            "type": "string",
+            "description": "Description of the target visible UI element."
+          },
+          "x": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "description": "X coordinate normalized to the screenshot, from 0 to 1000."
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "description": "Y coordinate normalized to the screenshot, from 0 to 1000."
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Gesture duration in milliseconds."
+          }
+        },
+        "required": [
+          "element",
+          "x",
+          "y",
+          "duration_ms"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "swipe",
+      "description": "Swipe between two normalized screenshot coordinates.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "x1": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "description": "Start X coordinate normalized to the screenshot, from 0 to 1000."
+          },
+          "y1": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "description": "Start Y coordinate normalized to the screenshot, from 0 to 1000."
+          },
+          "x2": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "description": "End X coordinate normalized to the screenshot, from 0 to 1000."
+          },
+          "y2": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "description": "End Y coordinate normalized to the screenshot, from 0 to 1000."
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Gesture duration in milliseconds."
+          }
+        },
+        "required": [
+          "x1",
+          "y1",
+          "x2",
+          "y2",
+          "duration_ms"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "drag",
+      "description": "Hold at the starting point, then drag to the ending point.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "x1": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "description": "Start X coordinate normalized to the screenshot, from 0 to 1000."
+          },
+          "y1": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "description": "Start Y coordinate normalized to the screenshot, from 0 to 1000."
+          },
+          "x2": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "description": "End X coordinate normalized to the screenshot, from 0 to 1000."
+          },
+          "y2": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "description": "End Y coordinate normalized to the screenshot, from 0 to 1000."
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Gesture duration in milliseconds."
+          },
+          "hold_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Time to hold at the start before moving, in milliseconds."
+          }
+        },
+        "required": [
+          "x1",
+          "y1",
+          "x2",
+          "y2",
+          "duration_ms",
+          "hold_ms"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "back",
+      "description": "Press the Android Back navigation key.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "home",
+      "description": "Press the Android Home navigation key.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "press_key",
+      "description": "Press one supported Android key.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "ENTER",
+              "APP_SWITCH"
+            ]
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "open_app",
+      "description": "Open an installed Android app by package name or a supported public app alias.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "package": {
+            "type": "string",
+            "description": "Installed Android package name or supported app alias."
+          }
+        },
+        "required": [
+          "package"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "wait",
+      "description": "Wait for the interface to settle before observing again.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 30
+          }
+        },
+        "required": [
+          "seconds"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]

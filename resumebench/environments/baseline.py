@@ -31,6 +31,9 @@ BROWSER_PODCAST_PROFILES = ("browser_podcast_v1", "browser_podcast_v2", "browser
 READING_TRANSLATION_PROFILES = ("reading_translation_offline_v1", "reading_translation_offline_v2",
                                 "reading_translation_offline_v3", "reading_translation_offline_v4")
 HABIT_WEATHER_PROFILES = ("habit_weather_v1", "habit_weather_v2", "habit_weather_v3", "habit_weather_v4", "habit_weather_v5", "habit_weather_v6", "habit_weather_v7")
+FULL_SUITE_PROFILES = ("full_suite_v1",)
+FULL_SUITE_COMPONENT_PROFILES = ("catalog_v13", "online_v3", "browser_podcast_v4",
+                                 "reading_translation_offline_v4", "habit_weather_v7")
 HABIT_WEATHER_TASK_IDS = (2102, 2103, 2104, 2105)
 HABIT_WEATHER_V2_TASK_IDS = (*HABIT_WEATHER_TASK_IDS, 2110, 2111, 2112, 2113)
 HABIT_WEATHER_V3_TASK_IDS = (*HABIT_WEATHER_V2_TASK_IDS, 2118, 2119, 2120, 2121)
@@ -50,7 +53,7 @@ ONLINE_V1_TASK_IDS = (2054, 2055, 2056, 2057)
 ONLINE_V2_TASK_IDS = (*ONLINE_V1_TASK_IDS, 2058, 2059, 2060, 2061)
 ONLINE_V3_TASK_IDS = (*ONLINE_V2_TASK_IDS, 2062, 2063, 2064, 2065, 2066, 2067, 2068, 2069)
 BASELINE_PROFILES = ("pilot_v1", *CATALOG_PROFILES, *ONLINE_PROFILES, *BROWSER_PODCAST_PROFILES,
-                     *READING_TRANSLATION_PROFILES, *HABIT_WEATHER_PROFILES)
+                     *READING_TRANSLATION_PROFILES, *HABIT_WEATHER_PROFILES, *FULL_SUITE_PROFILES)
 CATALOG_PACKAGES = {
     **{task: "com.google.android.apps.maps" for task in (157, 2007, 2011)},
     **{task: "com.google.android.deskclock" for task in (2001, 2005, 2008)},
@@ -203,6 +206,20 @@ def profile_contract(profile="pilot_v1"):
     Profiles specify public baseline state before task-specific fixture seeding,
     not a task's prepared state.  Legacy manifests deliberately gain no fields.
     """
+    if profile in FULL_SUITE_PROFILES:
+        components = {name: profile_contract(name) for name in FULL_SUITE_COMPONENT_PROFILES}
+        return deepcopy({"schema_version": 2, "profile": profile,
+            "allowed_task_ids": sorted(task for item in components.values() for task in item["allowed_task_ids"]),
+            "environment": ENVIRONMENT,
+            "app_versions": {package: version for item in components.values()
+                             for package, version in item["app_versions"].items()},
+            "verification": {"components": components, "default_component": "catalog_v13",
+                "runtime_policy": "task_component_before_trial",
+                "network_policy": "reading_translation_offline_other_components_wifi_proxy",
+                "offline_apps_online_policy": {
+                    "com.google.android.apps.translate": "force_stop_before_enabling_network"},
+                "translate_startup_policy": "offline_known_history_backup_cancel_once_preserve_business",
+                "scope": "all_eighteen_apps_single_snapshot_component_inputs_before_trial"}})
     if profile == "pilot_v1":
         return deepcopy({"schema_version": 1, "allowed_task_ids": list(PILOT_TASK_IDS),
                          "environment": ENVIRONMENT, "app_versions": APP_VERSIONS,
@@ -314,6 +331,16 @@ def profile_contract(profile="pilot_v1"):
     raise BaselineError("Unknown dedicated baseline profile")
 
 
+def full_suite_component_for_task(task_id):
+    """Resolve the frozen legacy task identity, never a public display number."""
+    if type(task_id) is not int:
+        raise BaselineError("Full-suite task context requires an integer legacy task ID")
+    for profile in FULL_SUITE_COMPONENT_PROFILES:
+        if task_id in profile_contract(profile)["allowed_task_ids"]:
+            return profile
+    raise BaselineError("Requested task is outside the full-suite baseline profile")
+
+
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
 
@@ -336,7 +363,8 @@ def validate_baseline(value, *, device=None, task_ids=None):
     if set(value) != (FIELDS if schema == 1 else FIELDS | {"profile"}):
         raise BaselineError("Unsupported or incomplete dedicated baseline manifest")
     if schema == 2 and value["profile"] not in (*CATALOG_PROFILES, *ONLINE_PROFILES, *BROWSER_PODCAST_PROFILES,
-                                                    *READING_TRANSLATION_PROFILES, *HABIT_WEATHER_PROFILES):
+                                                    *READING_TRANSLATION_PROFILES, *HABIT_WEATHER_PROFILES,
+                                                    *FULL_SUITE_PROFILES):
         raise BaselineError("Unsupported baseline profile")
     contract = profile_contract("pilot_v1" if schema == 1 else value["profile"])
     for key in ("baseline_id", "avd_name", "snapshot_name"):

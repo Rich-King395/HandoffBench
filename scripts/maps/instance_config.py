@@ -7,6 +7,8 @@ from scripts.maps import prepare_maps_157 as base
 SOURCE, APP = 157, 'maps'
 CHECK_KEYS = ('maps_home', 'maps_entry', 'maps_expanded', 'maps_gallery', 'maps_route')
 LOCATOR_KEYS = ('maps_place_title', 'maps_photos_tab', 'maps_gallery')
+PHOTO_CHECK_KEYS = ('maps_expanded_photo_tab', 'maps_photo_carousel_pending', 'maps_photo_carousel_ready')
+PHOTO_LOCATOR_KEYS = ('maps_photo_carousel', 'maps_all_photos')
 
 
 def _validate(record):
@@ -66,7 +68,7 @@ def preparation_contract(record):
 def transform(value, record):
     tid, params = record['task_id'], record['parameters']
     mapping = {'maps_157_': f'maps_{tid}_', 'Golden Gate Bridge': params['place_name'],
-               **{key: f'maps_{tid}_{key.removeprefix("maps_")}' for key in set(CHECK_KEYS + LOCATOR_KEYS)}}
+               **{key: f'maps_{tid}_{key.removeprefix("maps_")}' for key in set(CHECK_KEYS + LOCATOR_KEYS + PHOTO_CHECK_KEYS + PHOTO_LOCATOR_KEYS)}}
     pattern = re.compile('|'.join(re.escape(key) for key in sorted(mapping, key=len, reverse=True)))
     def visit(item):
         if isinstance(item, str):
@@ -109,9 +111,15 @@ def build(documents, records):
             result['checks'][apply(key)] = apply(documents['checks']['checks'][key])
         for key in LOCATOR_KEYS:
             result['locators'][apply(key)] = apply(documents['locators']['locators'][key])
+        if params.get('photo_handoff') != 'immersive_viewer':
+            for key in PHOTO_CHECK_KEYS:
+                result['checks'][apply(key)] = apply(documents['checks']['checks'][key])
+            for key in PHOTO_LOCATOR_KEYS:
+                result['locators'][apply(key)] = apply(documents['locators']['locators'][key])
         entry = result['checks'][f'maps_{tid}_entry']['conditions']
         expanded = result['checks'][f'maps_{tid}_expanded']['conditions']
-        for conditions in (entry, expanded):
+        photo_tab = result['checks'].get(apply('maps_expanded_photo_tab'), {}).get('conditions', [])
+        for conditions in (entry, expanded, photo_tab):
             for condition in list(conditions):
                 name = condition['name']
                 if name == 'exact_target_omnibox':
@@ -150,10 +158,14 @@ def build(documents, records):
             flow = result['flows'][f'maps_{tid}_open_photos']
             flow['after_check'] = viewer
             flow['max_transitions'] = 2
+            # This measured instance hands off in a single-photo viewer, not a grid.
+            # Keep its two actions independent of the source grid-entrance branches.
+            flow['states'] = {key: flow['states'][key] for key in ('half_card', 'expanded', 'handoff')}
+            flow['states']['half_card']['next'] = 'expanded'
+            flow['states']['expanded']['check'] = f'maps_{tid}_expanded'
             flow['states']['expanded']['action']['target'] = photo_locator
             flow['states']['expanded']['next'] = 'handoff'
             flow['states']['handoff']['check'] = viewer
-            del flow['states']['gallery']
             flow.pop('change_check', None)
     return result
 
@@ -169,7 +181,9 @@ def reference_plan(record, mode):
         return {'selector': selector(**attrs), 'count': count}
     steps = [
         {'name': 'open_place_search', 'action': {'action': 'tap'},
-         'selector': selector(**{'resource-id': prefix+'search_omnibox_text_box', 'content-desc': 'Search here'})},
+         'selector': {'equals': {'resource-id': prefix+'search_omnibox_text_box'},
+                      'any_of': [selector(**{'content-desc': hint})
+                                 for hint in ('Search here', 'Try gas stations, ATMs')]}},
         {'name': 'search_destination', 'action': {'action': 'text', 'input_text': params['search_query']},
          'selector': selector(**{'resource-id': prefix+'search_omnibox_edit_text'})},
         {'name': 'select_exact_destination', 'action': {'action': 'tap'},

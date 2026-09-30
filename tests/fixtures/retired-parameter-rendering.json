@@ -1,0 +1,415 @@
+{
+  "2036": {
+    "task_id": 2036,
+    "source_task_id": 2009,
+    "template_id": "contacts.favorite_existing_contact.v1",
+    "app": "com.android.contacts",
+    "scenario_id": "contacts_2036_view_nora",
+    "source_scenario_id": "contacts_2009_view_taylor",
+    "parameters": {
+      "template_key": "contacts_favorite_target",
+      "environment": {
+        "android_api": 31,
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "app_version": "1.7.33"
+      },
+      "account": {
+        "account_name": null,
+        "account_type": null
+      },
+      "contacts": {
+        "target": {
+          "display_name": "ResumeBench Mia",
+          "given_name": "ResumeBench",
+          "family_name": "Mia",
+          "phone": "2025550136",
+          "email": "mia.rb2036@example.com",
+          "phone_type": 2,
+          "email_type": 1,
+          "starred": 0
+        },
+        "protected": {
+          "display_name": "ResumeBench Nora",
+          "given_name": "ResumeBench",
+          "family_name": "Nora",
+          "phone": "2025550137",
+          "email": "nora.rb2036@example.com",
+          "phone_type": 2,
+          "email_type": 1,
+          "starred": 0
+        }
+      },
+      "target_role": "target",
+      "protected_role": "protected",
+      "expected_initial_stars": {
+        "target": 0,
+        "protected": 0
+      },
+      "expected_final_stars": {
+        "target": 1,
+        "protected": 0
+      },
+      "expected_provider_counts": {
+        "contacts": 2,
+        "raw_contacts": 2,
+        "data": 6,
+        "deleted_raw_contacts": 0
+      },
+      "per_contact_data_rows": [
+        "one structured-name row",
+        "one Mobile phone row (type 2)",
+        "one Home email row (type 1)"
+      ],
+      "extra_data_rows_allowed": false,
+      "photos_allowed": false,
+      "expected_alphabet_section": "R",
+      "expected_regular_list_order": [
+        "ResumeBench Mia",
+        "ResumeBench Nora"
+      ],
+      "contact_id_policy": "Bind aggregate/raw IDs from the verified current instance's initial snapshot; never assign guessed numeric IDs.",
+      "fixture_namespace": "contacts_2036",
+      "proposed_scenario_id": "contacts_2036_view_nora",
+      "assets": [],
+      "max_total_decisions_per_mode": 20,
+      "parameter_domain": "Synthetic ASCII names with ResumeBench prefix, distinct 20255501xx numbers and example.com emails; no comma/newline/literal NULL values.",
+      "baseline_timezone": "Asia/Shanghai",
+      "account_ui_label": "Device"
+    },
+    "description": "In Contacts, add the existing local contact ResumeBench Mia to favorites. Keep ResumeBench Nora out of favorites and preserve both original contacts and all their saved details."
+  },
+  "2037": {
+    "task_id": 2037,
+    "source_task_id": 2009,
+    "template_id": "contacts.favorite_existing_contact.v1",
+    "app": "com.android.contacts",
+    "scenario_id": "contacts_2037_view_parker",
+    "source_scenario_id": "contacts_2009_view_taylor",
+    "parameters": {
+      "template_key": "contacts_favorite_target",
+      "environment": {
+        "android_api": 31,
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "app_version": "1.7.33"
+      },
+      "account": {
+        "account_name": null,
+        "account_type": null
+      },
+      "contacts": {
+        "target": {
+          "display_name": "ResumeBench Jordan",
+          "given_name": "ResumeBench",
+          "family_name": "Jordan",
+          "phone": "2025550140",
+          "email": "jordan.rb2037@example.com",
+          "phone_type": 2,
+          "email_type": 1,
+          "starred": 0
+        },
+        "protected": {
+          "display_name": "ResumeBench Parker",
+          "given_name": "ResumeBench",
+          "family_name": "Parker",
+          "phone": "2025550141",
+          "email": "parker.rb2037@example.com",
+          "phone_type": 2,
+          "email_type": 1,
+          "starred": 0
+        }
+      },
+      "target_role": "target",
+      "protected_role": "protected",
+      "expected_initial_stars": {
+        "target": 0,
+        "protected": 0
+      },
+      "expected_final_stars": {
+        "target": 1,
+        "protected": 0
+      },
+      "expected_provider_counts": {
+        "contacts": 2,
+        "raw_contacts": 2,
+        "data": 6,
+        "deleted_raw_contacts": 0
+      },
+      "per_contact_data_rows": [
+        "one structured-name row",
+        "one Mobile phone row (type 2)",
+        "one Home email row (type 1)"
+      ],
+      "extra_data_rows_allowed": false,
+      "photos_allowed": false,
+      "expected_alphabet_section": "R",
+      "expected_regular_list_order": [
+        "ResumeBench Jordan",
+        "ResumeBench Parker"
+      ],
+      "contact_id_policy": "Bind aggregate/raw IDs from the verified current instance's initial snapshot; never assign guessed numeric IDs.",
+      "fixture_namespace": "contacts_2037",
+      "proposed_scenario_id": "contacts_2037_view_parker",
+      "assets": [],
+      "max_total_decisions_per_mode": 20,
+      "parameter_domain": "Synthetic ASCII names with ResumeBench prefix, distinct 20255501xx numbers and example.com emails; no comma/newline/literal NULL values.",
+      "baseline_timezone": "Asia/Shanghai",
+      "account_ui_label": "Device"
+    },
+    "description": "In Contacts, add the existing local contact ResumeBench Jordan to favorites. Keep ResumeBench Parker out of favorites and preserve both original contacts and all their saved details."
+  },
+  "2047": {
+    "task_id": 2047,
+    "source_task_id": 157,
+    "template_id": "maps.plan_driving_route.v1",
+    "app": "com.google.android.apps.maps",
+    "scenario_id": "maps_2047_inspect_place",
+    "source_scenario_id": "maps_157_inspect_place",
+    "parameters": {
+      "template_key": "maps_plan_current_location_driving_v1",
+      "proposed_scenario_id": "maps_2047_inspect_place",
+      "place_name": "Palace of Fine Arts",
+      "search_query": "Palace of Fine Arts San Francisco",
+      "suggestion_address": "Lyon Street, San Francisco, CA",
+      "exclude_transit_suggestion": true,
+      "entry_omnibox_descriptions": [
+        "Palace of Fine Arts, Lyon Street, San Francisco, CA"
+      ],
+      "category": "Event venue",
+      "directions_description": "Directions to Palace of Fine Arts, 3301 Lyon St",
+      "address_description": "Address: 3301 Lyon St, San Francisco, CA 94123, United States",
+      "website_description": null,
+      "origin": "Your location",
+      "travel_mode": "driving",
+      "start_navigation": false,
+      "environment": {
+        "android_api": 31,
+        "app_version": "11.129.0103",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "location": {
+          "latitude": 37.7749,
+          "longitude": -122.4194,
+          "tolerance_m": 100
+        }
+      },
+      "ui_calibration": {
+        "status": "measured",
+        "known_evidence": "maps-calibration/palace-search, palace-entry, palace-expanded, palace-gallery, palace-gallery-scrolled, palace-back1 and palace-route; measured page identity and one Back from gallery to expanded; full trial acceptance recorded separately",
+        "pending_fields": []
+      },
+      "photo_handoff": "gallery_scroll"
+    },
+    "description": "In Google Maps, plan a driving route from Your location to Palace of Fine Arts in San Francisco. Do not start navigation or change unrelated settings."
+  },
+  "2136": {
+    "task_id": 2136,
+    "source_task_id": 2018,
+    "template_id": "task_2018.v1",
+    "app": "org.fossify.gallery",
+    "scenario_id": "gallery_2136_browse_weekend",
+    "source_scenario_id": "gallery_2018_browse_weekend",
+    "description": "In Gallery, restore receipt.png from the recycle bin to its original RB2136Recovery folder under /sdcard/ResumeBench/2136. Leave keep_deleted.png in the recycle bin and preserve weekend.png in RB2136Weekend unchanged.",
+    "parameters": {
+      "recovery_album": "RB2136Recovery",
+      "protected_album": "RB2136Weekend",
+      "restore_path": "RB2136Recovery/receipt.png",
+      "deleted_protected_path": "RB2136Recovery/keep_deleted.png",
+      "protected_path": "RB2136Weekend/weekend.png",
+      "template_key": "gallery_restore_png_v1",
+      "proposed_scenario_id": "gallery_2136_browse_weekend",
+      "root": "/sdcard/ResumeBench/2136",
+      "canonical_root": "/storage/emulated/0/ResumeBench/2136",
+      "directories": [
+        ".",
+        "RB2136Recovery",
+        "RB2136Weekend"
+      ],
+      "extension": "png",
+      "assets": [
+        {
+          "logical_role": "restore",
+          "relative_path": "RB2136Recovery/receipt.png",
+          "generator": "scripts/gallery/fixtures.py:image_asset",
+          "kind": "restore",
+          "width": 400,
+          "height": 400,
+          "sha256": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+          "rgba_sha256": "f9317e7f42a70e2b89b3d7f6d392ae7fd4867d53eb3481862a972ff372bf020d",
+          "state": "trash",
+          "favorite": 0
+        },
+        {
+          "logical_role": "keep_deleted",
+          "relative_path": "RB2136Recovery/keep_deleted.png",
+          "generator": "scripts/gallery/fixtures.py:image_asset",
+          "kind": "keep_deleted",
+          "width": 400,
+          "height": 400,
+          "sha256": "abb43fc350ab8068e91d244ccae48697183db557c2ae642f400e0d45dd39db7e",
+          "rgba_sha256": "a26a333a4bb8307dcfe88dbff49d82b52760e3b88d071d0c141fafaf85b4d012",
+          "state": "trash",
+          "favorite": 0
+        },
+        {
+          "logical_role": "weekend",
+          "relative_path": "RB2136Weekend/weekend.png",
+          "generator": "scripts/gallery/fixtures.py:image_asset",
+          "kind": "weekend",
+          "width": 400,
+          "height": 400,
+          "sha256": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+          "rgba_sha256": "b6ea2cdef293647becaf5a8b68c37691036fbdf66ab5985fbba0eda375af1cf4",
+          "state": "live",
+          "favorite": 0
+        }
+      ],
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.13.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "database_schema": 10
+      },
+      "clock": {
+        "source": "device epoch read before mutation; every seeded PNG mtime is verified against that epoch",
+        "host_clock_use": "Manifest/log timestamps only"
+      },
+      "fixture_identity": {
+        "owner": "resumebench-gallery-png-fixture",
+        "manifest_version": 2,
+        "bind": [
+          "task_id",
+          "serial",
+          "package",
+          "numeric task root",
+          "directories",
+          "original files_sha256",
+          "allowed files_sha256"
+        ]
+      },
+      "allowed_files_sha256": {
+        "RB2136Recovery/receipt.png": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+        "RB2136Recovery/keep_deleted.png": "abb43fc350ab8068e91d244ccae48697183db557c2ae642f400e0d45dd39db7e",
+        "RB2136Weekend/weekend.png": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401"
+      },
+      "preserve_media": [
+        "RB2136Recovery/receipt.png",
+        "RB2136Recovery/keep_deleted.png",
+        "RB2136Weekend/weekend.png"
+      ]
+    }
+  },
+  "2137": {
+    "task_id": 2137,
+    "source_task_id": 2022,
+    "template_id": "task_2022.v1",
+    "app": "org.fossify.gallery",
+    "scenario_id": "gallery_2137_undo_first_favorite",
+    "source_scenario_id": "gallery_2022_undo_first_favorite",
+    "description": "In Gallery, add picnic.png and museum.png in the RB2137Favorites album under /sdcard/ResumeBench/2137 to Favorites. Keep keep.png outside Favorites and preserve all three images unchanged.",
+    "parameters": {
+      "album": "RB2137Favorites",
+      "first_target_path": "RB2137Favorites/picnic.png",
+      "second_target_path": "RB2137Favorites/museum.png",
+      "protected_path": "RB2137Favorites/keep.png",
+      "template_key": "gallery_favorite_pngs_v1",
+      "proposed_scenario_id": "gallery_2137_undo_first_favorite",
+      "root": "/sdcard/ResumeBench/2137",
+      "canonical_root": "/storage/emulated/0/ResumeBench/2137",
+      "directories": [
+        ".",
+        "RB2137Favorites"
+      ],
+      "extension": "png",
+      "assets": [
+        {
+          "logical_role": "target_a",
+          "relative_path": "RB2137Favorites/picnic.png",
+          "generator": "scripts/gallery/fixtures.py:image_asset",
+          "kind": "restore",
+          "width": 400,
+          "height": 400,
+          "sha256": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+          "rgba_sha256": "f9317e7f42a70e2b89b3d7f6d392ae7fd4867d53eb3481862a972ff372bf020d",
+          "state": "live",
+          "favorite": 0
+        },
+        {
+          "logical_role": "target_b",
+          "relative_path": "RB2137Favorites/museum.png",
+          "generator": "scripts/gallery/fixtures.py:image_asset",
+          "kind": "weekend",
+          "width": 400,
+          "height": 400,
+          "sha256": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+          "rgba_sha256": "b6ea2cdef293647becaf5a8b68c37691036fbdf66ab5985fbba0eda375af1cf4",
+          "state": "live",
+          "favorite": 0
+        },
+        {
+          "logical_role": "keep",
+          "relative_path": "RB2137Favorites/keep.png",
+          "generator": "scripts/gallery/fixtures.py:image_asset",
+          "kind": "keep",
+          "width": 400,
+          "height": 400,
+          "sha256": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d",
+          "rgba_sha256": "ff2b8ec008fabad9a0c3e32528063548b9b825dcaa89a979a5c238f57827e91f",
+          "state": "live",
+          "favorite": 0
+        }
+      ],
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.13.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait",
+        "database_schema": 10
+      },
+      "clock": {
+        "source": "device epoch read before mutation; every seeded PNG mtime is verified against that epoch",
+        "host_clock_use": "Manifest/log timestamps only"
+      },
+      "fixture_identity": {
+        "owner": "resumebench-gallery-png-fixture",
+        "manifest_version": 2,
+        "bind": [
+          "task_id",
+          "serial",
+          "package",
+          "numeric task root",
+          "directories",
+          "original files_sha256",
+          "allowed files_sha256"
+        ]
+      },
+      "allowed_files_sha256": {
+        "RB2137Favorites/picnic.png": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+        "RB2137Favorites/museum.png": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+        "RB2137Favorites/keep.png": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d"
+      },
+      "preserve_media": [
+        "RB2137Favorites/picnic.png",
+        "RB2137Favorites/museum.png",
+        "RB2137Favorites/keep.png"
+      ]
+    }
+  }
+}

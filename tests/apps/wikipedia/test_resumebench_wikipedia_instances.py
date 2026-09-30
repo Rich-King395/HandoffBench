@@ -33,14 +33,14 @@ class WikipediaInstanceTests(unittest.TestCase):
         self.assertEqual(evidence.TARGET[-1], 'Golden_Gate_Bridge')
         self.assertEqual(evidence.KEEPER[-1], 'San_Francisco')
         self.assertEqual(evidence.task_article(2052)[-1], 'San_Francisco')
-        self.assertEqual(evidence.task_article(2053)[-1], 'Golden_Gate_Bridge')
+        self.assertEqual(evidence.task_article(2026)[-1], 'Golden_Gate_Bridge')
         self.assertEqual(evidence.task_article(2052, 'protected')[-1], 'Golden_Gate_Bridge')
-        for tid in (2052, 2053):
+        for tid in (2052,):
             self.assertNotEqual(evidence.task_article(tid), evidence.task_article(tid, 'related'))
             self.assertNotEqual(evidence.task_article(tid), evidence.task_article(tid, 'protected'))
 
     def test_initial_is_not_goal_then_exact_target_succeeds_in_original_list(self):
-        for tid in (2052, 2053):
+        for tid in (2052,):
             with self.subTest(task=tid), connection() as db:
                 manifest, initial = seed(db, tid)
                 self.assertEqual(score(initial, kind='initial'), 'true')
@@ -59,7 +59,7 @@ class WikipediaInstanceTests(unittest.TestCase):
                 self.assertEqual(score(initial, snapshot(db, tid)), 'true')
 
     def test_pre_saved_target_is_required_initially_and_its_membership_stays_protected(self):
-        for tid in (2052, 2053):
+        for tid in (2052,):
             with self.subTest(task=tid), connection() as db:
                 _, initial = seed(db, tid)
                 bound = evidence.bindings(initial['tables'], tid)
@@ -103,7 +103,7 @@ class WikipediaInstanceTests(unittest.TestCase):
         self.assertEqual(evidence.fixture_articles(2026, 'protected'), [evidence.KEEPER, evidence.TARGET])
 
     def test_related_article_or_wrong_language_is_not_the_goal(self):
-        for tid in (2052, 2053):
+        for tid in (2052,):
             for wrong in (evidence.task_article(tid, 'related'), ('de.wikipedia.org', 'de', 0, evidence.task_article(tid)[3])):
                 with self.subTest(task=tid, wrong=wrong), connection() as db:
                     _, initial = seed(db, tid)
@@ -111,7 +111,7 @@ class WikipediaInstanceTests(unittest.TestCase):
                     self.assertEqual(score(initial, snapshot(db, tid)), 'false')
 
     def test_wrong_destination_duplicate_and_recreated_protected_identity_fail(self):
-        for tid in (2052, 2053):
+        for tid in (2052,):
             with self.subTest(task=tid), connection() as db:
                 _, initial = seed(db, tid)
                 self.add_article(db, tid)
@@ -136,7 +136,7 @@ class WikipediaInstanceTests(unittest.TestCase):
                             self.assertEqual(score(initial, bad), 'false')
 
     def test_restore_and_cleanup_preserve_original_lists_and_members(self):
-        for tid in (2052, 2053):
+        for tid in (2052,):
             with self.subTest(task=tid), connection() as db:
                 original = snapshot(db, tid)
                 manifest, initial = seed(db, tid)
@@ -168,7 +168,7 @@ class WikipediaInstanceTests(unittest.TestCase):
             fixture.restore_operations(old_initial, old_manifest)
 
     def test_browsed_article_cannot_be_adopted_during_owned_restore(self):
-        for tid in (2052, 2053):
+        for tid in (2052,):
             with self.subTest(task=tid), connection() as db:
                 manifest, initial = seed(db, tid)
                 self.add_article(db, tid, article=evidence.task_article(tid, 'related'))
@@ -184,7 +184,7 @@ class WikipediaInstanceTests(unittest.TestCase):
                 fixture.seed_operations(initial, 2052, timestamp_ms=200000)
 
     def test_preparation_uses_instance_target_and_original_id_for_both_states(self):
-        for tid in (2052, 2053):
+        for tid in (2052,):
             for state in ('baseline', 'entry'):
                 with self.subTest(task=tid, state=state), tempfile.TemporaryDirectory() as directory, connection() as db:
                     _, initial = seed(db, tid)
@@ -204,7 +204,7 @@ class WikipediaInstanceTests(unittest.TestCase):
                     self.assertTrue(report['navigation_preserved_business_inventory'])
 
     def test_target_search_and_article_guards_reject_the_other_role(self):
-        for tid in (2052, 2053):
+        for tid in (2052,):
             with self.subTest(task=tid), tempfile.TemporaryDirectory() as directory:
                 device = Mock(); worker = prepare.WikipediaPreparer(device, tid, directory, {}, selectors=PROFILE)
                 title = evidence.task_article_title(tid)
@@ -224,7 +224,7 @@ class WikipediaInstanceTests(unittest.TestCase):
             path = PROJECT_ROOT / 'resumebench/configs' / (name + ('.json' if name == 'tasks' else '.yaml'))
             base[name] = json.loads(path.read_text()) if name == 'tasks' else yaml.safe_load(path.read_text())
         before = deepcopy(base)
-        for tid in (2052, 2053):
+        for tid in (2052,):
             record = get_instance(tid)
             built = instance_config.build(base, [record])
             title, related = evidence.task_article_title(tid), evidence.task_article_title(tid, 'related')
@@ -245,7 +245,7 @@ class WikipediaInstanceTests(unittest.TestCase):
         self.assertEqual(base, before)
 
     def test_reference_plans_reproduce_with_correct_goal_and_handoff_roles(self):
-        for tid in (2052, 2053):
+        for tid in (2052,):
             for mode, count in (('no_takeover', 8), ('takeover', 9)):
                 with self.subTest(task=tid, mode=mode):
                     expected = instance_config.reference_plan(get_instance(tid), mode)

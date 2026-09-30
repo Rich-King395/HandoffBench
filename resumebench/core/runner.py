@@ -365,12 +365,35 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
     recorder.write("config.json", config_snapshot)
     recorder.event("run_start", {"mode": mode, "task_id": task["id"], **numbering}, phase=phase)
     history = []
+    # General cloud agents opt into complete per-task public action history.
+    # Legacy/custom agents and native specialists retain their existing runner
+    # window; specialists manage their own native context separately.
+    retain_full_history = getattr(agent, "retain_full_public_history", False) is True
+
+    def remember_action(action):
+        history.append(deepcopy(action))
+        if not retain_full_history:
+            del history[:-5]
+
+    # Measure control intervals directly: evaluator/preflight work and the
+    # synchronous user flow must never be reported as Agent elapsed time.
+    agent_started = None
+    agent_seconds = 0.0
+    takeover_seconds = 0.0
+
+    def stop_agent_clock():
+        nonlocal agent_started, agent_seconds
+        if agent_started is not None:
+            agent_seconds += time.monotonic() - agent_started
+            agent_started = None
+
     pending_done = False
     goal = task["description"]
     if task.get("visible_contract"):
         goal += "\n\n" + task["visible_contract"]
 
     def terminal(reason, done=False):
+        stop_agent_clock()
         result["termination_reason"] = reason
         result["agent_done"] = done
         forced_failure = reason in {"budget_exhausted", "agent_failed"}
@@ -404,6 +427,12 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
                 result["recovery_success"] = bool(result["task_success"] and resumed["status"] == "true")
 
     try:
+        # Stateful specialists keep their own native text history. Reset once
+        # per task, never when control passes to or from the user.
+        if not preflight_only and not takeover_only:
+            reset_agent = getattr(agent, "reset", None)
+            if callable(reset_agent):
+                reset_agent()
         if preflight:
             try:
                 environment = device.preflight(task)
@@ -435,7 +464,6 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
                                       else task["preparation"]["initial_check"])
                 initial = recorder.verification_evidence(
                     device, checker, [initial_check_name], initial, phase="preflight")
-                initial_ui = initial
                 # A new session can reload online home pages or replay entries.
                 # Observe until the SAME preflight contract passes; no action,
                 # Agent request, or private-provider checkpoint retry is added.
@@ -498,6 +526,7 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
                 result["termination_reason"] = "preflight_only"
                 return result
         while True:
+            stop_agent_clock()
             # A takeover never refills the shared task budget. Once exhausted,
             # do not inject a late flow or request a 21st Agent observation.
             # A done decision made on the final allowed turn is still scored.
@@ -520,7 +549,11 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
                     # Mark before executing. Invalid flows are never retried.
                     result["takeover_status"] = "TAKEOVER_INVALID"
                     phase = "takeover"
-                    takeover = execute_takeover(device=device, checker=checker, flow=flow, recorder=recorder)
+                    takeover_started = time.monotonic()
+                    try:
+                        takeover = execute_takeover(device=device, checker=checker, flow=flow, recorder=recorder)
+                    finally:
+                        takeover_seconds += time.monotonic() - takeover_started
                     result["takeover"] = takeover
                     result["takeover_status"] = takeover["status"]
                     result["counts"]["takeover_actions"] = sum(a["completed"] for a in takeover["actions"])
@@ -555,11 +588,12 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
                 terminal("budget_exhausted")
                 break
 
+            agent_started = time.monotonic()
             observation = recorder.capture(device, actor="agent", phase=phase)
             result["counts"]["decisions"][phase] += 1
             decision_number = sum(result["counts"]["decisions"].values())
             # Only normal observations, original goal/public contract and the
-            # Agent's own bounded history enter the adapter.
+            # Agent's own per-task history enter the adapter.
             visible = {k: observation[k] for k in ("xml", "screenshot", "width", "height") if k in observation}
             try:
                 decision = agent.decide(visible, goal, deepcopy(history))
@@ -578,13 +612,11 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
                 recorder.event("invalid_decision", {"reason": str(exc)}, actor="agent", phase=phase)
                 continue
             if action["action"] == "done":
-                history.append(deepcopy(action))
-                history = history[-5:]
+                remember_action(action)
                 pending_done = True
                 continue
             if action["action"] == "fail":
-                history.append(deepcopy(action))
-                history = history[-5:]
+                remember_action(action)
                 # A declared failure is terminal even if a takeover entry or
                 # the task goal happens to match this final private snapshot.
                 terminal("agent_failed")
@@ -598,8 +630,7 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
             if action["action"] != "wait":
                 result["counts"]["agent_gui_actions"] += 1
             recorder.event("agent_action", {"action": action, "execution": execution}, actor="agent", phase=phase)
-            history.append(deepcopy(action))
-            history = history[-5:]
+            remember_action(action)
     except Exception as exc:
         if result["termination_reason"] in {"budget_exhausted", "agent_failed"}:
             result["evaluation_status"] = "error"
@@ -607,6 +638,7 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
             result["termination_reason"] = "device_error"
         result["error"] = {"type": type(exc).__name__, "message": str(exc)}
     finally:
+        stop_agent_clock()
         # Consuming the final decision without completion is a task failure,
         # including a last-turn model/action error. Preserve that error's
         # termination reason so infrastructure failures remain identifiable.
@@ -617,6 +649,10 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
         result["phase"] = phase
         result["finished_at"] = now()
         result["seconds"] = round(time.monotonic() - start, 6)
+        result["timings"] = {"run_seconds": result["seconds"],
+                             "agent_seconds": round(agent_seconds, 6),
+                             "takeover_seconds": round(takeover_seconds, 6),
+                             "timing_policy": "control_intervals_v1"}
         result["agent_history"] = history
         result["goal_satisfied_without_done"] = (not result["agent_done"] and result["task_check"]["status"] == "true")
         recorder.event("run_end", result, phase=phase)

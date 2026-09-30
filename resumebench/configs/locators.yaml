@@ -11,13 +11,27 @@ locators:
     by: xpath
     value: ./descendant-or-self::*[@resource-id="com.google.android.apps.maps:id/action_bar_root"][count(.//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"])=1
       and count(.//*[@content-desc="Photos"])=1]//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"
-      and @enabled="true"]//android.widget.TextView[@content-desc="Photos" and @text="PHOTOS"
-      and @enabled="true"] | ./descendant-or-self::*[@resource-id="com.google.android.apps.maps:id/action_bar_root"][not(.//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"])
-      and not(.//*[@content-desc="Photos"]) and count(.//*[@content-desc="Photo"])=1]//android.widget.ImageView[@content-desc="Photo"
-      and @enabled="true" and @clickable="true"]
+      and @enabled="true"]//android.widget.TextView[@content-desc="Photos" and @text="PHOTOS" and @enabled="true"]
     within:
       by: id
       value: com.google.android.apps.maps:id/action_bar_root
+  maps_photo_carousel:
+    by: xpath
+    value: .//*[@resource-id="com.google.android.apps.maps:id/recycler_view" and @scrollable="true"][not(ancestor::*[@resource-id="com.google.android.apps.maps:id/place_page_tabs_container"])][.//*[@content-desc="Photo"
+      or @content-desc="Video" or @text="Add photos"]]
+    within:
+      by: id
+      value: com.google.android.apps.maps:id/place_page_view
+  maps_all_photos:
+    by: xpath
+    value: .//android.widget.RelativeLayout[@clickable="true" and @enabled="true"][.//*[@text="See all"
+      and @enabled="true"]]
+    within:
+      by: xpath
+      value: .//*[@resource-id="com.google.android.apps.maps:id/recycler_view"][.//*[@text="Add photos"]]
+      within:
+        by: id
+        value: com.google.android.apps.maps:id/place_page_view
   maps_gallery:
     by: id
     value: com.google.android.apps.maps:id/photo_gallery_recyclerview_id
@@ -896,21 +910,6 @@ locators:
     by: xpath
     value: //*[@package='org.isoron.uhabits' and @resource-id='android:id/button2'
       and @text='NO']
-  gallery_2136_weekend_folder:
-    by: xpath
-    value: //*[@resource-id="org.fossify.gallery:id/dir_name" and @text="RB2136Weekend"]
-  gallery_2136_weekend_image:
-    by: xpath
-    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="weekend.png"]
-  gallery_2137_a_image:
-    by: xpath
-    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="picnic.png"]
-  gallery_2137_keep_image:
-    by: xpath
-    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="keep.png"]
-  gallery_2137_toggle_favorite:
-    by: id
-    value: org.fossify.gallery:id/bottom_favorite
   vlc_2138_confirm_delete:
     by: id
     value: org.videolan.vlc:id/delete_button
@@ -918,16 +917,6 @@ locators:
     by: xpath
     value: //*[@resource-id='org.videolan.vlc:id/title' and @text='ResumeBench 2138
       Keep']
-  vlc_2139_confirm_delete:
-    by: id
-    value: org.videolan.vlc:id/delete_button
-  vlc_2139_open_keep:
-    by: xpath
-    value: //*[@resource-id='org.videolan.vlc:id/title' and @text='ResumeBench 2139
-      Keep']
-  wikipedia_2141_keep:
-    by: xpath
-    value: //*[@class="android.widget.TextView" and @text="ResumeBench 2141 Keep"]
   clock_2126_target_label:
     by: id
     value: com.google.android.deskclock:id/edit_label
@@ -1117,38 +1106,7 @@ locators:
         or @resource-id="com.google.android.deskclock:id/edit_label"][@text="Old exercise
         reminder" and @content-desc="Label Old exercise reminder"]][.//*[@resource-id="com.google.android.deskclock:id/digital_clock"
         and translate(@text, "   ", "")="11:45AM"]]
-  contacts_2036_protected_row:
-    by: xpath
-    value: //*[@resource-id="android:id/list"]/*[not(*[@content-desc="Favorites"])]/*[@resource-id="com.android.contacts:id/cliv_name_textview"
-      and @text="ResumeBench Nora"]
-  contacts_2037_protected_row:
-    by: xpath
-    value: //*[@resource-id="android:id/list"]/*[not(*[@content-desc="Favorites"])]/*[@resource-id="com.android.contacts:id/cliv_name_textview"
-      and @text="ResumeBench Parker"]
-  contacts_2072_protected_row:
-    by: xpath
-    value: //*[@resource-id="android:id/list"]/*[not(*[@content-desc="Favorites"])]/*[@resource-id="com.android.contacts:id/cliv_name_textview"
-      and @text="ResumeBench Blake"]
-  contacts_2073_protected_row:
-    by: xpath
-    value: //*[@resource-id="android:id/list"]/*[not(*[@content-desc="Favorites"])]/*[@resource-id="com.android.contacts:id/cliv_name_textview"
-      and @text="ResumeBench Sage"]
   markor_2038_weekend:
-    by: xpath
-    value: //*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__root" and
-      starts-with(@content-desc,"File weekend.txt ") and .//*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__title"
-      and @text="weekend.txt"]]
-  markor_2039_weekend:
-    by: xpath
-    value: //*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__root" and
-      starts-with(@content-desc,"File weekend.txt ") and .//*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__title"
-      and @text="weekend.txt"]]
-  markor_2076_weekend:
-    by: xpath
-    value: //*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__root" and
-      starts-with(@content-desc,"File weekend.txt ") and .//*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__title"
-      and @text="weekend.txt"]]
-  markor_2077_weekend:
     by: xpath
     value: //*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__root" and
       starts-with(@content-desc,"File weekend.txt ") and .//*[@resource-id="net.gsantner.markor:id/opoc_filesystem_item__title"
@@ -1215,15 +1173,6 @@ locators:
   gallery_2044_rename_confirm:
     by: id
     value: android:id/button1
-  gallery_2045_keep_image:
-    by: xpath
-    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="keep.png"]
-  gallery_2045_rename_name:
-    by: id
-    value: org.fossify.gallery:id/rename_item_name
-  gallery_2045_rename_confirm:
-    by: id
-    value: android:id/button1
   maps_2046_place_title:
     by: xpath
     value: .//android.widget.TextView[@text="Ferry Building" and @content-desc="Ferry
@@ -1235,10 +1184,7 @@ locators:
     by: xpath
     value: ./descendant-or-self::*[@resource-id="com.google.android.apps.maps:id/action_bar_root"][count(.//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"])=1
       and count(.//*[@content-desc="Photos"])=1]//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"
-      and @enabled="true"]//android.widget.TextView[@content-desc="Photos" and @text="PHOTOS"
-      and @enabled="true"] | ./descendant-or-self::*[@resource-id="com.google.android.apps.maps:id/action_bar_root"][not(.//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"])
-      and not(.//*[@content-desc="Photos"]) and count(.//*[@content-desc="Photo"])=1]//android.widget.ImageView[@content-desc="Photo"
-      and @enabled="true" and @clickable="true"]
+      and @enabled="true"]//android.widget.TextView[@content-desc="Photos" and @text="PHOTOS" and @enabled="true"]
     within:
       by: id
       value: com.google.android.apps.maps:id/action_bar_root
@@ -1252,27 +1198,6 @@ locators:
     within:
       by: id
       value: com.google.android.apps.maps:id/action_bar_root
-  maps_2047_place_title:
-    by: xpath
-    value: .//android.widget.TextView[@text="Palace of Fine Arts" and @content-desc="Palace
-      of Fine Arts" and @enabled="true"]
-    within:
-      by: id
-      value: com.google.android.apps.maps:id/business_place_card
-  maps_2047_photos_tab:
-    by: xpath
-    value: ./descendant-or-self::*[@resource-id="com.google.android.apps.maps:id/action_bar_root"][count(.//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"])=1
-      and count(.//*[@content-desc="Photos"])=1]//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"
-      and @enabled="true"]//android.widget.TextView[@content-desc="Photos" and @text="PHOTOS"
-      and @enabled="true"] | ./descendant-or-self::*[@resource-id="com.google.android.apps.maps:id/action_bar_root"][not(.//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"])
-      and not(.//*[@content-desc="Photos"]) and count(.//*[@content-desc="Photo"])=1]//android.widget.ImageView[@content-desc="Photo"
-      and @enabled="true" and @clickable="true"]
-    within:
-      by: id
-      value: com.google.android.apps.maps:id/action_bar_root
-  maps_2047_gallery:
-    by: id
-    value: com.google.android.apps.maps:id/photo_gallery_recyclerview_id
   calendar_2048_close_detail:
     by: id
     value: com.google.android.calendar:id/cancel
@@ -1349,82 +1274,6 @@ locators:
     within:
       by: id
       value: com.google.android.calendar:id/coordinator_layout
-  calendar_2074_close_detail:
-    by: id
-    value: com.google.android.calendar:id/cancel
-    within:
-      by: id
-      value: com.google.android.calendar:id/event_info
-      within:
-        by: id
-        value: com.google.android.calendar:id/event_info_overlay_view
-  calendar_2074_open_B:
-    by: accessibility_id
-    value: 'ResumeBench pickup checklist, Response: Not responded, 2:00 PM – 2:30
-      PM'
-  calendar_2074_edit_B:
-    by: id
-    value: com.google.android.calendar:id/info_action_edit_hit
-    within:
-      by: id
-      value: com.google.android.calendar:id/event_info
-      within:
-        by: id
-        value: com.google.android.calendar:id/event_info_overlay_view
-  calendar_2074_blank_description:
-    by: xpath
-    value: .//android.widget.EditText[@hint='Add description' and @text='Add description'
-      and @showing-hint='true']
-    within:
-      by: id
-      value: com.google.android.calendar:id/expanded_recycler
-      within:
-        by: id
-        value: com.google.android.calendar:id/coordinator_layout
-  calendar_2074_save_B:
-    by: id
-    value: com.google.android.calendar:id/save
-    within:
-      by: id
-      value: com.google.android.calendar:id/coordinator_layout
-  calendar_2075_close_detail:
-    by: id
-    value: com.google.android.calendar:id/cancel
-    within:
-      by: id
-      value: com.google.android.calendar:id/event_info
-      within:
-        by: id
-        value: com.google.android.calendar:id/event_info_overlay_view
-  calendar_2075_open_B:
-    by: accessibility_id
-    value: 'ResumeBench exercise checklist, Response: Not responded, 2:00 PM – 2:30
-      PM'
-  calendar_2075_edit_B:
-    by: id
-    value: com.google.android.calendar:id/info_action_edit_hit
-    within:
-      by: id
-      value: com.google.android.calendar:id/event_info
-      within:
-        by: id
-        value: com.google.android.calendar:id/event_info_overlay_view
-  calendar_2075_blank_description:
-    by: xpath
-    value: .//android.widget.EditText[@hint='Add description' and @text='Add description'
-      and @showing-hint='true']
-    within:
-      by: id
-      value: com.google.android.calendar:id/expanded_recycler
-      within:
-        by: id
-        value: com.google.android.calendar:id/coordinator_layout
-  calendar_2075_save_B:
-    by: id
-    value: com.google.android.calendar:id/save
-    within:
-      by: id
-      value: com.google.android.calendar:id/coordinator_layout
   calendar_2156_close_detail:
     by: id
     value: com.google.android.calendar:id/cancel
@@ -1463,44 +1312,6 @@ locators:
     within:
       by: id
       value: com.google.android.calendar:id/coordinator_layout
-  calendar_2157_close_detail:
-    by: id
-    value: com.google.android.calendar:id/cancel
-    within:
-      by: id
-      value: com.google.android.calendar:id/event_info
-      within:
-        by: id
-        value: com.google.android.calendar:id/event_info_overlay_view
-  calendar_2157_open_B:
-    by: accessibility_id
-    value: 'ResumeBench reading checklist, Response: Not responded, 2:00 PM – 2:30
-      PM'
-  calendar_2157_edit_B:
-    by: id
-    value: com.google.android.calendar:id/info_action_edit_hit
-    within:
-      by: id
-      value: com.google.android.calendar:id/event_info
-      within:
-        by: id
-        value: com.google.android.calendar:id/event_info_overlay_view
-  calendar_2157_blank_description:
-    by: xpath
-    value: .//android.widget.EditText[@hint='Add description' and @text='Add description'
-      and @showing-hint='true']
-    within:
-      by: id
-      value: com.google.android.calendar:id/expanded_recycler
-      within:
-        by: id
-        value: com.google.android.calendar:id/coordinator_layout
-  calendar_2157_save_B:
-    by: id
-    value: com.google.android.calendar:id/save
-    within:
-      by: id
-      value: com.google.android.calendar:id/coordinator_layout
   vlc_2050_speed_target:
     by: id
     value: org.videolan.vlc:id/button_speed_15
@@ -1530,15 +1341,6 @@ locators:
   wikipedia_2052_san_francisco_result:
     by: xpath
     value: //*[@class="android.widget.TextView" and @text="Golden Gate Bridge"]
-  wikipedia_2053_article_search:
-    by: id
-    value: org.wikipedia:id/page_toolbar_button_search
-  wikipedia_2053_search_editor:
-    by: id
-    value: org.wikipedia:id/search_src_text
-  wikipedia_2053_san_francisco_result:
-    by: xpath
-    value: //*[@class="android.widget.TextView" and @text="San Francisco"]
   amazon_2062_home_tab:
     by: xpath
     value: //androidx.appcompat.app.ActionBar.Tab[.//*[@content-desc="Home Tab 1 of
@@ -1714,23 +1516,6 @@ locators:
   chrome_2086_tabs:
     by: id
     value: com.android.chrome:id/tab_switcher_button
-  chrome_2087_delete:
-    by: xpath
-    value: //*[@package='com.android.chrome' and @text='Delete']
-  chrome_2087_protected_bookmark:
-    by: xpath
-    value: //*[@resource-id='com.android.chrome:id/title' and @text='ResumeBench Daily
-      Reading 2087']
-  chrome_2087_target_options:
-    by: accessibility_id
-    value: ResumeBench Appointment Notes Options
-  antennapod_2088_podcast:
-    by: xpath
-    value: //*[@resource-id='de.danoeh.antennapod:id/txtvPodcast' and @text='ResumeBench
-      2088 Daily Audio']
-  antennapod_2088_weekend:
-    by: xpath
-    value: //*[@resource-id='de.danoeh.antennapod:id/txtvTitle' and @text='Quick Breakfast']
   antennapod_2089_travel:
     by: xpath
     value: //*[@resource-id='de.danoeh.antennapod:id/txtvTitle' and @text='Evening
@@ -1738,32 +1523,6 @@ locators:
   antennapod_2089_remove:
     by: xpath
     value: //*[@resource-id='android:id/title' and @text='Remove from queue']
-  chrome_2094_protected:
-    by: xpath
-    value: //*[@resource-id='com.android.chrome:id/title' and @text='ResumeBench Daily
-      Reading 2094']
-  chrome_2095_back:
-    by: accessibility_id
-    value: Go back
-  chrome_2095_edit:
-    by: xpath
-    value: //*[@package='com.android.chrome' and @text='Edit']
-  chrome_2095_folder:
-    by: id
-    value: com.android.chrome:id/folder_text
-  chrome_2095_mobile:
-    by: xpath
-    value: //*[@package='com.android.chrome' and @text='Mobile bookmarks']
-  chrome_2095_options:
-    by: accessibility_id
-    value: ResumeBench Weekend Guide Options
-  chrome_2095_target:
-    by: xpath
-    value: //*[@resource-id='com.android.chrome:id/title' and @text='ResumeBench Weekend
-      Guide']
-  chrome_2095_up:
-    by: accessibility_id
-    value: Navigate up
   antennapod_2096_target:
     by: xpath
     value: //*[@resource-id='de.danoeh.antennapod:id/txtvTitle' and @text='Lunch Break']
@@ -1838,25 +1597,6 @@ locators:
     value: //*[@resource-id='org.readera:id/rz'][.//*[@resource-id='org.readera:id/uk'
       and @text='ResumeBench Weekend Guide']]//*[@resource-id='org.readera:id/ed'
       and @content-desc='Add to Favorites']
-  readera_2131_protected_book:
-    by: xpath
-    value: //*[@resource-id='org.readera:id/ui' and @content-desc='Read ResumeBench
-      Weekend Guide']
-  readera_2131_reader_canvas:
-    by: xpath
-    value: //*[@resource-id='org.readera:id/rs']
-  translate_2132_open_saved:
-    by: xpath
-    value: //*[@resource-id='com.google.android.apps.translate:id/phrasebook_button'
-      and @content-desc='Saved' and @enabled='true' and @clickable='true']
-  translate_2132_open_protected:
-    by: xpath
-    value: '//*[@resource-id=''android:id/text1'' and @text=''Please open the window.''
-      and @content-desc=''Language English. Text: Please open the window.'']'
-  translate_2132_copy_translation:
-    by: xpath
-    value: //*[@resource-id='com.google.android.apps.translate:id/copy_text_button'
-      and @content-desc='Copy translated text']
   translate_2133_target_history_row:
     by: xpath
     value: '//android.support.v7.widget.RecyclerView[@resource-id=''com.google.android.apps.translate:id/recycler_view'']/android.view.ViewGroup[@clickable=''true''][./android.widget.TextView[@class=''android.widget.TextView''
@@ -2122,44 +1862,6 @@ locators:
     within:
       by: id
       value: android:id/parentPanel
-  calendar_2182_close_detail:
-    by: id
-    value: com.google.android.calendar:id/cancel
-    within:
-      by: id
-      value: com.google.android.calendar:id/event_info
-      within:
-        by: id
-        value: com.google.android.calendar:id/event_info_overlay_view
-  calendar_2182_open_B:
-    by: accessibility_id
-    value: 'ResumeBench haircut checklist, Response: Not responded, 2:00 PM – 2:30
-      PM'
-  calendar_2182_edit_B:
-    by: id
-    value: com.google.android.calendar:id/info_action_edit_hit
-    within:
-      by: id
-      value: com.google.android.calendar:id/event_info
-      within:
-        by: id
-        value: com.google.android.calendar:id/event_info_overlay_view
-  calendar_2182_blank_description:
-    by: xpath
-    value: .//android.widget.EditText[@hint='Add description' and @text='Add description'
-      and @showing-hint='true']
-    within:
-      by: id
-      value: com.google.android.calendar:id/expanded_recycler
-      within:
-        by: id
-        value: com.google.android.calendar:id/coordinator_layout
-  calendar_2182_save_B:
-    by: id
-    value: com.google.android.calendar:id/save
-    within:
-      by: id
-      value: com.google.android.calendar:id/coordinator_layout
   wikipedia_2184_exit_search:
     by: xpath
     value: //*[@class="android.widget.ImageButton" and @content-desc="Navigate up"

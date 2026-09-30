@@ -39,7 +39,7 @@ class AntennaPodInverseTemplateTests(unittest.TestCase):
             self.assertEqual(spec['target_guid'], f'resumebench-{tid}-target-v1')
             self.assertIn(tid, task_ids())
             self.assertIsNone(get_instance(tid))
-            bad = get_instance(2088); bad['task_id'] = tid
+            bad = get_instance(2089); bad['task_id'] = tid
             with self.assertRaises(ValueError):
                 validate_record(bad)
         for tid in (2090, 2091, 2094, True, '2092'):
@@ -203,7 +203,7 @@ class AntennaPodInverseTemplateTests(unittest.TestCase):
                 self.assertEqual(plan, reference(tid, mode))
                 self.assertNotIn('Add to queue', json.dumps(plan))
                 with self.assertRaises(ValueError):
-                    unified_reference(tid, mode, record=get_instance(2088))
+                    unified_reference(tid, mode, record=get_instance(2089))
 
     def test_reference_and_flow_boundaries_are_explicit_and_budgeted(self):
         data = fragment()

@@ -1,0 +1,31 @@
+[
+  {
+    "task_id": 2087,
+    "source_task_id": 2083,
+    "template_id": "chrome.delete_bookmark.v1",
+    "app": "com.android.chrome",
+    "scenario_id": "chrome_2087_finish_delete_bookmark",
+    "source_scenario_id": "chrome_2083_finish_delete_bookmark",
+    "parameters": {
+      "target": {
+        "name": "ResumeBench Appointment Notes",
+        "url": "http://127.0.0.1:8765/appointment-2087.html"
+      },
+      "protected": {
+        "name": "ResumeBench Daily Reading 2087",
+        "url": "http://127.0.0.1:8765/daily-2087.html"
+      },
+      "environment": {
+        "android_api": 31,
+        "app_version": "91.0.4472.114",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "proposed_scenario_id": "chrome_2087_finish_delete_bookmark"
+    },
+    "description": "In Chrome, delete the ResumeBench Appointment Notes bookmark from Mobile bookmarks. Keep ResumeBench Daily Reading 2087 and all other bookmarks unchanged. If the target bookmark is already absent, verify that it is gone and finish. No sign-in is needed."
+  }
+]

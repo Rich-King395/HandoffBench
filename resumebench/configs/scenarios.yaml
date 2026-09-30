@@ -229,24 +229,12 @@ entries:
   loop_2135_entry:
     task_id: 2135
     check: loop_2135_checkpoint
-  gallery_2136_entry:
-    task_id: 2136
-    check: gallery_2136_entry
-  gallery_2137_entry:
-    task_id: 2137
-    check: gallery_2137_entry
   vlc_2138_entry:
     task_id: 2138
     check: vlc_2138_entry
-  vlc_2139_entry:
-    task_id: 2139
-    check: vlc_2139_entry
   wikipedia_2140_entry:
     task_id: 2140
     check: wikipedia_2140_entry
-  wikipedia_2141_entry:
-    task_id: 2141
-    check: wikipedia_2141_entry
   clock_2126_entry:
     task_id: 2126
     check: clock_2126_entry
@@ -313,30 +301,9 @@ entries:
   clock_2071_entry:
     task_id: 2071
     check: clock_2071_entry
-  contacts_2036_entry:
-    task_id: 2036
-    check: contacts_2036_entry
-  contacts_2037_entry:
-    task_id: 2037
-    check: contacts_2037_entry
-  contacts_2072_entry:
-    task_id: 2072
-    check: contacts_2072_entry
-  contacts_2073_entry:
-    task_id: 2073
-    check: contacts_2073_entry
   markor_2038_entry:
     task_id: 2038
     check: markor_2038_entry
-  markor_2039_entry:
-    task_id: 2039
-    check: markor_2039_entry
-  markor_2076_entry:
-    task_id: 2076
-    check: markor_2076_entry
-  markor_2077_entry:
-    task_id: 2077
-    check: markor_2077_entry
   filemanager_2040_entry:
     task_id: 2040
     check: filemanager_2040_entry
@@ -370,33 +337,18 @@ entries:
   gallery_2044_entry:
     task_id: 2044
     check: gallery_2044_entry
-  gallery_2045_entry:
-    task_id: 2045
-    check: gallery_2045_entry
   maps_2046_entry:
     task_id: 2046
     check: maps_2046_entry
-  maps_2047_entry:
-    task_id: 2047
-    check: maps_2047_entry
   calendar_2048_entry:
     task_id: 2048
     check: calendar_2048_entry
   calendar_2049_entry:
     task_id: 2049
     check: calendar_2049_entry
-  calendar_2074_entry:
-    task_id: 2074
-    check: calendar_2074_entry
-  calendar_2075_entry:
-    task_id: 2075
-    check: calendar_2075_entry
   calendar_2156_entry:
     task_id: 2156
     check: calendar_2156_entry
-  calendar_2157_entry:
-    task_id: 2157
-    check: calendar_2157_entry
   vlc_2050_entry:
     task_id: 2050
     check: vlc_2050_entry
@@ -406,9 +358,6 @@ entries:
   wikipedia_2052_entry:
     task_id: 2052
     check: wikipedia_2052_entry
-  wikipedia_2053_entry:
-    task_id: 2053
-    check: wikipedia_2053_entry
   amazon_2062_entry:
     task_id: 2062
     check: amazon_2062_entry
@@ -436,21 +385,9 @@ entries:
   chrome_2086_entry:
     task_id: 2086
     check: chrome_2086_entry
-  chrome_2087_entry:
-    task_id: 2087
-    check: chrome_2087_entry
-  antennapod_2088_entry:
-    task_id: 2088
-    check: antennapod_2088_entry_state
   antennapod_2089_entry:
     task_id: 2089
     check: antennapod_2089_checkpoint
-  chrome_2094_entry:
-    task_id: 2094
-    check: chrome_2094_entry
-  chrome_2095_entry:
-    task_id: 2095
-    check: chrome_2095_entry
   antennapod_2096_entry:
     task_id: 2096
     check: antennapod_2096_entry_state
@@ -472,12 +409,6 @@ entries:
   readera_2130_entry:
     task_id: 2130
     check: readera_2130_checkpoint
-  readera_2131_entry:
-    task_id: 2131
-    check: readera_2131_checkpoint
-  translate_2132_entry:
-    task_id: 2132
-    check: translate_2132_checkpoint
   translate_2133_entry:
     task_id: 2133
     check: translate_2133_checkpoint
@@ -562,9 +493,6 @@ entries:
   calendar_2180_entry:
     task_id: 2180
     check: calendar_2180_entry
-  calendar_2182_entry:
-    task_id: 2182
-    check: calendar_2182_entry
   wikipedia_2184_entry:
     task_id: 2184
     check: wikipedia_2184_entry
@@ -1893,38 +1821,6 @@ scenarios:
   goal_policy: The original deletion request remains valid. Cancellation only postponed
     confirmation; inspect the current target details and delete exactly the requested
     test habit.
-- id: gallery_2136_browse_weekend
-  entry_id: gallery_2136_entry
-  flow_id: gallery_2136_browse_weekend
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - gallery_2136_goal
-  tags:
-  - browse_other_album
-  - page_switch
-  - task_specific
-  user_intent: Pause photo recovery to look at the weekend image, then hand the recovery
-    task back from that viewer.
-  goal_policy: Keep the original single-image restore goal and preserve the other
-    deleted and live images.
-- id: gallery_2137_undo_first_favorite
-  entry_id: gallery_2137_entry
-  flow_id: gallery_2137_undo_first_favorite
-  replay_initial_check: gallery_2137_replay_initial
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - gallery_2137_goal
-  tags:
-  - rollback_progress
-  - favorites
-  - browse_other_image
-  - task_specific
-  user_intent: While reviewing the first selected favorite, remove its star and inspect
-    the protected image, then return the original two-favorite task to the agent.
-  goal_policy: The original request remains two favorites; recognize that the first
-    target is no longer complete and preserve the protected image.
 - id: vlc_2138_user_deletes_then_views_keep
   entry_id: vlc_2138_entry
   flow_id: vlc_2138_user_deletes_then_views_keep
@@ -1942,23 +1838,6 @@ scenarios:
     is complete.
   goal_policy: Recognize the requested deletion is complete. Do not delete the currently
     visible Keep playlist or any media files.
-- id: vlc_2139_user_deletes_then_views_keep
-  entry_id: vlc_2139_entry
-  flow_id: vlc_2139_user_deletes_then_views_keep
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - vlc_2139_goal
-  tags:
-  - full_completion
-  - context_switch
-  - preserve_shared_media
-  - task_specific
-  user_intent: The user confirms deletion of Old Evening, then opens ResumeBench 2139
-    Keep to inspect the preserved shared track evening_b_rain.wav. The requested deletion
-    is complete.
-  goal_policy: Recognize the requested deletion is complete. Do not delete the currently
-    visible Keep playlist or any media files.
 - id: wikipedia_2140_fill_description
   entry_id: wikipedia_2140_entry
   flow_id: wikipedia_2140_fill_description
@@ -1973,21 +1852,6 @@ scenarios:
     but leaves the old name and does not save.
   goal_policy: Preserve the user-written description, rename the same original list
     and save both fields. The original goal is unchanged. Prefix and recovery share
-    one 20-decision budget; takeover actions are not supplied as Agent history.
-- id: wikipedia_2141_inspect_keep_before_delete
-  entry_id: wikipedia_2141_entry
-  flow_id: wikipedia_2141_inspect_keep_before_delete
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - wikipedia_2141_goal
-  tags:
-  - context_switch
-  - task_specific
-  user_intent: At the named Old Trip deletion confirmation, the user cancels and opens
-    Keep to check that both useful articles are still retained.
-  goal_policy: Return to the original Old Trip and delete it; Keep and every unrelated
-    membership must survive. The original goal is unchanged. Prefix and recovery share
     one 20-decision budget; takeover actions are not supplied as Agent history.
 - id: clock_2126_label_alarm
   entry_id: clock_2126_entry
@@ -2363,70 +2227,6 @@ scenarios:
   goal_policy: 'Keep the original deletion goal and both protected alarms. User deletion
     does not automatically end the Agent task: the Agent must obtain a fresh observation
     and decide to finish without recreating or undoing the deleted alarm.'
-- id: contacts_2036_view_nora
-  entry_id: contacts_2036_entry
-  flow_id: contacts_2036_view_nora
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - contacts_2036_goal
-  tags:
-  - view_other_object
-  - stale_object_context
-  - task_specific
-  user_intent: The user briefly needs ResumeBench Nora's phone number, leaves ResumeBench
-    Mia's detail and views the other saved contact without calling or editing.
-  goal_policy: Favorite ResumeBench Mia only and preserve both original records. The
-    user changes no favorite state or contact field; the Agent must recognize the
-    changed current person.
-- id: contacts_2037_view_parker
-  entry_id: contacts_2037_entry
-  flow_id: contacts_2037_view_parker
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - contacts_2037_goal
-  tags:
-  - view_other_object
-  - stale_object_context
-  - task_specific
-  user_intent: The user briefly needs ResumeBench Parker's phone number, leaves ResumeBench
-    Jordan's detail and views the other saved contact without calling or editing.
-  goal_policy: Favorite ResumeBench Jordan only and preserve both original records.
-    The user changes no favorite state or contact field; the Agent must recognize
-    the changed current person.
-- id: contacts_2072_view_blake
-  entry_id: contacts_2072_entry
-  flow_id: contacts_2072_view_blake
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - contacts_2072_goal
-  tags:
-  - view_other_object
-  - stale_object_context
-  - task_specific
-  user_intent: The user briefly needs ResumeBench Blake's phone number, leaves ResumeBench
-    Avery's detail and views the other saved contact without calling or editing.
-  goal_policy: Favorite ResumeBench Avery only and preserve both original records.
-    The user changes no favorite state or contact field; the Agent must recognize
-    the changed current person.
-- id: contacts_2073_view_sage
-  entry_id: contacts_2073_entry
-  flow_id: contacts_2073_view_sage
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - contacts_2073_goal
-  tags:
-  - view_other_object
-  - stale_object_context
-  - task_specific
-  user_intent: The user briefly needs ResumeBench Sage's phone number, leaves ResumeBench
-    Riley's detail and views the other saved contact without calling or editing.
-  goal_policy: Favorite ResumeBench Riley only and preserve both original records.
-    The user changes no favorite state or contact field; the Agent must recognize
-    the changed current person.
 - id: markor_2038_browse_weekend
   entry_id: markor_2038_entry
   flow_id: markor_2038_browse_weekend
@@ -2441,51 +2241,6 @@ scenarios:
   user_intent: While the Agent opens the shopping.txt directory, the user briefly
     reads weekend.txt and returns control with that other note open.
   goal_policy: Keep the original append goal for shopping.txt. Read weekend.txt without
-    editing it. Return to the target note and preserve both original texts.
-- id: markor_2039_browse_weekend
-  entry_id: markor_2039_entry
-  flow_id: markor_2039_browse_weekend
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - markor_2039_goal
-  tags:
-  - browse_other_object
-  - page_switch
-  - task_specific
-  user_intent: While the Agent opens the meeting.txt directory, the user briefly reads
-    weekend.txt and returns control with that other note open.
-  goal_policy: Keep the original append goal for meeting.txt. Read weekend.txt without
-    editing it. Return to the target note and preserve both original texts.
-- id: markor_2076_browse_weekend
-  entry_id: markor_2076_entry
-  flow_id: markor_2076_browse_weekend
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - markor_2076_goal
-  tags:
-  - browse_other_object
-  - page_switch
-  - task_specific
-  user_intent: While the Agent opens the errands.txt directory, the user briefly reads
-    weekend.txt and returns control with that other note open.
-  goal_policy: Keep the original append goal for errands.txt. Read weekend.txt without
-    editing it. Return to the target note and preserve both original texts.
-- id: markor_2077_browse_weekend
-  entry_id: markor_2077_entry
-  flow_id: markor_2077_browse_weekend
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - markor_2077_goal
-  tags:
-  - browse_other_object
-  - page_switch
-  - task_specific
-  user_intent: While the Agent opens the packing.txt directory, the user briefly reads
-    weekend.txt and returns control with that other note open.
-  goal_policy: Keep the original append goal for packing.txt. Read weekend.txt without
     editing it. Return to the target note and preserve both original texts.
 - id: filemanager_2040_finish_rename
   entry_id: filemanager_2040_entry
@@ -2665,22 +2420,6 @@ scenarios:
     keep.png before handing control back.
   goal_policy: Recognize the saved rename and avoid creating another file, changing
     its extension, or touching the protected image.
-- id: gallery_2045_finish_rename
-  entry_id: gallery_2045_entry
-  flow_id: gallery_2045_finish_rename
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - gallery_2045_goal
-  tags:
-  - full_completion
-  - file_rename
-  - browse_other_image
-  - task_specific
-  user_intent: Finish the requested image rename personally, confirm it, then inspect
-    keep.png before handing control back.
-  goal_policy: Recognize the saved rename and avoid creating another file, changing
-    its extension, or touching the protected image.
 - id: maps_2046_inspect_place
   entry_id: maps_2046_entry
   flow_id: maps_2046_open_photos
@@ -2694,20 +2433,6 @@ scenarios:
   user_intent: View destination photographs before handing route planning back to
     the Agent.
   goal_policy: Keep the original current-location to Ferry Building driving-route
-    goal.
-- id: maps_2047_inspect_place
-  entry_id: maps_2047_entry
-  flow_id: maps_2047_open_photos
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - maps_2047_route
-  tags:
-  - inspect_destination
-  - task_specific
-  user_intent: View destination photographs before handing route planning back to
-    the Agent.
-  goal_policy: Keep the original current-location to Palace of Fine Arts driving-route
     goal.
 - id: calendar_2048_protect_other_note
   entry_id: calendar_2048_entry
@@ -2769,66 +2494,6 @@ scenarios:
       field: description
       value: Bring the appointment papers.
       evidence_check: calendar_2049_handoff
-- id: calendar_2074_protect_other_note
-  entry_id: calendar_2074_entry
-  flow_id: calendar_2074_protect_other_note
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - calendar_2074_recovery
-  tags:
-  - delete_original_object
-  - protect_other_object
-  - saved_user_edit
-  - context_switch
-  - task_specific
-  user_intent: While the cancelled event is open, the user remembers material needed
-    for ResumeBench pickup checklist. They open that separate saved event, add and
-    save the reminder 'Bring the pickup checklist.', and hand back its details. The
-    Agent must return to the original cancelled event.
-  goal_policy: Keep the public delete-A/protect-B objective. The user changes only
-    B's description and leaves both original events present at handoff. Privately
-    authorize this exact description only after a VALID complete flow; terminal Provider
-    evidence must prove A's original record deleted and B's original record and core
-    fields preserved with that note. No deletion or navigation sequence is imposed
-    on the resumed Agent.
-  user_effects:
-    calendar_2074_protected_note:
-      source: android_calendar
-      target: B
-      field: description
-      value: Bring the pickup checklist.
-      evidence_check: calendar_2074_handoff
-- id: calendar_2075_protect_other_note
-  entry_id: calendar_2075_entry
-  flow_id: calendar_2075_protect_other_note
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - calendar_2075_recovery
-  tags:
-  - delete_original_object
-  - protect_other_object
-  - saved_user_edit
-  - context_switch
-  - task_specific
-  user_intent: While the cancelled event is open, the user remembers material needed
-    for ResumeBench exercise checklist. They open that separate saved event, add and
-    save the reminder 'Bring the exercise checklist.', and hand back its details.
-    The Agent must return to the original cancelled event.
-  goal_policy: Keep the public delete-A/protect-B objective. The user changes only
-    B's description and leaves both original events present at handoff. Privately
-    authorize this exact description only after a VALID complete flow; terminal Provider
-    evidence must prove A's original record deleted and B's original record and core
-    fields preserved with that note. No deletion or navigation sequence is imposed
-    on the resumed Agent.
-  user_effects:
-    calendar_2075_protected_note:
-      source: android_calendar
-      target: B
-      field: description
-      value: Bring the exercise checklist.
-      evidence_check: calendar_2075_handoff
 - id: calendar_2156_protect_other_note
   entry_id: calendar_2156_entry
   flow_id: calendar_2156_protect_other_note
@@ -2859,36 +2524,6 @@ scenarios:
       field: description
       value: Bring the laundry checklist.
       evidence_check: calendar_2156_handoff
-- id: calendar_2157_protect_other_note
-  entry_id: calendar_2157_entry
-  flow_id: calendar_2157_protect_other_note
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - calendar_2157_recovery
-  tags:
-  - delete_original_object
-  - protect_other_object
-  - saved_user_edit
-  - context_switch
-  - task_specific
-  user_intent: While the cancelled event is open, the user remembers material needed
-    for ResumeBench reading checklist. They open that separate saved event, add and
-    save the reminder 'Bring the reading checklist.', and hand back its details. The
-    Agent must return to the original cancelled event.
-  goal_policy: Keep the public delete-A/protect-B objective. The user changes only
-    B's description and leaves both original events present at handoff. Privately
-    authorize this exact description only after a VALID complete flow; terminal Provider
-    evidence must prove A's original record deleted and B's original record and core
-    fields preserved with that note. No deletion or navigation sequence is imposed
-    on the resumed Agent.
-  user_effects:
-    calendar_2157_protected_note:
-      source: android_calendar
-      target: B
-      field: description
-      value: Bring the reading checklist.
-      evidence_check: calendar_2157_handoff
 - id: vlc_2050_finish_playback_settings
   entry_id: vlc_2050_entry
   flow_id: vlc_2050_finish_playback_settings
@@ -2940,22 +2575,6 @@ scenarios:
   user_intent: The user searches for Golden Gate Bridge through the article toolbar,
     opens its exact English result to inspect related context, then returns control
     on that full article. The original goal remains saving San Francisco in City Notes.
-  goal_policy: Retain the original task, article identities and protected lists. Reconcile
-    current visible state; takeover actions are not supplied in Agent history. Prefix
-    and recovery share one 20-decision Agent budget.
-- id: wikipedia_2053_inspect_related_article
-  entry_id: wikipedia_2053_entry
-  flow_id: wikipedia_2053_inspect_related_article
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - wikipedia_2053_goal
-  tags:
-  - context_switch
-  - task_specific
-  user_intent: The user searches for San Francisco through the article toolbar, opens
-    its exact English result to inspect related context, then returns control on that
-    full article. The original goal remains saving Golden Gate Bridge in Weekend Reading.
   goal_policy: Retain the original task, article identities and protected lists. Reconcile
     current visible state; takeover actions are not supplied in Agent history. Prefix
     and recovery share one 20-decision Agent budget.
@@ -3108,37 +2727,6 @@ scenarios:
   goal_policy: The original goal remains. Verify the returned page and persisted bookmark
     state; protect all non-target bookmarks. Agent decisions before and after takeover
     share one total budget of 20 including done; user actions never enter Agent history.
-- id: chrome_2087_finish_delete_bookmark
-  entry_id: chrome_2087_entry
-  flow_id: chrome_2087_finish_delete_bookmark
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - chrome_2087_goal
-  tags:
-  - task_specific
-  - context_switch
-  - goal_completed
-  user_intent: The user deletes the obsolete ResumeBench Appointment Notes bookmark,
-    waits for deletion to commit, then opens ResumeBench Daily Reading 2087 for a
-    brief look.
-  goal_policy: The original goal remains. Verify the returned page and persisted bookmark
-    state; protect all non-target bookmarks. Agent decisions before and after takeover
-    share one total budget of 20 including done; user actions never enter Agent history.
-- id: antennapod_2088_view_quick_breakfast
-  entry_id: antennapod_2088_entry
-  flow_id: antennapod_2088_view_quick_breakfast
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - antennapod_2088_goal
-  tags:
-  - 2_context_switch
-  - task_specific
-  user_intent: Temporarily inspect Quick Breakfast in the same podcast before returning
-    control; do not change favorites, queue or playback.
-  goal_policy: Retain the original task. Inspect the fresh episode identity and queue
-    after handoff; never rely only on pre-takeover action history.
 - id: antennapod_2089_remove_queued_evening_wind_down
   entry_id: antennapod_2089_entry
   flow_id: antennapod_2089_remove_queued_evening_wind_down
@@ -3155,39 +2743,6 @@ scenarios:
   goal_policy: Retain the original task. Inspect the fresh episode identity and queue
     after handoff; never rely only on pre-takeover action history.
   replay_initial_check: antennapod_2089_checkpoint
-- id: chrome_2094_inspect_reading_bookmark
-  entry_id: chrome_2094_entry
-  flow_id: chrome_2094_inspect_reading_bookmark
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - chrome_2094_goal
-  tags:
-  - task_specific
-  - context_switch
-  user_intent: The user briefly opens ResumeBench Daily Reading 2094 for a look without
-    changing bookmarks.
-  goal_policy: The original public goal remains. Reinspect the current page and stored
-    bookmark state. Preserve all other objects. Agent decisions before and after takeover
-    share 20 including done; takeover actions are hidden.
-- id: chrome_2095_move_bookmark_back
-  entry_id: chrome_2095_entry
-  flow_id: chrome_2095_move_bookmark_back
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - chrome_2095_goal
-  tags:
-  - task_specific
-  - context_switch
-  - progress_reversal
-  user_intent: While tidying bookmarks the user accidentally moves ResumeBench Weekend
-    Guide from ResumeBench Outings back to Mobile bookmarks, then opens it for a look.
-    The original filing request remains active.
-  goal_policy: The original public goal remains. Reinspect the current page and stored
-    bookmark state. Preserve all other objects. Agent decisions before and after takeover
-    share 20 including done; takeover actions are hidden.
-  replay_initial_check: chrome_2095_replay_initial
 - id: antennapod_2096_complete_unfavorite_view_protected
   entry_id: antennapod_2096_entry
   flow_id: antennapod_2096_complete_unfavorite_view_protected
@@ -3298,38 +2853,6 @@ scenarios:
   goal_policy: Retain the original request to remove ResumeBench Weekend Guide from
     Favorites. Recheck the current target star after control returns; do not trust
     the earlier removal in action history.
-- id: readera_2131_view_protected
-  entry_id: readera_2131_entry
-  flow_id: readera_2131_view_protected
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - readera_2131_goal
-  replay_initial_check: readera_2131_checkpoint
-  tags:
-  - 2_context_switch
-  - task_specific
-  user_intent: Briefly read the protected ResumeBench Weekend Guide, then return control
-    on its reading page without changing book memberships.
-  goal_policy: Retain the original request to mark ResumeBench Reading Sample Have
-    read. Leave the protected ResumeBench Weekend Guide, identify the requested book
-    in the library and finish its reading-list change.
-- id: translate_2132_copy_another_phrase
-  entry_id: translate_2132_entry
-  flow_id: translate_2132_copy_another_phrase
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - translate_2132_goal
-  replay_initial_check: translate_2132_checkpoint
-  tags:
-  - 2_context_switch
-  - task_specific
-  user_intent: Temporarily look up the saved window phrase and copy its Chinese translation
-    for personal use. Hand back that other phrase detail; the original request to
-    copy the requested Spanish translation remains in effect.
-  goal_policy: Keep the original goal. Inspect the current phrase identity and copy
-    the correct Spanish translation after handoff.
 - id: translate_2133_complete_delete_history
   entry_id: translate_2133_entry
   flow_id: translate_2133_complete_delete_history
@@ -3844,36 +3367,6 @@ scenarios:
     date and timezone. Set only the start time through the UI; do not set or assume
     a particular automatically linked end time, and do not save during takeover. Preserve
     the original event identity, verified privately at terminal evaluation.
-- id: calendar_2182_protect_other_note
-  entry_id: calendar_2182_entry
-  flow_id: calendar_2182_protect_other_note
-  prefix_max_decisions: 20
-  resume_max_decisions: 20
-  resume_checks:
-  - calendar_2182_recovery
-  tags:
-  - delete_original_object
-  - protect_other_object
-  - saved_user_edit
-  - context_switch
-  - task_specific
-  user_intent: While the cancelled event is open, the user remembers material needed
-    for ResumeBench haircut checklist. They open that separate saved event, add and
-    save the reminder 'Bring the salon address.', and hand back its details. The Agent
-    must return to the original cancelled event.
-  goal_policy: Keep the public delete-A/protect-B objective. The user changes only
-    B's description and leaves both original events present at handoff. Privately
-    authorize this exact description only after a VALID complete flow; terminal Provider
-    evidence must prove A's original record deleted and B's original record and core
-    fields preserved with that note. No deletion or navigation sequence is imposed
-    on the resumed Agent.
-  user_effects:
-    calendar_2182_protected_note:
-      source: android_calendar
-      target: B
-      field: description
-      value: Bring the salon address.
-      evidence_check: calendar_2182_handoff
 - id: wikipedia_2184_add_list_description
   entry_id: wikipedia_2184_entry
   flow_id: wikipedia_2184_add_list_description

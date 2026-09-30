@@ -354,6 +354,26 @@ class AppiumDevice(AndroidDevice):
             raise DeviceError("drag elements must be fully visible within the current screen")
         return (x, y, x + width, y + height)
 
+    def _execute_double_tap(self, action, deadline):
+        """Keep both taps in one timed W3C sequence and one Agent decision."""
+        required = (action["interval_ms"] + 100) / 1000
+        if required > min(self.COMMAND_TIMEOUT_SECONDS, self._remaining(deadline)):
+            raise DeviceError("Remaining deadline is too short for double tap")
+        self._connect(deadline)
+        if required + action.get("wait_seconds", 0) > self._remaining(deadline):
+            raise DeviceError("Remaining deadline is too short for double tap and its wait")
+        x, y = action["coords"]
+        actions = [{"type": "pointer", "id": "resumebench_touch", "parameters": {"pointerType": "touch"},
+                    "actions": [{"type": "pointerMove", "duration": 0, "origin": "viewport", "x": x, "y": y},
+                                {"type": "pointerDown", "button": 0},
+                                {"type": "pause", "duration": 50},
+                                {"type": "pointerUp", "button": 0},
+                                {"type": "pause", "duration": action["interval_ms"]},
+                                {"type": "pointerDown", "button": 0},
+                                {"type": "pause", "duration": 50},
+                                {"type": "pointerUp", "button": 0}]}]
+        self._rpc("double_tap_gesture", lambda: self._driver.execute("actions", {"actions": actions}), deadline)
+
     def _execute_drag(self, action, deadline):
         """One W3C touch sequence shared by public and private drag actions."""
         required = (action["hold_ms"] + action["duration_ms"]) / 1000

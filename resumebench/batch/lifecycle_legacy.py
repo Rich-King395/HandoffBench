@@ -16,6 +16,7 @@ from pathlib import Path
 import sys
 
 from resumebench.core.instances import instances_for_source, source_task_id, get_instance, INSTANCE_PATH
+from resumebench.batch.diagnostics import compact_error, failure_message
 
 ROOT = Path(__file__).resolve().parents[2]
 INSTANCE_IDS = frozenset(row["task_id"] for source in (157, 2001, 2002, 2003, 2004, 2005, 2006, 2008, 2009, 2010)
@@ -175,7 +176,7 @@ def _helper_report_checks(task_id, report, desired):
             or report.get("requested_state") != desired or report.get("model_calls") != 0
             or report.get("session_cleanup", {}).get("status") != "ok"
             or ("task_id" in report and report["task_id"] != task_id)):
-        raise LifecycleError("Underlying helper did not complete the requested lifecycle state")
+        raise LifecycleError(failure_message("Underlying helper did not complete the requested lifecycle state", report))
 
 
 def _last_state(path, child):
@@ -237,7 +238,8 @@ def verify_stage(path, report, code, *, task, suite, state="baseline", phase="pr
             or report.get("task_id") != task["id"] or report.get("phase") != phase
             or report.get("requested_state") != state or report.get("helper_state") != desired
             or report.get("model_calls") != 0 or report.get("session_cleanup", {}).get("status") != "ok"):
-        raise LifecycleError("Legacy wrapper failed its lifecycle receipt contract")
+        raise LifecycleError(failure_message("Legacy wrapper failed its lifecycle receipt contract",
+                                             report, child_root=path.resolve().parent))
     if report.get("task_config") != task or report.get("checks_config") != suite["checks"].config:
         raise LifecycleError("Lifecycle configuration differs from the frozen batch context")
     if phase == "prepare" and state == "entry" and report.get("scenario_id") != suite["scenario"]["id"]:
@@ -262,7 +264,7 @@ def verify_stage(path, report, code, *, task, suite, state="baseline", phase="pr
                  else task["preparation"]["initial_check"])
         verdict = suite["checks"].check(check, observed)
         if verdict.get("status") != "true":
-            raise LifecycleError(f"Final lifecycle evidence fails {check}: {verdict}")
+            raise LifecycleError(failure_message(f"Final lifecycle evidence fails {check}", {"verification": verdict}))
         inventory = None
     if phase == "prepare":
         manifest = _contained(report.get("fixture_manifest", ""), path.parent)
@@ -335,7 +337,7 @@ def main(argv=None):
         report.update(helper_result=str(child_path), helper_sha256=hashlib.sha256(child_path.read_bytes()).hexdigest(),
                       session_cleanup=child.get("session_cleanup"), helper_exit_code=helper_code)
         if helper_code != 0:
-            raise LifecycleError("Underlying fixture helper failed; retain its logs and do not retry")
+            raise LifecycleError(failure_message("Underlying fixture helper failed; retain its logs and do not retry", child))
         _helper_report_checks(args.task_id, child, stage["helper_state"])
         if source_task_id(args.task_id) == 2002:
             from resumebench.evaluation.apps.contacts_provider import read_contacts_snapshot
@@ -356,7 +358,7 @@ def main(argv=None):
                                                state=args.state, phase=args.phase)
     except Exception as exc:
         report["passed"] = False
-        report["error"] = {"type": type(exc).__name__, "message": str(exc)}
+        report["error"] = compact_error(exc, phase=args.phase)
     report["finished_at"] = datetime.now(timezone.utc).isoformat()
     _write(output / "result.json", report)
     print(json.dumps({"directory": str(output), "passed": report["passed"], "error": report.get("error")}, ensure_ascii=False))

@@ -18,16 +18,16 @@ class ParameterInstanceTests(unittest.TestCase):
             return load_instances(path)
 
     def test_identity_and_payload_are_independent_copies(self):
-        original = get_instance(2036)
+        original = get_instance(2034)
         changed = deepcopy(original)
         changed["parameters"].clear()
-        self.assertEqual(get_instance(2036), original)
-        self.assertEqual({row["task_id"] for row in instances_for_source(2009)},
-                         {2036, 2037, 2072, 2073})
+        self.assertEqual(get_instance(2034), original)
+        self.assertEqual({row["task_id"] for row in instances_for_source(2008)},
+                         {2034, 2035, 2070, 2071})
         self.assertIsNone(get_instance(9876))
 
     def test_cross_app_duplicate_and_legacy_identity_rejected(self):
-        original = get_instance(2036)
+        original = get_instance(2034)
         for field, value in (("app", "org.wikipedia"), ("source_task_id", 2013), ("task_id", 2009),
                              ("task_id", True), ("template_id", "unknown")):
             record = deepcopy(original); record[field] = value
@@ -35,6 +35,18 @@ class ParameterInstanceTests(unittest.TestCase):
                 self.load([record])
         with self.assertRaises(InstanceError):
             self.load([original, original])
+
+    def test_retired_parameter_identity_cannot_be_registered_again(self):
+        record = get_instance(2034)
+        record["task_id"] = 2036
+        with self.assertRaisesRegex(InstanceError, "retired"):
+            self.load([record])
+        self.assertIsNone(get_instance(2036))
+        self.assertEqual(instances_for_source(2009), ())
+        metadata = instance_metadata(2036)
+        self.assertEqual(metadata["source_task_id"], 2009)
+        self.assertEqual(metadata["template_id"], "contacts.favorite_existing_contact.v1")
+        self.assertEqual(len(metadata["parameters_sha256"]), 64)
 
     def test_other_instance_storage_and_scenario_rejected(self):
         record = get_instance(2038)
@@ -55,7 +67,7 @@ class ParameterInstanceTests(unittest.TestCase):
                 tasks_config="tasks.json", output="out", python="python")
             self.assertEqual(argv[argv.index("--task-id") + 1], str(tid))
             self.assertEqual(state, "baseline")
-        for tid in (2034, 2036):
+        for tid in (2034, 2035):
             self.assertIn("instance", lifecycle_legacy.helper_path(tid).name)
         with self.assertRaises(lifecycle_apps.LifecycleError):
             lifecycle_apps.helper_path(99999)
@@ -70,7 +82,7 @@ class ParameterInstanceTests(unittest.TestCase):
                     "source_task_id": task_id, "parameters_sha256": None})
                 # Seed identities cannot be reused as child IDs, even with a
                 # valid unrelated parameter template and payload.
-                row = get_instance(2036)
+                row = get_instance(2034)
                 row["task_id"] = task_id
                 with self.assertRaises(InstanceError):
                     self.load([row])
@@ -85,15 +97,13 @@ class ParameterInstanceTests(unittest.TestCase):
 
 
 class RemainingParameterInstanceRoutingTests(unittest.TestCase):
-    def test_eight_instances_keep_their_identity_across_suite_prepare_and_references(self):
+    def test_surviving_instances_keep_their_identity_across_suite_prepare_and_references(self):
         from resumebench.agents.reference import validate_plan
         from resumebench.core.config import load_suite, _private_app_evidence_binding
         from resumebench.core.replay_checkpoint import validate_replay_checkpoint
         from resumebench.paths import CONFIG_DIR
         expected = {2134: (2110, "loop"), 2135: (2111, "loop"),
-                    2136: (2018, "gallery"), 2137: (2022, "gallery"),
-                    2138: (2028, "vlc"), 2139: (2028, "vlc"),
-                    2140: (2031, "wikipedia"), 2141: (2032, "wikipedia")}
+                    2138: (2028, "vlc"), 2140: (2031, "wikipedia")}
         normal = load_suite(CONFIG_DIR / "tasks.json", mode="no_takeover")
         takeover = load_suite(CONFIG_DIR / "tasks.json", mode="takeover",
             scenario_id=get_instance(2134)["scenario_id"], include_all_scenarios=True)

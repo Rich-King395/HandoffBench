@@ -64,6 +64,13 @@ class AutoplayPreparation(YoutubePreparer):
     def wait(self, names, *, timeout=40):
         return ("autoplay_on" if self.actual_on else "autoplay_off"), self.current()
 
+    def wait_stable_autoplay(self):
+        page = self.current()
+        for phase in ("autoplay_on", "autoplay_off"):
+            if self.checker.check(phase, page)["status"] == "true":
+                return phase, page
+        raise PreparationError("youtube_autoplay_initial_value_not_proven")
+
     def finish(self, state, requested):
         return state
 
@@ -206,7 +213,9 @@ class YoutubeInstanceTests(unittest.TestCase):
                     self.assertEqual(worker.report["autoplay_initial_check"], f'youtube_{task}_autoplay_' + ("on" if desired else "off"))
                     self.assertEqual(worker.report["autoplay_initial_verdict"]["status"], "true")
                     toggles = [a for a in worker.operations if isinstance(a, dict) and a["target"] == templates_config.TITLE_SELECTOR("Autoplay next video")]
-                    self.assertEqual(len(toggles), int(initial != desired))
+                    self.assertEqual(len(toggles), 2 if initial == desired else 1)
+                    self.assertTrue(worker.report["autoplay_persistence"]["verified"])
+                    self.assertEqual(worker.operations.count("home"), 3)
                     if task == 2061:
                         self.assertEqual(worker.report["autoplay_enabled_check"], "youtube_2061_autoplay_on")
                     else:

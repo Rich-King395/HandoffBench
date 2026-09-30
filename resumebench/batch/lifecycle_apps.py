@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 from resumebench.core.instances import instances_for_source, source_task_id, get_instance, INSTANCE_PATH
+from resumebench.batch.diagnostics import failure_message
 
 ROOT = Path(__file__).resolve().parents[2]
 INSTANCE_IDS = frozenset(row["task_id"] for source in (2012, 2013, 2015, 2143, 2016, 2017, 2018, 2022, 2023)
@@ -196,7 +197,7 @@ def validate_child(report, code, task_id, state):
             or report.get("requested_state") != state
             or report.get("session_cleanup", {}).get("status") != "ok"
             or extract_manifest(report) is None):
-        raise LifecycleError("App preparation failed or produced an inconsistent receipt")
+        raise LifecycleError(failure_message("App preparation failed or produced an inconsistent receipt", report))
     if task_id in TASKS:
         fixture = report.get("fixture", {})
         if (fixture.get("baseline_valid") is not True
@@ -251,7 +252,8 @@ def verify_stage(path, report, code, *, task, suite, state, phase):
             or report.get("scenario_id") != expected_scenario
             or report.get("session_cleanup", {}).get("status") != "ok"
             or not extract_manifest(report)):
-        raise LifecycleError("App lifecycle receipt does not match the planned stage")
+        raise LifecycleError(failure_message("App lifecycle receipt does not match the planned stage",
+                                             report, child_root=root))
     configuration = _read_inside(report.get("configuration"), root)
     if configuration != {"task": task, "checks": suite["checks"].config, "scenario": scenario}:
         raise LifecycleError("Lifecycle configuration differs from planned configuration")
@@ -268,7 +270,8 @@ def verify_stage(path, report, code, *, task, suite, state, phase):
         raise LifecycleError("Ownership manifest differs from the verified preparer")
     verdict = audit_verdict(task, suite, _read_inside(report.get("audit_state"), root), entry=effective != "baseline")
     if not verdict["passed"]:
-        raise LifecycleError("Final stored/UI evidence fails the formal lifecycle contract")
+        raise LifecycleError(failure_message("Final stored/UI evidence fails the formal lifecycle contract",
+                                             {"audit": verdict}))
     if phase == "cleanup" and report.get("baseline_restored") is not True:
         raise LifecycleError("Cleanup did not restore the baseline")
     return {"status": "true", "check": verdict["check"], "fixture_manifest": extract_manifest(report),

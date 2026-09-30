@@ -167,7 +167,7 @@ class OnlineLifecycleTests(unittest.TestCase):
 
     def test_failed_helper_reports_original_error_before_missing_receipt(self):
         report = {"passed": False, "task_id": 2054,
-                  "error": {"type": "DeviceError", "message": "private UI input must remain local"}}
+                  "error": {"type": "DeviceError", "message": "guest session unavailable; api_key=offline-fixture-secret"}}
         path = self.directory / "original-result.json"
         with self.assertRaises(online.LifecycleError) as caught:
             online.verify_stage(path, report, 1, task=self.task, suite=self.suite)
@@ -175,7 +175,9 @@ class OnlineLifecycleTests(unittest.TestCase):
         self.assertIn("task_id=2054", message)
         self.assertIn("error.type=DeviceError", message)
         self.assertIn(str(path.resolve()), message)
-        self.assertNotIn(report["error"]["message"], message)
+        self.assertIn("guest session unavailable", message)
+        self.assertNotIn("offline-fixture-secret", message)
+        self.assertLessEqual(len(message), 2000)
         self.assertNotIn("receipt does not match", message)
 
     def test_error_is_rejected_even_with_a_valid_looking_success_receipt(self):

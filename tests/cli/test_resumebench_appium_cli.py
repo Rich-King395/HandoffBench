@@ -66,6 +66,7 @@ class AppiumCliTests(unittest.TestCase):
     def invoke(self, *arguments, forbid_agent=False, default_output=False):
         args = self.parser.parse_args([
             "--task-id-space", "legacy", "--device", "fake-emulator", "--adb", "/not/a/real/adb",
+            "--save-details",
             *([] if default_output else ["--output-dir", str(self.directory / "runs")]), *arguments])
         original_import = builtins.__import__
 
@@ -110,7 +111,7 @@ class AppiumCliTests(unittest.TestCase):
             stack.enter_context(redirect_stderr(self.stderr))
             return cli.main(args, self.parser)
 
-    def test_default_multi_task_command_shares_one_named_experiment_directory(self):
+    def test_detailed_multi_task_command_shares_one_named_experiment_directory(self):
         self.assertEqual(self.invoke("--mode", "no_takeover", "--start-id", "157", "--end-id", "2001",
                                      default_output=True), 0)
         calls = self.runner.call_args_list
@@ -135,7 +136,7 @@ class AppiumCliTests(unittest.TestCase):
         self.assertNotIn(experiment, next_parents)
         self.assertTrue(all(path.read_bytes() == original for path, original in retained.items()))
 
-    def test_default_single_task_directory_uses_selected_provider_and_mode(self):
+    def test_detailed_single_task_directory_uses_selected_provider_and_mode(self):
         for provider, mode, extra in (
             ("qwen", "no_takeover", ["--start-id", "2001", "--end-id", "2001"]),
             ("deepseek", "no_takeover", ["--start-id", "2001", "--end-id", "2001"]),
@@ -159,7 +160,7 @@ class AppiumCliTests(unittest.TestCase):
                 self.assertTrue(experiment.name.startswith(f"no_model_{mode_label}_1tasks_"), experiment.name)
                 self.assertIsNone(self.runner.call_args.kwargs["agent"])
 
-    def test_explicit_output_remains_the_immediate_parent_of_each_task_run(self):
+    def test_detailed_explicit_output_remains_the_immediate_parent_of_each_task_run(self):
         with patch.object(cli, "experiment_name", side_effect=AssertionError("Explicit output must not add a group")):
             self.assertEqual(self.invoke("--mode", "no_takeover", "--start-id", "157", "--end-id", "2001"), 0)
         directories = [call.kwargs["run_dir"] for call in self.runner.call_args_list]

@@ -20,7 +20,8 @@ from urllib.request import Request, urlopen
 
 from resumebench.environments.baseline import (INTEGRITY_SCOPE, PACKAGES, RAM_PAYLOAD_NAMES,
     VERIFICATION, CATALOG_PROFILES, ONLINE_PROFILES, BROWSER_PODCAST_PROFILES,
-    READING_TRANSLATION_PROFILES, HABIT_WEATHER_PROFILES, BaselineError, _name, profile_contract,
+    READING_TRANSLATION_PROFILES, HABIT_WEATHER_PROFILES, FULL_SUITE_PROFILES,
+    full_suite_component_for_task, BaselineError, _name, profile_contract,
     validate_baseline, write_baseline)
 
 
@@ -115,6 +116,23 @@ class _Controller:
         self.operations = []
         self.profile = profile
         self.profile_contract = profile_contract(profile)
+        self.set_task_context(None)
+
+    def set_task_context(self, task_id=None):
+        """Bind the next restore to a legacy task without changing the baseline."""
+        if task_id is not None and (type(task_id) is not int
+                or task_id not in self.profile_contract["allowed_task_ids"]):
+            raise BaselineError("Requested task context is outside the accepted baseline profile")
+        component = self.profile
+        if self.profile in FULL_SUITE_PROFILES:
+            component = (full_suite_component_for_task(task_id) if task_id is not None
+                         else self.profile_contract["verification"]["default_component"])
+        self._task_context = {"task_id": task_id, "component": component}
+        return self.task_context
+
+    @property
+    def task_context(self):
+        return dict(self._task_context)
 
     def normalize_catalog_environment(self):
         """Set only declared clock/location inputs outside task execution.
@@ -124,6 +142,9 @@ class _Controller:
         explicitly establishes that clock before verification and preparation.
         Business records, app settings and TLS validation are not repaired here.
         """
+        if self.profile in FULL_SUITE_PROFILES:
+            from resumebench.environments.full_suite_verification import normalize_component
+            return normalize_component(self)
         if self.profile in (*ONLINE_PROFILES, *BROWSER_PODCAST_PROFILES, *HABIT_WEATHER_PROFILES):
             from resumebench.environments.online_verification import normalize_online_clock
             return normalize_online_clock(self)
@@ -361,6 +382,9 @@ fi
         return {"passed": True, "source": "clock_device_protected_preferences", "markers": markers}
 
     def verify_public_baseline(self, output):
+        if self.profile in FULL_SUITE_PROFILES:
+            from resumebench.environments.full_suite_verification import verify_full_suite_baseline
+            return verify_full_suite_baseline(self, output)
         if self.profile in HABIT_WEATHER_PROFILES:
             from resumebench.environments.habit_weather_verification import verify_habit_weather_baseline
             return verify_habit_weather_baseline(self, output)
@@ -480,6 +504,9 @@ fi
         restore. This only establishes that the new instrumentation connection
         responds on the calibrated display; it makes no business-state claim.
         """
+        if self.profile in FULL_SUITE_PROFILES:
+            from resumebench.environments.full_suite_verification import verify_full_suite_runtime
+            return verify_full_suite_runtime(self, output)
         from resumebench.devices.appium import AppiumDevice
         output = Path(output); output.mkdir(parents=True, exist_ok=False)
         factory = self.device_factory or AppiumDevice
@@ -526,12 +553,13 @@ fi
 
 class SnapshotBackend(_Controller):
     def __init__(self, manifest, *, adb_path, appium_url, timeout=180,
-                 transport=None, http=None, device_factory=None, lock_fd=None):
+                 transport=None, http=None, device_factory=None, lock_fd=None, task_id=None):
         self.manifest = validate_baseline(manifest)
         super().__init__(serial=manifest["device_serial"], adb_path=adb_path, appium_url=appium_url,
             avd_dir=manifest["avd_dir"], emulator_binary=manifest["emulator_binary"], timeout=timeout,
             transport=transport, http=http, device_factory=device_factory, lock_fd=lock_fd,
             profile=manifest.get("profile", "pilot_v1"))
+        self.set_task_context(task_id)
 
     def restore(self, output_dir, *, verification_level="full"):
         if not isinstance(verification_level, str) or verification_level not in {"light", "full"}:
@@ -542,6 +570,8 @@ class SnapshotBackend(_Controller):
                   "baseline_id": self.manifest["baseline_id"], "device_serial": self.serial,
                   "snapshot_name": self.manifest["snapshot_name"], "verification_level": verification_level,
                   "model_calls": 0, "started_at": _now()}
+        if self.profile in FULL_SUITE_PROFILES:
+            report["task_context"] = self.task_context
         try:
             if self.identity() != self.manifest["identity"]:
                 raise SnapshotError("AVD, system image, config or emulator version differs from the immutable baseline")
@@ -555,7 +585,7 @@ class SnapshotBackend(_Controller):
             if self.identity() != self.manifest["identity"]:
                 raise SnapshotError("Restored device identity differs from the recorded baseline")
             report["restored_identity_verified"] = True
-            if self.profile in (*CATALOG_PROFILES, *ONLINE_PROFILES, *BROWSER_PODCAST_PROFILES, *HABIT_WEATHER_PROFILES):
+            if self.profile in (*CATALOG_PROFILES, *ONLINE_PROFILES, *BROWSER_PODCAST_PROFILES, *HABIT_WEATHER_PROFILES, *FULL_SUITE_PROFILES):
                 report["normalization"] = self.normalize_catalog_environment()
             verifier = self.verify_public_baseline if verification_level == "full" else self.verify_runtime_ready
             report["verification"] = verifier(output / "verification")
@@ -661,6 +691,15 @@ printf 'RB_INCIDENT_STORAGE:entries:%s\n' "$rb_count"
         else:
             (output / "screen.png").write_bytes(shot)
             report["evidence"]["screenshot"] = str(output / "screen.png")
+        if self.profile in FULL_SUITE_PROFILES:
+            # Incident capture can precede recovery of an interrupted prior
+            # trial; the next requested task is not evidence of its app owner.
+            report.update(passed=False, status="partial", finished_at=_now(),
+                          all_attempted_reads_succeeded=not report["errors"])
+            report["coverage"] = {"profile": self.profile, "complete": False,
+                "scope": "screenshot_only_not_full_suite_business_state"}
+            _write(output / "result.json", report)
+            return report
         if self.profile in HABIT_WEATHER_PROFILES:
             from resumebench.environments.habit_weather_verification import read_business_inventory
             try:
@@ -776,7 +815,7 @@ def create_baseline(*, device, baseline_id, snapshot_name, output, avd_dir, adb_
         if re.search(r"(?<![A-Za-z0-9_.-])" + re.escape(snapshot_name) + r"(?![A-Za-z0-9_.-])", listing):
             raise BaselineError("Emulator already has a snapshot with this name")
         controller.close_sessions()
-        if profile in (*CATALOG_PROFILES, *ONLINE_PROFILES, *BROWSER_PODCAST_PROFILES, *HABIT_WEATHER_PROFILES):
+        if profile in (*CATALOG_PROFILES, *ONLINE_PROFILES, *BROWSER_PODCAST_PROFILES, *HABIT_WEATHER_PROFILES, *FULL_SUITE_PROFILES):
             receipt["normalization"] = controller.normalize_catalog_environment()
         receipt["verification"] = controller.verify_public_baseline(evidence / "verification")
         if controller.sessions():

@@ -174,7 +174,7 @@ class AntennaPodInverseInstanceTests(unittest.TestCase):
                     unified_reference(2092, mode, record=record)
                 if mode=='takeover':
                     self.assertEqual(plan['scenario_id'], record['scenario_id'])
-        for tid in (2084, 2085, 2088, 2089, 2092, 2093):
+        for tid in (2084, 2085, 2089, 2092, 2093):
             for mode in ('no_takeover', 'takeover'):
                 path = ROOT/f'scripts/antennapod/reference/{tid}-{mode}.json'
                 self.assertEqual(unified_reference(tid, mode), json.loads(path.read_text()))

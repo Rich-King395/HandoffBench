@@ -25,7 +25,7 @@ class SimpleOperationSeedTests(unittest.TestCase):
                 self.assertIsNone(get_instance(tid))
                 self.assertEqual(instance_metadata(tid), {
                     'template_id': template, 'source_task_id': tid, 'parameters_sha256': None})
-                row = get_instance(2036)
+                row = get_instance(2034)
                 row['task_id'] = tid
                 with tempfile.TemporaryDirectory() as directory:
                     path = Path(directory) / 'instances.json'

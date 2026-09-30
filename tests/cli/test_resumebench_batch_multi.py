@@ -29,7 +29,7 @@ class MultiPlanTests(unittest.TestCase):
         self.addCleanup(guard.stop)
 
     def plan(self, *args):
-        return batch.build_plan(batch.parser().parse_args(["--task-id-space", "legacy"] + self.base + list(args)))
+        return batch.build_plan(batch.parser().parse_args(["--save-details", "--task-id-space", "legacy"] + self.base + list(args)))
 
     def test_parameter_binding_freezes_declared_values_and_rejects_racing_metadata(self):
         record, metadata = get_instance(2038), instance_metadata(2038)
@@ -59,14 +59,17 @@ class MultiPlanTests(unittest.TestCase):
         self.assertNotEqual(plan["trials"][1]["instance"]["template_id"], "mutated")
 
     def snapshot_plan(self, *args):
-        # These legacy-catalog coverage tests intentionally exercise all tasks
-        # accepted by v4, not new online tasks belonging to another baseline.
+        # Exercise currently registered tasks covered by the historical v4
+        # baseline; its original admission scope stays immutable after retirement.
         # Never widen a historical immutable baseline just to keep --all valid.
         args = list(args)
         if "--all" in args:
             from resumebench.environments.baseline import CATALOG_V4_TASK_IDS
             position = args.index("--all")
-            args[position:position + 1] = ["--tasks", *map(str, CATALOG_V4_TASK_IDS)]
+            registered = {task["id"] for task in json.loads(
+                (ROOT / "resumebench/configs/tasks.json").read_text())["tasks"]}
+            active_catalog = [task_id for task_id in CATALOG_V4_TASK_IDS if task_id in registered]
+            args[position:position + 1] = ["--tasks", *map(str, active_catalog)]
         manifest = baseline_file(self.root, profile="catalog_v4")
         return self.plan(*args, "--device", "emulator-5998", "--environment-baseline", str(manifest))
 
@@ -94,15 +97,16 @@ class MultiPlanTests(unittest.TestCase):
         for trial in plan["trials"]:
             self.assertEqual(set(trial["stages"]), {"prepare", "run", "cleanup"})
 
-    def test_catalog_v4_tasks_have_one_normal_and_all_58_legacy_scenarios(self):
-        plan, contexts = self.snapshot_plan("--all")
-        self.assertEqual(len(plan["task_ids"]), 54)
-        self.assertEqual(len(plan["trials"]), 112)
+    def test_active_catalog_v4_tasks_have_one_normal_and_all_52_scenarios(self):
+        plan, contexts = self.snapshot_plan("--all", "--scenario-policy", "all")
+        self.assertEqual(len(plan["environment"]["baseline"]["allowed_task_ids"]), 54)
+        self.assertEqual(len(plan["task_ids"]), 48)
+        self.assertEqual(len(plan["trials"]), 100)
         normal = [t for t in plan["trials"] if t["mode"] == "no_takeover"]
         takeover = [t for t in plan["trials"] if t["mode"] == "takeover"]
-        self.assertEqual(len(normal), 54)
-        self.assertEqual(len(takeover), 58)
-        self.assertEqual(len({t["scenario_id"] for t in takeover}), 58)
+        self.assertEqual(len(normal), 48)
+        self.assertEqual(len(takeover), 52)
+        self.assertEqual(len({t["scenario_id"] for t in takeover}), 52)
         self.assertEqual(len({t["app"] for t in normal}), 10)
         for trial in plan["trials"]:
             self.assertEqual(trial["budgets"]["task"], 20)
@@ -112,19 +116,19 @@ class MultiPlanTests(unittest.TestCase):
 
     def test_all_task_repetitions_keep_one_normal_per_task_and_one_per_scene(self):
         self.base = self.base[:2]  # Exercise the default location with --all.
-        plan, _ = self.snapshot_plan("--all", "--repetitions", "2")
+        plan, _ = self.snapshot_plan("--all", "--scenario-policy", "all", "--repetitions", "2")
         self.assertEqual(Path(plan["directory"]), ROOT / "results" /
-                         f'qwen_no_takeover+takeover_54tasks_{plan["batch_id"]}')
-        self.assertEqual(len(plan["task_ids"]), 54)
-        self.assertEqual(len(plan["trials"]), 224)
-        self.assertEqual(sum(t["mode"] == "no_takeover" for t in plan["trials"]), 108)
-        self.assertEqual(sum(t["mode"] == "takeover" for t in plan["trials"]), 116)
-        self.assertEqual(len({t["id"] for t in plan["trials"]}), 224)
+                         f'qwen_no_takeover+takeover_48tasks_{plan["batch_id"]}')
+        self.assertEqual(len(plan["task_ids"]), 48)
+        self.assertEqual(len(plan["trials"]), 200)
+        self.assertEqual(sum(t["mode"] == "no_takeover" for t in plan["trials"]), 96)
+        self.assertEqual(sum(t["mode"] == "takeover" for t in plan["trials"]), 104)
+        self.assertEqual(len({t["id"] for t in plan["trials"]}), 200)
         self.assertFalse(Path(plan["directory"]).exists())
 
     def test_default_name_counts_tasks_not_scenarios_or_repetitions(self):
-        args = batch.parser().parse_args(["--task-id-space", "legacy"] + self.base[:2] + ["--tasks", "2004", "2006", "--agent", "deepseek",
-            "--modes", "replay", "takeover", "no_takeover", "--repetitions", "3"])
+        args = batch.parser().parse_args(["--save-details", "--task-id-space", "legacy"] + self.base[:2] + ["--tasks", "2004", "2006", "--agent", "deepseek",
+            "--modes", "replay", "takeover", "no_takeover", "--repetitions", "3", "--scenario-policy", "all"])
         with patch.object(Path, "mkdir", side_effect=AssertionError("Planning created a directory")):
             plan, _ = batch.build_plan(args)
         directory = ROOT / "results" / f'deepseek_no_takeover+takeover+replay_2tasks_{plan["batch_id"]}'
@@ -152,10 +156,12 @@ class MultiPlanTests(unittest.TestCase):
     def test_first_scene_and_repetitions_do_not_multiply_normal_by_scene(self):
         plan, _ = self.plan("--tasks", "2004", "2006", "--repetitions", "2")
         self.assertEqual(Path(plan["directory"]), self.root / "batch")
-        self.assertEqual(len(plan["trials"]), 12)
+        self.assertEqual(len(plan["trials"]), 8)
+        self.assertEqual(plan["scenario_policy"], "first")
         self.assertEqual(sum(t["mode"] == "no_takeover" for t in plan["trials"]), 4)
+        self.assertEqual(sum(t["mode"] == "takeover" for t in plan["trials"]), 4)
         first, _ = self.snapshot_plan("--all", "--scenario-policy", "first")
-        self.assertEqual(len(first["trials"]), 108)
+        self.assertEqual(len(first["trials"]), 96)
         outputs = [s["output"] for t in plan["trials"] for s in t["stages"].values()]
         self.assertEqual(len(outputs), len(set(outputs)))
 
@@ -167,8 +173,8 @@ class MultiPlanTests(unittest.TestCase):
         self.assertEqual(trial["prepare_state"], "entry")
         self.assertIn("--replay-takeover", trial["stages"]["run"]["argv"])
         self.assertEqual(trial["takeover_type"], ["6_progress_rollback"])
-        all_replay, _ = self.snapshot_plan("--all", "--modes", "replay")
-        self.assertEqual(len(all_replay["trials"]), 58)
+        all_replay, _ = self.snapshot_plan("--all", "--modes", "replay", "--scenario-policy", "all")
+        self.assertEqual(len(all_replay["trials"]), 52)
 
     def test_unknown_or_incompatible_selections_refuse_before_execution(self):
         for args in (("--tasks", "9999"), ("--tasks", "2008", "2008"),
@@ -273,6 +279,7 @@ class MultiLifecycleTests(unittest.TestCase):
         def failed(trial, phase, report, config, directory):
             if trial["task_id"] == 2008 and trial["mode"] == "no_takeover":
                 report.update(agent_done=False, termination_reason="budget_exhausted", task_success=False)
+                report["counts"]["decisions"]["task"] = trial["budgets"]["task"]
                 return 1
             return 0
         code, summary, seen, _ = self.execute_multi(failed)

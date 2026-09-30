@@ -2,11 +2,17 @@
 
 本目录实现 ResumeBench 的任务执行、用户接管、设备通信、评分和模型适配。新用户从[根 README](../README.md)和[干净安装指南](docs/guides/CLEAN_INSTALL.md)开始；正式根入口是 [main.py](../main.py)。
 
-当前注册 **18 App、70 个操作模板、201 个任务实例、205 个接管场景**。Qwen、DeepSeek、UI-Voyager 已接入；具体设备验收和模型结果按 [CAPABILITIES.md](../CAPABILITIES.md) 中的版本与范围理解，不从注册或接入状态推导全库成绩。
+当前注册 **18 App、70 个操作模板、177 个任务实例、181 个接管场景**。Qwen、DeepSeek、OpenAI、Claude、UI-Voyager、PhoneBuddy、GUI-Owl-1.5-4B 已接入；具体设备验收和模型结果按 [CAPABILITIES.md](../CAPABILITIES.md) 中的版本与范围理解，不从注册或接入状态推导全库成绩。
+
+**2026-09-26 已移除24个重复参数实例及对应接管，当前为18 App／70模板／177实例／181场景，参数记录107条。** 公共编号保留1–201中的空缺，已退役编号不复用；`--all`只选177个有效实例。此前扩展批次和201实例模型结果保留原范围，不能作为当前177实例的新实验结果。 见[精简记录](docs/guides/TASK_PRUNING_PLAN.md)。
+
+OpenAI（GPT-5.6 Luna）与Claude（Haiku 4.5）已完成接口和离线验证。2026-09-27 OpenAI通过用户指定中转完成文本和合成图片请求，动作解析及坐标映射通过；Claude本机覆盖Opus4.6的Messages和直接Chat Completions生成请求均返回504，默认Haiku尚未实测；两者均无真实Android任务验收。密钥及运行方式见[接入指南](docs/agents/OPENAI_CLAUDE.md)。
+
+通用模型Qwen／DeepSeek／OpenAI／Claude使用[统一英文GUI框架](docs/agents/GENERIC_GUI.md)（`generic_gui_v2`：当前截图＋本任务全部自身动作文字历史），专用GUI Agent保留原生协议；新旧版本成绩分开解释。
 
 ## 执行入口
 
-正式 CLI 默认使用固定实例编号 **1–201**；例如 `--tasks 1 2` 选择 Maps 与 Clock。准备器、配置中的 `task_id` 和历史结果保留稳定 ID；旧编号命令添加 `--task-id-space legacy`。[编号约定与完整映射](docs/guides/INSTANCE_NUMBERING.md)。
+正式 CLI 使用固定编号 **1–201** 中177个有效编号（24个已退役编号报错）；例如 `--tasks 1 2` 选择 Maps 与 Clock。准备器、配置中的 `task_id` 和历史结果保留稳定 ID；旧编号命令添加 `--task-id-space legacy`。[编号约定与完整映射](docs/guides/INSTANCE_NUMBERING.md)。
 
 所有命令从仓库根目录执行，使用已安装根 `requirements.txt` 的 Python：
 
@@ -18,9 +24,11 @@ python scripts/run_resumebench_batch.py --task-id-space legacy --help
 python scripts/manage_resumebench_environment.py --help
 ```
 
-`--mode no_takeover|takeover` 显式必填；`--agent qwen|deepseek|ui_voyager` 默认选 Qwen。每次任务最多20次 Agent 决策，接管前后共享总额度，`done` 也计步。模型运行默认在 `results/` 创建独立目录；`--output-dir` 可修改输出位置。上述接管校验只选择 Clock 2001 场景；离线校验不访问设备或模型，也不证明设备验收通过。
+`--mode no_takeover|takeover` 显式必填；`--agent qwen|deepseek|openai|claude|ui_voyager|phonebuddy|gui_owl|holo` 默认选 Qwen。每次任务最多20次 Agent 决策，接管前后共享总额度，`done` 也计步。模型运行默认在 `results/` 创建独立目录，只保存计划、摘要、指标、逐试验 CSV 和简洁报告五个文件；`--save-details` 保留原始截图／轨迹／日志，`--output-dir` 修改输出位置。直接 `main.py` 的设备预检及接管重放仍保留详细工程证据。上述接管校验只选择 Clock 2001 场景；离线校验不访问设备或模型，也不证明设备验收通过。
 
 当前五类接管及兼容标签见[接管设计规范](docs/guides/TAKEOVER_TYPES.md)。纯暂停不在范围内，历史编号2–6及 `3_or_4_progress_assistance` 保留。接管动作与私有评分证据不进入 Agent 观察或动作历史。
+
+默认模型实验的原始证据临时写入 `.runtime/result-work/`，在评分／错误核验、结果持久写入及适用的 journal 封存转换完成后回收；持久化失败或未封存的中断会保留所需证据。环境恢复所需的少量运行状态和旧路径 fixture 归属记录继续保留。完整分组及评分分母不因简洁输出改变；结果中分别报告总时长、环境恢复、准备、Agent 控制、接管及 Runner 全程，缺失计时保持空值。详情见[结果说明](../results/README.md)。
 
 ## 正式配置
 
@@ -33,7 +41,8 @@ python scripts/manage_resumebench_environment.py --help
 | [configs/locators.yaml](configs/locators.yaml) | Appium 控件定位器 |
 | [configs/checks.yaml](configs/checks.yaml) | 初态、入口、交还、目标成功与恢复判据 |
 | [configs/recipes.yaml](configs/recipes.yaml) | 批测准备、归属、恢复及场景选择 |
-| [configs/instances.json](configs/instances.json) | 131 条参数实例声明及其源模板、参数和任务身份 |
+| [configs/instances.json](configs/instances.json) | 107 条参数实例声明及其源模板、参数和任务身份 |
+| [configs/retired_instances.json](configs/retired_instances.json) | 24个已退役实例的固定编号、原模板／场景及参数摘要；阻止再次注册，不属于执行目录 |
 | [configs/suite_bindings.json](configs/suite_bindings.json) | 参数声明与派生配置的语义绑定，加载时检测失配 |
 | [schemas/](schemas/) | 私有业务证据的固定结构和白名单；不是任务注册文件格式的总定义 |
 
@@ -45,7 +54,7 @@ python scripts/manage_resumebench_environment.py --help
 | --- | --- |
 | [cli.py](cli.py)、[paths.py](paths.py) | CLI 参数、运行分派与资源定位 |
 | [core/](core/) | 配置加载、运行循环、共享预算、接管与用户变更 |
-| [agents/](agents/) | Qwen、DeepSeek、UI-Voyager 的单次决策适配及无模型参考 Agent |
+| [agents/](agents/) | Qwen、DeepSeek、OpenAI、Claude、UI-Voyager、PhoneBuddy、GUI-Owl-1.5-4B 的单次决策适配及无模型参考 Agent |
 | [models/](models/) | 模型 API 客户端、模型设置与提示词 |
 | [devices/](devices/) | Android/Appium 观察、动作、控件定位与基础取证 |
 | [evaluation/](evaluation/) | 私有评分解释、UI 绑定与公共评分机制 |
@@ -62,7 +71,7 @@ python scripts/manage_resumebench_environment.py --help
 | App 初态、fixture、恢复与确定性参考计划 | [scripts/README.md](../scripts/README.md) 及 `scripts/<app>/` |
 | 批测与五个环境分区 | [BATCH.md](docs/guides/BATCH.md)、[ENVIRONMENT_RESET.md](docs/guides/ENVIRONMENT_RESET.md) |
 | 任务与参数实例验收 | [TASK_ACCEPTANCE.md](docs/guides/TASK_ACCEPTANCE.md)、[REFERENCE.md](docs/guides/REFERENCE.md)、[ReadEra／Translate新参数实例](docs/guides/READING_TRANSLATION_OPERATION_INSTANCES.md)、[四个简单操作模板](docs/guides/SIMPLE_OPERATION_TEMPLATES.md)、[接管分布首批12参数实例](docs/guides/TAKEOVER_BALANCE_BATCH1.md)、[第三批12成熟参数实例](docs/guides/TAKEOVER_BALANCE_BATCH3.md)、[第四批12成熟参数实例](docs/guides/TAKEOVER_BALANCE_BATCH4.md)、[第五批14成熟参数实例](docs/guides/TAKEOVER_BALANCE_BATCH5.md) |
-| 模型适配 | [DeepSeek](docs/agents/DEEPSEEK.md)、[UI-Voyager](docs/agents/UI_VOYAGER.md) |
+| 模型适配 | [DeepSeek](docs/agents/DEEPSEEK.md)、[UI-Voyager](docs/agents/UI_VOYAGER.md)、[PhoneBuddy](docs/agents/PHONEBUDDY.md)、[GUI-Owl](docs/agents/GUI_OWL.md) |
 | App 专属任务说明 | [docs/apps/](docs/apps/) |
 | 后续简单任务扩展 | [EXPANSION_PLAN.md](docs/guides/EXPANSION_PLAN.md) |
 | 离线测试 | [tests/README.md](../tests/README.md) |
@@ -70,7 +79,7 @@ python scripts/manage_resumebench_environment.py --help
 
 任何 App、任务、接管、模型或验收状态变化，都须同步[能力清单](../CAPABILITIES.md)和受影响的 README 摘要。新任务优先采用单 App、单一主要目标、短流程；维护约定见 [AGENTS.md](../AGENTS.md)和[贡献说明](../CONTRIBUTING.md)。
 
-当前批测按131个本地、16个在线、16个浏览器／播客、16个阅读／翻译、22个习惯／天气实例分区；全量两模式每轮计划406次（201普通＋205接管），两轮812次，`--scenario-policy first`为402次。新增2187–2200十四个成熟参数实例已注册，设备工程参考验收28/28通过，真实模型未测。两组共28条普通／接管完整无模型参考全部通过，14个接管均VALID且任务、恢复成功；实际4–9次决策（含done），遵守共享20次预算。28个独立恢复代次、28份封存及3252份唯一证据文件已核验；接管期间Agent事件0、模型API调用0、独立重放0、末尾reset 0。Markor增加2例、Wikipedia增加4例、Tasks.org增加4例、Loop增加4例，复用4个源操作模板；当前18 App／70模板／201实例／205场景、131条参数记录。部分完成增加6例、附加修改增加8例，两类均达到40个带标签场景。catalog-v13与habit-weather-v7公共环境晋级均已通过，分别准入131个本地实例和22个习惯／天气实例；35份旧manifest保持，80项基线定向离线测试通过。公共基线晋级与任务参考验收分别记录，见[第五批指南](docs/guides/TAKEOVER_BALANCE_BATCH5.md)。
+当前批测有效范围为113个本地、16个在线、12个浏览器／播客、14个阅读／翻译、22个习惯／天气实例；默认 `--scenario-policy first` 选择每个 recipe 的首场景，两模式每轮354次（177普通＋177接管），两轮708次；四个单模式全库批次各177次、总708次。181个场景仍注册，4个额外场景默认不执行；显式 `--scenario-policy all` 为358次（177普通＋181接管），也可用 `--scenarios` 指定场景。旧基线manifest的历史准入不改写。历史批2187–2200十四个成熟参数实例已注册，设备工程参考验收28/28通过，真实模型未测。两组共28条普通／接管完整无模型参考全部通过，14个接管均VALID且任务、恢复成功；实际4–9次决策（含done），遵守共享20次预算。28个独立恢复代次、28份封存及3252份唯一证据文件已核验；接管期间Agent事件0、模型API调用0、独立重放0、末尾reset 0。Markor增加2例、Wikipedia增加4例、Tasks.org增加4例、Loop增加4例，复用4个源操作模板；该批结束时18 App／70模板／201实例／205场景、131条参数记录。部分完成增加6例、附加修改增加8例，两类均达到40个带标签场景。catalog-v13与habit-weather-v7公共环境晋级均已通过，分别准入131个本地实例和22个习惯／天气实例；35份旧manifest保持，80项基线定向离线测试通过。公共基线晋级与任务参考验收分别记录，见[第五批指南](docs/guides/TAKEOVER_BALANCE_BATCH5.md)。
 
 历史批2175–2186十二个成熟参数实例已注册，设备工程参考验收24/24通过，真实模型未测；Contacts5例、Calendar3例、Clock1例、Wikipedia3例，复用7个源操作模板。reference-v2的24条完整两模式无模型参考均通过，12个有效接管均恢复成功，模型调用与独立重放均为0。新catalog-v12公共环境晋级已通过、准入121例，34份旧基线保持；基线通过不等于新任务参考通过，见[第四批指南](docs/guides/TAKEOVER_BALANCE_BATCH4.md)。
 

@@ -9,7 +9,7 @@ from unittest.mock import Mock
 import yaml
 
 from resumebench.agents.reference import validate_plan
-from resumebench.core.instances import instances_for_source
+from resumebench.core.instances import get_instance
 from resumebench.evaluation.apps.contacts_set_checks import evaluate_contacts_set
 from resumebench.evaluation.apps.contacts_provider import TABLES, COUNTS
 from scripts.contacts import instance_config, prepare_contacts_2009 as prep
@@ -43,7 +43,11 @@ def provider_state(record, target_starred=0, protected_starred=0):
 class ContactsInstanceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.records = instances_for_source(2009)
+        # Explicit historical inputs preserve parameter/provider isolation coverage.
+        # The active catalog no longer registers these favorite-contact variants.
+        fixture = json.loads((PROJECT_ROOT / "tests/fixtures/retired-parameter-rendering.json").read_text())
+        cls.records = tuple(fixture[str(tid)] for tid in (2036, 2037))
+        assert all(get_instance(row["task_id"]) is None for row in cls.records)
         cls.base = base_config()
         cls.fragment = instance_config.build(cls.base, cls.records)
 

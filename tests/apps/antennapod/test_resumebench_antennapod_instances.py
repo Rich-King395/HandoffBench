@@ -17,7 +17,7 @@ from scripts.antennapod.configuration import reference, fragment
 from scripts.antennapod.instance_config import build, reference_plan
 from scripts.antennapod.fixture import restore_operations, FixtureError
 from tests.apps.antennapod.test_resumebench_antennapod_evidence import (
-    empty, seeded, favorite, queued, verdict,
+    empty, seeded, queued, verdict,
 )
 
 ROOT=Path(__file__).resolve().parents[3]
@@ -25,8 +25,7 @@ ROOT=Path(__file__).resolve().parents[3]
 
 class AntennaPodInstanceTests(unittest.TestCase):
     def test_registered_contract_preserves_real_id_and_rejects_unregistered(self):
-        for tid,source,target,protected in ((2088,2084,'Morning Walk','Quick Breakfast'),
-                                           (2089,2085,'Evening Wind Down','Reading Break')):
+        for tid,source,target,protected in ((2089,2085,'Evening Wind Down','Reading Break'),):
             with self.subTest(task=tid):
                 spec=contract(tid)
                 self.assertEqual(operation_task_id(tid),source)
@@ -37,25 +36,25 @@ class AntennaPodInstanceTests(unittest.TestCase):
         for value in (True,'2088',299999):
             with self.assertRaises(ValueError):
                 contract(value)
-        with patch('resumebench.schemas.antennapod.get_instance',return_value=None):
-            with self.assertRaises(ValueError):
-                contract(2088)
+        self.assertIsNone(get_instance(2088))
+        with self.assertRaises(ValueError):
+            contract(2088)
 
     def test_parameter_contract_rejects_ambiguous_or_unowned_values(self):
-        good=get_instance(2088)
+        good=get_instance(2089)
         variants=[]
-        for key,value in (('target_title',"User's Episode"),('protected_title','Morning Walk'),
+        for key,value in (('target_title',"User's Episode"),('protected_title','Evening Wind Down'),
                           ('feed_url','http://unowned.invalid/feed'),
                           ('proposed_scenario_id','antennapod_2089_wrong')):
             bad=deepcopy(good);bad['parameters'][key]=value;variants.append(bad)
-        bad=deepcopy(good);bad['source_task_id']=2085;variants.append(bad)
+        bad=deepcopy(good);bad['source_task_id']=2084;variants.append(bad)
         bad=deepcopy(good);bad['app']='unrelated.app';variants.append(bad)
         for bad in variants:
             with self.assertRaises(ValueError):
                 validate_record(bad)
 
-    def test_both_initials_are_false_and_goals_keep_objects_and_protection(self):
-        for tid,finish in ((2088,favorite),(2089,queued)):
+    def test_active_instance_initial_is_false_and_goal_keeps_objects_and_protection(self):
+        for tid,finish in ((2089,queued),):
             _,_,initial=seeded(tid)
             self.assertEqual(verdict(initial,initial,'initial'),'true')
             self.assertEqual(verdict(initial,initial),'false')
@@ -101,7 +100,7 @@ class AntennaPodInstanceTests(unittest.TestCase):
             verdict(bad,initial)
 
     def test_instance_manifest_restores_only_owned_data_and_binds_parameters(self):
-        for tid,finish in ((2088,favorite),(2089,queued)):
+        for tid,finish in ((2089,queued),):
             manifest,_,initial=seeded(tid)
             self.assertEqual(manifest['contract_sha256'],contract_sha256(tid))
             _,restored=restore_operations(finish(initial),manifest)
@@ -118,8 +117,8 @@ class AntennaPodInstanceTests(unittest.TestCase):
             with patch('resumebench.schemas.antennapod.get_instance',return_value=changed):
                 with self.assertRaises(FixtureError):
                     restore_operations(finish(initial),manifest)
-        seed_manifest,_,_=seeded(2084)
-        _,_,new_initial=seeded(2088)
+        seed_manifest,_,_=seeded(2085)
+        _,_,new_initial=seeded(2089)
         with self.assertRaises(FixtureError):
             restore_operations(new_initial,seed_manifest)
 
@@ -128,9 +127,9 @@ class AntennaPodInstanceTests(unittest.TestCase):
         for name in ('tasks','scenarios','flows','locators','checks','recipes'):
             path=ROOT/'resumebench/configs'/(name+('.json' if name=='tasks' else '.yaml'))
             base[name]=json.loads(path.read_text()) if name=='tasks' else yaml.safe_load(path.read_text())
-        result=build(base,[get_instance(2088),get_instance(2089)])
-        self.assertEqual({task['id'] for task in result['tasks']},{2088,2089})
-        for tid in (2088,2089):
+        result=build(base,[get_instance(2089)])
+        self.assertEqual({task['id'] for task in result['tasks']},{2089})
+        for tid in (2089,):
             prefix=f'antennapod_{tid}_'
             scene=next(s for s in result['scenarios']['scenarios'] if s['entry_id']==prefix+'entry')
             flow=result['flows'][scene['flow_id']]
@@ -141,16 +140,13 @@ class AntennaPodInstanceTests(unittest.TestCase):
             for name,state in flow['states'].items():
                 if name not in (flow['initial_state'],'handoff'):
                     self.assertNotIn('source',result['checks'][state['check']])
-            if tid==2089:
-                self.assertEqual(scene['replay_initial_check'],prefix+'checkpoint')
-            else:
-                self.assertNotIn('replay_initial_check',scene)
+            self.assertEqual(scene['replay_initial_check'],prefix+'checkpoint')
         encoded=json.dumps(result)
         self.assertNotIn('Travel Checklist',encoded)
         self.assertNotIn('Weekend Reading',encoded)
 
     def test_new_reference_plans_fit_shared_budget_and_original_plans_do_not_change(self):
-        for tid in (2088,2089):
+        for tid in (2089,):
             for mode in ('no_takeover','takeover'):
                 plan=reference_plan(get_instance(tid),mode)
                 self.assertEqual(plan,reference(tid,mode))

@@ -33,17 +33,17 @@ python scripts/check_release_tree.py --root . \
   --output-dir artifacts/resumebench-release-prep-20260924/release-audit
 ```
 
-上述接管 CLI 命令只选择 Clock 2001 场景，不单独代表全部126个场景覆盖。
+上述接管 CLI 命令只选择 Clock 2001 场景，不单独代表全部181个注册场景覆盖。
 
 [check_release_tree.py](../../../scripts/check_release_tree.py) 输出 `release-tree-report.json`。检查实际候选文件中的秘密、排除项、必需文件和本地文档链接，并阅读 `manual_review` 项；审计通过不等于整体许可已确认。输出仍保存在仅本地归档中，不随源码分发。
 
 同时核对以下事实：
 
-- 当前为18 App、66模板、122实例、126接管；完整两模式每轮计划248次，`first`场景策略为244次，均是计划数量。
-- 当前五个环境分区为66＋16＋16＋12＋12实例。没有覆盖全库的单一 manifest；新机器必须重建所需 SDK、Appium、AVD、App 初态和快照。
+- 当前为18 App、70模板、177有效实例、181注册接管场景。默认 `--scenario-policy first` 时普通／接管模式各177次，两模式一轮354次；显式 `--scenario-policy all` 时为177次普通加181次接管，共358次，均是计划数量。公共编号保留历史1–201中的退役空缺，不重新排序。
+- 本机已有8套相互隔离的完整环境，每套通过各自 `full_suite_v1` manifest 覆盖18 App和177有效实例；完整基线组合五个环境组件，代表任务工程验收不等于每个实例的真实模型成绩。manifest、SDK、Appium、AVD、App 初态和快照均是仅本地资产，新机器须重新建立并验收；配置与边界见[独立实验指南](INDEPENDENT_EXPERIMENTS.md)。
 - 接管仅有五类，排除纯暂停；历史编号2–6及 `3_or_4_progress_assistance` 保持。
 - 两种模式每任务最多20次 Agent 决策，接管前后共享；私有流程与评分证据对 Agent 隔离。
-- Qwen、DeepSeek、UI-Voyager 已接入，注册、设备工程验收和真实模型成绩分别表达。
+- 正式入口已接入Qwen、DeepSeek、OpenAI、Claude，以及UI-Voyager、PhoneBuddy、GUI-Owl和Holo，共8种Agent；模型版本和配置以[能力清单](../../../CAPABILITIES.md)、各适配器及相应计划为准。独立副本中的修复或新模型不视为已合入正式入口；注册、设备工程验收和真实模型成绩分别表达。
 
 [离线 CI](../../../.github/workflows/offline.yml) 检查源码及测试路径。CI 把完整发现的用例分为四个互不重叠的分片；所有分片均成功才通过。它使用根依赖清单中离线检查所需的子集，不承担完整 PyTorch/vLLM 安装、GPU 服务或 Android 验收；用户安装仍统一使用 `requirements.txt`。
 

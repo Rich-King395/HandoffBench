@@ -117,7 +117,7 @@ class WikipediaSearchWidgetTests(unittest.TestCase):
         self.assertEqual(self.close_actions(), [])
 
     def test_preparation_still_rejects_any_business_inventory_change(self):
-        for task in (2026, 2052, 2053):
+        for task in (2026, 2052):
             for mode in ('baseline', 'entry'):
                 with self.subTest(task=task, mode=mode), connection() as db:
                     initial = seed(db, task)[1]

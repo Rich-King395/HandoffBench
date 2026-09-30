@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 
 from resumebench.paths import CONFIG_DIR
+from resumebench.core.numbering import retired_instances
 
 INSTANCE_PATH = CONFIG_DIR / "instances.json"
 TEMPLATES = {
@@ -190,12 +191,15 @@ def load_instances(path=None):
             or not isinstance(value["instances"], list)):
         raise InstanceError("Invalid instance sidecar version/shape")
     result, scenarios = {}, set()
+    retired = retired_instances()
     fields = {"task_id", "source_task_id", "template_id", "app", "scenario_id",
               "source_scenario_id", "parameters", "description"}
     for row in value["instances"]:
         if not isinstance(row, dict) or set(row) != fields:
             raise InstanceError("Instance has missing or unknown fields")
         tid, source = row["task_id"], row["source_task_id"]
+        if type(tid) is int and tid in retired:
+            raise InstanceError(f"Instance task {tid} is retired and cannot be registered")
         if (type(tid) is not int or tid <= 2033 or tid in result
                 or tid in TEMPLATES or tid in SEED_TEMPLATE_IDS
                 or type(source) is not int or source not in TEMPLATES
@@ -241,6 +245,9 @@ def source_task_id(task_id):
 
 
 def instance_metadata(task_id):
+    retired = retired_instances().get(task_id)
+    if retired is not None:
+        return {key: retired[key] for key in ("template_id", "source_task_id", "parameters_sha256")}
     row = get_instance(task_id)
     if row is None:
         return {"template_id": SEED_TEMPLATE_IDS.get(task_id, TEMPLATES.get(task_id, (f"task_{task_id}.v1", ""))[0]),

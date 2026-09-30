@@ -13,6 +13,7 @@ import re
 
 from resumebench.paths import PROJECT_ROOT as ROOT
 from resumebench.core.instances import get_instance, load_instances
+from resumebench.batch.diagnostics import failure_message
 
 APPS = {2054: "amazon", 2055: "amazon", 2056: "youtube", 2057: "youtube",
         2058: "amazon", 2059: "amazon", 2060: "youtube", 2061: "youtube"}
@@ -97,8 +98,8 @@ def verify_stage(path, report, code, *, task, suite, state="baseline", phase="pr
         raise LifecycleError("Retained sessions are only supported for Amazon engineering replay entry")
     # A failed helper may not have produced any receipt or final capture. Keep
     # its real exception category and report location, rather than presenting a
-    # secondary missing-receipt error. Raw exception messages can contain UI
-    # input or remote traces and remain in the original local result file.
+    # secondary missing-receipt error. Retain a bounded sanitized cause, with
+    # raw UI/provider payloads excluded from the diagnostic summary.
     if (not isinstance(report, dict) or code != 0 or report.get("passed") is not True
             or report.get("error")):
         error = report.get("error") if isinstance(report, dict) else None
@@ -106,9 +107,9 @@ def verify_stage(path, report, code, *, task, suite, state="baseline", phase="pr
         if (not isinstance(error_type, str) or len(error_type) > 120
                 or not re.fullmatch(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*", error_type)):
             error_type = "InvalidPreparationReport" if not isinstance(report, dict) else "UnspecifiedPreparationError"
-        raise LifecycleError(
+        raise LifecycleError(failure_message(
             f"Online preparation failed: task_id={task_id}, error.type={error_type}, "
-            f"exit_code={code}, result={Path(path).resolve()}")
+            f"exit_code={code}, result={Path(path).resolve()}", report))
     app = APPS[task_id]
     directory = Path(path).resolve().parent
     cleanup = report.get("session_cleanup")
@@ -146,7 +147,8 @@ def verify_stage(path, report, code, *, task, suite, state="baseline", phase="pr
     from resumebench.batch.lifecycle_apps import audit_verdict
     verdict = audit_verdict(task, suite, captured, entry=state == "entry")
     if not verdict["passed"]:
-        raise LifecycleError("Recorded online preparation does not satisfy the formal initial/entry check")
+        raise LifecycleError(failure_message("Recorded online preparation does not satisfy the formal initial/entry check",
+                                             {"audit": verdict}))
     expected_final = ({scenario["entry_check"], scenario.get("replay_initial_check")}
                       if scenario else {task["preparation"]["initial_check"]})
     if not isinstance(report.get("final_check"), str) or report["final_check"] not in expected_final:

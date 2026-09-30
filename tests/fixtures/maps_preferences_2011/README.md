@@ -58,3 +58,12 @@ The frozen candidate itself is not evidence of a real Agent run.
 The entry binds all unit choices to one dialog list; the handoff binds
 the saved Kilometers summary to the Distance units row in the Settings list.
 The goal verifies Distance units, not preservation of every unrelated setting.
+
+`home_dynamic_hint` is the unchanged normalized XML from the 2026-09-26
+Worker4 baseline-creation failure. The same signed-out Explore homepage showed
+“Try gas stations, ATMs” instead of “Search here” in its unique search box. Its
+sidecar records the original state/XML hashes; tests use this portable copy,
+without reading `.runtime` or the historical creation directory. Only these two
+recorded hints are accepted together with the existing structural home checks.
+Search/result, route and popup counterexamples use other portable recordings
+and explicitly marked in-memory mutations; they are not new device evidence.

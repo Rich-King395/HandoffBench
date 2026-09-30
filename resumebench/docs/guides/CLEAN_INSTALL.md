@@ -88,7 +88,7 @@ curl --fail http://127.0.0.1:4723/status
 
 | Agent | 配置与准备 |
 | --- | --- |
-| Qwen | 设置 `.env` 中的 `DASHSCOPE_API_KEY`；代码默认模型见 [qwen_model.py](../../models/qwen_model.py) |
+| Qwen | 设置 `.env` 中配套的 `DASHSCOPE_API_KEY` 与 `QWEN_BASE_URL`；Token Plan 配置见[根 README](../../../README.md#qwen-configuration)，代码默认模型见 [qwen_model.py](../../models/qwen_model.py) |
 | DeepSeek | 设置 `DEEPSEEK_API_KEY`，其他 `DEEPSEEK_*` 见[接入指南](../agents/DEEPSEEK.md) |
 | UI-Voyager | 按[接入指南](../agents/UI_VOYAGER.md)安装、下载权重并启动本地服务；客户端使用 `UI_VOYAGER_*` |
 

@@ -11,7 +11,7 @@ def instance_records():
     records = []
     for tid, title, members, keep, frequencies in (
             (2138, "Old Commute", ["commute_a_news.wav", "commute_b_music.wav"], "commute_a_news.wav", [330, 440]),
-            (2139, "Old Evening", ["evening_a_piano.wav", "evening_b_rain.wav"], "evening_b_rain.wav", [440, 550])):
+    ):
         scenario = f"vlc_{tid}_user_deletes_then_views_keep"
         protected = f"ResumeBench {tid} Keep"
         records.append({"task_id": tid, "source_task_id": 2028, "template_id": TEMPLATE_ID,

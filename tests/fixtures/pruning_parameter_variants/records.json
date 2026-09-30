@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "instances": [
+    {
+      "task_id": 92131,
+      "source_task_id": 2107,
+      "template_id": "readera.have_read_document.v1",
+      "app": "org.readera",
+      "scenario_id": "readera_92131_view_protected",
+      "source_scenario_id": "readera_2107_view_sample",
+      "parameters": {
+        "target_material": "pdf",
+        "protected_material": "epub",
+        "environment": {
+          "android_api": 31,
+          "app_version": "26.05.20+2300",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "readera_92131_view_protected"
+      },
+      "description": "In ReadEra, mark ResumeBench Reading Sample as Have read."
+    },
+    {
+      "task_id": 92132,
+      "source_task_id": 2108,
+      "template_id": "translate.copy_translation.v1",
+      "app": "com.google.android.apps.translate",
+      "scenario_id": "translate_92132_copy_another_phrase",
+      "source_scenario_id": "translate_2108_copy_another_phrase",
+      "parameters": {
+        "source_text": "The bus is late.",
+        "translated_text": "El autobús llega tarde.",
+        "proposed_scenario_id": "translate_92132_copy_another_phrase"
+      },
+      "description": "In Google Translate, find the saved English-to-Spanish phrase \"The bus is late.\" and copy its Spanish translation \"El autobús llega tarde.\" to the system clipboard."
+    }
+  ]
+}

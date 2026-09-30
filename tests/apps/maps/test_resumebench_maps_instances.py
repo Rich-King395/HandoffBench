@@ -65,7 +65,10 @@ class MapsInstanceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.base = documents()
-        cls.records = {tid: get_instance(tid) for tid in (2046, 2047)}
+        # Keep the contrasting gallery layout as an offline historical renderer input.
+        historical = json.loads((PROJECT_ROOT / 'tests/fixtures/retired-parameter-rendering.json').read_text())
+        assert get_instance(2047) is None
+        cls.records = {2046: get_instance(2046), 2047: historical['2047']}
 
     def checker(self, row):
         fragment = instance_config.build(self.base, [row])

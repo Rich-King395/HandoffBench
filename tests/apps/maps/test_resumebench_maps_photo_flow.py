@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 import xml.etree.ElementTree as ET
 
 from tests.paths import PROJECT_ROOT
@@ -14,6 +14,7 @@ from resumebench.core.takeover import execute_takeover, scroll_evidence
 FIXTURES = PROJECT_ROOT / "tests/fixtures/maps_157_photo_tab"
 PREFIX = "com.google.android.apps.maps:id/"
 LEGACY_CAPTURES = PROJECT_ROOT / "tests/fixtures/recorded_inputs/maps_157/captures"
+CAROUSEL_FIXTURES = PROJECT_ROOT / "tests/fixtures/maps_157_photo_carousel"
 
 # Independent declared-selector expectation. The helper below examines recorded
 # control sets; it deliberately does not claim to execute an XPath engine.
@@ -21,8 +22,6 @@ PHOTO_ENTRY_XPATH = (
     './descendant-or-self::*[@resource-id="com.google.android.apps.maps:id/action_bar_root"][count(.//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"])=1 and count(.//*[@content-desc="Photos"])=1]'
     '//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view" and @enabled="true"]'
     '//android.widget.TextView[@content-desc="Photos" and @text="PHOTOS" and @enabled="true"]'
-    ' | ./descendant-or-self::*[@resource-id="com.google.android.apps.maps:id/action_bar_root"][not(.//*[@resource-id="com.google.android.apps.maps:id/photos_tab_view"]) and not(.//*[@content-desc="Photos"]) and count(.//*[@content-desc="Photo"])=1]'
-    '//android.widget.ImageView[@content-desc="Photo" and @enabled="true" and @clickable="true"]'
 )
 PHOTO_ENTRY_SELECTOR = {"by": "xpath", "value": PHOTO_ENTRY_XPATH,
                         "within": {"by": "id", "value": PREFIX + "action_bar_root"}}
@@ -41,11 +40,7 @@ def photo_control_candidates(scope):
                 or label.get("text") != "PHOTOS" or label.get("class") != "android.widget.TextView"):
             return []
         return [label]
-    covers = [node for node in nodes if node.get("content-desc") == "Photo"]
-    if len(covers) != 1:
-        return []
-    return [cover for cover in covers if cover.get("enabled") == "true"
-            and cover.get("clickable") == "true" and cover.get("class") == "android.widget.ImageView"]
+    return []
 
 
 def recorded(name):
@@ -61,6 +56,12 @@ def legacy_recorded(name):
     return state
 
 
+def carousel_recorded(name):
+    state = json.loads((CAROUSEL_FIXTURES / (name + ".json")).read_text())
+    state["xml"] = (CAROUSEL_FIXTURES / (name + ".xml")).read_text()
+    return state
+
+
 class MapsPhotoFlowTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -69,19 +70,22 @@ class MapsPhotoFlowTests(unittest.TestCase):
         cls.checker, cls.flow = suite["checks"], suite["flow"]
 
     def test_recordings_retain_sources_and_hashes(self):
-        manifest = json.loads((FIXTURES / "manifest.json").read_text())
-        self.assertEqual(manifest["fixture_scope"], "recorded_device_evidence")
-        for name, source in manifest["fixtures"].items():
-            self.assertEqual(hashlib.sha256((FIXTURES / (name + ".xml")).read_bytes()).hexdigest(),
-                             source["xml_sha256"])
+        for directory in (FIXTURES, CAROUSEL_FIXTURES):
+            manifest = json.loads((directory / "manifest.json").read_text())
+            self.assertEqual(manifest["fixture_scope"], "recorded_device_evidence")
+            for name, source in manifest["fixtures"].items():
+                self.assertEqual(hashlib.sha256((directory / (name + ".xml")).read_bytes()).hexdigest(),
+                                 source["xml_sha256"])
 
-    def test_exact_declared_xpath_was_resolved_by_real_scoped_appium_query(self):
+    def test_recorded_xpath_direct_photos_branch_is_retained_without_cover_fallback(self):
         recorded_query = json.loads((FIXTURES / "xpath_probe.json").read_text())
         self.assertEqual(recorded_query["fixture_scope"], "recorded_appium_xpath_queries")
         probes = {item["name"]: item for item in recorded_query["probes"]}
         self.assertEqual(probes["original_self"]["matches"], [])
         valid = probes["descendant_or_self_root"]
-        self.assertEqual(valid["xpath"], self.flow["locators"]["maps_photos_tab"]["value"])
+        self.assertEqual(valid["xpath"].split(" | ")[0],
+                         self.flow["locators"]["maps_photos_tab"]["value"])
+        self.assertNotIn('@content-desc="Photo"', PHOTO_ENTRY_XPATH)
         self.assertEqual(valid["matches"], [{"displayed": True, "enabled": True,
                                             "description": "Photos", "text": "PHOTOS"}])
 
@@ -140,7 +144,7 @@ class MapsPhotoFlowTests(unittest.TestCase):
     def test_recorded_control_sets_are_exclusive_and_reject_partial_tabs(self):
         self.assertEqual(self.flow["locators"]["maps_photos_tab"], PHOTO_ENTRY_SELECTOR)
         def candidates(state):
-            if self.checker.check("maps_expanded", state)["status"] != "true":
+            if self.checker.check("maps_expanded_photo_tab", state)["status"] != "true":
                 return []
             tree = ET.fromstring(state["xml"])
             roots = [n for n in tree.iter("node") if n.get("resource-id") == PREFIX + "action_bar_root"]
@@ -148,11 +152,11 @@ class MapsPhotoFlowTests(unittest.TestCase):
             return photo_control_candidates(roots[0])
 
         legacy = legacy_recorded("replay01_01_expanded")
-        for state, expected in ((recorded("expanded"), ["Photos"]), (legacy, ["Photo"]),
+        for state, expected in ((recorded("expanded"), ["Photos"]), (legacy, []),
                                 (recorded("immersive"), [])):
             with self.subTest(expected=expected):
                 self.assertEqual([n.get("content-desc") for n in candidates(state)], expected)
-        # Invalid new-layout controls cannot select the legacy cover target.
+        # Synthetic mutations of recorded XML must never select a photo-cover fallback.
         for mutation in ("missing_container", "missing_label", "duplicate_container", "duplicate_label",
                          "disabled_container", "disabled_label", "wrong_place"):
             with self.subTest(mutation=mutation):
@@ -198,10 +202,167 @@ class MapsPhotoFlowTests(unittest.TestCase):
         self.assert_recorded_flow([recorded(name) for name in ("entry", "expanded", "gallery", "scrolled")],
                                   "Photos")
 
-    def test_legacy_cover_flow_on_recorded_controls_retains_scroll_requirement(self):
-        self.assert_recorded_flow([legacy_recorded(name) for name in
-                                  ("replay01_00_entry", "replay01_01_expanded", "replay01_02_gallery", "replay01_03_handoff")],
-                                  "Photo")
+    def test_legacy_gallery_evidence_remains_valid_without_cover_fallback(self):
+        before = legacy_recorded("replay01_02_gallery")
+        after = legacy_recorded("replay01_03_handoff")
+        for state in (before, after):
+            self.assertEqual(self.checker.check("maps_gallery", state)["status"], "true")
+        self.assertEqual(scroll_evidence(before, after, self.flow["change_check"])["status"], "true")
+
+    def test_recorded_carousel_states_select_one_successor(self):
+        checks = ("maps_expanded_photo_tab", "maps_photo_carousel_pending", "maps_photo_carousel_ready")
+        examples = ((recorded("expanded"), checks[0]),
+                    (carousel_recorded("pending"), checks[1]),
+                    (carousel_recorded("ready"), checks[2]),
+                    (carousel_recorded("entry"), None),
+                    (carousel_recorded("immersive"), None),
+                    (carousel_recorded("gallery"), None))
+        for state, expected in examples:
+            with self.subTest(expected=expected):
+                matched = [name for name in checks if self.checker.check(name, state)["status"] == "true"]
+                self.assertEqual(matched, [expected] if expected else [])
+        for name in ("pending", "ready", "immersive"):
+            self.assertEqual(self.checker.check("maps_gallery", carousel_recorded(name))["status"], "false")
+
+    def test_carousel_rejects_wrong_place_viewer_route_or_photos_tab(self):
+        # Deliberately synthetic negative mutations of genuine device captures.
+        for name in ("pending", "ready"):
+            for mutation in ("wrong_title", "wrong_menu", "wrong_navigation", "viewer", "route", "photos_tab"):
+                with self.subTest(capture=name, mutation=mutation):
+                    state = carousel_recorded(name)
+                    tree = ET.fromstring(state["xml"])
+                    if mutation == "wrong_title":
+                        next(n for n in tree.iter("node") if n.get("content-desc") == "Golden Gate Bridge").set("text", "Another place")
+                    elif mutation == "wrong_menu":
+                        next(n for n in tree.iter("node") if n.get("resource-id") == PREFIX + "overflow_button").set("content-desc", "More options for Another place")
+                    elif mutation == "wrong_navigation":
+                        next(n for n in tree.iter("node") if n.get("resource-id") == PREFIX + "nav_button").set("content-desc", "Close")
+                    else:
+                        attributes = {
+                            "viewer": {"resource-id": PREFIX + "zen_app_bar_immersive_nav_button", "content-desc": "Close"},
+                            "route": {"content-desc": "Destination, Golden Gate Bridge"},
+                            "photos_tab": {"resource-id": PREFIX + "photos_tab_view"},
+                        }[mutation]
+                        ET.SubElement(tree[0], "node", {"package": "com.google.android.apps.maps", **attributes})
+                    state["xml"] = ET.tostring(tree, encoding="unicode")
+                    for check in ("maps_photo_carousel_pending", "maps_photo_carousel_ready"):
+                        self.assertEqual(self.checker.check(check, state)["status"], "false")
+
+    def test_place_information_see_all_does_not_open_photo_gallery(self):
+        pending = carousel_recorded("pending")
+        self.assertIn("See all place information", pending["xml"])
+        self.assertEqual(self.checker.check("maps_photo_carousel_ready", pending)["status"], "false")
+        # These are synthetic missing/ambiguous controls, never extra recordings.
+        for mutation in ("missing_add_photos", "wrong_label", "disabled_target", "outside_carousel", "duplicate_target"):
+            with self.subTest(mutation=mutation):
+                state = carousel_recorded("ready")
+                tree = ET.fromstring(state["xml"])
+                parents = {child: parent for parent in tree.iter() for child in parent}
+                carousel = next(n for n in tree.iter("node")
+                                if n.get("resource-id") == PREFIX + "recycler_view"
+                                and any(c.get("text") == "Add photos" for c in n.iter("node")))
+                target = next(n for n in carousel.iter("node")
+                              if n.get("class") == "android.widget.RelativeLayout"
+                              and any(c.get("text") == "See all" for c in n.iter("node")))
+                if mutation == "missing_add_photos":
+                    next(n for n in carousel.iter("node") if n.get("text") == "Add photos").set("text", "Unrelated")
+                elif mutation == "wrong_label":
+                    next(n for n in target.iter("node") if n.get("text") == "See all").set("text", "See all place information")
+                elif mutation == "disabled_target":
+                    target.set("enabled", "false")
+                elif mutation == "outside_carousel":
+                    parents[target].remove(target)
+                    tree[0].append(target)
+                else:
+                    parents[target].append(deepcopy(target))
+                state["xml"] = ET.tostring(tree, encoding="unicode")
+                self.assertEqual(self.checker.check("maps_photo_carousel_ready", state)["status"], "false")
+
+    def test_recorded_carousel_flow_reaches_scrolled_photo_grid(self):
+        manifest = json.loads((CAROUSEL_FIXTURES / "manifest.json").read_text())
+        sequence = [carousel_recorded(name) for name in manifest["flow_sequence"]]
+        result, actions = self.run_carousel_sequence(sequence)
+        self.assertEqual(result["status"], "VALID", result)
+        self.assertEqual(result["visited_states"][-3:], ["carousel_ready", "gallery", "handoff"])
+        self.assertEqual(result["agent_calls"], 0)
+        self.assertEqual(result["change_check"]["status"], "true")
+        self.assertEqual(actions[-2]["target"], self.flow["locators"]["maps_all_photos"])
+        self.assertEqual(actions[-1]["target"], self.flow["locators"]["maps_gallery"])
+        for action in actions[1:-2]:
+            self.assertEqual(action["op"], "swipe")
+            self.assertEqual(action["direction"], "left")
+            self.assertEqual(action["target"], self.flow["locators"]["maps_photo_carousel"])
+
+    def test_ready_carousel_skips_swipes_and_unmoved_grid_cannot_pass(self):
+        # Reorder recorded states to exercise an already-scrolled entry and a
+        # failed final gesture; only the recorded full sequence is device proof.
+        sequence = [carousel_recorded(name) for name in ("entry", "ready", "gallery", "scrolled")]
+        result, actions = self.run_carousel_sequence(sequence)
+        self.assertEqual(result["status"], "VALID", result)
+        self.assertEqual(result["visited_states"], ["half_card", "carousel_ready", "gallery", "handoff"])
+        self.assertEqual(len(actions), 3)
+        sequence[-1] = deepcopy(sequence[-2])
+        result, actions = self.run_carousel_sequence(sequence)
+        self.assertEqual(result["status"], "TAKEOVER_INVALID")
+        self.assertEqual(len(actions), 3, "A failed scroll must not be retried")
+        self.assertNotIn("handoff", result["visited_states"])
+
+    def test_carousel_attempt_limit_exhaustion_cannot_pass_or_click_photo(self):
+        # A synthetic stalled carousel repeats one genuine pending observation.
+        sequence = [carousel_recorded("entry"), carousel_recorded("pending")]
+        result, actions = self.run_carousel_sequence(sequence)
+        self.assertEqual(result["status"], "TAKEOVER_INVALID")
+        self.assertEqual(len(actions), 13)  # One expand and twelve bounded swipes.
+        self.assertEqual(result["visited_states"], ["half_card"] + [f"carousel_{i}" for i in range(1, 13)])
+        self.assertNotIn("gallery", result["visited_states"])
+        for action in actions[1:]:
+            self.assertEqual(action["op"], "swipe")
+            self.assertEqual(action["target"], self.flow["locators"]["maps_photo_carousel"])
+            self.assertEqual(action["direction"], "left")
+        self.assertLessEqual(len(actions), self.flow["max_transitions"])
+
+    def test_carousel_grid_retains_original_scroll_evidence_threshold(self):
+        before, after = carousel_recorded("gallery"), carousel_recorded("scrolled")
+        expected = {"type": "thumbnail_scroll", "before_state": "gallery", "after_state": "handoff",
+                    "container_resource_id": PREFIX + "photo_gallery_recyclerview_id", "min_up_fraction": 0.05}
+        self.assertEqual(self.flow["change_check"], expected)
+        for state in (before, after):
+            self.assertEqual(self.checker.check("maps_gallery", state)["status"], "true")
+        self.assertEqual(scroll_evidence(before, before, expected)["status"], "false")
+        self.assertEqual(scroll_evidence(before, after, expected)["status"], "true")
+
+    def run_carousel_sequence(self, states):
+        """Exercise the flow interpreter with recorded XML and a simulated clock.
+
+        Observations advance once per action; keeping the final state models an
+        unsuccessful action without retries or an actual device dependency.
+        """
+        index, elapsed, actions = 0, 0.0, []
+
+        def capture(*args, **kwargs):
+            nonlocal elapsed
+            elapsed += 0.1
+            return deepcopy(states[min(index, len(states) - 1)])
+
+        def act(device, action, **kwargs):
+            nonlocal index
+            actions.append(deepcopy(action))
+            index += 1
+            return {"success": True}
+
+        def sleep(seconds):
+            nonlocal elapsed
+            elapsed += seconds
+
+        recorder = Mock()
+        recorder.capture.side_effect = capture
+        recorder.execute_control.side_effect = act
+        simulated_time = Mock()
+        simulated_time.monotonic.side_effect = lambda: elapsed
+        simulated_time.sleep.side_effect = sleep
+        with patch("resumebench.core.takeover.time", simulated_time):
+            result = execute_takeover(device=object(), checker=self.checker, flow=self.flow, recorder=recorder)
+        return result, actions
 
     def assert_recorded_flow(self, states, expected_photo):
         index = 0
@@ -246,7 +407,7 @@ class MapsPhotoFlowTests(unittest.TestCase):
         self.assertEqual(result["status"], "VALID", result)
         self.assertEqual(result["agent_calls"], 0)
         self.assertEqual(index, 3)
-        self.assertEqual(self.flow["max_transitions"], 3)
+        self.assertLessEqual(index, self.flow["max_transitions"])
         self.assertEqual(result["visited_states"], ["half_card", "expanded", "gallery", "handoff"])
         self.assertEqual(result["change_check"]["status"], "true")
 

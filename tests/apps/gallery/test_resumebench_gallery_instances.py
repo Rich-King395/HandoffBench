@@ -20,7 +20,7 @@ class GalleryRenameInstanceTests(unittest.TestCase):
                    {"gallery": current, "initial_gallery": initial})["status"]
 
     def test_initial_cannot_pass_goal_and_rename_requires_original_png(self):
-        for tid in (2044, 2045):
+        for tid in (2044,):
             initial, final = evidence(tid), evidence(tid, goal=True)
             self.assertEqual(self.score(tid, initial, initial), "false")
             self.assertEqual(self.score(tid, initial, final), "true")
@@ -34,7 +34,7 @@ class GalleryRenameInstanceTests(unittest.TestCase):
                 self.assertEqual(self.score(tid, initial, wrong), "false")
 
     def test_extra_copy_and_changed_favorite_are_not_a_valid_rename(self):
-        for tid in (2044, 2045):
+        for tid in (2044,):
             initial, final, spec = evidence(tid), evidence(tid, goal=True), RENAME_SPECS[tid]
             copy = deepcopy(final)
             copy["live"]["files"][spec["source_path"]] = deepcopy(copy["live"]["files"][spec["destination_path"]])
@@ -47,7 +47,7 @@ class GalleryRenameInstanceTests(unittest.TestCase):
             with self.assertRaises(ge.GalleryEvidenceError): self.score(tid, initial, final)
 
     def test_manifest_binds_both_paths_and_reset_restores_original_bytes(self):
-        for tid in (2044, 2045):
+        for tid in (2044,):
             with self.subTest(task_id=tid), tempfile.TemporaryDirectory() as directory:
                 root, memory = Path(directory), Round2MemoryDevice()
                 memory.manifest = root / "seed/gallery_fixture_manifest.json"
@@ -90,7 +90,7 @@ class GalleryRenameInstanceTests(unittest.TestCase):
         with self.assertRaises(ValueError): allowed_assets(9999)
 
     def test_reference_plans_bind_names_and_terminal_extension(self):
-        for tid in (2044, 2045):
+        for tid in (2044,):
             record, spec = get_instance(tid), RENAME_SPECS[tid]
             for mode, count in (("no_takeover", 9), ("takeover", 7)):
                 plan = json.loads((PROJECT_ROOT / f"scripts/gallery/reference/{tid}-{mode}.json").read_text())

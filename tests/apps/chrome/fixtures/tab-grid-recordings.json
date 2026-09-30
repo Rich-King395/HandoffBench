@@ -1,0 +1,19 @@
+{
+  "records": [
+    {
+      "fixture": "tab-grid-empty.xml",
+      "source": "artifacts/resumebench-additional-environments-20260926/worker4-reference-v6/0000_43_no_takeover_1/prepare/results/child-00/ui/008_inspect_owned_tabs/ui.xml",
+      "sha256": "8beee41b3e0fafbb34e8fdfdb62ca5279ee369a57ba851685cd9b15c1f683081"
+    },
+    {
+      "fixture": "tab-grid-duplicate-travel.xml",
+      "source": "artifacts/resumebench-additional-environments-20260926/worker4-reference-v6/0000_43_no_takeover_1/prepare/results/child-00/ui/011_owned_tab_created/ui.xml",
+      "sha256": "e355956ae2173c09e54acb73e42a23f12201550954947b1f7c409fb5625efe21"
+    },
+    {
+      "fixture": "two-tabs.xml",
+      "source": "tests/apps/chrome/fixtures/two-tabs.xml",
+      "sha256": "8f1947f76131e9ddff296786cf87d6768aaacb7f181d2533a54dc07a970a33eb"
+    }
+  ]
+}

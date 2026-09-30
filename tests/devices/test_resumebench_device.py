@@ -5,11 +5,9 @@ import json
 from pathlib import Path
 import shlex
 import subprocess
-import sys
 import tempfile
-import types
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 
 from resumebench.agents.qwen import QwenAgent
 from resumebench.devices.android import AndroidDevice, DeviceError, validate_action
@@ -315,53 +313,59 @@ class EnvironmentTests(unittest.TestCase):
 
 
 class AgentAdapterTests(unittest.TestCase):
-    def test_qwen_nonspatial_coordinates_preserve_legacy_action_semantics(self):
+    def test_qwen_nonspatial_coordinates_are_ignored_with_raw_evidence_preserved(self):
         from PIL import Image
-        deployment = types.ModuleType("resumebench.models.api_method_qwen")
-        deployment.get_action_and_coordinates = Mock()
+        from resumebench.models import api_method_qwen as api
         with tempfile.TemporaryDirectory() as directory:
             screenshot = Path(directory) / "screen.png"
             Image.new("RGB", (1080, 2400)).save(screenshot)
             observation = {"screenshot": str(screenshot), "xml": "<hierarchy/>",
                            "width": 1080, "height": 2400}
-            with patch.dict(sys.modules, {deployment.__name__: deployment}):
-                for kind in ("back", "home", "wait", "done", " BACK "):
+            with patch.object(api, "validate_configuration", return_value=api.QwenConfiguration(api_key="offline-key")), \
+                 patch.object(api, "request_action") as request:
+                for kind in ("back", "home", "wait", "done"):
                     with self.subTest(kind=kind):
                         raw = {"action": kind, "coords": [58, 96], "target": "visible button"}
-                        deployment.get_action_and_coordinates.return_value = raw
+                        request.return_value = json.dumps(raw)
                         result = QwenAgent().decide(observation, "goal", [])
-                        self.assertEqual(result["coords"], [])
-                        self.assertEqual(raw["coords"], [58, 96])
-                        self.assertEqual(validate_action(result, 1080, 2400, allow_done=True)["action"], kind.strip().lower())
-                for raw in (None, {"action": "tap", "coords": []}, {"action": "swipe", "coords": [1, 2]},
-                            {"action": "unknown", "coords": [1, 2]}):
-                    before = json.dumps(raw)
-                    deployment.get_action_and_coordinates.return_value = raw
-                    self.assertIsNone(QwenAgent().decide(observation, "goal", []))
-                    self.assertEqual(json.dumps(raw), before)
-                    audit = json.loads((Path(directory) / "qwen_coordinates.json").read_text())
-                    self.assertFalse(audit["validation"]["valid"])
+                        self.assertEqual(result, dict(raw, coords=[]))
+                        self.assertEqual(validate_action(result, 1080, 2400, allow_done=True)["action"], kind)
+                        audit = json.loads((Path(directory) / "qwen_coordinates.json").read_text())
+                        self.assertEqual(audit["raw_response"], raw)
+                        self.assertTrue(audit["validation"]["valid"])
+                # Coordinate tolerance must not silently rewrite action names.
+                raw = {"action": " BACK ", "coords": [58, 96], "target": "visible button"}
+                request.return_value = json.dumps(raw)
+                self.assertIsNone(QwenAgent().decide(observation, "goal", []))
+                audit = json.loads((Path(directory) / "qwen_coordinates.json").read_text())
+                self.assertFalse(audit["validation"]["valid"])
+                for kind in ("back", "home", "wait", "done"):
+                    with self.subTest(valid_kind=kind):
+                        request.return_value = json.dumps({"action": kind, "coords": []})
+                        result = QwenAgent().decide(observation, "goal", [])
+                        self.assertEqual(validate_action(result, 1080, 2400, allow_done=True)["action"], kind)
 
     def test_adapter_passes_only_public_inputs_to_qwen(self):
         from PIL import Image
-        deployment = types.ModuleType("resumebench.models.api_method_qwen")
-        deployment.get_action_and_coordinates = Mock(return_value={"action": "done"})
-        deployment.validate_configuration = Mock()
+        from resumebench.models import api_method_qwen as api
+        config = api.QwenConfiguration(api_key="offline-key")
         history = [{"action": "tap", "target": "Place", "coords": [1, 2]}]
         with tempfile.TemporaryDirectory() as directory:
             screenshot = Path(directory) / "screen.png"
             Image.new("RGB", (100, 200)).save(screenshot)
             observation = {"screenshot": str(screenshot), "xml": "<hierarchy />", "width": 100, "height": 200,
                            "private_script": {"secret": "never forward"}, "phase": "resume", "checks": {"private": True}}
-            with patch.dict(sys.modules, {deployment.__name__: deployment}):
+            with patch.object(api, "validate_configuration", return_value=config) as validate, \
+                 patch.object(api, "request_action", return_value='{"action":"done"}') as request:
                 agent = QwenAgent()
                 agent.validate_configuration()
                 self.assertEqual(agent.decide(observation, "Plan route", history), {"action": "done"})
-            deployment.get_action_and_coordinates.assert_called_once_with(
-                str(Path(directory) / "screen_model.png"), "Plan route", 96, 192,
-                [], history=history, coordinate_space="normalized_1000", allow_long_press=True, allow_drag=True)
-        deployment.validate_configuration.assert_called_once_with()
-        self.assertNotIn("key", json.dumps(agent.descriptor).lower())
+            self.assertEqual(request.call_args.args,
+                             (str(Path(directory) / "screen_model.png"), "Plan route", 96, 192))
+            self.assertEqual(request.call_args.kwargs["history"], [{"action": "tap", "target": "Place"}])
+            self.assertIs(request.call_args.kwargs["configuration"], config)
+        validate.assert_called_once_with()
+        self.assertNotIn("api_key", agent.descriptor)
 
 
 if __name__ == "__main__":

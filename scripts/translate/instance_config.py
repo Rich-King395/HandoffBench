@@ -14,7 +14,6 @@ def instance_records():
     for tid, source, text, translated in (
             (2116, 2100, 'The bus is late.', 'El autobús llega tarde.'),
             (2117, 2101, 'The shop is open.', 'La tienda está abierta.'),
-            (2132, 2108, 'The bus is late.', 'El autobús llega tarde.'),
             (2133, 2109, 'The shop is open.', 'La tienda está abierta.')):
         scenario = SCENARIOS[source].replace(str(source), str(tid), 1)
         operation = {

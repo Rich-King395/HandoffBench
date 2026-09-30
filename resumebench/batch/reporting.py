@@ -8,11 +8,14 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 from copy import deepcopy
+from datetime import datetime
 import csv
 import io
 import json
 import math
 from pathlib import Path
+
+from resumebench.core.scoring import SCORING_POLICY_VERSION, forced_failure_basis
 
 
 MODEL_MODES = {"no_takeover", "takeover"}
@@ -20,6 +23,8 @@ VALID_STATUSES = {"VALID", "INVALID", "TAKEOVER_INVALID", "NOT_TRIGGERED"}
 INVALID_STATUSES = {"INVALID", "TAKEOVER_INVALID"}
 REFERENCE_SCOPE = "reference_validation_not_model_evaluation"
 NORMAL_ENDINGS = {"agent_done", "agent_failed", "budget_exhausted"}
+DURATION_FIELDS = ("total_seconds", "environment_restore_seconds", "preparation_seconds",
+                   "agent_seconds", "takeover_seconds", "run_seconds")
 
 
 def rate(numerator, denominator):
@@ -55,6 +60,25 @@ def _number(value):
     return value if type(value) in (int, float) and math.isfinite(value) and value >= 0 else None
 
 
+def _elapsed_seconds(started_at, finished_at):
+    """A completed batch's wall time; unfinished/legacy timestamps stay null."""
+    if not isinstance(started_at, str) or not isinstance(finished_at, str):
+        return None
+    try:
+        start = datetime.fromisoformat(started_at.replace("Z", "+00:00"))
+        end = datetime.fromisoformat(finished_at.replace("Z", "+00:00"))
+        if start.tzinfo is None or end.tzinfo is None:
+            return None
+        return _number((end - start).total_seconds())
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def _stage_seconds(stages, name):
+    stage = stages.get(name)
+    return _number(stage.get("seconds")) if isinstance(stage, dict) else None
+
+
 def _rows(plan, summary):
     actual = {item["id"]: item for item in summary.get("trials", [])}
     if len(actual) != len(summary.get("trials", [])):
@@ -82,10 +106,18 @@ def _rows(plan, summary):
                      "non_model_scope" if scope and scope != "agent_evaluation" else
                      "unsupported_mode" if mode not in MODEL_MODES else None)
         model = exclusion is None
-        scorable = bool(model and run and scope == "agent_evaluation"
-                        and run.get("evaluation_status") == "ok"
-                        and run.get("termination_reason") in NORMAL_ENDINGS
-                        and type(run.get("task_success")) is bool and not run.get("error"))
+        # Only a newly verified run can carry v2's independent failure basis.
+        # Historical diagnostic-only errors are never promoted into scores.
+        version2 = (type(run.get("scoring_policy_version")) is int
+                    and run["scoring_policy_version"] == SCORING_POLICY_VERSION)
+        basis = forced_failure_basis(run, mode=mode, budgets=trial.get("budgets")) if version2 else None
+        verified_failure = bool(basis and run.get("score_basis") == basis)
+        evaluated = (run.get("evaluation_status") == "ok"
+                     and run.get("termination_reason") in NORMAL_ENDINGS
+                     and type(run.get("task_success")) is bool and not run.get("error"))
+        if version2:
+            evaluated = evaluated and run.get("score_basis") == "terminal_evaluation" and run.get("termination_reason") == "agent_done"
+        scorable = bool(model and run and scope == "agent_evaluation" and (evaluated or verified_failure))
         status = item.get("status", "NOT_RUN")
         stages = item.get("stages", {})
         failed_phases = [phase for phase, stage in stages.items() if stage.get("status") == "FAILED"]
@@ -102,12 +134,22 @@ def _rows(plan, summary):
         decisions = counts.get("decisions") if isinstance(counts.get("decisions"), dict) else {}
         valid_decisions = all(type(decisions.get(key)) is int and decisions[key] >= 0
                               for key in ("task", "prefix", "resume"))
+        timings = observed.get("timings") if isinstance(observed.get("timings"), dict) else {}
+        trial_timings = item.get("timings") if isinstance(item.get("timings"), dict) else {}
         seconds = observed.get("seconds")
-        if seconds is None and isinstance(observed.get("timings"), dict):
-            seconds = observed["timings"].get("seconds")
+        if seconds is None:
+            seconds = timings.get("run_seconds", timings.get("seconds"))
         environment = item.get("environment", {})
         if not isinstance(environment, dict):
             environment = {}
+        failure = item.get("error") or observed.get("error") or {}
+        if not isinstance(failure, dict):
+            failure = {}
+        from resumebench.batch.diagnostics import compact_error, compact_verdict
+        task_check = compact_verdict(observed.get("task_check")) or {}
+        resume_check = compact_verdict(observed.get("resume_check")) or {}
+        inner_error = compact_error(observed.get("error")) or {}
+        outer_error = compact_error(failure) or {}
         row = {
             "id": trial["id"], "task_id": trial["task_id"], "mode": mode,
             # Read numbering only from this frozen plan, never from the live catalog.
@@ -119,6 +161,14 @@ def _rows(plan, summary):
             "takeover_types": _types(trial.get("takeover_type", item.get("takeover_type"))),
             "agent": _agent_name(agent), "agent_identity": agent,
             "status": status, "phase": item.get("phase"), "scope": scope,
+            "model": agent.get("model") if isinstance(agent, dict) else None,
+            "error_type": outer_error.get("type"),
+            "error_message": outer_error.get("message"),
+            "run_error_type": inner_error.get("type"), "run_error_message": inner_error.get("message"),
+            "task_check_name": task_check.get("check", task_check.get("name")),
+            "task_check_status": task_check.get("status"), "task_check_reason": task_check.get("reason"),
+            "resume_check_status": resume_check.get("status"), "resume_check_reason": resume_check.get("reason"),
+            "score_basis": run.get("score_basis"), "scoring_policy_version": run.get("scoring_policy_version"),
             "model_population": model, "excluded_reason": exclusion,
             "scorable": scorable,
             "task_success": run.get("task_success") if scorable else None,
@@ -137,6 +187,11 @@ def _rows(plan, summary):
             "takeover_actions": _number(counts.get("takeover_actions")) if mode == "takeover" else None,
             "invalid_decisions": _number(counts.get("invalid_decisions", observed.get("invalid_decisions"))),
             "run_seconds": _number(seconds),
+            "total_seconds": _number(trial_timings.get("total_seconds")),
+            "environment_restore_seconds": _stage_seconds(stages, "environment_restore_before"),
+            "preparation_seconds": _stage_seconds(stages, "prepare"),
+            "agent_seconds": _number(timings.get("agent_seconds")),
+            "takeover_seconds": _number(timings.get("takeover_seconds")),
             "environment_enabled": bool(trial.get("environment")),
             "environment_baseline_id": environment.get("baseline_id"),
             "environment_generation": environment.get("generation"),
@@ -180,6 +235,7 @@ def _metrics(rows):
                                           or ("run" in row["failed_phases"] and row["termination_reason"] not in
                                               {"agent_error", "takeover_invalid"}) for row in rows),
             "evaluation_errors": sum(row["evaluation_status"] == "error" for row in rows),
+            "scored_evaluation_errors": sum(row["scorable"] and row["evaluation_status"] == "error" for row in rows),
             "incomplete_lifecycle": sum(row["incomplete_lifecycle"] for row in rows),
             "takeover_observed": len(observed), "takeover_triggered": len(triggered),
             "takeover_valid": len(valid),
@@ -200,7 +256,7 @@ def _metrics(rows):
             ("decisions_total", "decisions"), ("decisions_task", "decisions"),
             ("decisions_prefix", "decisions"), ("decisions_resume", "decisions"),
             ("agent_gui_actions", "actions"), ("takeover_actions", "actions"),
-            ("invalid_decisions", "decisions"), ("run_seconds", "seconds"))},
+            ("invalid_decisions", "decisions"), *((key, "seconds") for key in DURATION_FIELDS))},
         "terminations": dict(sorted(Counter(row["termination_reason"] for row in rows if row["termination_reason"]).items())),
     }
     return result
@@ -282,14 +338,14 @@ POLICY = {
     "weighting": "Micro-average over planned trials; each normal trial counts once regardless of number of takeover scenarios. Multi-label takeover-type groups overlap and must not be summed. Type labels describe declared scenario designs, not measured progress; conditional assistance labels (3_or_4_progress_assistance) are not counted as both types 3 and 4.",
     "numbering": "instance_id is the public number frozen in each trial; task_id remains the stable internal ID. Historical plans without numbering are never relabeled from the live catalog.",
     "template_equal_weight": "Separately by mode: estimate each instance/scenario rate from scorable repetitions, then average observed scenarios within each instance, instances within each template, and templates. Unscorable repetitions and entirely unscorable groups are excluded, never filled with failures; scenario_rates exposes every planned group and its scored/planned counts. This observed-group average is not a full-catalog score when coverage is incomplete. Frozen plan identities are used; legacy plans without metadata keep each task separate.",
-    "score_population": "Only verified agent_evaluation run receipts with terminal evaluation ok and Boolean task scores. Replay/reference/diagnostic scores are excluded. Cleanup failure does not erase a previously verified score.",
+    "score_population": "Verified agent_evaluation run receipts with terminal evaluation ok and Boolean task scores; scoring_policy_version=2 additionally accepts verified score_basis budget_exhausted or agent_declared_failure even when terminal evidence is unavailable. Failure provenance requires matching phase counts/budgets, normal failure termination and false task/recovery outcomes. API/device/preflight/takeover errors and diagnostic-only historical records are never promoted into scores. Evaluation errors remain separately counted. Cleanup failure does not erase a previously verified score.",
     "task_success_rate": "Successful tasks / scorable trials, separately by mode. Takeover task SR includes scorable NOT_TRIGGERED trials; it is not recovery SR.",
     "trigger_coverage": "(VALID + INVALID takeover attempts) / observed takeover outcomes (including NOT_TRIGGERED); preflight failures are excluded. A separate over_planned rate exposes missing trials.",
     "takeover_validity_rate": "VALID / triggered. A valid takeover with a later Agent or evaluator error remains valid but is not necessarily scorable.",
     "conditional_recovery_success_rate": "Recovery successes / VALID takeover trials with verified Boolean recovery scores. NOT_TRIGGERED and INVALID never enter this denominator.",
     "recovery_success_over_scorable": "Recovery successes / all scorable takeover-mode trials, including scorable NOT_TRIGGERED outcomes in the denominator.",
     "over_planned": "Recorded successes / planned model trials, including not-run and unscorable trials in the denominator. This is execution coverage plus outcome, not an imputed model failure rate.",
-    "costs": "Means use available finite nonnegative values from observed model runs, including identified errors; each mean reports its own sample_count. Run seconds include takeover and orchestration within the run, not just model inference.",
+    "costs": "Means use available finite nonnegative measurements for planned model trials, including identified errors; each mean reports its own sample_count. Total trial seconds include lifecycle overhead. Environment restoration and preparation are timed independently. Agent seconds measure observation, decision and action/settling control intervals, excluding preflight, evaluator checks and synchronous takeover. Takeover seconds measure the synchronous user flow. Run seconds preserve the complete runner elapsed interval. None of these are model inference latency. Missing measurements remain null, never zero.",
     "errors": "Error categories can overlap. Model/API errors are unscorable; scored budget exhaustion, declared failures and invalid-decision exhaustion remain task failures. Invalid decisions are reported only when explicitly counted.",
     "empty_population": "Every rate is a fraction with numerator and denominator; zero denominators produce null, never 0% or 100%.",
 }
@@ -362,6 +418,9 @@ def summarize(plan, summary):
     return {
         "schema_version": 1, "batch_id": plan.get("batch_id"), "status": summary.get("status", "UNKNOWN"),
         "started_at": summary.get("started_at"), "finished_at": summary.get("finished_at"),
+        "result_retention": plan.get("result_retention", "full"),
+        "timings": {"batch_elapsed_seconds": _elapsed_seconds(summary.get("started_at"), summary.get("finished_at")),
+                    "means": {key: mean([row[key] for row in model], "seconds") for key in DURATION_FIELDS}},
         "policy": POLICY.copy(),
         "task_numbering": list({row["task_id"]: {key: row[key] for key in
             ("instance_id", "numbering_version", "task_id")} for row in rows}.values()),
@@ -387,6 +446,7 @@ def _md(value):
 
 
 def _markdown(metrics):
+    compact = metrics.get("result_retention") == "compact"
     lines = ["# ResumeBench 批量运行报告", "", f'批次：`{metrics["batch_id"]}`；状态：**{metrics["status"]}**。', "",
              f'计划 {metrics["lifecycle"]["planned"]} 次，其中模型试验 {metrics["lifecycle"]["model_planned"]} 次；'
              f'工程重放有效 {metrics["engineering"]["replay_valid"]}/{metrics["engineering"]["replay_planned"]} 次，'
@@ -396,6 +456,9 @@ def _markdown(metrics):
     for mode, value in metrics["by_mode"].items():
         counts = value["counts"]
         lines.append(f'| {mode} | {counts["planned"]} / {counts["scorable"]} | {_display_rate(value["task_success_rate"])} | {_display_rate(value["conditional_recovery_success_rate"])} | {_display_rate(value["trigger_coverage"])} | {_display_rate(value["takeover_validity_rate"])} |')
+    batch_seconds = metrics["timings"]["batch_elapsed_seconds"]
+    batch_display = f"{batch_seconds:.2f} 秒" if batch_seconds is not None else "—（尚未结束或未记录）"
+    lines += ["", f"批次总耗时：{batch_display}。", ""]
     lines += ["", "空分母显示 —。触发率以已有触发结果为分母；计划覆盖率和按计划计的成功比例见 metrics.json。", ""]
     lines += ["## 按模板等权的任务成功率", "", "| 模式 | 成功率 | 可评分／计划模板 | 可评分／计划实例 | 可评分／计划实例场景 |",
               "| --- | --- | --- | --- | --- |"]
@@ -411,11 +474,18 @@ def _markdown(metrics):
             item = value["means"][key]
             return f'{item["value"]:.2f} (n={item["sample_count"]})' if item["value"] is not None else "— (n=0)"
         lines.append(f'| {mode} | {counts["not_run"]} | {counts["model_errors"]} | {counts["preparation_errors"]} / {counts["run_stage_errors"]} / {counts["cleanup_errors"]} | {counts["takeover_invalid"]} / {counts["not_triggered"]} | {counts["budget_exhausted"]} | {average("decisions_total")} | {average("run_seconds")} |')
-    lines += ["", "清理失败会标记生命周期不完整，但已验证的模型成绩保留。错误类别可重叠；API、设备和评估错误不冒充可评分的模型失败。", "",
-              "## 按 App 与任务", "", "| 分组 | 值 | 模式 | 可评分 / 计划 | 任务成功率 | 条件恢复成功率 |", "| --- | --- | --- | --- | --- | --- |"]
+    lines += ["", "清理失败会标记生命周期不完整，但已验证的模型成绩保留。评分规则v2下，正常耗尽预算或Agent明确声明失败已有确定结果，末态检查错误不撤销该失败；API、设备执行和准备错误仍单列。旧诊断记录不自动转为成绩。", "",
+              "## 按 App" if compact else "## 按 App 与任务", "", "| 分组 | 值 | 模式 | 可评分 / 计划 | 任务成功率 | 条件恢复成功率 |", "| --- | --- | --- | --- | --- | --- |"]
+    if any(value["counts"]["evaluation_errors"] for value in metrics["by_mode"].values()):
+        # Keep this visible even if all trials have a valid failure score.
+        notes = [f'{mode}：终态检查错误{value["counts"]["evaluation_errors"]}次，其中保留失败成绩{value["counts"]["scored_evaluation_errors"]}次'
+                 for mode, value in metrics["by_mode"].items() if value["counts"]["evaluation_errors"]]
+        # Insert before the following App section, not within its table.
+        position = lines.index("## 按 App" if compact else "## 按 App 与任务")
+        lines[position:position] = ["；".join(notes) + "。具体错误见 trials.csv / summary.json。", ""]
     numbering = {str(item["task_id"]): item["instance_id"] for item in metrics["task_numbering"]
                  if item["instance_id"] is not None}
-    for group in ("app", "task_id"):
+    for group in (("app",) if compact else ("app", "task_id")):
         for name, modes in metrics["groups"][group].items():
             for mode, value in modes.items():
                 counts = value["counts"]
@@ -423,17 +493,34 @@ def _markdown(metrics):
                            if group == "task_id" and name in numbering else name)
                 if counts["planned"]:
                     lines.append(f'| {group} | {_md(display)} | {mode} | {counts["scorable"]} / {counts["planned"]} | {_display_rate(value["task_success_rate"])} | {_display_rate(value["conditional_recovery_success_rate"])} |')
-    lines += ["", "## 按接管场景与类型", "", "| 分组 | 值 | 可评分 / 计划 | 任务成功率 | 条件恢复成功率 |", "| --- | --- | --- | --- | --- |"]
-    for group in ("scenario_id", "takeover_type"):
+    lines += ["", "## 按接管类型" if compact else "## 按接管场景与类型", "", "| 分组 | 值 | 可评分 / 计划 | 任务成功率 | 条件恢复成功率 |", "| --- | --- | --- | --- | --- |"]
+    for group in (("takeover_type",) if compact else ("scenario_id", "takeover_type")):
         for name, modes in metrics["groups"][group].items():
             value = modes["takeover"]
             counts = value["counts"]
             lines.append(f'| {group} | {_md(name)} | {counts["scorable"]} / {counts["planned"]} | {_display_rate(value["task_success_rate"])} | {_display_rate(value["conditional_recovery_success_rate"])} |')
     lines += ["", "类型标签是预声明场景设计分类，不代表实测进度；可重叠且分组计数不能相加。3_or_4_progress_assistance 独立分组，不同时计入第3/4类。普通模式在全局只计一次，不按接管场景数量重复加权。", "",
-              "## 配对对照", "", "只匹配相同 task、repetition 和完整 Agent 描述；逐场景比较，不合并重复使用的普通模式基线。差值是描述性结果，不代表因果提升。", "",
-              "| 场景 | 配对数 | 普通任务成功率 | 接管任务成功率 | 成功率差（百分点） | 失败→成功 / 成功→失败 |", "| --- | --- | --- | --- | --- | --- |"]
-    for scenario, value in metrics["paired"]["by_scenario"].items():
-        lines.append(f'| {_md(scenario)} | {value["pairs"]} | {_display_rate(value["no_takeover_task_success_rate"])} | {_display_rate(value["takeover_task_success_rate"])} | {value["task_success_rate_difference"]["value"] * 100:+.1f} | {value["failure_to_success"]} / {value["success_to_failure"]} |')
+              "## 配对对照", "", "只匹配相同 task、repetition 和完整 Agent 描述；逐场景比较，不合并重复使用的普通模式基线。差值是描述性结果，不代表因果提升。", ""]
+    if compact:
+        groups = metrics["paired"]["by_scenario"]
+        baseline_ids = {pair["no_takeover"] for value in groups.values() for pair in value["trial_pairs"]}
+        lines += [f'已匹配 {len(groups)} 个场景、{sum(value["pairs"] for value in groups.values())} 条场景内配对记录，'
+                  f'涉及 {len(baseline_ids)} 次不同的普通模式基线。详细分场景配对、逐任务及模板分组见 `metrics.json`；逐次试验见 `trials.csv`。']
+    else:
+        lines += ["| 场景 | 配对数 | 普通任务成功率 | 接管任务成功率 | 成功率差（百分点） | 失败→成功 / 成功→失败 |", "| --- | --- | --- | --- | --- | --- |"]
+        for scenario, value in metrics["paired"]["by_scenario"].items():
+            lines.append(f'| {_md(scenario)} | {value["pairs"]} | {_display_rate(value["no_takeover_task_success_rate"])} | {_display_rate(value["takeover_task_success_rate"])} | {value["task_success_rate_difference"]["value"] * 100:+.1f} | {value["failure_to_success"]} / {value["success_to_failure"]} |')
+    lines += ["", "## 分阶段耗时", "", "各列为秒数均值；括号内为具有实际计时的样本数，缺失计时不补零。", "",
+              "| 模式 | 单次试验总耗时 | 环境恢复 | 条件准备 | Agent 执行 | 用户接管 | Runner 全程 |",
+              "| --- | --- | --- | --- | --- | --- | --- |"]
+    for mode, value in metrics["by_mode"].items():
+        displays = []
+        for key in DURATION_FIELDS:
+            duration = value["means"][key]
+            displays.append(f'{duration["value"]:.2f} (n={duration["sample_count"]})'
+                            if duration["value"] is not None else "— (n=0)")
+        lines.append("| " + " | ".join([mode, *displays]) + " |")
+    lines += ["", "Agent 执行时间包括截图、模型决策及动作／等待，排除初态检查、评估检查和用户接管；不是纯模型推理时延。Runner 全程包含上述阶段及检查开销。试验总耗时另包含环境恢复、条件准备与收集开销，分阶段耗时不要求相加等于总耗时。"]
     environment = metrics["environment_reset"]
     if environment["enabled"]:
         lines += ["", "## 实验环境恢复", "",
@@ -449,10 +536,10 @@ def _markdown(metrics):
             lines += ["", "设备现场已保留，尚未确认结果完整封存；下次恢复前必须先完成证据检查。本批次没有自动执行额外恢复。"]
         if environment["trials_with_deferred_post_restore"]:
             lines += ["", f'共有 {environment["trials_with_deferred_post_restore"]} 次试验封存后延后恢复；恢复计数只包括实际发起的操作。']
-    lines += ["", "## 口径和文件", "", "- `summary.json` 保存完整生命周期记录；`trials.csv` 是每个计划试验的扁平视图。",
+    lines += ["", "## 口径和文件", "", "- `summary.json` 保存逐试验成绩与生命周期摘要；`trials.csv` 是每个计划试验的扁平视图。",
               "- `metrics.json` 为机器可读报告：每个率包含分子、分母和 fraction 单位，每个均值包含样本数。",
               "- replay 与无模型 reference 单列为工程验证，不计入模型成功率。",
-              "- 运行时长包括 Agent 执行与接管阶段，不等于模型推理耗时。", ""]
+              "- 运行时长包括 Agent 执行与接管阶段，不等于模型推理耗时。缺少历史计时的数据保留 null。", ""]
     return "\n".join(lines)
 
 
@@ -468,6 +555,10 @@ def write_reports(directory, plan, summary):
               "decisions_total", "decisions_task", "decisions_prefix", "decisions_resume", "agent_gui_actions",
               "takeover_actions", "invalid_decisions", "run_seconds", "environment_enabled", "environment_baseline_id",
               "environment_generation", "environment_prepare_attempted", "environment_initial_state_verified", "result"]
+    fields += ["model", "error_type", "error_message"]
+    fields += [field for field in DURATION_FIELDS if field not in fields]
+    fields += ["score_basis", "scoring_policy_version", "run_error_type", "run_error_message",
+               "task_check_name", "task_check_status", "task_check_reason", "resume_check_status", "resume_check_reason"]
     fields += ["environment_verification_level", "environment_result_saved", "environment_restore_deferred",
                "template_id", "parameters_sha256"]
     output = io.StringIO(newline="")

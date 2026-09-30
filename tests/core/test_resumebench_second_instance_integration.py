@@ -23,7 +23,7 @@ from tests.core.test_resumebench_media_sources import documents
 
 class SecondMediaBindingTests(unittest.TestCase):
     def test_declared_playback_and_reading_instances_keep_real_rule_identities(self):
-        for app, task_ids in (("vlc", (2050, 2051)), ("wikipedia", (2052, 2053))):
+        for app, task_ids in (("vlc", (2050, 2051)), ("wikipedia", (2052,))):
             for tid in task_ids:
                 config, task, _ = documents(app, tid)
                 checker = Checker(config)
@@ -44,7 +44,7 @@ class SecondMediaBindingTests(unittest.TestCase):
                 _tasks({"tasks": [task]}, Checker(config))
 
     def test_new_reference_helpers_receive_actual_task_and_explicit_initialization(self):
-        for tid, app in ((2050, "vlc"), (2051, "vlc"), (2052, "wikipedia"), (2053, "wikipedia")):
+        for tid, app in ((2050, "vlc"), (2051, "vlc"), (2052, "wikipedia")):
             record = get_instance(tid)
             argv, state = lifecycle_apps.helper_command(
                 tid, state="entry", scenario_id=record["scenario_id"], manifest=None, initialize=True,
@@ -60,7 +60,7 @@ class SecondMediaBindingTests(unittest.TestCase):
                 self.assertIn("--tasks-config", argv)
 
     def test_source_and_instance_share_template_but_not_parameter_digest(self):
-        for tid in (2048, 2049, 2050, 2051, 2052, 2053):
+        for tid in (2048, 2049, 2050, 2051, 2052):
             record = get_instance(tid)
             instance = instance_metadata(tid)
             source = instance_metadata(record["source_task_id"])

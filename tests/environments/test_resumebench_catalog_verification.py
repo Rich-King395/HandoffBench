@@ -9,7 +9,7 @@ import sqlite3
 import shutil
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from resumebench.environments import catalog_verification as cv
 from resumebench.evaluation.apps import tasks_evidence as tasks
@@ -199,6 +199,63 @@ class CatalogVerificationTests(unittest.TestCase):
                 ctl, reader = self.vlc_controller(temp, **options)
                 with patch.object(vlc, "VlcReader", return_value=reader), self.assertRaises(RuntimeError):
                     cv.database_empty(ctl, "vlc")
+
+    def test_vlc_transient_copy_race_retries_with_fresh_copy_and_still_validates_database(self):
+        from resumebench.evaluation.apps import vlc_evidence as vlc
+        with tempfile.TemporaryDirectory() as temp:
+            ctl, reader = self.vlc_controller(temp)
+            copy_database = reader.copy_database
+            attempts = []
+            def changing_copy(target, before):
+                attempts.append(Path(target))
+                if len(attempts) == 1:
+                    (Path(target) / "vlc_media.db").write_bytes(b"partial old database")
+                    raise vlc.VlcReadError("vlc_evidence_changed_during_read")
+                self.assertFalse(attempts[0].exists())
+                copy_database(target, before)
+            reader.copy_database = changing_copy
+            with patch.object(vlc, "VlcReader", return_value=reader):
+                snapshot = cv.read_vlc_catalog_snapshot(ctl)
+            self.assertEqual(snapshot["attempts"], 2)
+            self.assertEqual(snapshot["counts"], {"Playlist": 0, "PlaylistMediaRelation": 0, "Media": 0, "File": 0})
+            self.assertEqual(len(set(attempts)), 2)
+            self.assertTrue(all(not path.exists() for path in attempts))
+
+    def test_vlc_copy_race_stops_after_three_attempts(self):
+        from resumebench.evaluation.apps import vlc_evidence as vlc
+        with tempfile.TemporaryDirectory() as temp:
+            ctl, reader = self.vlc_controller(temp)
+            reader.copy_database = Mock(side_effect=vlc.VlcReadError("vlc_evidence_changed_during_read"))
+            with patch.object(vlc, "VlcReader", return_value=reader), \
+                 self.assertRaisesRegex(vlc.VlcReadError, "^vlc_evidence_changed_during_read$"):
+                cv.read_vlc_catalog_snapshot(ctl)
+            self.assertEqual(reader.copy_database.call_count, 3)
+
+    def test_vlc_unexpected_copy_errors_are_never_retried(self):
+        from resumebench.evaluation.apps import vlc_evidence as vlc
+        errors = (vlc.VlcReadError("vlc_rollback_journal_not_supported"),
+                  vlc.VlcReadError("vlc_evidence_changed_during_read: unknown detail"),
+                  RuntimeError("vlc_evidence_changed_during_read"), OSError("copy unavailable"))
+        for error in errors:
+            with self.subTest(error=error), tempfile.TemporaryDirectory() as temp:
+                ctl, reader = self.vlc_controller(temp)
+                reader.copy_database = Mock(side_effect=error)
+                with patch.object(vlc, "VlcReader", return_value=reader), self.assertRaises(type(error)) as caught:
+                    cv.read_vlc_catalog_snapshot(ctl)
+                self.assertIs(caught.exception, error)
+                reader.copy_database.assert_called_once()
+
+    def test_vlc_transient_retry_does_not_extend_original_deadline(self):
+        from resumebench.evaluation.apps import vlc_evidence as vlc
+        with tempfile.TemporaryDirectory() as temp:
+            ctl, reader = self.vlc_controller(temp)
+            reader.copy_database = Mock(side_effect=vlc.VlcReadError("vlc_evidence_changed_during_read"))
+            with patch.object(vlc, "VlcReader", return_value=reader) as factory, \
+                 patch.object(cv.time, "monotonic", side_effect=[100, 100, 191]), \
+                 self.assertRaisesRegex(vlc.VlcReadError, "^vlc_read_deadline_expired$"):
+                cv.read_vlc_catalog_snapshot(ctl)
+            self.assertEqual(factory.call_args.kwargs["deadline"], 190)
+            reader.copy_database.assert_called_once()
 
     def test_vlc_incident_reader_preserves_nonempty_inventory_for_evidence(self):
         from resumebench.evaluation.apps import vlc_evidence as vlc

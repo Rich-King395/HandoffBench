@@ -21,6 +21,7 @@ from resumebench.core.instances import (
     load_instances, INSTANCE_PATH, SUITE_BINDINGS_FILE, build_suite_bindings, validate_suite_bindings,
 )
 from resumebench.core.config import load_suite, _read
+from resumebench.core.numbering import ensure_active_task_ids
 
 FILES = {name: name + (".json" if name == "tasks" else ".yaml")
          for name in ("tasks", "scenarios", "flows", "locators", "checks", "recipes")}
@@ -39,6 +40,10 @@ BUILDERS = {2110: "loop", 2111: "loop", 2018: "gallery", 2022: "gallery",
 
 def _base(directory, records):
     result = {name: _read(directory / filename) for name, filename in FILES.items()}
+    # An archived base must never copy retired identities into a fresh suite.
+    # Refuse it before writing output; history remains readable in its archive.
+    ensure_active_task_ids(row["id"] for row in result["tasks"]["tasks"])
+    ensure_active_task_ids(records)
     ids = set(records)
     existing = {row["id"] for row in result["tasks"]["tasks"]} & ids
     if existing:

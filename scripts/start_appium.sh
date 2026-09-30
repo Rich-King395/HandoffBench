@@ -23,6 +23,27 @@ APPIUM_EXTRA_ARGS=()
 if [[ "${APPIUM_SESSION_DISCOVERY:-0}" == "1" ]]; then
   APPIUM_EXTRA_ARGS+=(--allow-insecure '*:session_discovery')
 fi
+# Each parallel service can provide defaults for all of its device sessions.
+# Client capabilities still take precedence over these Appium defaults.
+APPIUM_DEFAULT_CAPABILITIES=()
+if [[ -n "${APPIUM_SYSTEM_PORT:-}" ]]; then
+  if [[ ! "$APPIUM_SYSTEM_PORT" =~ ^[1-9][0-9]{0,4}$ ]] || (( APPIUM_SYSTEM_PORT > 65535 )); then
+    echo 'APPIUM_SYSTEM_PORT must be an integer between 1 and 65535.' >&2
+    exit 2
+  fi
+  APPIUM_DEFAULT_CAPABILITIES+=("\"appium:systemPort\":$APPIUM_SYSTEM_PORT")
+fi
+if [[ -n "${APPIUM_DEVICE_UDID:-}" ]]; then
+  if [[ ! "$APPIUM_DEVICE_UDID" =~ ^[a-zA-Z0-9][a-zA-Z0-9._:-]*$ ]]; then
+    echo 'APPIUM_DEVICE_UDID must be an adb serial containing only letters, digits, dots, underscores, colons or hyphens.' >&2
+    exit 2
+  fi
+  APPIUM_DEFAULT_CAPABILITIES+=("\"appium:udid\":\"$APPIUM_DEVICE_UDID\"")
+fi
+if (( ${#APPIUM_DEFAULT_CAPABILITIES[@]} )); then
+  APPIUM_CAPABILITIES_JSON="$(IFS=,; printf '{%s}' "${APPIUM_DEFAULT_CAPABILITIES[*]}")"
+  APPIUM_EXTRA_ARGS+=(--default-capabilities "$APPIUM_CAPABILITIES_JSON")
+fi
 APPIUM_LOG_FILE="$RUNTIME_DIR/logs/appium.log"
 if [[ "${APPIUM_PORT:-4723}" != "4723" ]]; then
   APPIUM_LOG_FILE="$RUNTIME_DIR/logs/appium-${APPIUM_PORT}.log"

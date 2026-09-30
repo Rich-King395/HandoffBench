@@ -1,0 +1,26 @@
+[
+  {
+    "name": "worker3-empty",
+    "source": "artifacts/resumebench-additional-environments-20260926/worker3-reference-v9/0002_97_no_takeover_1/prepare/results/helper/preparation-u42ems4u/captures/001_clock_foreground",
+    "xml_sha256": "b02310480b6574886877fd0313782022cc8f8f4fc9b88ecffe5feba29007aedd",
+    "scope": "recorded_unmodified_initial_clock_alarm_list"
+  },
+  {
+    "name": "worker4-empty",
+    "source": "artifacts/resumebench-additional-environments-20260926/worker4-reference-v8/0008_97_no_takeover_1/prepare/results/helper/preparation-bc8ui6g4/captures/001_clock_foreground",
+    "xml_sha256": "7ff0cc5818d5b3cc81dcce518b72ab44b39fac42ac41ac94f85690f59cc9dfcc",
+    "scope": "recorded_unmodified_initial_clock_alarm_list"
+  },
+  {
+    "name": "worker3-loaded",
+    "source": "artifacts/resumebench-additional-environments-20260926/clock-cold-list-diagnosis/worker3-late",
+    "xml_sha256": "f62e6c634ace26dbd560277adfca414504110cb8ea47e5957b2aabbbd277b478",
+    "scope": "recorded_late_clock_alarm_list_without_intervening_ui_action"
+  },
+  {
+    "name": "worker4-loaded",
+    "source": "artifacts/resumebench-additional-environments-20260926/clock-cold-list-diagnosis/worker4-late",
+    "xml_sha256": "8acedeecc5e6a3681252cda6b774b6c9626aebba3dfa8631b3cbccf7ca348ba2",
+    "scope": "recorded_late_clock_alarm_list_without_intervening_ui_action"
+  }
+]

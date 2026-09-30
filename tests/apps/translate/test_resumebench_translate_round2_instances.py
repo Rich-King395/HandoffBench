@@ -25,6 +25,9 @@ from tests.apps.translate.test_resumebench_translate_history_navigation import s
 class TranslateRound2InstanceTests(unittest.TestCase):
     def setUp(self):
         self.records = {item['task_id']: item for item in instance_records()}
+        variants = Path(__file__).resolve().parents[3] / 'tests/fixtures/pruning_parameter_variants/records.json'
+        self.records.update({r['task_id']: r for r in json.loads(variants.read_text())['instances']
+                             if r['app'] == 'com.google.android.apps.translate'})
         lookup = patch('resumebench.core.instances.get_instance',
                        side_effect=lambda tid: deepcopy(self.records.get(tid)))
         lookup.start()
@@ -40,23 +43,23 @@ class TranslateRound2InstanceTests(unittest.TestCase):
         return value
 
     def test_round2_contract_inherits_operation_policy_and_is_discoverable(self):
-        self.assertEqual(contract(2132)['operation'], 'copy_translation')
-        self.assertEqual(contract(2132)['history_view_policy'], contract(2108)['history_view_policy'])
+        self.assertEqual(contract(92132)['operation'], 'copy_translation')
+        self.assertEqual(contract(92132)['history_view_policy'], contract(2108)['history_view_policy'])
         self.assertEqual(contract(2133)['operation'], 'delete_history')
         self.assertNotIn('history_view_policy', contract(2133))
         with patch('resumebench.core.instances.instances_for_source', side_effect=lambda source:
                    [record for record in self.records.values() if record['source_task_id'] == source]):
-            self.assertEqual(set(task_ids()), {2100, 2101, 2108, 2109, 2116, 2117, 2132, 2133})
+            self.assertEqual(set(task_ids()), {2100, 2101, 2108, 2109, 2116, 2117, 92132, 2133})
 
     def test_copy_requires_bound_translation_in_actual_clipboard_and_other_phrase_handoff(self):
-        before = self.start(2132)
+        before = self.start(92132)
         self.assertEqual(verdict(before, kind='initial'), 'true')
         self.assertEqual(verdict(before, before), 'false')
         after = deepcopy(before)
         after['clipboard'] = clipboard(PROTECTED['output'])
         self.assertEqual(verdict(after, before, 'handoff'), 'true')
         self.assertEqual(verdict(after, before), 'false')
-        target = contract(2132)['target']
+        target = contract(92132)['target']
         for text, expected in ((target['output'], 'true'), (TARGET['output'], 'false'),
                                (target['input'], 'false'), ('Copied', 'false')):
             after['clipboard'] = clipboard(text)
@@ -66,10 +69,10 @@ class TranslateRound2InstanceTests(unittest.TestCase):
             verdict(after, before)
 
     def test_copy_revisit_permission_follows_instance_target_not_seed_phrase(self):
-        before = self.start(2132)
+        before = self.start(92132)
         before['tables']['history'].append(row(TARGET, '*z-seed-history'))
         after = deepcopy(before)
-        after['clipboard'] = clipboard(contract(2132)['target']['output'])
+        after['clipboard'] = clipboard(contract(92132)['target']['output'])
         for item in after['tables']['history'][:2]:
             item['id'] += '-reopened'
             item['created'] += 1000
@@ -100,7 +103,7 @@ class TranslateRound2InstanceTests(unittest.TestCase):
             self.assertEqual(verdict(wrong, before), 'false')
 
     def test_readonly_reader_collects_clipboard_only_for_copy_instance(self):
-        for tid in (2132, 2133):
+        for tid in (92132, 2133):
             expected = self.start(tid)
             chunks = [serialized({'tables': {name: rows}})
                       for name, rows in expected['tables'].items()]
@@ -111,11 +114,11 @@ class TranslateRound2InstanceTests(unittest.TestCase):
                        return_value=clipboard(CLIPBOARD_PLACEHOLDER)) as reader:
                 actual = read_translate_snapshot('adb', 'emulator-5558', tid)
             self.assertEqual(actual['tables'], expected['tables'])
-            self.assertEqual(reader.call_count, int(tid == 2132))
-            self.assertEqual('clipboard' in actual, tid == 2132)
+            self.assertEqual(reader.call_count, int(tid == 92132))
+            self.assertEqual('clipboard' in actual, tid == 92132)
 
     def test_manifest_and_missing_protected_history_checks_apply_to_instances(self):
-        for tid in (2132, 2133):
+        for tid in (92132, 2133):
             original, baseline = self.start(tid, prepared=False), self.start(tid)
             manifest = manifest_for(tid, 'emulator-5558', original, baseline)
             validate_ownership(baseline, tid, 'emulator-5558', manifest)
@@ -128,7 +131,7 @@ class TranslateRound2InstanceTests(unittest.TestCase):
             validate_protected_history_rebuild(missing, original)
 
     def test_prepare_binds_target_and_keeps_copy_and_history_goals_incomplete(self):
-        for tid in (2132, 2133):
+        for tid in (92132, 2133):
             for entry in (False, True):
                 with self.subTest(task_id=tid, entry=entry), tempfile.TemporaryDirectory() as directory, \
                      patch('resumebench.evaluation.clipboard.ensure_clipboard_helper', return_value={}) as helper, \
@@ -145,9 +148,9 @@ class TranslateRound2InstanceTests(unittest.TestCase):
                     worker.run('entry' if entry else 'baseline', manifest_path=Path(directory)/'ownership.json',
                                seed_owned_phrases=True)
                     worker.save_phrase.assert_called_once_with(contract(tid)['target'])
-                    self.assertEqual(helper.call_count, int(tid == 2132))
-                    self.assertEqual(setter.call_count, int(tid == 2132))
-                    if tid == 2132:
+                    self.assertEqual(helper.call_count, int(tid == 92132))
+                    self.assertEqual(setter.call_count, int(tid == 92132))
+                    if tid == 92132:
                         self.assertEqual(setter.call_args.args[2], CLIPBOARD_PLACEHOLDER)
                         self.assertEqual(worker.click.call_count, int(entry))
                         if entry:
@@ -175,7 +178,7 @@ class TranslateRound2InstanceTests(unittest.TestCase):
         seed = fragment()
         base = {name: {name: seed[name]} for name in ('tasks', 'checks', 'flows', 'locators', 'recipes')}
         base['scenarios'] = {'entries': seed['entries'], 'scenarios': seed['scenarios']}
-        selected = [self.records[tid] for tid in (2132, 2133)]
+        selected = [self.records[tid] for tid in (92132, 2133)]
         rendered = build(base, selected)
         encoded = json.dumps(rendered, ensure_ascii=False)
         self.assertNotIn(TARGET['input'], encoded)
@@ -187,7 +190,9 @@ class TranslateRound2InstanceTests(unittest.TestCase):
             self.assertEqual(rendered['checks'][f'translate_{tid}_goal']['task_id'], tid)
             for mode in ('no_takeover', 'takeover'):
                 expected = reference_plan_from_record(record, mode)
-                self.assertEqual(json.loads((references/f'{tid}-{mode}.json').read_text()), expected)
+                reference_root = (Path(__file__).resolve().parents[3] /
+                                  'tests/fixtures/pruning_parameter_variants/reference' if tid == 92132 else references)
+                self.assertEqual(json.loads((reference_root/f'{tid}-{mode}.json').read_text()), expected)
                 actions = [step['action']['action'] for step in expected['steps']]
                 self.assertLessEqual(len(actions), 20)
                 self.assertNotIn('text', actions)

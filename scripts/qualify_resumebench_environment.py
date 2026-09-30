@@ -25,7 +25,7 @@ if str(ROOT) not in sys.path:
 from scripts import run_resumebench_batch as batch
 from resumebench.batch import planning
 from resumebench.environments.journal import atomic_write_json
-from resumebench.core.numbering import NUMBERING_PATH, NUMBERING_VERSION, instance_id, resolve_task_ids
+from resumebench.core.numbering import NUMBERING_PATH, RETIRED_PATH, NUMBERING_VERSION, instance_id, resolve_task_ids
 
 SCOPE = "environment_qualification"
 
@@ -59,7 +59,7 @@ def build_plan(args):
         "--task-id-space", args.task_id_space if args.all_tasks else "legacy",
         "--device", args.device, "--adb", str(args.adb), "--appium-url", args.appium_url,
         "--environment-baseline", str(args.baseline), "--tasks-config", str(args.tasks_config),
-        "--environment-verification", "full",
+        "--environment-verification", "full", "--save-details",
         "--recipes", str(args.recipes), "--repetitions", str(args.repetitions),
         "--modes", *("no_takeover" if mode == "baseline" else mode for mode in args.modes)]
     if args.output_dir:
@@ -95,7 +95,7 @@ def build_plan(args):
             offset = command.index("--agent")
             del command[offset:offset + 2]
     existing_sources = {entry["path"] for entry in plan["sources"]}
-    for source_path in (Path(__file__).resolve(), NUMBERING_PATH):
+    for source_path in (Path(__file__).resolve(), NUMBERING_PATH, RETIRED_PATH):
         own_path = str(source_path.resolve())
         if own_path not in existing_sources:
             plan["sources"].append({"path": own_path, "sha256": hashlib.sha256(source_path.read_bytes()).hexdigest()})
@@ -195,10 +195,12 @@ def run_plan(plan, contexts, *, executor=None, environment_factory=None):
         started = time.monotonic()
         try:
             batch.verify_sources(plan)
+            batch.select_environment_task_context(manager, plan, trial)
             attempt["attempted"] = True
             receipt = manager.restore(directory / trial["id"] / phase / "results", reason=reason,
                                       verification_level="full")
             attempt["receipt"] = receipt
+            batch.verify_environment_task_context(receipt, plan, trial)
             if (receipt.get("scope") != "environment_reset" or receipt.get("passed") is not True
                     or receipt.get("status") != "ok" or receipt.get("needs_recovery") is not False
                     or receipt.get("verification_level", "full") != "full"

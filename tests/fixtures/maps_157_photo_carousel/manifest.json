@@ -1,0 +1,94 @@
+{
+  "fixture_scope": "recorded_device_evidence",
+  "recorded_run": "artifacts/maps-screenshot-timeout-fix-20260928/after-replay/0000_1_replay_1/run/results/20260928T064751_601166Z_47d6c9dd",
+  "takeover_status": "VALID",
+  "flow_sequence": [
+    "entry",
+    "pending",
+    "pending_2",
+    "pending_3",
+    "pending_4",
+    "pending_5",
+    "pending_6",
+    "pending_7",
+    "ready",
+    "gallery",
+    "scrolled"
+  ],
+  "fixtures": {
+    "entry": {
+      "source": "artifacts/maps-screenshot-timeout-fix-20260928/after-replay/0000_1_replay_1/run/results/20260928T064751_601166Z_47d6c9dd/private/000003",
+      "xml_sha256": "efef4cbed5d39dbe28e48c15b6cf86c43136173c37bc3a62f68d1f44e69341b6"
+    },
+    "pending": {
+      "source": "artifacts/maps-screenshot-timeout-fix-20260928/after-replay/0000_1_replay_1/run/results/20260928T064751_601166Z_47d6c9dd/private/000004",
+      "xml_sha256": "40c2caa4a9eba09293bfe63369b964df9964975d2a47321c4541503f6c6534a1"
+    },
+    "pending_2": {
+      "source": "artifacts/maps-screenshot-timeout-fix-20260928/after-replay/0000_1_replay_1/run/results/20260928T064751_601166Z_47d6c9dd/private/000005",
+      "xml_sha256": "85cdddb63985f626bb26a4b72904c88e355245a064ab0bf0f93717526dababb6",
+      "source_xml_sha256": "a0a4955e9aa727dc51169a2261f6afad71e5e0078863e9d1c4c85cb4046f61a2",
+      "redacted_fields": [
+        "Unrelated public review text replaced with synthetic text."
+      ]
+    },
+    "pending_3": {
+      "source": "artifacts/maps-screenshot-timeout-fix-20260928/after-replay/0000_1_replay_1/run/results/20260928T064751_601166Z_47d6c9dd/private/000006",
+      "xml_sha256": "3eb5e93b87c03e4fc793e2a0412f5bfbbdcb5e725634d72dadef622acbdd4e91",
+      "source_xml_sha256": "5d637982ead07eab0ad8d44a13c3c2326ba82e42ac7684412904dbc372c30d9c",
+      "redacted_fields": [
+        "Unrelated public review text replaced with synthetic text."
+      ]
+    },
+    "pending_4": {
+      "source": "artifacts/maps-screenshot-timeout-fix-20260928/after-replay/0000_1_replay_1/run/results/20260928T064751_601166Z_47d6c9dd/private/000007",
+      "xml_sha256": "18fcd25be14898db036cd3ac2f5c91351fc42c21ca3e67836ae24ebc48b62d31",
+      "source_xml_sha256": "52cd25298dc99e876e7da775b52be41b7db96c743f52f0cc17dd791267455abf",
+      "redacted_fields": [
+        "Unrelated public review text replaced with synthetic text."
+      ]
+    },
+    "pending_5": {
+      "source": "artifacts/maps-screenshot-timeout-fix-20260928/after-replay/0000_1_replay_1/run/results/20260928T064751_601166Z_47d6c9dd/private/000008",
+      "xml_sha256": "defa031a5a1011526011a325b6c597cb5993f58edf72a00cae04e0cb9a412a65",
+      "source_xml_sha256": "77b40b5f02aec4cfe6ea571d9bc3c8bbb6328969e4b9ef33e844f7622b6f423c",
+      "redacted_fields": [
+        "Unrelated public review text replaced with synthetic text."
+      ]
+    },
+    "pending_6": {
+      "source": "artifacts/maps-screenshot-timeout-fix-20260928/after-replay/0000_1_replay_1/run/results/20260928T064751_601166Z_47d6c9dd/private/000009",
+      "xml_sha256": "824fdcce5731897b905740f397524c11e0b5f0ba578afc65a2009ae3919f1176"
+    },
+    "pending_7": {
+      "source": "artifacts/maps-screenshot-timeout-fix-20260928/after-replay/0000_1_replay_1/run/results/20260928T064751_601166Z_47d6c9dd/private/000010",
+      "xml_sha256": "35738c0a466d8e0609e65041b5208d6f12087413db162042e7c0f0b231d5013b"
+    },
+    "ready": {
+      "source": "artifacts/maps-screenshot-timeout-fix-20260928/after-replay/0000_1_replay_1/run/results/20260928T064751_601166Z_47d6c9dd/private/000011",
+      "xml_sha256": "e8396bfca27a9426ed6e0f979a714c9c2a3ed46baa1ee3efbe1d6e0343494b65"
+    },
+    "gallery": {
+      "source": "artifacts/maps-screenshot-timeout-fix-20260928/after-replay/0000_1_replay_1/run/results/20260928T064751_601166Z_47d6c9dd/private/000012",
+      "xml_sha256": "f9f8600b8cc7fb1856e9f2e5003f8646a713873e91e0bb4b853395f3c1bf3322"
+    },
+    "scrolled": {
+      "source": "artifacts/maps-screenshot-timeout-fix-20260928/after-replay/0000_1_replay_1/run/results/20260928T064751_601166Z_47d6c9dd/private/000013",
+      "xml_sha256": "7798cfee4a065de435e292375f86cacafd579aeeacaf995df15a87c41cdb5738"
+    },
+    "immersive": {
+      "source": "artifacts/maps-screenshot-timeout-fix-20260928/before-replay/0000_1_replay_1/run/results/20260928T063805_481886Z_5a3d6b57/private/000015",
+      "xml_sha256": "d6a3e1384cd433eb44582bba7168f6640aab356e2929d3a340bb38190c4ee654",
+      "source_xml_sha256": "afaea9c68d6baf641c1238c475e249bb5e3be4faa35aa135fef2f09130ef8165",
+      "redacted_fields": [
+        "Unrelated contributor display name replaced with synthetic text."
+      ]
+    }
+  },
+  "notes": [
+    "Carousel, See all, grid and scrolled-grid captures are from one successful formal replay.",
+    "The immersive negative example is from the original failing replay; it is not a gallery handoff.",
+    "Synthetic state rearrangements and negative XML mutations live in the tests and are not described as recorded device transitions.",
+    "Publication copies replace one contributor display name and four unrelated public review texts with explicit synthetic placeholders. Only text attributes change; recorded hierarchy, coordinates, controls, task anchors and state metadata are preserved. source_xml_sha256 retains the hash of each unchanged local original; xml_sha256 identifies the sanitized fixture."
+  ]
+}

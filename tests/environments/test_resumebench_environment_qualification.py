@@ -12,7 +12,7 @@ from scripts import qualify_resumebench_environment as qualification
 from scripts import run_resumebench_batch as batch
 from resumebench.batch import planning
 from resumebench.environments import baseline
-from resumebench.core.numbering import NUMBERING_PATH, NUMBERING_VERSION, instance_id
+from resumebench.core.numbering import NUMBERING_PATH, NUMBERING_VERSION, instance_id, retired_instances
 from tests.cli.test_resumebench_batch import RecordedFakeExecutor
 from tests.cli.test_resumebench_batch_environment import baseline_file, FakeManager
 from tests.cli import test_resumebench_batch_multi as multi_tests
@@ -123,7 +123,7 @@ class QualificationTests(unittest.TestCase):
             self.assertIn("--replay-takeover", command)
             self.assertNotIn("--agent", command)
 
-    def test_catalog_v2_plan_covers_all_34_baselines_and_38_scenarios(self):
+    def test_catalog_v2_plan_covers_34_baselines_and_first_scenarios(self):
         manifest = json.loads(self.baseline.read_text())
         manifest.update(baseline.profile_contract("catalog_v2"))
         manifest["manifest_sha256"] = baseline.manifest_digest(manifest)
@@ -133,7 +133,8 @@ class QualificationTests(unittest.TestCase):
                 "--output-dir", str(self.root / "catalog"), "--modes", "baseline", "replay"]
         plan, _ = qualification.build_plan(qualification.parser().parse_args(args))
         self.assertEqual(sum(trial["qualification_mode"] == "baseline" for trial in plan["trials"]), 34)
-        self.assertEqual(sum(trial["qualification_mode"] == "replay" for trial in plan["trials"]), 38)
+        self.assertEqual(plan["scenario_policy"], "first")
+        self.assertEqual(sum(trial["qualification_mode"] == "replay" for trial in plan["trials"]), 34)
         self.assertFalse((self.root / "catalog").exists())
 
     def test_catalog_v2_qualification_rejects_new_instances_and_expanded_all(self):
@@ -143,37 +144,67 @@ class QualificationTests(unittest.TestCase):
         self.baseline.write_text(json.dumps(manifest))
         common = ["--task-id-space", "legacy", "--baseline", str(self.baseline), "--device", "emulator-5998",
                   "--output-dir", str(self.root / "catalog"), "--modes", "baseline", "replay"]
+        retired_ids = set(retired_instances())
         for selection in (["--all"], ["--tasks", "2034"], ["--tasks", "2045"]):
-            with self.subTest(selection=selection), self.assertRaises(batch.BatchError):
+            is_retired = selection[0] == "--tasks" and int(selection[1]) in retired_ids
+            error = ValueError if is_retired else batch.BatchError
+            message = "retired" if is_retired else "outside.*baseline"
+            with self.subTest(selection=selection), self.assertRaisesRegex(error, message):
                 qualification.build_plan(qualification.parser().parse_args([*selection, *common]))
         self.assertFalse((self.root / "catalog").exists())
 
-    def test_catalog_v3_plan_covers_46_baselines_and_50_scenarios(self):
+    def test_catalog_v3_plan_preserves_46_admissions_and_covers_42_active_baselines(self):
         manifest = json.loads(self.baseline.read_text())
         manifest.update(baseline.profile_contract("catalog_v3"))
         manifest["manifest_sha256"] = baseline.manifest_digest(manifest)
         self.baseline.write_text(json.dumps(manifest))
-        args = ["--task-id-space", "legacy", "--tasks", *map(str, baseline.CATALOG_V3_TASK_IDS),
-                "--baseline", str(self.baseline), "--device", "emulator-5998",
-                "--output-dir", str(self.root / "catalog"), "--modes", "baseline", "replay"]
-        plan, _ = qualification.build_plan(qualification.parser().parse_args(args))
-        self.assertEqual(sum(trial["qualification_mode"] == "baseline" for trial in plan["trials"]), 46)
-        self.assertEqual(sum(trial["qualification_mode"] == "replay" for trial in plan["trials"]), 50)
-        self.assertEqual({trial["task_id"] for trial in plan["trials"]}, {157, *range(2001, 2046)})
+        historical_ids = set(baseline.CATALOG_V3_TASK_IDS)
+        self.assertEqual(len(manifest["allowed_task_ids"]), 46)
+        self.assertEqual(set(manifest["allowed_task_ids"]), historical_ids)
+        retired_ids = historical_ids & set(retired_instances())
+        self.assertEqual(retired_ids, {2036, 2037, 2039, 2045})
+        common = ["--task-id-space", "legacy", "--baseline", str(self.baseline),
+                  "--device", "emulator-5998", "--output-dir", str(self.root / "catalog"),
+                  "--modes", "baseline", "replay"]
+        with self.assertRaisesRegex(ValueError, "retired"):
+            qualification.build_plan(qualification.parser().parse_args(
+                ["--tasks", *map(str, sorted(historical_ids)), *common]))
+        active_ids = historical_ids - retired_ids
+        plan, _ = qualification.build_plan(qualification.parser().parse_args(
+            ["--tasks", *map(str, sorted(active_ids)), *common]))
+        self.assertEqual(sum(t["qualification_mode"] == "baseline" for t in plan["trials"]), 42)
+        self.assertEqual(plan["scenario_policy"], "first")
+        self.assertEqual(sum(t["qualification_mode"] == "replay" for t in plan["trials"]), 42)
+        self.assertEqual({t["task_id"] for t in plan["trials"]}, active_ids)
+        self.assertEqual(plan["environment"]["baseline"]["allowed_task_ids"], manifest["allowed_task_ids"])
+        self.assertEqual(json.loads(self.baseline.read_text()), manifest)
         self.assertFalse((self.root / "catalog").exists())
 
-    def test_catalog_v4_plan_covers_54_baselines_and_58_scenarios(self):
+    def test_catalog_v4_plan_preserves_54_admissions_and_covers_48_active_baselines(self):
         manifest = json.loads(self.baseline.read_text())
         manifest.update(baseline.profile_contract("catalog_v4"))
         manifest["manifest_sha256"] = baseline.manifest_digest(manifest)
         self.baseline.write_text(json.dumps(manifest))
-        args = ["--task-id-space", "legacy", "--tasks", *map(str, baseline.CATALOG_V4_TASK_IDS),
-                "--baseline", str(self.baseline), "--device", "emulator-5998",
-                "--output-dir", str(self.root / "catalog"), "--modes", "baseline", "replay"]
-        plan, _ = qualification.build_plan(qualification.parser().parse_args(args))
-        self.assertEqual(sum(t["qualification_mode"] == "baseline" for t in plan["trials"]), 54)
-        self.assertEqual(sum(t["qualification_mode"] == "replay" for t in plan["trials"]), 58)
-        self.assertEqual({t["task_id"] for t in plan["trials"]}, set(baseline.CATALOG_V4_TASK_IDS))
+        historical_ids = set(baseline.CATALOG_V4_TASK_IDS)
+        self.assertEqual(len(manifest["allowed_task_ids"]), 54)
+        self.assertEqual(set(manifest["allowed_task_ids"]), historical_ids)
+        retired_ids = historical_ids & set(retired_instances())
+        self.assertEqual(retired_ids, {2036, 2037, 2039, 2045, 2047, 2053})
+        common = ["--task-id-space", "legacy", "--baseline", str(self.baseline),
+                  "--device", "emulator-5998", "--output-dir", str(self.root / "catalog"),
+                  "--modes", "baseline", "replay"]
+        with self.assertRaisesRegex(ValueError, "retired"):
+            qualification.build_plan(qualification.parser().parse_args(
+                ["--tasks", *map(str, sorted(historical_ids)), *common]))
+        active_ids = historical_ids - retired_ids
+        plan, _ = qualification.build_plan(qualification.parser().parse_args(
+            ["--tasks", *map(str, sorted(active_ids)), *common]))
+        self.assertEqual(sum(t["qualification_mode"] == "baseline" for t in plan["trials"]), 48)
+        self.assertEqual(plan["scenario_policy"], "first")
+        self.assertEqual(sum(t["qualification_mode"] == "replay" for t in plan["trials"]), 48)
+        self.assertEqual({t["task_id"] for t in plan["trials"]}, active_ids)
+        self.assertEqual(plan["environment"]["baseline"]["allowed_task_ids"], manifest["allowed_task_ids"])
+        self.assertEqual(json.loads(self.baseline.read_text()), manifest)
         self.assertFalse((self.root / "catalog").exists())
 
     def test_catalog_v1_qualification_keeps_old_scope_and_refuses_expanded_all(self):
@@ -186,7 +217,8 @@ class QualificationTests(unittest.TestCase):
         args = ["--task-id-space", "legacy", "--tasks", *map(str, [157, *range(2001, 2028)]), *common]
         plan, _ = qualification.build_plan(qualification.parser().parse_args(args))
         self.assertEqual(sum(t["qualification_mode"] == "baseline" for t in plan["trials"]), 28)
-        self.assertEqual(sum(t["qualification_mode"] == "replay" for t in plan["trials"]), 32)
+        self.assertEqual(plan["scenario_policy"], "first")
+        self.assertEqual(sum(t["qualification_mode"] == "replay" for t in plan["trials"]), 28)
         with self.assertRaises(batch.BatchError):
             qualification.build_plan(qualification.parser().parse_args(["--all", *common]))
         self.assertFalse((self.root / "catalog").exists())

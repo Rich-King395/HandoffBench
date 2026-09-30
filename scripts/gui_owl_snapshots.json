@@ -1,0 +1,156 @@
+{
+  "2b": {
+    "repo_id": "mPLUG/GUI-Owl-1.5-2B-Instruct",
+    "revision": "528ceaec795bbfbe6103bd79e03db849feadfb24",
+    "source_url": "https://huggingface.co/mPLUG/GUI-Owl-1.5-2B-Instruct/tree/528ceaec795bbfbe6103bd79e03db849feadfb24",
+    "files": {
+      ".gitattributes": [
+        1519,
+        "a6344aac8c09253b3b630fb776ae94478aa0275b",
+        null
+      ],
+      "README.md": [
+        3539,
+        "8e236a482f8f5ef38bf9edc8a46a789f9ad3b939",
+        null
+      ],
+      "chat_template.json": [
+        5499,
+        "1081bacf1af7c7c6de4a585ce02cd0fd34e382da",
+        null
+      ],
+      "config.json": [
+        1499,
+        "b555f057378534aca7b8fd1345723ba862464a4a",
+        null
+      ],
+      "generation_config.json": [
+        214,
+        "3c8523257004002e8fbab1f5fb822802ba1bf46e",
+        null
+      ],
+      "merges.txt": [
+        1671839,
+        "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+        null
+      ],
+      "model.safetensors": [
+        4255140312,
+        "86c7e69a6a292660c3dfdc90940ef55d1c139d1a",
+        "f6847dd4ded9506962f75dbc254346d16bb8173fec3a16b31088ded0eb439186"
+      ],
+      "preprocessor_config.json": [
+        390,
+        "2ea84a437d448ff71b08df68fdd949d5cc4ebb64",
+        null
+      ],
+      "tokenizer.json": [
+        7032403,
+        "c6cc1014128b19d1fc46b1d30a23e3b1d35db421",
+        null
+      ],
+      "tokenizer_config.json": [
+        10868,
+        "d3d3763207692c78780f4bf42d4dadf49a5c8012",
+        null
+      ],
+      "video_preprocessor_config.json": [
+        386,
+        "d8dc2a4c15c7a2c9d00d411d0dfe46557b74fead",
+        null
+      ],
+      "vocab.json": [
+        2776833,
+        "4783fe10ac3adce15ac8f358ef5462739852c569",
+        null
+      ]
+    }
+  },
+  "8b": {
+    "repo_id": "mPLUG/GUI-Owl-1.5-8B-Instruct",
+    "revision": "06d5faecff74840bab2be2425e9c42667a5d04fc",
+    "source_url": "https://huggingface.co/mPLUG/GUI-Owl-1.5-8B-Instruct/tree/06d5faecff74840bab2be2425e9c42667a5d04fc",
+    "files": {
+      ".gitattributes": [
+        1519,
+        "a6344aac8c09253b3b630fb776ae94478aa0275b",
+        null
+      ],
+      "README.md": [
+        3540,
+        "20b930c6f9186dd92bac4146641cbe5090560773",
+        null
+      ],
+      "chat_template.json": [
+        5499,
+        "1081bacf1af7c7c6de4a585ce02cd0fd34e382da",
+        null
+      ],
+      "config.json": [
+        1468,
+        "35b3594fcf10f762df175a332d84f8cbd57de055",
+        null
+      ],
+      "generation_config.json": [
+        214,
+        "3c8523257004002e8fbab1f5fb822802ba1bf46e",
+        null
+      ],
+      "merges.txt": [
+        1671839,
+        "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+        null
+      ],
+      "model-00001-of-00004.safetensors": [
+        4902275944,
+        "d2c581bfbff8509a379b16de05721c7a165a85fb",
+        "49e63303f03a7c18ffd96bbad8690d456d030f90aa30b6c7e22bdba7ed1245cc"
+      ],
+      "model-00002-of-00004.safetensors": [
+        4915962496,
+        "b1f91d9586ce2e065de8fd6d3860388e5c0529dd",
+        "720626319c03380ca7010cc1f7bf5fd42b89dbfa9e72b435d1c7aff7cfb67fb3"
+      ],
+      "model-00003-of-00004.safetensors": [
+        4999831048,
+        "6b7c4012b43f1389c268faaf0085de3a3aa69249",
+        "bb506b267b3952461a5b2d90c58e9dbcd017a0000944dda76a9cfadd29d38665"
+      ],
+      "model-00004-of-00004.safetensors": [
+        2716270024,
+        "52f6d8e9d68f8d142aa5be7e5bb55695aef250bd",
+        "7944b039da7fa9c6cf59c2eb0a495a262e4e12c5bf4bf2bf75c5a5d90abfc847"
+      ],
+      "model.safetensors.index.json": [
+        67759,
+        "5857ec62530eb589b1876034dd5386f1d98131a6",
+        null
+      ],
+      "preprocessor_config.json": [
+        390,
+        "2ea84a437d448ff71b08df68fdd949d5cc4ebb64",
+        null
+      ],
+      "tokenizer.json": [
+        7032403,
+        "c6cc1014128b19d1fc46b1d30a23e3b1d35db421",
+        null
+      ],
+      "tokenizer_config.json": [
+        10868,
+        "d3d3763207692c78780f4bf42d4dadf49a5c8012",
+        null
+      ],
+      "video_preprocessor_config.json": [
+        386,
+        "d8dc2a4c15c7a2c9d00d411d0dfe46557b74fead",
+        null
+      ],
+      "vocab.json": [
+        2776833,
+        "4783fe10ac3adce15ac8f358ef5462739852c569",
+        null
+      ]
+    }
+  }
+}

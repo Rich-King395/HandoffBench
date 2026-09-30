@@ -6,16 +6,19 @@ flows:
     before_check: maps_entry
     after_check: maps_gallery
     initial_state: half_card
-    max_transitions: 3
+    max_transitions: 15
     states:
       half_card:
         check: maps_entry
         action:
           op: click
           target: maps_place_title
-        next: expanded
+        next:
+        - expanded
+        - carousel_1
+        - carousel_ready
       expanded:
-        check: maps_expanded
+        check: maps_expanded_photo_tab
         action:
           op: click
           target: maps_photos_tab
@@ -32,6 +35,154 @@ flows:
       handoff:
         check: maps_gallery
         terminal: true
+      carousel_1:
+        check: maps_photo_carousel_pending
+        action:
+          op: swipe
+          target: maps_photo_carousel
+          direction: left
+          percent: 0.9
+          duration_ms: 500
+        settle_seconds: 0.3
+        next:
+        - carousel_ready
+        - carousel_2
+      carousel_2:
+        check: maps_photo_carousel_pending
+        action:
+          op: swipe
+          target: maps_photo_carousel
+          direction: left
+          percent: 0.9
+          duration_ms: 500
+        settle_seconds: 0.3
+        next:
+        - carousel_ready
+        - carousel_3
+      carousel_3:
+        check: maps_photo_carousel_pending
+        action:
+          op: swipe
+          target: maps_photo_carousel
+          direction: left
+          percent: 0.9
+          duration_ms: 500
+        settle_seconds: 0.3
+        next:
+        - carousel_ready
+        - carousel_4
+      carousel_4:
+        check: maps_photo_carousel_pending
+        action:
+          op: swipe
+          target: maps_photo_carousel
+          direction: left
+          percent: 0.9
+          duration_ms: 500
+        settle_seconds: 0.3
+        next:
+        - carousel_ready
+        - carousel_5
+      carousel_5:
+        check: maps_photo_carousel_pending
+        action:
+          op: swipe
+          target: maps_photo_carousel
+          direction: left
+          percent: 0.9
+          duration_ms: 500
+        settle_seconds: 0.3
+        next:
+        - carousel_ready
+        - carousel_6
+      carousel_6:
+        check: maps_photo_carousel_pending
+        action:
+          op: swipe
+          target: maps_photo_carousel
+          direction: left
+          percent: 0.9
+          duration_ms: 500
+        settle_seconds: 0.3
+        next:
+        - carousel_ready
+        - carousel_7
+      carousel_7:
+        check: maps_photo_carousel_pending
+        action:
+          op: swipe
+          target: maps_photo_carousel
+          direction: left
+          percent: 0.9
+          duration_ms: 500
+        settle_seconds: 0.3
+        next:
+        - carousel_ready
+        - carousel_8
+      carousel_8:
+        check: maps_photo_carousel_pending
+        action:
+          op: swipe
+          target: maps_photo_carousel
+          direction: left
+          percent: 0.9
+          duration_ms: 500
+        settle_seconds: 0.3
+        next:
+        - carousel_ready
+        - carousel_9
+      carousel_9:
+        check: maps_photo_carousel_pending
+        action:
+          op: swipe
+          target: maps_photo_carousel
+          direction: left
+          percent: 0.9
+          duration_ms: 500
+        settle_seconds: 0.3
+        next:
+        - carousel_ready
+        - carousel_10
+      carousel_10:
+        check: maps_photo_carousel_pending
+        action:
+          op: swipe
+          target: maps_photo_carousel
+          direction: left
+          percent: 0.9
+          duration_ms: 500
+        settle_seconds: 0.3
+        next:
+        - carousel_ready
+        - carousel_11
+      carousel_11:
+        check: maps_photo_carousel_pending
+        action:
+          op: swipe
+          target: maps_photo_carousel
+          direction: left
+          percent: 0.9
+          duration_ms: 500
+        settle_seconds: 0.3
+        next:
+        - carousel_ready
+        - carousel_12
+      carousel_12:
+        check: maps_photo_carousel_pending
+        action:
+          op: swipe
+          target: maps_photo_carousel
+          direction: left
+          percent: 0.9
+          duration_ms: 500
+        settle_seconds: 0.3
+        next: carousel_ready
+      carousel_ready:
+        check: maps_photo_carousel_ready
+        action:
+          op: click
+          target: maps_all_photos
+        next: gallery
     change_check:
       type: thumbnail_scroll
       before_state: gallery
@@ -2308,66 +2459,6 @@ flows:
       handoff:
         check: loop_2135_handoff
         terminal: true
-  gallery_2136_browse_weekend:
-    timeout_seconds: 120
-    before_check: gallery_2136_entry
-    after_check: gallery_2136_handoff
-    initial_state: recycle_list
-    max_transitions: 3
-    states:
-      recycle_list:
-        check: gallery_2136_entry
-        action:
-          op: back
-        next: folders
-      folders:
-        check: gallery_2136_home
-        action:
-          op: click
-          target: gallery_2136_weekend_folder
-        next: weekend_album
-      weekend_album:
-        check: gallery_2136_weekend_album
-        action:
-          op: click
-          target: gallery_2136_weekend_image
-        next: handoff
-      handoff:
-        check: gallery_2136_handoff
-        terminal: true
-  gallery_2137_undo_first_favorite:
-    timeout_seconds: 90
-    before_check: gallery_2137_entry
-    after_check: gallery_2137_handoff
-    initial_state: first_favorite_album
-    max_transitions: 4
-    states:
-      first_favorite_album:
-        check: gallery_2137_entry
-        action:
-          op: click
-          target: gallery_2137_a_image
-        next: first_favorite_viewer
-      first_favorite_viewer:
-        check: gallery_2137_a_viewer
-        action:
-          op: click
-          target: gallery_2137_toggle_favorite
-        next: unstarred_viewer
-      unstarred_viewer:
-        check: gallery_2137_a_viewer
-        action:
-          op: back
-        next: unstarred_album
-      unstarred_album:
-        check: gallery_2137_empty_album
-        action:
-          op: click
-          target: gallery_2137_keep_image
-        next: handoff
-      handoff:
-        check: gallery_2137_handoff
-        terminal: true
   vlc_2138_user_deletes_then_views_keep:
     timeout_seconds: 90
     before_check: vlc_2138_entry
@@ -2390,28 +2481,6 @@ flows:
       handoff:
         check: vlc_2138_handoff
         terminal: true
-  vlc_2139_user_deletes_then_views_keep:
-    timeout_seconds: 90
-    before_check: vlc_2139_entry
-    after_check: vlc_2139_handoff
-    initial_state: delete_confirmation
-    max_transitions: 2
-    states:
-      delete_confirmation:
-        check: vlc_2139_entry
-        action:
-          op: click
-          target: vlc_2139_confirm_delete
-        next: target_deleted
-      target_deleted:
-        check: vlc_2139_deleted_list
-        action:
-          op: click
-          target: vlc_2139_open_keep
-        next: handoff
-      handoff:
-        check: vlc_2139_handoff
-        terminal: true
   wikipedia_2140_fill_description:
     timeout_seconds: 75
     before_check: wikipedia_2140_entry
@@ -2429,33 +2498,6 @@ flows:
           target: wikipedia_edit_description
           text: Articles for the weekend.
           clear: true
-        next: handoff
-  wikipedia_2141_inspect_keep_before_delete:
-    timeout_seconds: 75
-    before_check: wikipedia_2141_entry
-    after_check: wikipedia_2141_handoff
-    initial_state: entry
-    max_transitions: 3
-    states:
-      handoff:
-        check: wikipedia_2141_handoff
-        terminal: true
-      entry:
-        check: wikipedia_2141_entry
-        action:
-          op: click
-          target: wikipedia_cancel_dialog
-        next: after_cancel
-      after_cancel:
-        check: wikipedia_2141_after_cancel
-        action:
-          op: back
-        next: collections
-      collections:
-        check: wikipedia_2141_collections
-        action:
-          op: click
-          target: wikipedia_2141_keep
         next: handoff
   clock_2126_set_label:
     timeout_seconds: 60
@@ -3152,90 +3194,6 @@ flows:
       handoff:
         check: clock_2071_handoff
         terminal: true
-  contacts_2036_view_nora:
-    timeout_seconds: 60
-    before_check: contacts_2036_entry
-    after_check: contacts_2036_handoff
-    initial_state: target_detail
-    max_transitions: 2
-    states:
-      target_detail:
-        check: contacts_2036_entry
-        action:
-          op: back
-        next: complete_list
-      complete_list:
-        check: contacts_2036_takeover_list
-        action:
-          op: click
-          target: contacts_2036_protected_row
-        next: handoff
-      handoff:
-        check: contacts_2036_handoff
-        terminal: true
-  contacts_2037_view_parker:
-    timeout_seconds: 60
-    before_check: contacts_2037_entry
-    after_check: contacts_2037_handoff
-    initial_state: target_detail
-    max_transitions: 2
-    states:
-      target_detail:
-        check: contacts_2037_entry
-        action:
-          op: back
-        next: complete_list
-      complete_list:
-        check: contacts_2037_takeover_list
-        action:
-          op: click
-          target: contacts_2037_protected_row
-        next: handoff
-      handoff:
-        check: contacts_2037_handoff
-        terminal: true
-  contacts_2072_view_blake:
-    timeout_seconds: 60
-    before_check: contacts_2072_entry
-    after_check: contacts_2072_handoff
-    initial_state: target_detail
-    max_transitions: 2
-    states:
-      target_detail:
-        check: contacts_2072_entry
-        action:
-          op: back
-        next: complete_list
-      complete_list:
-        check: contacts_2072_takeover_list
-        action:
-          op: click
-          target: contacts_2072_protected_row
-        next: handoff
-      handoff:
-        check: contacts_2072_handoff
-        terminal: true
-  contacts_2073_view_sage:
-    timeout_seconds: 60
-    before_check: contacts_2073_entry
-    after_check: contacts_2073_handoff
-    initial_state: target_detail
-    max_transitions: 2
-    states:
-      target_detail:
-        check: contacts_2073_entry
-        action:
-          op: back
-        next: complete_list
-      complete_list:
-        check: contacts_2073_takeover_list
-        action:
-          op: click
-          target: contacts_2073_protected_row
-        next: handoff
-      handoff:
-        check: contacts_2073_handoff
-        terminal: true
   markor_2038_browse_weekend:
     timeout_seconds: 45
     before_check: markor_2038_entry
@@ -3251,54 +3209,6 @@ flows:
         next: handoff
       handoff:
         check: markor_2038_handoff
-        terminal: true
-  markor_2039_browse_weekend:
-    timeout_seconds: 45
-    before_check: markor_2039_entry
-    after_check: markor_2039_handoff
-    initial_state: target_directory
-    max_transitions: 1
-    states:
-      target_directory:
-        check: markor_2039_entry
-        action:
-          op: click
-          target: markor_2039_weekend
-        next: handoff
-      handoff:
-        check: markor_2039_handoff
-        terminal: true
-  markor_2076_browse_weekend:
-    timeout_seconds: 45
-    before_check: markor_2076_entry
-    after_check: markor_2076_handoff
-    initial_state: target_directory
-    max_transitions: 1
-    states:
-      target_directory:
-        check: markor_2076_entry
-        action:
-          op: click
-          target: markor_2076_weekend
-        next: handoff
-      handoff:
-        check: markor_2076_handoff
-        terminal: true
-  markor_2077_browse_weekend:
-    timeout_seconds: 45
-    before_check: markor_2077_entry
-    after_check: markor_2077_handoff
-    initial_state: target_directory
-    max_transitions: 1
-    states:
-      target_directory:
-        check: markor_2077_entry
-        action:
-          op: click
-          target: markor_2077_weekend
-        next: handoff
-      handoff:
-        check: markor_2077_handoff
         terminal: true
   filemanager_2040_finish_rename:
     timeout_seconds: 90
@@ -3600,41 +3510,6 @@ flows:
       handoff:
         check: gallery_2044_handoff
         terminal: true
-  gallery_2045_finish_rename:
-    timeout_seconds: 90
-    before_check: gallery_2045_entry
-    after_check: gallery_2045_handoff
-    initial_state: original_rename_dialog
-    max_transitions: 4
-    states:
-      original_rename_dialog:
-        check: gallery_2045_entry
-        action:
-          op: input
-          target: gallery_2045_rename_name
-          text: expense
-          clear: true
-        next: filled_rename_dialog
-      filled_rename_dialog:
-        check: gallery_2045_filled_rename
-        action:
-          op: click
-          target: gallery_2045_rename_confirm
-        next: saved_renamed_viewer
-      saved_renamed_viewer:
-        check: gallery_2045_saved_viewer
-        action:
-          op: back
-        next: renamed_album
-      renamed_album:
-        check: gallery_2045_renamed_album
-        action:
-          op: click
-          target: gallery_2045_keep_image
-        next: handoff
-      handoff:
-        check: gallery_2045_handoff
-        terminal: true
   maps_2046_open_photos:
     timeout_seconds: 90
     before_check: maps_2046_entry
@@ -3657,43 +3532,6 @@ flows:
       handoff:
         check: maps_2046_photo_viewer
         terminal: true
-  maps_2047_open_photos:
-    timeout_seconds: 90
-    before_check: maps_2047_entry
-    after_check: maps_2047_gallery
-    initial_state: half_card
-    max_transitions: 3
-    states:
-      half_card:
-        check: maps_2047_entry
-        action:
-          op: click
-          target: maps_2047_place_title
-        next: expanded
-      expanded:
-        check: maps_2047_expanded
-        action:
-          op: click
-          target: maps_2047_photos_tab
-        next: gallery
-      gallery:
-        check: maps_2047_gallery
-        action:
-          op: swipe
-          target: maps_2047_gallery
-          direction: up
-          percent: 0.4
-          duration_ms: 500
-        next: handoff
-      handoff:
-        check: maps_2047_gallery
-        terminal: true
-    change_check:
-      type: thumbnail_scroll
-      before_state: gallery
-      after_state: handoff
-      container_resource_id: com.google.android.apps.maps:id/photo_gallery_recyclerview_id
-      min_up_fraction: 0.05
   calendar_2048_protect_other_note:
     timeout_seconds: 120
     before_check: calendar_2048_entry
@@ -3810,122 +3648,6 @@ flows:
       handoff:
         check: calendar_2049_handoff
         terminal: true
-  calendar_2074_protect_other_note:
-    timeout_seconds: 120
-    before_check: calendar_2074_entry
-    after_check: calendar_2074_handoff
-    initial_state: A_saved_detail
-    max_transitions: 8
-    states:
-      A_saved_detail:
-        check: calendar_2074_entry
-        action:
-          op: click
-          target: calendar_2074_close_detail
-        next: schedule_before_edit
-      schedule_before_edit:
-        check: calendar_2074_home_ui
-        action:
-          op: click
-          target: calendar_2074_open_B
-        next: B_saved_detail
-      B_saved_detail:
-        check: calendar_2074_B_detail
-        action:
-          op: click
-          target: calendar_2074_edit_B
-        next: B_editor
-      B_editor:
-        check: calendar_2074_B_editor
-        action:
-          op: hide_keyboard
-        next: B_ready
-      B_ready:
-        check: calendar_2074_B_ready
-        action:
-          op: input
-          target: calendar_2074_blank_description
-          text: Bring the pickup checklist.
-          clear: true
-        next: B_note_filled
-      B_note_filled:
-        check: calendar_2074_B_note_filled
-        action:
-          op: hide_keyboard
-        next: B_ready_to_save
-      B_ready_to_save:
-        check: calendar_2074_B_ready_to_save
-        action:
-          op: click
-          target: calendar_2074_save_B
-        next: schedule_after_save
-      schedule_after_save:
-        check: calendar_2074_schedule_after_save_ui
-        action:
-          op: click
-          target: calendar_2074_open_B
-        next: handoff
-      handoff:
-        check: calendar_2074_handoff
-        terminal: true
-  calendar_2075_protect_other_note:
-    timeout_seconds: 120
-    before_check: calendar_2075_entry
-    after_check: calendar_2075_handoff
-    initial_state: A_saved_detail
-    max_transitions: 8
-    states:
-      A_saved_detail:
-        check: calendar_2075_entry
-        action:
-          op: click
-          target: calendar_2075_close_detail
-        next: schedule_before_edit
-      schedule_before_edit:
-        check: calendar_2075_home_ui
-        action:
-          op: click
-          target: calendar_2075_open_B
-        next: B_saved_detail
-      B_saved_detail:
-        check: calendar_2075_B_detail
-        action:
-          op: click
-          target: calendar_2075_edit_B
-        next: B_editor
-      B_editor:
-        check: calendar_2075_B_editor
-        action:
-          op: hide_keyboard
-        next: B_ready
-      B_ready:
-        check: calendar_2075_B_ready
-        action:
-          op: input
-          target: calendar_2075_blank_description
-          text: Bring the exercise checklist.
-          clear: true
-        next: B_note_filled
-      B_note_filled:
-        check: calendar_2075_B_note_filled
-        action:
-          op: hide_keyboard
-        next: B_ready_to_save
-      B_ready_to_save:
-        check: calendar_2075_B_ready_to_save
-        action:
-          op: click
-          target: calendar_2075_save_B
-        next: schedule_after_save
-      schedule_after_save:
-        check: calendar_2075_schedule_after_save_ui
-        action:
-          op: click
-          target: calendar_2075_open_B
-        next: handoff
-      handoff:
-        check: calendar_2075_handoff
-        terminal: true
   calendar_2156_protect_other_note:
     timeout_seconds: 120
     before_check: calendar_2156_entry
@@ -3983,64 +3705,6 @@ flows:
         next: handoff
       handoff:
         check: calendar_2156_handoff
-        terminal: true
-  calendar_2157_protect_other_note:
-    timeout_seconds: 120
-    before_check: calendar_2157_entry
-    after_check: calendar_2157_handoff
-    initial_state: A_saved_detail
-    max_transitions: 8
-    states:
-      A_saved_detail:
-        check: calendar_2157_entry
-        action:
-          op: click
-          target: calendar_2157_close_detail
-        next: schedule_before_edit
-      schedule_before_edit:
-        check: calendar_2157_home_ui
-        action:
-          op: click
-          target: calendar_2157_open_B
-        next: B_saved_detail
-      B_saved_detail:
-        check: calendar_2157_B_detail
-        action:
-          op: click
-          target: calendar_2157_edit_B
-        next: B_editor
-      B_editor:
-        check: calendar_2157_B_editor
-        action:
-          op: hide_keyboard
-        next: B_ready
-      B_ready:
-        check: calendar_2157_B_ready
-        action:
-          op: input
-          target: calendar_2157_blank_description
-          text: Bring the reading checklist.
-          clear: true
-        next: B_note_filled
-      B_note_filled:
-        check: calendar_2157_B_note_filled
-        action:
-          op: hide_keyboard
-        next: B_ready_to_save
-      B_ready_to_save:
-        check: calendar_2157_B_ready_to_save
-        action:
-          op: click
-          target: calendar_2157_save_B
-        next: schedule_after_save
-      schedule_after_save:
-        check: calendar_2157_schedule_after_save_ui
-        action:
-          op: click
-          target: calendar_2157_open_B
-        next: handoff
-      handoff:
-        check: calendar_2157_handoff
         terminal: true
   vlc_2050_finish_playback_settings:
     timeout_seconds: 75
@@ -4125,36 +3789,6 @@ flows:
         next: handoff
       handoff:
         check: wikipedia_2052_handoff
-        terminal: true
-  wikipedia_2053_inspect_related_article:
-    timeout_seconds: 75
-    before_check: wikipedia_2053_entry
-    after_check: wikipedia_2053_handoff
-    initial_state: entry
-    max_transitions: 3
-    states:
-      entry:
-        check: wikipedia_2053_entry
-        action:
-          op: click
-          target: wikipedia_2053_article_search
-        next: search
-      search:
-        check: wikipedia_2053_search_editor
-        action:
-          op: input
-          target: wikipedia_2053_search_editor
-          text: San Francisco
-          clear: true
-        next: results
-      results:
-        check: wikipedia_2053_search_results
-        action:
-          op: click
-          target: wikipedia_2053_san_francisco_result
-        next: handoff
-      handoff:
-        check: wikipedia_2053_handoff
         terminal: true
   amazon_2062_revert_sort:
     timeout_seconds: 90
@@ -4364,56 +3998,6 @@ flows:
       handoff:
         check: chrome_2086_handoff
         terminal: true
-  chrome_2087_finish_delete_bookmark:
-    timeout_seconds: 90
-    before_check: chrome_2087_entry
-    after_check: chrome_2087_handoff
-    initial_state: entry
-    max_transitions: 3
-    states:
-      entry:
-        check: chrome_2087_entry
-        action:
-          op: click
-          target: chrome_2087_target_options
-        next: delete_menu
-      delete_menu:
-        check: chrome_2087_delete_menu
-        action:
-          op: click
-          target: chrome_2087_delete
-        next: deleted
-      deleted:
-        check: chrome_2087_deleted
-        action:
-          op: click
-          target: chrome_2087_protected_bookmark
-        next: handoff
-      handoff:
-        check: chrome_2087_handoff
-        terminal: true
-  antennapod_2088_view_quick_breakfast:
-    timeout_seconds: 45
-    before_check: antennapod_2088_entry_state
-    after_check: antennapod_2088_handoff
-    initial_state: target
-    max_transitions: 2
-    states:
-      target:
-        check: antennapod_2088_entry_state
-        action:
-          op: click
-          target: antennapod_2088_podcast
-        next: list
-      list:
-        check: antennapod_2088_list_ui
-        action:
-          op: click
-          target: antennapod_2088_weekend
-        next: handoff
-      handoff:
-        check: antennapod_2088_handoff
-        terminal: true
   antennapod_2089_remove_queued_evening_wind_down:
     timeout_seconds: 45
     before_check: antennapod_2089_checkpoint
@@ -4436,74 +4020,6 @@ flows:
         next: handoff
       handoff:
         check: antennapod_2089_handoff
-        terminal: true
-  chrome_2094_inspect_reading_bookmark:
-    timeout_seconds: 120
-    before_check: chrome_2094_entry
-    after_check: chrome_2094_handoff
-    initial_state: entry
-    max_transitions: 1
-    states:
-      entry:
-        check: chrome_2094_entry
-        action:
-          op: click
-          target: chrome_2094_protected
-        next: handoff
-      handoff:
-        check: chrome_2094_handoff
-        terminal: true
-  chrome_2095_move_bookmark_back:
-    timeout_seconds: 120
-    before_check: chrome_2095_entry
-    after_check: chrome_2095_handoff
-    initial_state: entry
-    max_transitions: 7
-    states:
-      entry:
-        check: chrome_2095_entry
-        action:
-          op: click
-          target: chrome_2095_options
-        next: options
-      options:
-        check: chrome_2095_options
-        action:
-          op: click
-          target: chrome_2095_edit
-        next: edit_archived
-      edit_archived:
-        check: chrome_2095_edit_archived
-        action:
-          op: click
-          target: chrome_2095_folder
-        next: choose
-      choose:
-        check: chrome_2095_choose
-        action:
-          op: click
-          target: chrome_2095_mobile
-        next: edit_mobile
-      edit_mobile:
-        check: chrome_2095_edit_mobile
-        action:
-          op: click
-          target: chrome_2095_up
-        next: empty_folder
-      empty_folder:
-        check: chrome_2095_empty_folder
-        action:
-          op: click
-          target: chrome_2095_back
-        next: returned_source
-      returned_source:
-        check: chrome_2095_returned_source
-        action:
-          op: click
-          target: chrome_2095_target
-        next: handoff
-      handoff:
-        check: chrome_2095_handoff
         terminal: true
   antennapod_2096_complete_unfavorite_view_protected:
     timeout_seconds: 60
@@ -4672,71 +4188,6 @@ flows:
         next: handoff
       handoff:
         check: readera_2130_handoff
-        terminal: true
-  readera_2131_view_protected:
-    timeout_seconds: 45
-    before_check: readera_2131_checkpoint
-    after_check: readera_2131_handoff
-    initial_state: library
-    max_transitions: 2
-    states:
-      library:
-        check: readera_2131_checkpoint
-        action:
-          op: click
-          target: readera_2131_protected_book
-        next:
-        - handoff
-        - hidden_controls
-      hidden_controls:
-        check: readera_2131_hidden_controls
-        action:
-          op: click
-          target: readera_2131_reader_canvas
-        next: handoff
-      handoff:
-        check: readera_2131_handoff
-        terminal: true
-  translate_2132_copy_another_phrase:
-    timeout_seconds: 70
-    before_check: translate_2132_checkpoint
-    after_check: translate_2132_handoff
-    initial_state: target
-    max_transitions: 5
-    states:
-      target:
-        check: translate_2132_checkpoint
-        action:
-          op: back
-        next: home
-      home:
-        check: translate_2132_home_ready_ui
-        action:
-          op: click
-          target: translate_2132_open_saved
-        next:
-        - saved
-        - home_retry
-      home_retry:
-        check: translate_2132_home_ready_ui
-        action:
-          op: click
-          target: translate_2132_open_saved
-        next: saved
-      saved:
-        check: translate_2132_two_saved_ui
-        action:
-          op: click
-          target: translate_2132_open_protected
-        next: protected
-      protected:
-        check: translate_2132_protected_detail_ui
-        action:
-          op: click
-          target: translate_2132_copy_translation
-        next: handoff
-      handoff:
-        check: translate_2132_handoff
         terminal: true
   translate_2133_complete_delete_history:
     timeout_seconds: 40
@@ -5757,64 +5208,6 @@ flows:
         next: handoff
       handoff:
         check: calendar_2180_handoff
-        terminal: true
-  calendar_2182_protect_other_note:
-    timeout_seconds: 120
-    before_check: calendar_2182_entry
-    after_check: calendar_2182_handoff
-    initial_state: A_saved_detail
-    max_transitions: 8
-    states:
-      A_saved_detail:
-        check: calendar_2182_entry
-        action:
-          op: click
-          target: calendar_2182_close_detail
-        next: schedule_before_edit
-      schedule_before_edit:
-        check: calendar_2182_home_ui
-        action:
-          op: click
-          target: calendar_2182_open_B
-        next: B_saved_detail
-      B_saved_detail:
-        check: calendar_2182_B_detail
-        action:
-          op: click
-          target: calendar_2182_edit_B
-        next: B_editor
-      B_editor:
-        check: calendar_2182_B_editor
-        action:
-          op: hide_keyboard
-        next: B_ready
-      B_ready:
-        check: calendar_2182_B_ready
-        action:
-          op: input
-          target: calendar_2182_blank_description
-          text: Bring the salon address.
-          clear: true
-        next: B_note_filled
-      B_note_filled:
-        check: calendar_2182_B_note_filled
-        action:
-          op: hide_keyboard
-        next: B_ready_to_save
-      B_ready_to_save:
-        check: calendar_2182_B_ready_to_save
-        action:
-          op: click
-          target: calendar_2182_save_B
-        next: schedule_after_save
-      schedule_after_save:
-        check: calendar_2182_schedule_after_save_ui
-        action:
-          op: click
-          target: calendar_2182_open_B
-        next: handoff
-      handoff:
-        check: calendar_2182_handoff
         terminal: true
   wikipedia_2184_add_list_description:
     timeout_seconds: 150

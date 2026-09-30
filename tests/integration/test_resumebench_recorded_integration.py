@@ -29,14 +29,19 @@ from tests.apps.maps.test_resumebench_maps_photo_flow import PHOTO_ENTRY_SELECTO
 
 
 CALIBRATION = ROOT / "tests/fixtures/recorded_inputs/maps_157"
+PHOTO_TAB_CALIBRATION = ROOT / "tests/fixtures/maps_157_photo_tab"
 SCOPE = "recorded_evidence_integration_not_agent_evaluation"
 HOME = "27_final_home"
 ENTRY = "replay01_00_entry"
-EXPANDED = "replay01_01_expanded"
-GALLERY = "replay01_02_gallery"
-HANDOFF = "replay01_03_handoff"
+EXPANDED = "photo_tab_expanded"
+GALLERY = "photo_tab_gallery"
+HANDOFF = "photo_tab_scrolled"
 RETURNED = "22_after_replay_back"
 ROUTE = "23_recovered_route"
+# Use the recorded native Photos-tab branch for the prescribed click/scroll
+# transitions. The legacy expanded view has only a carousel and cannot support
+# these actions; retain its recordings unchanged for the terminal-state tests.
+PHOTO_TAB_RECORDINGS = {EXPANDED: "expanded", GALLERY: "gallery", HANDOFF: "scrolled"}
 
 # The home -> entry fixture deliberately abstracts the whole search sequence.
 # Its text action does not claim that real Maps opens a place in one operation.
@@ -100,9 +105,15 @@ class RecordedDevice:
     def capture(self, directory, *, deadline=None):
         directory = Path(directory)
         directory.mkdir(parents=True, exist_ok=False)
-        source = CALIBRATION / "captures" / self.current
-        for filename in ("ui.xml", "state.json"):
-            shutil.copyfile(source / filename, directory / filename)
+        if self.current in PHOTO_TAB_RECORDINGS:
+            recording = PHOTO_TAB_RECORDINGS[self.current]
+            xml_source = PHOTO_TAB_CALIBRATION / (recording + ".xml")
+            state_source = PHOTO_TAB_CALIBRATION / (recording + ".json")
+        else:
+            source = CALIBRATION / "captures" / self.current
+            xml_source, state_source = source / "ui.xml", source / "state.json"
+        shutil.copyfile(xml_source, directory / "ui.xml")
+        shutil.copyfile(state_source, directory / "state.json")
         shutil.copyfile(CALIBRATION / "observation.png", directory / "screen.png")
         state = json.loads((directory / "state.json").read_text())
         state.update(xml=(directory / "ui.xml").read_text(),
@@ -155,6 +166,7 @@ def run_recorded_case(mode, run_dir):
                           "scope": SCOPE, "agent": "deterministic_fixture",
                           "device": "recorded_observations_only", "model_calls": 0, "adb_calls": 0,
                           "calibration_source": str(CALIBRATION),
+                          "photo_tab_calibration_source": str(PHOTO_TAB_CALIBRATION),
                           "limitations": "Agent transitions are synthetic fixture edges; no live device replay or Agent performance evaluation.",
                       })
     audit = {"scope": SCOPE, "actions": device.actions, "captures": device.captures,

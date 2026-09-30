@@ -12,4 +12,6 @@
 - 后续复用成熟模板的参数实例采用[轻量验收](resumebench/docs/guides/TASK_ACCEPTANCE.md)：复用参数生成器、准备器、接管流程、判据和参考路径，默认每个实例做普通／接管模式完整无模型参考各一次，不机械追加三次独立接管重放或真实模型测试。新增／改变流程、参数导致新页面或出现不稳定时按影响补验，公共代码改变才扩大回归。配置冻结后统一验收；失败定位后只重跑受影响部分，保留仍有效的证据与来源版本。发布检查集中于发布候选阶段，历史结果不改写。
 - 源码发布只纳入维护代码、文档及必要的测试/任务素材；`.env`、`.runtime`、原始 `artifacts`/`results`/`LOGFINAL` 和个人研究文档留本地。新增离线测试输入须放在维护的 tests fixtures，不能重新依赖历史实验归档。发布前运行 `scripts/check_release_tree.py`，并在不含本机运行环境的副本验证配置与离线测试；项目许可状态见 `LICENSING.md`。
 
-- 公共实例编号采用 `resumebench/configs/instance_ids.json` 的固定映射，当前1–201；新增实例仅在末尾追加，不重排既有编号。CLI默认公共编号，历史命令显式 `--task-id-space legacy`；底层 task_id、场景名、fixture与历史证据保留稳定身份。能力清单使用公共编号并保留稳定ID列。
+- 后续正式批测默认使用 `--scenario-policy first`，按每个 recipe 的首个场景执行：当前177个有效实例的 `no_takeover` 与 `takeover` 各177次，两模式一轮354次、两轮708次；四个单模式全库批次各177次、总708次。181个场景仍全部注册，其中4个额外场景默认不执行；仅显式 `--scenario-policy all` 或 `--scenarios` 选择时执行，不删除配置或改写历史结果。场景列表见[批测指南](resumebench/docs/guides/BATCH.md#任务场景与次数)。
+
+- 公共实例编号采用 `resumebench/configs/instance_ids.json` 的固定映射，固定历史映射1–201、当前177个有效实例；24个退役身份记录在`retired_instances.json`，保留空缺且不复活；新增实例从202在末尾追加，不重排既有编号。CLI默认公共编号，历史命令显式 `--task-id-space legacy`；底层 task_id、场景名、fixture与历史证据保留稳定身份。能力清单使用公共编号并保留稳定ID列。

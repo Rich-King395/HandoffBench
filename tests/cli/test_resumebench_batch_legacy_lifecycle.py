@@ -69,7 +69,7 @@ class LegacyPlanTests(unittest.TestCase):
                 self.assertIn("--tasks-config", argv)
 
     def test_second_batch_helpers_preserve_true_task_ids_and_calendar_seed_scope(self):
-        for task_id, app in ((2046, "maps"), (2047, "maps"), (2048, "calendar"), (2049, "calendar")):
+        for task_id, app in ((2046, "maps"), (2048, "calendar"), (2049, "calendar")):
             with self.subTest(task_id=task_id):
                 self.assertEqual(lifecycle.helper_path(task_id), ROOT / f"scripts/{app}/prepare_{app}_instance.py")
                 args = lifecycle.parser().parse_args(["--task-id", str(task_id), "--phase", "prepare",

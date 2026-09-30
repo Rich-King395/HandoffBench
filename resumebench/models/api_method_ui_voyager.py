@@ -1,7 +1,7 @@
 """Lazy, single-request transport for a self-hosted UI-Voyager service.
 
-The vendored native system prompt is unchanged. ResumeBench deliberately uses
-five own actions and a 2048-token output budget instead of upstream's 30/16384.
+The vendored native system prompt is unchanged. History uses the upstream
+30-action summaries and absolute step numbers; the output budget remains 2048.
 Importing this module reads neither credentials nor the optional SDK.
 """
 from __future__ import annotations
@@ -12,6 +12,7 @@ import hashlib
 import json
 import math
 import os
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -21,6 +22,7 @@ DEFAULT_MODEL = "UI-Voyager"
 DEFAULT_BASE_URL = "http://127.0.0.1:8000/v1"
 DEFAULT_TIMEOUT_SECONDS = 120.0
 DEFAULT_MAX_TOKENS = 2048
+HISTORY_LIMIT = 30
 TEMPERATURE = 0.7
 TOP_P = 0.8
 TOP_K = 20
@@ -121,21 +123,31 @@ def validate_configuration() -> UIVoyagerConfiguration:
                                   timeout_seconds=timeout, max_tokens=max_tokens)
 
 
+def _clean_action_text(text: str) -> str:
+    """Match the pinned upstream action-summary cleanup."""
+    if not text:
+        return text
+    text = text.replace('\\n', ' ').replace('\\r', ' ').replace('\\t', ' ')
+    text = text.replace('\\', '')
+    text = re.sub(r'\s+', ' ', text).strip()
+    if ((text.startswith('"') and text.endswith('"'))
+            or (text.startswith("'") and text.endswith("'"))):
+        text = text[1:-1].strip()
+    return text
+
+
 def _prompt(task_goal, history):
-    """Use the upstream user-prompt layout with bounded public own actions."""
-    recent = [item for item in (history or [])[-5:] if isinstance(item, dict)]
+    """Use native Action summaries, retaining their absolute history indices."""
+    history = [] if history is None else history
+    if not isinstance(history, list) or any(not isinstance(item, str) for item in history):
+        raise ValueError("UI-Voyager history must contain native action descriptions")
+    recent = history[-HISTORY_LIMIT:]
     parts = [f"The user query: {task_goal}", ""]
     if recent:
         parts.append("Task progress (You have done the following operations on the current device):")
-        for index, item in enumerate(recent, start=1):
-            # The runner passes only the Agent's own executed actions. Select
-            # fields again here so richer future records cannot leak checks,
-            # XML, takeover events or private fixture information.
-            # Device-pixel coordinates are intentionally omitted: the native
-            # model speaks 0..999 and upstream history is an Action summary.
-            public = {key: item[key] for key in ("action", "target", "input_text",
-                                                "key", "seconds", "duration_ms", "hold_ms") if key in item}
-            parts.append(f"Step{index}: {json.dumps(public, ensure_ascii=False)}")
+        start_step = len(history) - len(recent) + 1
+        for index, item in enumerate(recent, start=start_step):
+            parts.append(f"Step{index}: {_clean_action_text(item)}")
     parts.extend(["", "Current Screenshot: <image>", "",
                   "Please analyze the current screenshot and history to generate the next step."])
     return "\n".join(parts)

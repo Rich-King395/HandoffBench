@@ -15,6 +15,9 @@ from tests.apps.readera.test_resumebench_readera import imported, verdict, compl
 
 ROOT = Path(__file__).resolve().parents[3]
 RECORDS = {r['task_id']: r for r in json.loads((ROOT / 'scripts/readera/instances.json').read_text())['instances']}
+VARIANTS = ROOT / 'tests/fixtures/pruning_parameter_variants'
+RECORDS.update({r['task_id']: r for r in json.loads((VARIANTS / 'records.json').read_text())['instances']
+                if r['app'] == 'org.readera'})
 
 
 class ReadEraInstanceTests(unittest.TestCase):
@@ -30,14 +33,14 @@ class ReadEraInstanceTests(unittest.TestCase):
 
     def test_targets_swap_but_source_operations_and_exact_assets_do_not(self):
         for tid, source, material in ((2114, 2098, 'epub'), (2115, 2099, 'pdf'),
-                                      (2130, 2106, 'epub'), (2131, 2107, 'pdf')):
+                                      (2130, 2106, 'epub'), (92131, 2107, 'pdf')):
             spec = contract(tid)
             self.assertEqual(spec['source_task_id'], source)
             self.assertEqual(spec['target'], MATERIALS[material])
             self.assertEqual(spec['operation_field'], contract(source)['operation_field'])
             self.assertNotEqual(spec['target']['uri'], contract(source)['target']['uri'])
         with patch('resumebench.schemas.readera.instances_for_source', side_effect=lambda source: [r for r in RECORDS.values() if r['source_task_id'] == source]):
-            self.assertEqual(task_ids(), (2098, 2099, 2106, 2107, 2114, 2115, 2130, 2131))
+            self.assertEqual(task_ids(), (2098, 2099, 2106, 2107, 2114, 2115, 2130, 92131))
 
     def test_unknown_id_or_foreign_record_never_inherits_by_range(self):
         with self.assertRaises(ValueError):
@@ -110,7 +113,7 @@ class ReadEraInstanceTests(unittest.TestCase):
 
     def test_rendered_controls_bind_swapped_titles_without_cascading_replacement(self):
         fragment = fragment_from_records(list(RECORDS.values()))
-        self.assertEqual([task['id'] for task in fragment['tasks']], [2114, 2115, 2130, 2131])
+        self.assertEqual([task['id'] for task in fragment['tasks']], [2114, 2115, 2130, 92131])
         text = json.dumps(fragment)
         for old in ('readera_2098_', 'readera_2099_', 'readera_2106_', 'readera_2107_'):
             self.assertNotIn(old, text)
@@ -125,18 +128,19 @@ class ReadEraInstanceTests(unittest.TestCase):
         epub = json.loads((fixture_root / 'loaded_reader.json').read_text())
         self.assertEqual(checker.check('readera_2114_hidden_controls', pdf)['status'], 'true')
         self.assertEqual(checker.check('readera_2114_hidden_controls', epub)['status'], 'false')
-        self.assertEqual(checker.check('readera_2131_hidden_controls', epub)['status'], 'true')
-        self.assertEqual(checker.check('readera_2131_hidden_controls', pdf)['status'], 'false')
+        self.assertEqual(checker.check('readera_92131_hidden_controls', epub)['status'], 'true')
+        self.assertEqual(checker.check('readera_92131_hidden_controls', pdf)['status'], 'false')
         epub_toolbar = json.loads((fixture_root / 'reader_toolbar.json').read_text())
         pdf_toolbar = json.loads((fixture_root / 'readera-pdf-toolbar.json').read_text())
-        self.assertEqual(checker.check('readera_2131_handoff_ui', epub_toolbar)['status'], 'true')
-        self.assertEqual(checker.check('readera_2131_handoff_ui', pdf_toolbar)['status'], 'false')
+        self.assertEqual(checker.check('readera_92131_handoff_ui', epub_toolbar)['status'], 'true')
+        self.assertEqual(checker.check('readera_92131_handoff_ui', pdf_toolbar)['status'], 'false')
         for record in RECORDS.values():
             for mode in ('no_takeover', 'takeover'):
                 plan = reference_plan_from_record(record, mode)
                 validate_plan(plan)
                 self.assertLessEqual(len(plan['steps']), 5)
-                self.assertEqual(plan, json.loads((ROOT / f'scripts/readera/reference/{record["task_id"]}-{mode}.json').read_text()))
+                reference_root = VARIANTS if record['task_id'] == 92131 else ROOT / 'scripts/readera'
+                self.assertEqual(plan, json.loads((reference_root / f'reference/{record["task_id"]}-{mode}.json').read_text()))
                 self.assertEqual(plan['task_id'], record['task_id'])
                 guards = plan['steps'][-1]['guards']
                 self.assertEqual(guards[0]['selector']['ancestor']['descendant']['equals']['text'], contract(record['task_id'])['target']['title'])

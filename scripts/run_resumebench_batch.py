@@ -31,8 +31,10 @@ if str(ROOT) not in sys.path:
 
 from resumebench.core.config import _read, load_suite
 from resumebench.core.budgets import BUDGET_POLICY, MAX_AGENT_DECISIONS, resolve_budgets
+from resumebench.core.scoring import SCORING_POLICY_VERSION, forced_failure_basis
+from resumebench.batch.diagnostics import compact_error, compact_verdict
 from resumebench.paths import python_sources, experiment_name
-from resumebench.core.numbering import NUMBERING_PATH, NUMBERING_VERSION, numbering_metadata, resolve_task_ids
+from resumebench.core.numbering import NUMBERING_PATH, RETIRED_PATH, NUMBERING_VERSION, numbering_metadata, resolve_task_ids
 
 
 class BatchError(RuntimeError):
@@ -109,13 +111,13 @@ def parser():
     selection.add_argument("--all", dest="all_tasks", action="store_true", help="Select every registered batch task")
     result.add_argument("--modes", choices=("no_takeover", "takeover", "replay"), nargs="+",
                         default=["no_takeover", "takeover"])
-    result.add_argument("--agent", choices=("qwen", "deepseek", "ui_voyager"), default="qwen",
+    result.add_argument("--agent", choices=("qwen", "deepseek", "openai", "claude", "ui_voyager", "phonebuddy", "gui_owl", "holo"), default="qwen",
                         help="GUI Agent provider for both modes (default: qwen)")
     result.add_argument("--repetitions", type=positive, default=1)
     scenarios = result.add_mutually_exclusive_group()
     scenarios.add_argument("--scenarios", nargs="+", help="Explicit scenarios for the selected tasks")
-    scenarios.add_argument("--scenario-policy", choices=("all", "first"), default="all",
-                           help="All task-specific scenarios (default), or the first registered one")
+    scenarios.add_argument("--scenario-policy", choices=("all", "first"), default="first",
+                           help="First registered scenario per task (default); all explicitly includes additional scenarios")
     result.add_argument("--fixture-manifests", type=Path,
                         help="JSON stable legacy task-ID to original ownership-manifest paths; independent of --task-id-space")
     result.add_argument("--environment-baseline", type=Path,
@@ -133,6 +135,8 @@ def parser():
     result.add_argument("--prefix-max-decisions", type=positive, default=MAX_AGENT_DECISIONS)
     result.add_argument("--resume-max-decisions", type=positive, default=MAX_AGENT_DECISIONS)
     result.add_argument("--output-dir", type=Path)
+    result.add_argument("--save-details", action="store_true",
+                        help="Retain raw per-trial evidence; default keeps five compact experiment files")
     offline = result.add_mutually_exclusive_group()
     offline.add_argument("--validate-only", action="store_true")
     offline.add_argument("--dry-run", action="store_true")
@@ -155,8 +159,107 @@ def build_plan(args):
             raise BatchError("Task/scenario/manifest selection requires a version 2 recipe registry")
         plan, contexts = build_v1_plan(args)
     plan["task_error_policy"] = policy
+    configure_retention(plan, save_details=getattr(args, "save_details", False))
     return plan, contexts
 
+
+
+def configure_retention(plan, *, save_details=False):
+    """Freeze disposable stage paths without creating files during planning."""
+    plan["result_retention"] = "detailed" if save_details else "compact"
+    plan["runtime"] = {"python": sys.version, "executable": sys.executable}
+    if not save_details:
+        original = plan["directory"]
+        work = str(ROOT / ".runtime/result-work" / plan["batch_id"])
+        def relocate(value):
+            if isinstance(value, dict):
+                return {key: relocate(item) for key, item in value.items()}
+            if isinstance(value, list):
+                return [relocate(item) for item in value]
+            if isinstance(value, str) and (value == original or value.startswith(original + "/")):
+                return work + value[len(original):]
+            return value
+        plan["trials"] = relocate(plan["trials"])
+        plan["work_directory"] = work
+    # The parent verifies raw child receipts before compacting them. This flag
+    # is required even when the public result is compact.
+    for trial in plan["trials"]:
+        argv = trial["stages"]["run"]["argv"]
+        if "--save-details" not in argv:
+            argv.append("--save-details")
+
+
+def initialize_results(plan):
+    directory = Path(plan["directory"])
+    directory.mkdir(parents=True, exist_ok=False)
+    work = Path(plan.get("work_directory", directory))
+    if work != directory:
+        work.mkdir(parents=True, exist_ok=False)
+    if plan.get("result_retention") != "compact":
+        write_json(directory / "plan.json", plan)
+    return directory, work
+
+
+def save_results(plan, summary, manifests):
+    directory = Path(plan["directory"])
+    if plan.get("result_retention") == "compact":
+        from resumebench.batch.retention import publish_compact
+        publish_compact(directory, plan, summary)
+    else:
+        from resumebench.batch.reporting import write_reports
+        write_json(directory / "summary.json", summary)
+        write_json(directory / "fixture-manifests.json", manifests)
+        write_reports(directory, plan, summary)
+
+
+def finish_compact_trial(plan, summary, item, *, manager=None):
+    """Publication and journal transition must succeed before raw deletion."""
+    if plan.get("result_retention") != "compact" or item.get("_preserve_work"):
+        return
+    from resumebench.batch.retention import compact_trial, remove_work_directory
+    if manager is not None:
+        if not item.get("environment", {}).get("result_saved") or item["environment"].get("sealing_error"):
+            return
+        try:
+            save_results(plan, summary, {})
+            receipt = manager.compact_result(compact_trial(item))
+            item["environment"]["result_seal"] = receipt
+            save_results(plan, summary, {})
+        except Exception as exc:
+            raise EvidencePersistenceError("Cannot persist compact result; raw evidence retained") from exc
+    elif item.get("status") != "COMPLETE":
+        return
+    work = Path(plan["work_directory"])
+    remove_work_directory(work / item["id"], work)
+
+
+
+def finish_ownership_trial(plan, summary, item, manifests):
+    if plan.get("result_retention") != "compact" or item["status"] != "COMPLETE":
+        return
+    from resumebench.batch.retention import retained_owner_files, prune_work_directory
+    from resumebench.environments.journal import atomic_write_json
+    work = Path(plan["work_directory"])
+    # Keep live ownership documents for subsequent trials/commands. The
+    # preparation adapters remain responsible for their lifetime and contents.
+    owners = retained_owner_files(manifests, work)
+    mapping_path = ROOT / ".runtime/fixture-manifests" / (plan["batch_id"] + ".json")
+    if manifests or mapping_path.exists():
+        atomic_write_json(mapping_path, manifests)
+    save_results(plan, summary, manifests)
+    for completed in summary["trials"]:
+        if completed["status"] == "COMPLETE":
+            prune_work_directory(work / completed["id"], work, owners)
+    (work / "events.jsonl").unlink(missing_ok=True)
+
+def finish_compact_workspace(plan):
+    if plan.get("result_retention") != "compact":
+        return
+    from resumebench.batch.retention import remove_work_directory
+    work = Path(plan["work_directory"])
+    # An unsealed/interrupted trial still owns evidence needed by recovery.
+    if work.exists() and not any((work / trial["id"]).exists() for trial in plan["trials"]):
+        remove_work_directory(work, ROOT / ".runtime/result-work")
 
 def build_v1_plan(args):
     """Pure local reads and argv construction. Never creates output directories."""
@@ -186,7 +289,7 @@ def build_v1_plan(args):
     required = {"task_id", "scenario_id", "adapter", "helper", "cleanup_check",
                 "prepare_timeout_seconds", "run_timeout_seconds", "cleanup_timeout_seconds"}
     contexts = {}
-    sources = {args.recipes.resolve(), args.tasks_config.resolve(), Path(__file__).resolve(), ROOT / "main.py", NUMBERING_PATH}
+    sources = {args.recipes.resolve(), args.tasks_config.resolve(), Path(__file__).resolve(), ROOT / "main.py", NUMBERING_PATH, RETIRED_PATH}
     sources.update(python_sources())
     deployment = ROOT / "resumebench/models"
     sources.update([deployment / "__init__.py", deployment / "api_method_qwen.py", deployment / "qwen_model.py"])
@@ -194,6 +297,12 @@ def build_v1_plan(args):
     if args.agent == "ui_voyager":
         sources.update(deployment / "prompts" / name for name in (
             "ui_voyager_qwen3vl_instruct.md", "UI_VOYAGER_LICENSE", "ui_voyager_source.json"))
+    if args.agent == "gui_owl":
+        sources.update(ROOT / "resumebench/models/prompts" / name for name in (
+            "gui_owl_mobile_use.txt", "GUI_OWL_LICENSE", "gui_owl_source.json"))
+    if args.agent == "holo":
+        sources.update(ROOT / "resumebench/models/prompts" / name for name in (
+            "holo_mobile_system.txt", "holo_tools.json", "holo_source.json"))
     model_source = deployment / f"{args.agent}_model.py"
     if model_source.is_file():
         sources.add(model_source)
@@ -557,12 +666,13 @@ def verify_run(path, report, code, trial, context):
     config, agent_metadata = verify_run_identity(path, report, trial, context)
     replay = trial["mode"] == "replay"
     mode = "no_takeover" if trial["mode"] == "no_takeover" else "takeover"
-    if report.get("error"):
-        raise BatchError("Run reported an execution error")
     replay_preparation = verify_replay_preparation(path, report, trial, context)
     if replay_preparation is not None and config["metadata"].get("model_calls", 0) != 0:
         raise BatchError("In-session replay metadata unexpectedly records model calls")
     counts = verify_counts(report, trial)
+    failure_basis = None if replay else forced_failure_basis(report, mode=mode, budgets=trial["budgets"])
+    if report.get("error") and failure_basis is None:
+        raise BatchError("Run reported an execution error")
     if replay:
         if report.get("evaluation_status") != "not_evaluated" or report.get("termination_reason") != "takeover_replay_only":
             raise BatchError("Replay result is not an independent takeover-only run")
@@ -573,7 +683,13 @@ def verify_run(path, report, code, trial, context):
         score = report.get("takeover_status") == "VALID"
         if not score:
             raise BatchError("Takeover replay was not valid")
+    elif failure_basis is not None:
+        # Completion is already disproved by the validated Agent termination.
+        # Independent terminal/capture errors remain diagnostics of that loss.
+        score = False
     else:
+        if report.get("termination_reason") in {"budget_exhausted", "agent_failed"}:
+            raise BatchError("Agent failure contradicts its decision budget or completion evidence")
         if report.get("evaluation_status") != "ok" or report.get("task_check", {}).get("status") not in {"true", "false"}:
             raise BatchError("Agent result has unavailable terminal evaluation")
         if report.get("resume_check") and report["resume_check"].get("status") == "error":
@@ -603,9 +719,16 @@ def verify_run(path, report, code, trial, context):
         raise BatchError("Invalid run duration")
     result = {key: report.get(key) for key in ("task_success", "takeover_status", "recovery_success",
                                             "termination_reason", "evaluation_status", "counts", "budgets",
-                                            "seconds", "started_at", "finished_at", "goal_satisfied_without_done")} | {
+                                            "seconds", "timings", "started_at", "finished_at", "goal_satisfied_without_done",
+                                            "agent_done")} | {
                                                 "passed": score, "result": str(path), "scope": config["metadata"]["scope"],
                                                 "agent": agent_metadata}
+    if not replay:
+        result.update(score_basis=failure_basis or "terminal_evaluation", scoring_policy_version=SCORING_POLICY_VERSION)
+    for key in ("task_check", "resume_check"):
+        result[key] = compact_verdict(report.get(key))
+    if failure_basis is not None and report.get("error"):
+        result["error"] = compact_error(report["error"], phase="terminal_evaluation")
     if replay_preparation is not None:
         result["replay_preparation"] = replay_preparation
     return result
@@ -620,7 +743,10 @@ def record_run(item, path, report, code, trial, context):
         raise
     item["diagnostic_verified"] = True
     item["run_error"] = {key: report.get(key) for key in (
-        "termination_reason", "takeover_status", "evaluation_status", "error", "counts", "seconds")}
+        "termination_reason", "takeover_status", "evaluation_status", "counts", "seconds", "timings")}
+    item["run_error"]["error"] = compact_error(report.get("error"), phase="run")
+    for key in ("task_check", "resume_check"):
+        item["run_error"][key] = compact_verdict(report.get(key))
     item["run_error"].update(scope=config["metadata"]["scope"], agent=agent_metadata,
                              result=str(path), diagnostic_verified=True)
     try:
@@ -658,9 +784,8 @@ def device_lock(serial):
 def run_plan(plan, contexts, *, executor=execute_stage, environment_factory=None):
     if plan.get("environment"):
         return run_environment_plan(plan, contexts, executor=executor, environment_factory=environment_factory)
-    directory = Path(plan["directory"])
-    directory.mkdir(parents=True, exist_ok=False)
-    write_json(directory / "plan.json", plan)
+    batch_started = time.monotonic()
+    directory, work_directory = initialize_results(plan)
     summary = {"schema_version": 2, "batch_id": plan["batch_id"], "agent": plan["agent"],
                "started_at": now(), "status": "RUNNING", "trials": [
         {**{k: t.get(k) for k in ("id", "instance_id", "numbering_version", "task_id", "app", "mode", "scenario_id", "takeover_type", "repetition")},
@@ -668,21 +793,23 @@ def run_plan(plan, contexts, *, executor=execute_stage, environment_factory=None
     manifests = dict(plan.get("fixture_manifests", {}))
 
     def save():
-        from resumebench.batch.reporting import write_reports
-        write_json(directory / "summary.json", summary)
-        write_json(directory / "fixture-manifests.json", manifests)
-        write_reports(directory, plan, summary)
+        save_results(plan, summary, manifests)
 
     def event(trial_id, phase, status):
-        with (directory / "events.jsonl").open("a", encoding="utf-8") as stream:
+        with (work_directory / "events.jsonl").open("a", encoding="utf-8") as stream:
             stream.write(json.dumps({"at": now(), "trial": trial_id, "phase": phase, "status": status}) + "\n")
         save()
         print(f'[{sum(t["status"] == "COMPLETE" for t in summary["trials"])} / {len(summary["trials"])}] '
               f'{trial_id}: {phase} {status}', flush=True)
 
+    active_item = None
+    trial_started = None
     try:
         with device_lock(plan["device"]):
             for trial, item in zip(plan["trials"], summary["trials"]):
+                active_item = item
+                trial_started = time.monotonic()
+                item["started_at"] = now()
                 context = dict(contexts[trial["task_id"]])
                 context["device"] = plan["device"]
                 if context.get("suites") and trial["scenario_id"]:
@@ -703,8 +830,10 @@ def run_plan(plan, contexts, *, executor=execute_stage, environment_factory=None
                             device=plan["device"], manifest=manifests.get(str(trial["task_id"])))
                     item["stages"][phase]["argv"] = stage["argv"]
                     start = time.monotonic()
-                    code = executor(stage)
-                    item["stages"][phase]["seconds"] = round(time.monotonic() - start, 6)
+                    try:
+                        code = executor(stage)
+                    finally:
+                        item["stages"][phase]["seconds"] = round(time.monotonic() - start, 6)
                     item["stages"][phase]["returncode"] = code
                     verify_sources(plan)
                     path, report = collect(stage)
@@ -733,8 +862,10 @@ def run_plan(plan, contexts, *, executor=execute_stage, environment_factory=None
                             item["stages"][phase]["verification"] = verify_fixture(path, report, code, state, context)
                         item["stages"][phase]["status"] = "VERIFIED"
                     event(trial["id"], phase, item["stages"][phase]["status"])
-                item["status"] = "COMPLETE"
+                item.update(status="COMPLETE", finished_at=now(),
+                            timings={"total_seconds": round(time.monotonic() - trial_started, 6)})
                 event(trial["id"], "trial", "COMPLETE")
+                finish_ownership_trial(plan, summary, item, manifests)
         summary["status"] = "COMPLETE"
         code = 0 if all(item["run"]["passed"] for item in summary["trials"]) else 1
     except (Exception, KeyboardInterrupt) as exc:
@@ -745,10 +876,55 @@ def run_plan(plan, contexts, *, executor=execute_stage, environment_factory=None
                 item["status"] = "FAILED"
                 item["stages"][item["phase"]]["status"] = "FAILED"
                 item["error"] = summary["error"]
+                item.update(finished_at=now(), timings={"total_seconds": round(time.monotonic() - trial_started, 6)})
         code = 2
-    summary.update(finished_at=now(), exit_code=code)
+    summary.update(finished_at=now(), exit_code=code,
+                   timings={"total_seconds": round(time.monotonic() - batch_started, 6)})
     save()
+    finish_compact_workspace(plan)
     return code, summary
+
+
+def environment_task_context(plan, trial):
+    """Check the frozen per-task restore component for a combined baseline."""
+    environment = plan.get("environment", {})
+    if environment.get("baseline", {}).get("profile") != "full_suite_v1":
+        return None
+    from resumebench.environments.baseline import full_suite_component_for_task
+    if not isinstance(trial, dict):
+        raise BatchError("Full-suite restore requires a planned task context")
+    task_id = trial.get("task_id")
+    try:
+        expected = {"task_id": task_id, "component": full_suite_component_for_task(task_id)}
+    except ValueError as exc:
+        raise BatchError("Full-suite restore has an unknown task context") from exc
+    if trial.get("environment", {}).get("task_context") != expected:
+        raise BatchError("Full-suite task context differs from the frozen plan")
+    return expected
+
+
+def select_environment_task_context(manager, plan, trial):
+    """Select the trial's network and verification policy before restoration."""
+    expected = environment_task_context(plan, trial)
+    if expected is None:
+        return
+    backend = getattr(manager, "backend", None)
+    setter = getattr(backend, "set_task_context", None)
+    if not callable(setter):
+        raise BatchError("Full-suite restore backend cannot select a task context")
+    setter(expected["task_id"])
+    if getattr(backend, "task_context", None) != expected:
+        raise BatchError("Full-suite backend selected a different task context")
+
+
+def verify_environment_task_context(receipt, plan, trial):
+    """Do not accept restoration under another task's component policy."""
+    expected = environment_task_context(plan, trial)
+    if expected is None:
+        return
+    backend_receipt = receipt.get("backend")
+    if not isinstance(backend_receipt, dict) or backend_receipt.get("task_context") != expected:
+        raise BatchError("Full-suite restore receipt has a different task context")
 
 
 def create_environment(environment, *, lock_fd=None):
@@ -787,9 +963,8 @@ def run_environment_plan(plan, contexts, *, executor=execute_stage, environment_
         raise BatchError("This model batch requires before_each_trial environment restoration")
     if verification_level not in {"light", "full"}:
         raise BatchError("Unknown environment verification level")
-    directory = Path(plan["directory"])
-    directory.mkdir(parents=True, exist_ok=False)
-    write_json(directory / "plan.json", plan)
+    batch_started = time.monotonic()
+    directory, work_directory = initialize_results(plan)
     summary = {"schema_version": 2, "batch_id": plan["batch_id"], "agent": plan["agent"],
                "started_at": now(), "status": "RUNNING", "environment": environment,
                "task_error_policy": error_policy,
@@ -802,18 +977,14 @@ def run_environment_plan(plan, contexts, *, executor=execute_stage, environment_
                    for trial in plan["trials"]]}
 
     def save():
-        from resumebench.batch.reporting import write_reports
         try:
-            write_json(directory / "summary.json", summary)
-            # Restored generations never inherit trial ownership maps.
-            write_json(directory / "fixture-manifests.json", {})
-            write_reports(directory, plan, summary)
+            save_results(plan, summary, {})
         except Exception as exc:
             raise EvidencePersistenceError("Cannot save batch evidence; environment restore is blocked") from exc
 
     def event(item, phase, status):
         try:
-            with (directory / "events.jsonl").open("a", encoding="utf-8") as stream:
+            with (work_directory / "events.jsonl").open("a", encoding="utf-8") as stream:
                 stream.write(json.dumps({"at": now(), "trial": item["id"], "phase": phase, "status": status}) + "\n")
         except Exception as exc:
             raise EvidencePersistenceError("Cannot save lifecycle event; environment restore is blocked") from exc
@@ -830,12 +1001,14 @@ def run_environment_plan(plan, contexts, *, executor=execute_stage, environment_
         event(item, phase, "STARTED")
         verify_sources(plan)
         output = (trial["stages"].get(phase, {}).get("output")
-                  or str(directory / trial["id"] / phase / "results"))
+                  or str(work_directory / trial["id"] / phase / "results"))
         start = time.monotonic()
         try:
+            select_environment_task_context(manager, plan, trial)
             attempt["attempted"] = True
             receipt = manager.restore(output, reason=reason, verification_level=verification_level)
             attempt["receipt"] = receipt
+            verify_environment_task_context(receipt, plan, trial)
             if (receipt.get("passed") is not True or receipt.get("status") != "ok"
                     or receipt.get("scope") != "environment_reset"
                     or receipt.get("baseline_id") != environment["baseline_id"]
@@ -887,6 +1060,8 @@ def run_environment_plan(plan, contexts, *, executor=execute_stage, environment_
                        create_environment(environment, lock_fd=lock_fd))
             for trial, item in zip(plan["trials"], summary["trials"]):
                 active_item = item
+                trial_started = time.monotonic()
+                item["started_at"] = now()
                 item["status"] = "RUNNING"
                 begun = False
                 stage_active = False
@@ -910,7 +1085,7 @@ def run_environment_plan(plan, contexts, *, executor=execute_stage, environment_
                             summary["environment_state"].update(status="IN_USE", needs_recovery=True,
                                                                 result_saved=False)
                             item["environment"]["binding"] = manager.begin_trial(
-                                trial["id"], directory=directory / trial["id"])
+                                trial["id"], directory=work_directory / trial["id"])
                             item["environment"]["prepare_attempted"] = True
                             stage = fixture_stage(stage, None)
                         else:
@@ -924,8 +1099,11 @@ def run_environment_plan(plan, contexts, *, executor=execute_stage, environment_
                         save()
                         start = time.monotonic()
                         stage_active = True
-                        stage_code = execute_stage(stage, lock_fd=lock_fd) if executor is execute_stage else executor(stage)
-                        item["stages"][phase].update(seconds=round(time.monotonic() - start, 6), returncode=stage_code)
+                        try:
+                            stage_code = execute_stage(stage, lock_fd=lock_fd) if executor is execute_stage else executor(stage)
+                        finally:
+                            item["stages"][phase]["seconds"] = round(time.monotonic() - start, 6)
+                        item["stages"][phase]["returncode"] = stage_code
                         verify_sources(plan)
                         path, report = collect(stage)
                         item["stages"][phase]["result"] = str(path)
@@ -956,6 +1134,8 @@ def run_environment_plan(plan, contexts, *, executor=execute_stage, environment_
                     event(item, "trial", "COMPLETE")
                 except (Exception, KeyboardInterrupt) as exc:
                     failure_phase = item.get("phase")
+                    if isinstance(exc, (KeyboardInterrupt, OSError, SourceIntegrityError, EvidencePersistenceError, ControlProcessError)):
+                        item["_preserve_work"] = True
                     item.update(status="FAILED", failed_phase=failure_phase,
                                 error={"type": type(exc).__name__, "message": str(exc)})
                     if failure_phase in item["stages"]:
@@ -988,6 +1168,11 @@ def run_environment_plan(plan, contexts, *, executor=execute_stage, environment_
                     if can_continue:
                         continue
                     break
+                finally:
+                    item["finished_at"] = now()
+                    item["timings"] = {"total_seconds": round(time.monotonic() - trial_started, 6)}
+                    save()
+                    finish_compact_trial(plan, summary, item, manager=manager)
             else:
                 errors = any(item["status"] == "FAILED" for item in summary["trials"])
                 summary["status"] = "COMPLETE_WITH_ERRORS" if errors else "COMPLETE"
@@ -997,8 +1182,10 @@ def run_environment_plan(plan, contexts, *, executor=execute_stage, environment_
         summary.update(status="STOPPED", error={"type": type(exc).__name__, "message": str(exc)})
         if active_item and active_item["status"] == "RUNNING":
             active_item.update(status="FAILED", error=summary["error"])
-    summary.update(finished_at=now(), exit_code=code)
+    summary.update(finished_at=now(), exit_code=code,
+                   timings={"total_seconds": round(time.monotonic() - batch_started, 6)})
     save()
+    finish_compact_workspace(plan)
     return code, summary
 
 

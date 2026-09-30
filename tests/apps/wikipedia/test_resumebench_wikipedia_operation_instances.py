@@ -32,8 +32,8 @@ class WikipediaOperationInstances(unittest.TestCase):
 
     def test_deletion_preserves_shared_articles_and_refuses_only_emptying_list(self):
         with connection() as db:
-            _, initial = seed(db,2141)
-            b=e.bindings(initial['tables'],2141)
+            _, initial = seed(db,2032)
+            b=e.bindings(initial['tables'],2032)
             self.assertEqual(len([r for r in initial['tables']['ReadingListPage'] if r['listId']==b['protected']['id']]),2)
             final=deepcopy(initial)
             final['tables']['ReadingListPage']=[r for r in final['tables']['ReadingListPage'] if r['listId']!=b['source']['id']]
@@ -44,14 +44,11 @@ class WikipediaOperationInstances(unittest.TestCase):
             self.assertEqual(score(initial,final),'false')
 
     def test_manifest_restore_roundtrip_and_changed_identity_digest_refused(self):
-        for tid in (2140,2141):
+        for tid in (2140,):
             with self.subTest(task=tid), connection() as db:
                 manifest,initial=seed(db,tid);sid=e.bindings(initial['tables'],tid)['source']['id']
-                if tid==2140:
-                    p=get_instance(tid)['parameters']
-                    db.execute('UPDATE ReadingList SET listTitle=?,description=? WHERE id=?',(p['goal_title'],p['goal_description'],sid))
-                else:
-                    db.execute('DELETE FROM ReadingListPage WHERE listId=?',(sid,));db.execute('DELETE FROM ReadingList WHERE id=?',(sid,))
+                p=get_instance(tid)['parameters']
+                db.execute('UPDATE ReadingList SET listTitle=?,description=? WHERE id=?',(p['goal_title'],p['goal_description'],sid))
                 db.commit();current=snapshot(db,tid)
                 self.assertEqual(score(initial,current),'true')
                 ops,expected=fixture.restore_operations(current,manifest)
@@ -67,20 +64,19 @@ class WikipediaOperationInstances(unittest.TestCase):
                 'selection-description-all.xml','selection-description-replaced.xml','selection-saved.xml']
         takeover=['trip-detail.xml','list-options.xml','edit-handoff.xml','selection-old-title-unfocused.xml',
                   'selection-title-toolbar.xml','selection-title-all.xml','selection-title-final.xml','selection-saved.xml']
-        for tid in (2140,2141):
+        for tid in (2140,):
             record=get_instance(tid)
             for mode in ('no_takeover','takeover'):
                 plan=json.loads((ROOT/f'scripts/wikipedia/reference/{tid}-{mode}.json').read_text())
                 validate_plan(plan); self.assertEqual(plan,config.reference_plan(record,mode)); self.assertLessEqual(len(plan['steps']),20)
-                if tid==2140:
-                    agent=ReferenceAgent(plan)
-                    for step,filename in zip(plan['steps'],normal if mode=='no_takeover' else takeover):
-                        xml=config.transform((Path(__file__).parent/'fixtures'/filename).read_text(),record)
-                        result=agent.decide({'xml':xml,'width':1080,'height':2400},'',[])
-                        self.assertEqual(result['action'],step['action']['action'])
+                agent=ReferenceAgent(plan)
+                for step,filename in zip(plan['steps'],normal if mode=='no_takeover' else takeover):
+                    xml=config.transform((Path(__file__).parent/'fixtures'/filename).read_text(),record)
+                    result=agent.decide({'xml':xml,'width':1080,'height':2400},'',[])
+                    self.assertEqual(result['action'],step['action']['action'])
 
     def test_invalid_aliases_and_noop_edits_are_rejected(self):
-        for tid in (2140,2141):
+        for tid in (2140,):
             p=deepcopy(get_instance(tid)['parameters']);p['lists']['protected']=p['lists']['source']
             with self.assertRaises(ValueError):e.validate_operation_parameters(p,e.operation_source(tid))
         p=deepcopy(get_instance(2140)['parameters']);p['goal_description']=p['initial_description']

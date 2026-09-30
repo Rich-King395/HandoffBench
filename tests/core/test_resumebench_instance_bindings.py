@@ -54,7 +54,7 @@ class InstanceBindingTests(unittest.TestCase):
     def test_valid_render_is_bound_and_pins_all_derived_inputs(self):
         for mode in ("no_takeover", "takeover"):
             suite = load_suite(self.directory / "tasks.json", mode=mode,
-                               **({"scenario_id": "contacts_2036_view_nora"} if mode == "takeover" else {}))
+                               **({"scenario_id": "contacts_2124_fill_phone"} if mode == "takeover" else {}))
             self.assertEqual({task["id"] for task in suite["tasks"]},
                              {task["id"] for task in self.old_documents["tasks"]["tasks"]} | set(self.records))
             paths = {Path(path) for path in suite["config_paths"]}
@@ -76,7 +76,7 @@ class InstanceBindingTests(unittest.TestCase):
 
     def test_canonical_parameter_change_cannot_use_stale_fixture_or_rules(self):
         changed = deepcopy(self.records)
-        changed[2036]["parameters"]["contacts"]["target"].update(
+        changed[2124]["parameters"]["contact"].update(
             display_name="ResumeBench Different", family_name="Different")
         original = load_instances
         def records(path=None):
@@ -88,8 +88,8 @@ class InstanceBindingTests(unittest.TestCase):
     def test_local_parameter_change_is_not_silently_ignored(self):
         path = self.directory / "instances.json"
         value = json.loads(path.read_text())
-        record = next(row for row in value["instances"] if row["task_id"] == 2036)
-        record["parameters"]["contacts"]["target"]["phone"] = "2025550198"
+        record = next(row for row in value["instances"] if row["task_id"] == 2124)
+        record["parameters"]["contact"]["phone"] = "2025550198"
         path.write_text(json.dumps(value))
         with self.assertRaisesRegex(ConfigError, "canonical parameter registry"):
             self.load()
@@ -97,7 +97,7 @@ class InstanceBindingTests(unittest.TestCase):
     def test_matching_local_and_canonical_changes_still_need_a_new_receipt(self):
         path = self.directory / "instances.json"
         changed = deepcopy(self.records)
-        changed[2036]["parameters"]["contacts"]["target"]["phone"] = "2025550198"
+        changed[2124]["parameters"]["contact"]["phone"] = "2025550198"
         path.write_text(json.dumps({"version": 1, "instances": list(changed.values())}))
         with patch("resumebench.core.instances.load_instances", return_value=changed):
             with self.assertRaisesRegex(ConfigError, "suite_bindings.json"):
@@ -105,12 +105,12 @@ class InstanceBindingTests(unittest.TestCase):
 
     def test_all_six_derived_sections_are_sealed(self):
         mutations = {
-            "tasks": lambda doc: next(row for row in doc["tasks"] if row["id"] == 2036).update(description="Wrong target"),
-            "checks": lambda doc: doc["checks"]["contacts_2036_entry"]["conditions"][0]["equals"].update(text="Wrong target"),
-            "locators": lambda doc: doc["locators"]["contacts_2036_protected_row"].update(value="//*[@text='Wrong target']"),
-            "flows": lambda doc: doc["flows"]["contacts_2036_view_nora"].update(timeout_seconds=61),
-            "scenarios": lambda doc: next(row for row in doc["scenarios"] if row["id"] == "contacts_2036_view_nora").update(goal_policy="Wrong policy"),
-            "recipes": lambda doc: next(row for row in doc["recipes"] if row["task_id"] == 2036).update(prepare_timeout_seconds=1199),
+            "tasks": lambda doc: next(row for row in doc["tasks"] if row["id"] == 2124).update(description="Wrong target"),
+            "checks": lambda doc: doc["checks"]["contacts_2124_entry"]["conditions"][0]["equals"].update(text="Wrong target"),
+            "locators": lambda doc: doc["locators"]["contacts_2124_blank_phone"].update(value="//*[@text='Wrong target']"),
+            "flows": lambda doc: doc["flows"]["contacts_2124_fill_phone"].update(timeout_seconds=61),
+            "scenarios": lambda doc: next(row for row in doc["scenarios"] if row["id"] == "contacts_2124_fill_phone").update(goal_policy="Wrong policy"),
+            "recipes": lambda doc: next(row for row in doc["recipes"] if row["task_id"] == 2124).update(prepare_timeout_seconds=1199),
         }
         for name, mutation in mutations.items():
             path = self.directory / builder.FILES[name]
@@ -123,10 +123,10 @@ class InstanceBindingTests(unittest.TestCase):
                     if name == "recipes":
                         bindings = json.loads((self.directory / SUITE_BINDINGS_FILE).read_text())
                         with self.assertRaisesRegex(InstanceError, "suite_bindings.json"):
-                            validate_suite_bindings({"recipes": document}, bindings, self.records, [2036])
+                            validate_suite_bindings({"recipes": document}, bindings, self.records, [2124])
                     else:
                         with self.assertRaisesRegex(ConfigError, "suite_bindings.json"):
-                            load_suite(self.directory / "tasks.json", mode="takeover", scenario_id="contacts_2036_view_nora")
+                            load_suite(self.directory / "tasks.json", mode="takeover", scenario_id="contacts_2124_fill_phone")
             finally:
                 path.write_text(original)
 
@@ -143,7 +143,7 @@ class InstanceBindingTests(unittest.TestCase):
         for name, original in self.old_documents.items():
             document = deepcopy(original)
             if name == "tasks":
-                unrelated = deepcopy(document["tasks"][0]); unrelated["id"] = 2036
+                unrelated = deepcopy(document["tasks"][0]); unrelated["id"] = 2124
                 document["tasks"].append(unrelated)
             write_document(collision, name, document)
         with self.assertRaises((OSError, ValueError)):
@@ -169,7 +169,7 @@ class InstanceBindingTests(unittest.TestCase):
         for value in ({"version": True, "instances": expected["instances"]},
                       {"version": 1, "instances": {}}):
             with self.assertRaises(InstanceError):
-                validate_suite_bindings(documents, value, self.records, [2036])
+                validate_suite_bindings(documents, value, self.records, [2124])
 
 
 if __name__ == "__main__":

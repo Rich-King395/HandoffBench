@@ -702,6 +702,73 @@ class RunnerTests(unittest.TestCase):
         )
         self.assertEqual(result["counts"]["agent_gui_actions"], 6)
 
+    def test_full_history_opt_in_keeps_valid_actions_and_twenty_step_cap_in_both_modes(self):
+        class FullHistoryAgent(FakeAgent):
+            retain_full_public_history = True
+
+        for mode in ("no_takeover", "takeover"):
+            for ends_with_done in (True, False):
+                actions = [{"action": "back", "target": f"Own action {index}"} for index in range(20)]
+                actions[2] = None
+                actions[10] = {"action": "unknown", "target": "INVALID_ACTION"}
+                if ends_with_done:
+                    actions[-1] = {"action": "done"}
+                agent = FullHistoryAgent(actions + [{"action": "done", "target": "MUST_NOT_BE_CALLED"}])
+                device = FakeDevice("start", ["start"] * 6 + ["entry", "handoff"] if mode == "takeover" else [])
+                checks = (self.successful_takeover_checks() if mode == "takeover"
+                          else {("task_target", "start"): "true"})
+                budgets = ({"prefix_max_decisions": 20, "resume_max_decisions": 20}
+                           if mode == "takeover" else {})
+                with self.subTest(mode=mode, done=ends_with_done):
+                    result = self.run_case(device=device, agent=agent, checker=FakeChecker(checks),
+                                           mode=mode, **budgets)
+                    self.assertEqual(len(agent.requests), 20)
+                    self.assertEqual(len(agent.actions), 1)
+                    self.assertEqual(agent.requests[0]["history"], [])
+                    self.assertEqual(agent.requests[3]["history"], agent.requests[2]["history"])
+                    self.assertEqual(agent.requests[11]["history"], agent.requests[10]["history"])
+                    self.assertEqual([item["target"] for item in agent.requests[-1]["history"]],
+                                     [f"Own action {index}" for index in range(19) if index not in (2, 10)])
+                    self.assertNotIn("INVALID_ACTION", repr(agent.requests))
+                    self.assertNotIn("private_takeover", repr(agent.requests))
+                    self.assertNotIn("Photo", repr(agent.requests))
+                    self.assertIs(result["task_success"], ends_with_done)
+                    self.assertEqual(result["termination_reason"], "agent_done" if ends_with_done else "budget_exhausted")
+                    if mode == "takeover":
+                        self.assertEqual(result["counts"]["decisions"], {"task": 0, "prefix": 8, "resume": 12})
+                        self.assertEqual([item["target"] for item in agent.requests[8]["history"]],
+                                         [f"Own action {index}" for index in range(8) if index != 2])
+                        self.assertEqual(result["counts"]["takeover_actions"], 1)
+                        self.assertEqual(result["takeover_status"], "VALID")
+                    else:
+                        self.assertEqual(result["counts"]["decisions"], {"task": 20, "prefix": 0, "resume": 0})
+
+    def test_full_history_opt_in_starts_empty_when_agent_reused_for_identical_goal(self):
+        class FullHistoryAgent(FakeAgent):
+            retain_full_public_history = True
+
+        for mode in ("no_takeover", "takeover"):
+            actions = [{"action": "back", "target": f"Own action {index}"} for index in range(7)]
+            agent = FullHistoryAgent(actions + [{"action": "done"}])
+            goals = []
+            for repetition in range(2):
+                if repetition:
+                    agent.actions.extend(actions + [{"action": "done"}])
+                offset = len(agent.requests)
+                device = FakeDevice("start", ["start"] * 6 + ["entry", "handoff"] if mode == "takeover" else [])
+                checks = (self.successful_takeover_checks() if mode == "takeover"
+                          else {("task_target", "start"): "true"})
+                budgets = ({"prefix_max_decisions": 20, "resume_max_decisions": 20}
+                           if mode == "takeover" else {})
+                with self.subTest(mode=mode, repetition=repetition):
+                    result = self.run_case(device=device, agent=agent, checker=FakeChecker(checks),
+                                           mode=mode, **budgets)
+                    self.assertTrue(result["task_success"])
+                    self.assertEqual(agent.requests[offset]["history"], [])
+                    self.assertEqual(len(agent.requests[-1]["history"]), 7)
+                    goals.append(agent.requests[offset]["goal"])
+            self.assertEqual(goals[0], goals[1])
+
     def test_script_overall_deadline_is_enforced_even_if_device_does_not_raise(self):
         class Clock:
             elapsed = 0

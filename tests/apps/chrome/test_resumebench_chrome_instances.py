@@ -1,3 +1,4 @@
+"""Bookmark parameter boundaries use one retained instance and an isolated delete fixture."""
 from copy import deepcopy
 import json
 from pathlib import Path
@@ -18,8 +19,14 @@ from scripts.chrome.seed_config import build as seed_build
 from tests.apps.chrome.test_resumebench_chrome import document, score
 
 
+# The deleted parameter record remains only as renderer/evidence test data.
+# It is never loaded through, or inserted into, the active instance registry.
+RECORDS = {row['task_id']: row for row in json.loads(
+    (Path(__file__).parent / 'fixtures/bookmark-instance-records.json').read_text())}
+
+
 def record(task_id=2086):
-    return deepcopy(get_instance(task_id))
+    return deepcopy(RECORDS[task_id] if task_id in RECORDS else get_instance(task_id))
 
 
 def task_document(task_id, target=False):
@@ -55,6 +62,11 @@ def base_documents():
 
 
 class ChromeInstanceTests(unittest.TestCase):
+    def setUp(self):
+        lookup = patch.object(chrome, 'get_instance', side_effect=record)
+        lookup.start()
+        self.addCleanup(lookup.stop)
+
     def test_records_require_exact_source_scenario_environment_and_task_urls(self):
         for tid in (2086, 2087):
             original = record(tid)
@@ -80,6 +92,7 @@ class ChromeInstanceTests(unittest.TestCase):
             with self.assertRaises(chrome.ChromeSpecError): chrome.validate_record(bad)
 
     def test_undeclared_or_other_app_task_never_inherits_chrome_operation(self):
+        self.assertIsNone(get_instance(2087))  # The scoped fixture does not register its retired task.
         for tid in (9999, 2084, True, '2086'):
             with self.subTest(tid=tid), self.assertRaises(ValueError): chrome.task_spec(tid)
 
@@ -211,7 +224,7 @@ class ChromeInstanceTests(unittest.TestCase):
             self.assertEqual(checker.check(f'chrome_{tid}_handoff', state)['status'], 'false')
 
     def test_controlled_assets_match_declared_titles_and_stale_title_is_rejected(self):
-        for tid in (2082, 2083, 2086, 2087): validate_content_assets(chrome.task_spec(tid))
+        for tid in (2082, 2083, 2086): validate_content_assets(chrome.task_spec(tid))
         bad = chrome.task_spec(2086); bad['target']['name'] = 'ResumeBench Incorrect title'
         with self.assertRaises(PreparationError): validate_content_assets(bad)
         bad = chrome.task_spec(2086); bad['target']['url'] = 'http://127.0.0.1:8765/missing-2086.html'

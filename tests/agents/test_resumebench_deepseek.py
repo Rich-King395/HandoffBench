@@ -3,7 +3,6 @@
 from tests.paths import PROJECT_ROOT
 import base64
 from copy import deepcopy
-import hashlib
 import io
 import json
 import os
@@ -13,7 +12,7 @@ import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 from PIL import Image
 
@@ -39,7 +38,7 @@ class DeepSeekPixelMappingTests(unittest.TestCase):
         self.assertEqual(map_image_pixel_action({"action": "tap", "coords": [143, 1063]},
                                                (768, 1696), (1080, 2400))["coords"], [201, 1504])
 
-    def test_landscape_portrait_and_upscaled_small_image_have_dynamic_bounds(self):
+    def test_landscape_portrait_and_small_image_have_dynamic_bounds(self):
         for original, model, pixel, expected in (
             ((1080, 2400), (768, 1696), [767, 1695], [1078, 2398]),
             ((2400, 1080), (1696, 768), [1695, 767], [2398, 1078]),
@@ -92,10 +91,10 @@ class DeepSeekPixelMappingTests(unittest.TestCase):
         for action in ("done", "back", "home", "wait"):
             for raw in ({"action": action}, {"action": action, "coords": []}):
                 self.assertEqual(map_image_pixel_action(raw, (768, 1696), (1080, 2400)), raw)
-            invalid = {"action": action, "coords": [500, 500]}
-            with self.assertRaises(ValueError):
-                map_image_pixel_action(invalid, (768, 1696), (1080, 2400))
-            self.assertEqual(invalid["coords"], [500, 500])
+            raw = {"action": action, "coords": [500, 500]}
+            self.assertEqual(map_image_pixel_action(raw, (768, 1696), (1080, 2400)),
+                             {"action": action, "coords": []})
+            self.assertEqual(raw["coords"], [500, 500])
 
 
 class DeepSeekTests(unittest.TestCase):
@@ -110,8 +109,14 @@ class DeepSeekTests(unittest.TestCase):
             context.start()
             self.addCleanup(context.stop)
         self.client = MagicMock()
+        self.client.chat.completions.create = AsyncMock()
         self.factory = MagicMock()
-        self.factory.return_value.__enter__.return_value = self.client
+        self.http_client = MagicMock()
+        self.http_client.__aenter__.return_value = self.http_client
+        http_context = patch.object(api, "_http_client", return_value=self.http_client)
+        http_context.start()
+        self.addCleanup(http_context.stop)
+        self.factory.return_value.__aenter__.return_value = self.client
         context = patch.object(api, "_openai_class", return_value=self.factory)
         context.start()
         self.addCleanup(context.stop)
@@ -177,7 +182,8 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
                  ("DEEPSEEK_BASE_URL", "file:///unit-test-secret"),
                  ("DEEPSEEK_TIMEOUT_SECONDS", "nan"), ("DEEPSEEK_TIMEOUT_SECONDS", "inf"),
                  ("DEEPSEEK_TIMEOUT_SECONDS", "0"), ("DEEPSEEK_TIMEOUT_SECONDS", "-1"),
-                 ("DEEPSEEK_TIMEOUT_SECONDS", "unit-test-secret")]
+                 ("DEEPSEEK_TIMEOUT_SECONDS", "unit-test-secret"),
+                 *[("DEEPSEEK_TOTAL_TIMEOUT_SECONDS", value) for value in ("nan", "inf", "0", "-1", "unit-test-secret")]]
         for name, value in cases:
             with self.subTest(name=name, value=value), patch.dict(os.environ, {name: value}):
                 with self.assertRaises(ValueError) as caught:
@@ -195,19 +201,28 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
         agent.validate_configuration()
         agent.decide(self.observation, "Open Settings", [])
         descriptor = agent.descriptor
-        self.assertEqual(descriptor["adapter_version"], 2)
+        self.assertEqual(descriptor["adapter_version"], 4)
         self.assertEqual(descriptor["coordinate_space"], "image_pixels")
+        self.assertEqual(descriptor["message_order"], "text_then_image")
+        self.assertEqual(descriptor["output_constraint"], "json_object")
+        self.assertEqual(descriptor["image_factor"], 32)
+        self.assertEqual(descriptor["image_pixel_budget"], 1_310_720)
         self.assertEqual(descriptor["coordinate_mapping"], "floor_per_axis")
         self.assertEqual(descriptor["coordinate_bounds"], "0 <= x < model_width; 0 <= y < model_height")
         self.assertNotIn("coordinate_range", descriptor)
-        self.assertNotIn("coordinate_denominator", descriptor)
+        self.assertIsNone(descriptor["coordinate_denominator"])
         self.assertEqual(descriptor["model"], "custom-vision")
         self.assertEqual(descriptor["base_url"], "https://example.invalid/v1")
         self.assertEqual(descriptor["timeout_seconds"], 17)
+        self.assertEqual(descriptor["max_retries"], 2)
+        self.assertEqual(descriptor["sdk_max_retries"], 0)
+        self.assertEqual(descriptor["total_timeout_seconds"], 120.0)
+        self.assertEqual(descriptor["transport_policy_version"], 2)
+        self.assertEqual(descriptor["proxy_mode"], "direct")
         self.assertTrue(descriptor["configuration_validated"])
         self.assertEqual(self.factory.call_args.kwargs, {
             "api_key": "unit-test-secret", "base_url": "https://example.invalid/v1",
-            "timeout": 17.0, "max_retries": 0})
+            "timeout": 17.0, "max_retries": 0, "http_client": self.http_client})
         self.assertEqual(self.client.chat.completions.create.call_args.kwargs["model"], "custom-vision")
         self.assertNotIn("secret", json.dumps(descriptor))
 
@@ -219,7 +234,7 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
         self.assertEqual(decision["coords"], [351, 1413])
         self.assertEqual(history[0]["target"], "history-0")
         self.factory.assert_called_once_with(api_key="unit-test-secret", base_url="https://api.deepseek.com",
-                                             timeout=120.0, max_retries=0)
+                                             timeout=120.0, max_retries=0, http_client=self.http_client)
         self.client.chat.completions.create.assert_called_once()
         request = self.client.chat.completions.create.call_args.kwargs
         self.assertEqual(request["model"], "deepseek-flash")
@@ -230,11 +245,12 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
         content = request["messages"][0]["content"]
         prompt = content[0]["text"]
         self.assertIn("Open Settings", prompt)
-        self.assertIn("0 <= x < 768，0 <= y < 1696", prompt)
-        self.assertIn("图片中心为 [384,848]", prompt)
+        self.assertIn("0 <= x < 768", prompt)
+        self.assertIn("0 <= y < 1696", prompt)
+        self.assertTrue(prompt.isascii())
         self.assertNotIn("[0,999]", prompt)
-        self.assertNotIn("history-0", prompt)
-        self.assertNotIn("history-1", prompt)
+        self.assertIn("history-0", prompt)
+        self.assertIn("history-1", prompt)
         self.assertIn("history-2", prompt)
         self.assertIn("history-6", prompt)
         self.assertNotIn("SECRET_", json.dumps(request))
@@ -256,10 +272,10 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
         self.assertTrue(audit["validation"]["valid"])
         self.assertNotIn("unit-test-secret", json.dumps(audit))
         self.assertNotIn("base64,", json.dumps(audit))
-        self.factory.return_value.__exit__.assert_called_once()
+        self.factory.return_value.__aexit__.assert_called_once()
 
     def test_invalid_completions_consume_one_request_and_remain_auditable(self):
-        replies = ['not JSON', '```json\n{"action":"done","coords":[]}\n```', 'null', '[]', None,
+        replies = ['not JSON', 'null', '[]', None,
                    '{"action":"tap","coords":[1000,500]}', '{"action":"tap","coords":[-1,500]}',
                    '{"action":"tap","coords":[12.5,500]}', '{"action":"tap","coords":[true,500]}',
                    '{"action":"tap","coords":[NaN,500]}', '{"action":"tap","coords":[Infinity,500]}',
@@ -275,11 +291,11 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
                 self.assertEqual(audit["raw_text"], text)
                 json.dumps(audit, allow_nan=False)
 
-    def test_nonempty_done_coordinates_are_invalid_and_preserved(self):
+    def test_nonspatial_coordinates_are_ignored_and_raw_evidence_is_preserved(self):
         self.reply('{"action":"done","coords":[500,500]}')
         result = DeepSeekAgent().decide(self.observation, "Open Settings", [])
-        self.assertIsNone(result)
-        self.assertFalse(self.audit()["validation"]["valid"])
+        self.assertEqual(result, {"action": "done", "coords": []})
+        self.assertTrue(self.audit()["validation"]["valid"])
         self.assertEqual(self.audit()["raw_response"]["coords"], [500, 500])
 
     def test_swipe_maps_all_axes_without_clamping(self):
@@ -287,12 +303,14 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
         result = DeepSeekAgent().decide(self.observation, "Open Settings", [])
         self.assertEqual(result["coords"], [0, 2398, 1078, 0])
 
-    def test_prompt_is_identical_to_the_frozen_image_pixel_experiment(self):
-        # Frozen contacts_add_favorite/image_pixels_prompt.txt from the
-        # 20260919T031213Z grounding experiment; no artifact dependency.
-        prompt = api._prompt("点击当前联系人 ResumeBench Alex 的星形收藏按钮，将其加入收藏。", 768, 1696, [])
-        self.assertEqual(hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
-                         "f0086c96ed31118b90d1c9e9c4cad7d6e442709f6bf07056ff8990e09f06d182")
+    def test_prompt_uses_the_shared_english_policy(self):
+        from resumebench.models.cloud_common import action_prompt
+        history = [{"action": "tap", "target": "Favorite", "coords": [1, 2]}]
+        prompt = api._prompt("Favorite the current contact", 705, 1568, history,
+                             allow_long_press=True, allow_drag=True)
+        self.assertEqual(prompt, action_prompt("Favorite the current contact", 705, 1568, history,
+                                               allow_long_press=True, allow_drag=True))
+        self.assertTrue(prompt.isascii())
 
     def test_long_press_is_advertised_and_mapped_without_changing_duration(self):
         self.reply('{"action":"long_press","coords":[384,848],"duration_ms":600}')
@@ -302,9 +320,10 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
         self.assertEqual(result["coords"], [540, 1200])
         self.assertEqual(result["duration_ms"], 600)
         prompt = api._prompt("Select a visible item", 768, 1696, [], allow_long_press=True)
-        self.assertIn("'long_press'", prompt)
+        self.assertIn("long_press", prompt)
         self.assertIn("duration_ms", prompt)
-        self.assertIn("0 <= x < 768，0 <= y < 1696", prompt)
+        self.assertIn("0 <= x < 768", prompt)
+        self.assertIn("0 <= y < 1696", prompt)
         self.assertTrue(agent.descriptor["long_press_enabled"])
 
     def test_adapter_uses_each_screenshots_actual_non_square_input_dimensions(self):
@@ -319,7 +338,8 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
                 width, height = model_image_size(*size)
                 request = self.client.chat.completions.create.call_args.kwargs
                 prompt = request["messages"][0]["content"][0]["text"]
-                self.assertIn(f"0 <= x < {width}，0 <= y < {height}", prompt)
+                self.assertIn(f"0 <= x < {width}", prompt)
+                self.assertIn(f"0 <= y < {height}", prompt)
                 audit = self.audit()
                 self.assertEqual(audit["original_size"], list(size))
                 self.assertEqual(audit["model_size"], [width, height])
@@ -334,24 +354,25 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
         class HTTPFailure(Exception):
             status_code = 401
         self.client.chat.completions.create.side_effect = HTTPFailure("unit-test-secret PRIVATE_RESPONSE_BODY")
-        with self.assertRaisesRegex(RuntimeError, r"DeepSeek request failed \(HTTPFailure, HTTP 401\)") as caught:
+        with self.assertRaisesRegex(RuntimeError, r"HTTP 401") as caught:
             DeepSeekAgent().decide(self.observation, "Open Settings", [])
         self.assertNotIn("unit-test-secret", str(caught.exception))
         self.assertNotIn("PRIVATE_RESPONSE_BODY", str(caught.exception))
         self.assertTrue(caught.exception.__suppress_context__)
         self.client.chat.completions.create.assert_called_once()
-        self.factory.return_value.__exit__.assert_called_once()
-        self.assertFalse((self.directory / "deepseek_coordinates.json").exists())
+        self.factory.return_value.__aexit__.assert_called_once()
+        self.assertIsNone(self.audit()["validation"]["valid"])
+        self.assertIsNotNone(self.audit()["request_error"])
 
     def test_missing_completion_is_a_provider_error(self):
         self.client.chat.completions.create.return_value = SimpleNamespace(choices=[])
-        with self.assertRaisesRegex(RuntimeError, "missing its completion message"):
+        with self.assertRaises(RuntimeError):
             DeepSeekAgent().decide(self.observation, "Open Settings", [])
         self.client.chat.completions.create.assert_called_once()
 
     def test_installed_sdk_serializes_the_visual_request_through_mock_transport(self):
         import httpx
-        from openai import OpenAI
+        from openai import AsyncOpenAI
 
         requests = []
 
@@ -365,7 +386,8 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
             })
 
         def factory(**kwargs):
-            return OpenAI(**kwargs, http_client=httpx.Client(transport=httpx.MockTransport(handle)))
+            kwargs["http_client"] = httpx.AsyncClient(transport=httpx.MockTransport(handle), trust_env=False)
+            return AsyncOpenAI(**kwargs)
 
         agent = DeepSeekAgent()
         agent._configuration = api.DeepSeekConfiguration(api_key="offline-wire-secret")
@@ -396,7 +418,7 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
 
     def test_installed_sdk_does_not_retry_503_or_expose_its_response_body(self):
         import httpx
-        from openai import OpenAI
+        from openai import AsyncOpenAI
 
         requests = []
 
@@ -406,7 +428,8 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
                 "message": "PRIVATE_RESPONSE_BODY offline-wire-secret", "type": "server_error"}})
 
         def factory(**kwargs):
-            return OpenAI(**kwargs, http_client=httpx.Client(transport=httpx.MockTransport(handle)))
+            kwargs["http_client"] = httpx.AsyncClient(transport=httpx.MockTransport(handle), trust_env=False)
+            return AsyncOpenAI(**kwargs)
 
         agent = DeepSeekAgent()
         agent._configuration = api.DeepSeekConfiguration(api_key="offline-wire-secret")
@@ -417,7 +440,8 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
         self.assertNotIn("PRIVATE_RESPONSE_BODY", str(caught.exception))
         self.assertNotIn("offline-wire-secret", str(caught.exception))
         self.assertTrue(caught.exception.__suppress_context__)
-        self.assertFalse((self.directory / "deepseek_coordinates.json").exists())
+        self.assertIsNone(self.audit()["validation"]["valid"])
+        self.assertIsNotNone(self.audit()["request_error"])
 
 
 if __name__ == "__main__":

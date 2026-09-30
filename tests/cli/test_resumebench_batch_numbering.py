@@ -2,6 +2,7 @@
 from contextlib import redirect_stdout
 from copy import deepcopy
 import csv
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -13,7 +14,7 @@ import yaml
 
 from scripts import run_resumebench_batch as batch
 from resumebench.batch.reporting import summarize, write_reports
-from resumebench.core.numbering import NUMBERING_PATH
+from resumebench.core.numbering import NUMBERING_PATH, RETIRED_PATH
 from tests.cli.environment_fixtures import baseline_file
 
 
@@ -35,7 +36,9 @@ class PublicBatchNumberingTests(unittest.TestCase):
         self.assertEqual(plan["selection_id_space"], "public")
         self.assertEqual(plan["task_ids"], [157, 2001])
         self.assertEqual(plan["instance_ids"], [1, 2])
-        self.assertIn(str(NUMBERING_PATH), {item["path"] for item in plan["sources"]})
+        sources = {item["path"]: item["sha256"] for item in plan["sources"]}
+        for path in (NUMBERING_PATH, RETIRED_PATH):
+            self.assertEqual(sources[str(path)], hashlib.sha256(path.read_bytes()).hexdigest())
         for trial, public, legacy in zip(plan["trials"], [1, 2], [157, 2001]):
             self.assertEqual((trial["instance_id"], trial["numbering_version"], trial["task_id"]), (public, 1, legacy))
             self.assertIn(f"_{public}_no_takeover_", trial["id"])
@@ -70,6 +73,8 @@ class PublicBatchNumberingTests(unittest.TestCase):
             "prepare_timeout_seconds": 300, "run_timeout_seconds": 1200, "cleanup_timeout_seconds": 300}]}))
         plan = self.plan("--tasks", "9", "--recipes", str(recipe))
         self.assertEqual((plan["task_ids"], plan["instance_ids"]), ([2008], [9]))
+        retirement_source = next(item for item in plan["sources"] if item["path"] == str(RETIRED_PATH))
+        self.assertEqual(retirement_source["sha256"], hashlib.sha256(RETIRED_PATH.read_bytes()).hexdigest())
         trial = plan["trials"][0]
         self.assertEqual(trial["task_id"], 2008)
         self.assertEqual(trial["instance_id"], 9)
