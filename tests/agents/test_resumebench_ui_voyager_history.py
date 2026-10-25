@@ -206,6 +206,7 @@ class NativeHistoryRunnerTests(unittest.TestCase):
                 replies = [None] + [native_reply(f"Own action {index}.") for index in range(1, 21)]
                 with patch.object(api, "request_action", side_effect=replies) as request:
                     result = self.run_case(agent=agent, device=device, mode=mode,
+                        max_decisions=20,
                         checker=runner_fakes.FakeChecker(runner_fakes.RunnerTests.successful_takeover_checks()),
                         **({"prefix_max_decisions": 20, "resume_max_decisions": 20}
                            if mode == "takeover" else {}))

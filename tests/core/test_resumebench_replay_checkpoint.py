@@ -120,7 +120,7 @@ class ReplayCheckpointRunnerTests(CheckpointFixture):
         device.event_callback = None
         device.preflight.return_value = {"serial": "emulator-5554"}
         device.capture.return_value = state or page()
-        agent = Mock()
+        agent = Mock(spec=["decide"])
         agent.decide.side_effect = AssertionError("Checkpoint tests must not call a model")
         self.run_number += 1
         kwargs = {"task": task, "mode": mode, "device": device, "agent": agent,

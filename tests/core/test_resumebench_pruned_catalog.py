@@ -33,7 +33,13 @@ class PrunedCatalogTests(unittest.TestCase):
         recipes = {row["task_id"]: row for row in docs["recipes"]["recipes"]}
         entries = docs["scenarios"]["entries"]
         scenarios = {row["id"]: row for row in docs["scenarios"]["scenarios"]}
-        self.assertEqual((len(tasks), len(scenarios)), (177, 181))
+        # Keep the pruned seed frozen while admitting the 23 reviewed extensions.
+        extensions = set(range(2201, 2224))
+        self.assertLessEqual(extensions, tasks)
+        seed_scenarios = {name for name, row in scenarios.items() if row["task_id"] not in extensions}
+        self.assertEqual((len(tasks - extensions), len(seed_scenarios)), (177, 181))
+        for task_id in extensions:
+            self.assertEqual(sum(row["task_id"] == task_id for row in scenarios.values()), 1)
         self.assertEqual(tasks, set(recipes))
         self.assertEqual(tasks, {row["task_id"] for row in entries.values()})
         self.assertEqual(set(scenarios), {row["id"] for recipe in recipes.values()
@@ -41,7 +47,8 @@ class PrunedCatalogTests(unittest.TestCase):
         self.assertEqual(set(entries), {row["entry_id"] for row in scenarios.values()})
         self.assertEqual(set(docs["flows"]["flows"]), {row["flow_id"] for row in scenarios.values()})
         self.assertFalse(tasks & set(self.retired))
-        self.assertEqual(len(self.records), 107)
+        self.assertLessEqual(extensions, set(self.records))
+        self.assertEqual(len(set(self.records) - extensions), 107)
         bindings = json.loads((self.config / "suite_bindings.json").read_text())["instances"]
         self.assertEqual(set(map(int, bindings)), set(self.records))
         self.assertLessEqual(set(self.records), tasks)

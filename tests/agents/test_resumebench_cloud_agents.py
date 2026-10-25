@@ -546,15 +546,42 @@ assert not {'dotenv', 'openai', 'anthropic', 'httpx', 'dashscope'} & set(sys.mod
                     with self.subTest(agent=agent_class.name, reply=reply), \
                          patch.object(api, "request_action", return_value=reply) as request:
                         result = agent_class().decide(self.observation, "Public goal", [])
-                        expected = ([540, 1200] if agent_class is QwenAgent else
-                                    [703, 707] if agent_class is DeepSeekAgent else [765, 765])
-                        self.assertEqual(result["coords"], expected)
                         request.assert_called_once()
                         audit = self.audit(agent_class.name)
                         self.assertEqual(audit["raw_text"], reply)
+                        self.assertIsNone(audit["request_error"])
+                        # Qwen v7 deliberately requires bare JSON; the other
+                        # adapters retain their unambiguous presentation parser.
+                        if agent_class is QwenAgent and reply != encoded:
+                            self.assertIsNone(result)
+                            self.assertIsNone(audit["raw_response"])
+                            self.assertEqual(audit["validation"], {
+                                "valid": False, "reason": "Qwen completion must be one bare JSON object"})
+                            continue
+                        expected = ([540, 1200] if agent_class is QwenAgent else
+                                    [703, 707] if agent_class is DeepSeekAgent else [765, 765])
+                        self.assertEqual(result["coords"], expected)
                         self.assertEqual(audit["raw_response"], action)
                         self.assertTrue(audit["validation"]["valid"])
-                        self.assertIsNone(audit["request_error"])
+
+    def test_claude_transport_wrapper_keeps_strict_validation_and_one_request(self):
+        api = self.api(ClaudeAgent)
+        replies = (
+            ('{"type":"json_object","action":"tap","coords":[100,200]}',
+             {"action": "tap", "coords": [153, 306]}),
+            ('{"type":"unknown","action":"tap","coords":[100,200]}', None),
+            ('{"type":"json_object","action":"done","action":"back"}', None),
+            ('{"type":"json_object","action":"tap","coords":[100,200],"corrected_plan":"retry"}', None),
+        )
+        with patch.object(api, "validate_configuration", return_value=configuration(api)):
+            for reply, expected in replies:
+                with self.subTest(reply=reply), patch.object(api, "request_action", return_value=reply) as request:
+                    self.assertEqual(ClaudeAgent().decide(self.observation, "Public goal", []), expected)
+                    request.assert_called_once()
+                    audit = self.audit("claude")
+                    self.assertEqual(audit["raw_text"], reply)
+                    self.assertIs(audit["validation"]["valid"], expected is not None)
+                    self.assertIsNone(audit["request_error"])
 
     def test_coordinate_boundaries_follow_the_declared_protocol_without_inference(self):
         cases = (

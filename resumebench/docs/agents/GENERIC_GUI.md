@@ -6,6 +6,8 @@
 
 Qwen、DeepSeek、OpenAI、Claude 共用 [gui_policy.py](../../models/gui_policy.py) 中的英文任务行为主体、本任务全部自身动作文字历史及动作校验。图片准备、坐标协议、API输出约束和消息顺序由各模型适配器明确声明。UI-Voyager、GUI-Owl、PhoneBuddy 保持各自原生协议，本轮不修改。
 
+**2026-10-25 当前协议核对：** Qwen v7要求移除显式传输包装后的裸JSON，不接受解释或围栏；兼容接口请求JSON mode，原生DashScope仅通过提示约束。DeepSeek v4、OpenAI v4、Claude v5保留唯一完整对象的呈现兼容。Claude v5补齐显式 `type: json_object` 传输字段移除，重复键及未知动作字段仍拒绝。以下历史验收记录保留原范围。
+
 ## 四个模型共同的部分
 
 | 项目 | 共同规则 |
@@ -18,9 +20,9 @@ Qwen、DeepSeek、OpenAI、Claude 共用 [gui_policy.py](../../models/gui_policy
 | 动作 | `tap`、`text`、`swipe`、`long_press`、`drag`、`back`、`home`、`wait`、`done` |
 | 格式兼容 | 只提取唯一、完整且可解析的JSON动作对象；拒绝多个候选对象、截断内容及其他歧义 |
 | 动作校验 | 不猜测坐标协议、不裁剪越界点、不补必需参数、不改动作别名；未知字段或不合法的字段值仍拒绝 |
-| 推理与预算 | 显式关闭思考，默认输出上限2048 token；普通与接管均最多30次决策，接管前后共享总额度 |
+| 推理与预算 | 显式关闭思考；Qwen／DeepSeek默认输出上限4096，OpenAI／Claude为2048；默认共享30次决策，可手动设置正整数总额，接管操作不扣额 |
 
-提示仍要求只返回一个JSON动作对象。格式兼容允许从附有解释或代码围栏的回复中取出唯一完整对象；解释中的完整数值坐标对／四元组不作为动作候选，JSON字符串中的反引号仍视为数据。它不把解释文字变成动作，也不修复JSON语法或动作参数。裸JSON与提取后的JSON走同一动作校验。无法唯一确定对象、拒绝、空回复、输出截断或非法动作均消耗一次无效决策，不重采样、不执行GUI动作。
+提示仍要求只返回一个JSON动作对象。DeepSeek／OpenAI／Claude允许从附有解释或代码围栏的回复中取出唯一完整对象；Qwen v7要求裸JSON。解释中的完整数值坐标对／四元组不作为动作候选，JSON字符串中的反引号仍视为数据。它不把解释文字变成动作，也不修复JSON语法或动作参数。裸JSON与提取后的JSON走同一动作校验。无法唯一确定对象、拒绝、空回复、输出截断或非法动作均消耗一次无效决策，不重采样、不执行GUI动作。
 
 动作的可选描述为 `target` 和 `thought`；`thought` 不回传历史。`text` 的 `input_text` 必须为非空可打印ASCII，可指定坐标先聚焦，也可省略坐标对当前焦点输入；不会自动清除或提交文字。`wait` 可指定正数 `seconds`；`long_press`、`swipe`、`drag` 的 `duration_ms` 为1–60000整数，`drag` 的 `hold_ms` 为0–60000整数。已声明的可选字段默认值以动作契约为准，不以格式兼容补齐缺失的必需字段。
 
@@ -30,10 +32,10 @@ Qwen、DeepSeek、OpenAI、Claude 共用 [gui_policy.py](../../models/gui_policy
 
 | 模型／当前适配器 | 输入图片 | 坐标与映射 | 消息与输出约束 |
 | --- | --- | --- | --- |
-| Qwen v6 | 恢复旧factor32缩放，像素预算1,310,720；1080×2400得到768×1696 | 双轴整数0–999，按固定分母1000映射到设备；不根据数值猜测图片像素协议 | 保留Qwen接口及消息封装，使用归一化坐标附录与原有min_pixels/max_pixels面积提示；不新增服务端JSON mode |
+| Qwen v7 | 恢复旧factor32缩放，像素预算1,310,720；1080×2400得到768×1696 | 双轴整数0–999，按固定分母1000映射到设备；不根据数值猜测图片像素协议 | 兼容接口使用JSON mode；原生DashScope仅提示约束；均要求裸JSON |
 | DeepSeek v4 | 恢复旧factor32缩放，像素预算1,310,720；1080×2400得到768×1696 | 当前输入图像绝对整数像素，按每轴图片尺寸向下取整映射到设备 | Chat Completions，先文本后图，恢复 `response_format={"type":"json_object"}` |
-| OpenAI v3 | RGB PNG，最长边1568、最多1,150,000像素、不放大；1080×2400得到705×1568 | 当前输入图像绝对整数像素，按每轴向下取整映射 | 保持Responses接口、先图后文及现有输出约束 |
-| Claude v3 | 同OpenAI的图片准备方式 | 同OpenAI的图片像素映射 | 保持Messages接口、先图后文及现有输出约束 |
+| OpenAI v4 | RGB PNG，最长边1568、最多1,150,000像素、不放大；1080×2400得到705×1568 | 当前输入图像绝对整数像素，按每轴向下取整映射 | Responses接口、先图后文；严格解析后归一化唯一对象 |
+| Claude v5 | 同OpenAI的图片准备方式 | 同OpenAI的图片像素映射 | Messages接口、先图后文；严格解析后移除显式JSON传输字段 |
 
 Qwen示例：归一化 `[500,500]` 在1080×2400设备上对应 `[540,1200]`。DeepSeek同样的输入数值属于768×1696图片像素，对应设备 `[703,707]`；OpenAI/Claude的705×1568图片像素 `[500,500]` 对应 `[765,765]`。坐标值不脱离该次记录的适配器协议解释。像素坐标要求 `0 <= x < model_width`、`0 <= y < model_height`；映射前后分别校验。
 
@@ -48,7 +50,7 @@ Qwen示例：归一化 `[500,500]` 在1080×2400设备上对应 `[540,1200]`。D
 | OpenAI | Responses | 默认继承环境代理、可配置直连；临时连接错误最多重试2次，默认总上限120秒 |
 | Claude | Messages | 默认继承环境代理、可配置直连；临时连接错误最多重试2次，默认总上限120秒 |
 
-端点、模型与密钥沿用原 `.env` 配置，CLI不变；已有环境变量优先，配置在Agent验证时冻结。连接、鉴权和外层服务响应错误单列为API诊断。网络重试只重发同一请求，不重放GUI动作或扩大20步额度。`OPENAI_BASE_URL` 填API根地址（由适配器追加 `/responses`）；`CLAUDE_BASE_URL` 从2026-09-29起填完整Messages端点（如 `https://api.anthropic.com/v1/messages`），适配器不再追加路径，详见[配置说明](OPENAI_CLAUDE.md#配置)。
+端点、模型与密钥沿用原 `.env` 配置，CLI不变；已有环境变量优先，配置在Agent验证时冻结。连接、鉴权和外层服务响应错误单列为API诊断。网络重试只重发同一请求，不重放GUI动作或扩大配置的共享总额度。`OPENAI_BASE_URL` 填API根地址（由适配器追加 `/responses`）；`CLAUDE_BASE_URL` 从2026-09-29起填完整Messages端点（如 `https://api.anthropic.com/v1/messages`），适配器不再追加路径，详见[配置说明](OPENAI_CLAUDE.md#配置)。
 
 Qwen支持 `QWEN_MODEL`、`QWEN_TIMEOUT_SECONDS`（仅兼容SDK生效）、`QWEN_MAX_OUTPUT_TOKENS`，默认模型仍为 `qwen3.8-flash`。同次任务的已冻结配置不随环境变量后续变化；若覆盖输出上限，比较实验应设置相同上限，并核对结果中的实际配置。服务端图像编码、默认采样行为及实际模型推理不由本框架控制。
 

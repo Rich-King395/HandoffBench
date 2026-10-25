@@ -92,7 +92,7 @@ for cls in (QwenAgent, DeepSeekAgent, OpenAIAgent, ClaudeAgent):
                        "allowed_actions", "history_limit", "history_scope", "history_format", "image_overlay")
         descriptors = [cls().descriptor for cls in AGENTS]
         expected = {key: descriptors[0][key] for key in shared_keys}
-        for cls, descriptor, version in zip(AGENTS, descriptors, (6, 4, 4, 4)):
+        for cls, descriptor, version in zip(AGENTS, descriptors, (7, 4, 4, 5)):
             with self.subTest(agent=cls.name):
                 self.assertEqual({key: descriptor[key] for key in shared_keys}, expected)
                 self.assertEqual(descriptor["adapter_version"], version)
@@ -105,10 +105,12 @@ for cls in (QwenAgent, DeepSeekAgent, OpenAIAgent, ClaudeAgent):
                 self.assertEqual(descriptor["history_scope"], "current_task_only_retained_across_takeover")
                 self.assertTrue(cls.retain_full_public_history)
                 self.assertFalse(descriptor["enable_thinking"])
-                self.assertEqual(descriptor["max_output_tokens"], 2048)
+                self.assertEqual(descriptor["max_output_tokens"],
+                                 4096 if cls in (QwenAgent, DeepSeekAgent) else 2048)
         # GUI semantics are shared; provider transport limits remain explicit.
         self.assertEqual(descriptors[0]["max_retries"], 0)
         self.assertFalse(descriptors[0]["total_deadline_enforced"])
+        self.assertEqual(descriptors[0]["output_constraint"], "compact_json_prompt_only")
         self.assertEqual(descriptors[1]["proxy_mode"], "direct")
         self.assertEqual(descriptors[0]["coordinate_space"], "normalized_1000")
         self.assertEqual(descriptors[0]["coordinate_bounds"], "0 <= x < 1000; 0 <= y < 1000")
@@ -188,7 +190,7 @@ for cls in (QwenAgent, DeepSeekAgent, OpenAIAgent, ClaudeAgent):
                 decisions[cls.name] = cls().decide(self.observation, self.goal, self.history)
             self.assertEqual(len(requests), 1)
             payload = json.loads(requests[0].content)
-            if cls is DeepSeekAgent:
+            if cls in (QwenAgent, DeepSeekAgent):
                 self.assertEqual(payload["response_format"], {"type": "json_object"})
             else:
                 self.assertNotIn("response_format", payload)

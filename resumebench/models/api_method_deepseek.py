@@ -19,6 +19,7 @@ from .cloud_common import CloudAPIError, action_prompt, screenshot_base64, numer
 
 ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 DEFAULT_MODEL = "deepseek-flash"
+DEFAULT_MAX_OUTPUT_TOKENS = 4096
 DEFAULT_BASE_URL = "https://api.deepseek.com"
 DEFAULT_TIMEOUT_SECONDS = 120.0
 DEFAULT_TOTAL_TIMEOUT_SECONDS = 120.0
@@ -37,7 +38,7 @@ class DeepSeekConfiguration:
     timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS
     total_timeout_seconds: float = DEFAULT_TOTAL_TIMEOUT_SECONDS
     proxy_mode: str = DEFAULT_PROXY_MODE
-    max_output_tokens: int = 4096
+    max_output_tokens: int = DEFAULT_MAX_OUTPUT_TOKENS
 
 
 def _openai_class():

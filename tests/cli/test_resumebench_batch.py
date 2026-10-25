@@ -310,8 +310,10 @@ class BatchTests(unittest.TestCase):
             self.plan("--tasks", "2005")
         with self.assertRaises(batch.BatchError):
             self.plan("--modes", "takeover", "takeover")
-        with self.assertRaises(batch.BatchError):
-            self.plan("--normal-max-decisions", "39")
+        plan, _ = self.plan("--normal-max-decisions", "39")
+        self.assertTrue(plan["trials"])
+        for trial in plan["trials"]:
+            self.assertEqual(trial["budgets"], {"task": 39, "prefix": None, "resume": None})
 
     def test_successful_fake_pair_has_independent_prepare_and_verified_cleanup(self):
         code, summary, executor = self.execute()

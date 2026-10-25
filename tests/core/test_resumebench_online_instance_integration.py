@@ -91,7 +91,7 @@ class OnlineInstanceExecutionIntegrationTests(unittest.TestCase):
             with self.subTest(task_id=tid), tempfile.TemporaryDirectory() as temp:
                 state = page('results') if tid == 2068 else recorded('amazon-sorted-results')
                 device = FixtureDevice(state)
-                agent = Mock()
+                agent = Mock(spec=["decide"])
                 agent.decide.return_value = {'action': 'done'}
                 marker = f'PRIVATE_INSTANCE_RECEIPT_{tid}'
                 # A deliberate unavailable witness checks that the runner does

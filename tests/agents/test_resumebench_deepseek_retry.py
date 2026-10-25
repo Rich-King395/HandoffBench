@@ -63,6 +63,15 @@ class DeepSeekRetryTests(unittest.TestCase):
         stdout.__enter__()
         self.addCleanup(stdout.__exit__, None, None, None)
 
+        # Import SDK resources before subsecond transport deadlines start.
+        # This performs no request; cold initialization has its own test below.
+        async def initialize_sdk():
+            async with AsyncOpenAI(api_key=SECRET, http_client=httpx.AsyncClient(
+                    transport=httpx.MockTransport(lambda request: completion()), trust_env=False)) as client:
+                _ = client.chat.completions
+
+        asyncio.run(initialize_sdk())
+
     @contextmanager
     def transport(self, handler, *, backoff=(0.001, 0.002)):
         async def record(request):
@@ -252,6 +261,23 @@ class DeepSeekRetryTests(unittest.TestCase):
         self.assertEqual(self.stats["retries"], 1)
         self.assertTrue(self.stats["deadline_exhausted"])
 
+    def test_total_deadline_also_counts_client_initialization(self):
+        async def handler(request):
+            self.fail("Initialization already exhausted the total deadline")
+
+        def slow_factory(**kwargs):
+            time.sleep(0.06)
+            return AsyncOpenAI(**kwargs)
+
+        configuration = api.DeepSeekConfiguration(api_key=SECRET, timeout_seconds=1,
+                                                  total_timeout_seconds=0.05)
+        with self.transport(handler), patch.object(api, "_openai_class", return_value=slow_factory), \
+                self.assertRaises(RuntimeError):
+            self.request(configuration=configuration)
+        self.assertEqual(self.requests, [])
+        self.assertEqual(self.stats["attempts"], 0)
+        self.assertTrue(self.stats["deadline_exhausted"])
+
     def test_real_http_stalled_body_is_cancelled_and_socket_closed(self):
         paths = []
         closed = threading.Event()
@@ -291,9 +317,12 @@ class DeepSeekRetryTests(unittest.TestCase):
         configuration = api.DeepSeekConfiguration(api_key=SECRET,
             base_url=f"http://127.0.0.1:{server.server_port}/v1", timeout_seconds=2,
             total_timeout_seconds=0.15)
+        # Construct the TLS-capable client before timing the stalled-body fault.
+        http = api._http_client(configuration)
         try:
             started = time.monotonic()
-            with patch.object(api, "_openai_class", return_value=factory), self.assertRaises(RuntimeError):
+            with patch.object(api, "_openai_class", return_value=factory), \
+                    patch.object(api, "_http_client", return_value=http), self.assertRaises(RuntimeError):
                 self.request(configuration=configuration)
             self.assertLess(time.monotonic() - started, 0.7)
             self.assertTrue(closed.wait(0.5), "Cancelled HTTPX request must close its socket")
@@ -301,6 +330,7 @@ class DeepSeekRetryTests(unittest.TestCase):
             self.assertEqual(self.stats["attempts"], 1)
             self.assertTrue(self.stats["deadline_exhausted"])
         finally:
+            asyncio.run(http.aclose())
             server.shutdown()
             server.server_close()
             thread.join(timeout=1)

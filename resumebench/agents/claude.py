@@ -2,7 +2,7 @@
 import json
 import re
 
-from resumebench.agents.cloud import CloudScreenshotAgent, parse_action
+from resumebench.agents.cloud import CloudScreenshotAgent, normalize_json_transport_output, parse_action
 from resumebench.models.claude_model import action_prompt
 
 
@@ -23,7 +23,8 @@ def normalize_model_output(raw_text: str, *, diagnostics=None) -> str:
         if diagnostics is not None:
             diagnostics["claude_thinking_block_removed"] = True
     value = parse_action(text, diagnostics=diagnostics)
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    return normalize_json_transport_output(
+        json.dumps(value, ensure_ascii=False, separators=(",", ":")), diagnostics=diagnostics)
 
 
 parse_claude_action = parse_action
@@ -33,9 +34,9 @@ class ClaudeAgent(CloudScreenshotAgent):
     name = "claude"
     api_module = "resumebench.models.api_method_claude"
     thinking_strategy = "thinking_disabled"
-    adapter_version = 4
+    adapter_version = 5
     output_constraint = "compact_json_prompt_and_normalized_response"
-    output_normalization = "claude_single_action_json_v1"
+    output_normalization = "claude_single_action_json_v2"
     normalize_model_output = staticmethod(normalize_model_output)
     parse_model_output = staticmethod(parse_claude_action)
     prompt_builder = staticmethod(action_prompt)

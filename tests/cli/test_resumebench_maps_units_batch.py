@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import Mock
 
 from resumebench.environments import baseline
+from resumebench.core.numbering import retired_instances
 from scripts import run_resumebench_batch as batch
 from tests.cli.environment_fixtures import baseline_file
 
@@ -33,7 +34,10 @@ class MapsUnitsBatchContextTests(unittest.TestCase):
     def test_v2_all_plan_binds_all_179_tasks_and_both_new_instances(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);manifest=baseline_file(root,profile='full_suite_v2')
-            args=batch.parser().parse_args(['--all','--environment-baseline',str(manifest),
+            # V2 is immutable; later Gallery/Chrome/Weather additions require newer profiles.
+            task_ids=sorted(set(baseline.profile_contract('full_suite_v2')['allowed_task_ids']) - set(retired_instances()))
+            args=batch.parser().parse_args(['--tasks', *map(str, task_ids), '--task-id-space','legacy',
+                '--environment-baseline',str(manifest),
                 '--device','emulator-5998','--output-dir',str(root/'batch')])
             plan,_=batch.build_plan(args)
             self.assertEqual(len(plan['task_ids']),179)
@@ -44,6 +48,10 @@ class MapsUnitsBatchContextTests(unittest.TestCase):
                 self.assertEqual(batch.environment_task_context(plan,trial),expected)
             self.assertEqual({t['instance_id'] for t in plan['trials'] if t['task_id'] in {2201,2202}},{202,203})
             self.assertFalse((root/'batch').exists())
+            all_args=batch.parser().parse_args(['--all','--environment-baseline',str(manifest),
+                '--device','emulator-5998','--output-dir',str(root/'batch')])
+            with self.assertRaisesRegex(batch.BatchError,'outside'):
+                batch.build_plan(all_args)
             (root/'old').mkdir()
             old=baseline_file(root/'old',profile='full_suite_v1')
             args.environment_baseline=old

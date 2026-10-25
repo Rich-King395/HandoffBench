@@ -112,7 +112,8 @@ class ReadingTranslationRunnerTests(unittest.TestCase):
                             return_value={'status': 'ok', 'secret': 'PRIVATE_BUSINESS_ROWS'}) as reader:
                         directory = Path(tmp) / 'run'
                         result = run_task(task=task, mode='takeover', device=device, agent=agent, checker=checker,
-                                          scenario=scenario, flow=flow, run_dir=directory, settle_seconds=0)
+                                          scenario=scenario, flow=flow, run_dir=directory, settle_seconds=0,
+                                          max_decisions=20)
                         self.assertTrue(reader.called)
                         self.assertTrue(all(call.args[2] == tid for call in reader.call_args_list))
                         self.assertTrue(list(directory.glob(f'private/*/{app}_snapshot.json')))

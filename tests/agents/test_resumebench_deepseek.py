@@ -163,6 +163,7 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
         self.assertEqual(configuration.model, "custom-vision")
         self.assertEqual(configuration.base_url, "https://example.invalid/v1")
         self.assertEqual(configuration.timeout_seconds, 37.5)
+        self.assertEqual(configuration.max_output_tokens, 4096)
         self.assertNotIn("unit-test-secret", repr(configuration))
         self.factory.assert_not_called()
 
@@ -230,7 +231,9 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
         history = [{"action": "tap", "target": f"history-{i}", "input_text": f"text-{i}",
                     "xml": "SECRET_HISTORY_XML", "takeover_actions": "SECRET_HISTORY_USER"}
                    for i in range(7)]
-        decision = DeepSeekAgent().decide(self.observation, "Open Settings", history)
+        agent = DeepSeekAgent()
+        agent._configuration = api.DeepSeekConfiguration(api_key="unit-test-secret", max_output_tokens=2048)
+        decision = agent.decide(self.observation, "Open Settings", history)
         self.assertEqual(decision["coords"], [351, 1413])
         self.assertEqual(history[0]["target"], "history-0")
         self.factory.assert_called_once_with(api_key="unit-test-secret", base_url="https://api.deepseek.com",
@@ -390,7 +393,7 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
             return AsyncOpenAI(**kwargs)
 
         agent = DeepSeekAgent()
-        agent._configuration = api.DeepSeekConfiguration(api_key="offline-wire-secret")
+        agent._configuration = api.DeepSeekConfiguration(api_key="offline-wire-secret", max_output_tokens=2048)
         with patch.object(api, "_openai_class", return_value=factory):
             decision = agent.decide(self.observation, "Open Settings", [])
         self.assertEqual(decision, {"action": "tap", "coords": [703, 707]})

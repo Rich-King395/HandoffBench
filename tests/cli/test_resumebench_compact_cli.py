@@ -118,6 +118,7 @@ class CompactCliTests(unittest.TestCase):
         summary = self.document("summary.json")
         run = summary["trials"][0]["run"]
         self.assertEqual(run["task_success"], True)
+        self.assertEqual(run["budgets"], {"task": 30, "prefix": None, "resume": None})
         self.assertEqual(run["score_basis"], "terminal_evaluation")
         self.assertEqual(run["scoring_policy_version"], 2)
         self.assertEqual(run["seconds"], 1.25)
@@ -175,7 +176,7 @@ class CompactCliTests(unittest.TestCase):
         self.assertEqual(metrics["counts"]["evaluation_errors"], 1)
 
     def test_budget_failure_survives_terminal_checker_error(self):
-        code, _, _ = self.invoke(result_changes={
+        code, _, _ = self.invoke("--max-decisions", "20", result_changes={
             "termination_reason": "budget_exhausted", "agent_done": False, "task_success": False,
             "evaluation_status": "error",
             "task_check": {"status": "error", "reason": "Terminal checker unavailable"},
@@ -210,7 +211,7 @@ class CompactCliTests(unittest.TestCase):
 
     def test_budget_failure_preserves_terminal_capture_error(self):
         error = {"type": "RuntimeError", "message": "Terminal screenshot capture unavailable"}
-        code, _, _ = self.invoke(result_changes={
+        code, _, _ = self.invoke("--max-decisions", "20", result_changes={
             "termination_reason": "budget_exhausted", "agent_done": False, "task_success": False,
             "evaluation_status": "error", "task_check": {"status": "error", "reason": "Not evaluated"},
             "error": error, "counts": {"decisions": {"task": 20, "prefix": 0, "resume": 0},
@@ -236,7 +237,8 @@ class CompactCliTests(unittest.TestCase):
         self.assertEqual(metrics["counts"]["evaluation_errors"], 1)
 
     def test_takeover_budget_failure_with_resume_error_counts_as_failed_recovery(self):
-        code, _, _ = self.invoke("--mode", "takeover", "--scenario", "test_scene", result_changes={
+        code, _, _ = self.invoke("--mode", "takeover", "--scenario", "test_scene",
+                                "--max-decisions", "20", result_changes={
             "termination_reason": "budget_exhausted", "agent_done": False, "task_success": False,
             "recovery_success": False, "evaluation_status": "error", "task_check": {"status": "true"},
             "resume_check": {"status": "error", "reason": "Resume checker failed"},
@@ -254,9 +256,9 @@ class CompactCliTests(unittest.TestCase):
         self.assertEqual(metrics["conditional_recovery_success_rate"]["denominator"], 1)
         self.assertEqual(metrics["conditional_recovery_success_rate"]["value"], 0.0)
 
-    def test_takeover_prefix_cap_failure_is_scorable_without_recovery_denominator(self):
+    def test_total_budget_exhausted_before_takeover_has_no_recovery_denominator(self):
         code, _, _ = self.invoke("--mode", "takeover", "--scenario", "test_scene",
-                                "--prefix-max-decisions", "3", result_changes={
+                                "--max-decisions", "3", result_changes={
             "termination_reason": "budget_exhausted", "agent_done": False, "task_success": False,
             "phase": "prefix", "takeover_status": "NOT_TRIGGERED", "recovery_success": None,
             "evaluation_status": "error", "task_check": {"status": "error", "reason": "Goal check unavailable"},

@@ -67,7 +67,7 @@ class TasksReplayCheckpointTests(unittest.TestCase):
             mutate(config, current_task, scenario)
         checker = Checker(config)
         device = AppDevice("android_tasks", state=page)
-        agent = Mock()
+        agent = Mock(spec=["decide"])
         agent.decide.side_effect = AssertionError("A replay must not call a model")
         self.reader.return_value = snapshot("checkpoint") if evidence is None else evidence
         self.number += 1

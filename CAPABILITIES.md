@@ -31,6 +31,8 @@ Five takeover categories cover browsing/page switching, partial completion, comp
 
 Commercial adapters: `qwen`, `deepseek`, `openai`, `claude`. Dedicated GUI adapters: `phonebuddy`, `holo`, `gui_owl`, `ui_voyager`, `ui_venus`, `openmobile`, `mai_gym`. General local VLM adapters: `qwen35`, `lfm25_vl` (experimental). Consult [agent guides](resumebench/docs/agents/) for native protocols, required model assets and validation limits; registration is not a full-suite performance claim.
 
+Last protocol review: **2026-10-25**. Claude adapter v5 removes an explicit `type: json_object` transport field after strict parsing, while preserving unknown-field and duplicate-key rejection. Qwen/DeepSeek descriptors now report their existing 4096-token default before configuration is loaded; OpenAI/Claude retain 2048. Offline protocol checks cover these corrections; they are not new GPU/Android acceptance results. See [validation notes](resumebench/docs/guides/KNOWN_ISSUES.md).
+
 The GUI decision budget defaults to 30 and accepts a positive runtime value. Original, resumed and recovery stages share it; takeover actions do not consume or refill it. Benchmark task scoring and Harness recovery metrics remain independent. Native model termination alone is not proof of task success.
 
 Build `full_suite_v6` baselines on your own devices using [setup](resumebench/docs/guides/CLEAN_INSTALL.md). The checkout includes no private deployment inventory, model credentials, experiment results or emulator snapshots. Maintainer scores and receipts are not part of this capability catalog.

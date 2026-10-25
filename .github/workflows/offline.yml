@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       DASHSCOPE_API_KEY: ""
@@ -71,8 +71,8 @@ jobs:
               "tests", pattern="test_resumebench_*.py", top_level_dir=".")
           all_cases = list(cases(discovered))
           shard = int(os.environ["RESUMEBENCH_TEST_SHARD"])
-          selected = all_cases[shard::4]
-          print(f"Shard {shard + 1}/4: {len(selected)} of {len(all_cases)} tests", flush=True)
+          selected = all_cases[shard::8]
+          print(f"Shard {shard + 1}/8: {len(selected)} of {len(all_cases)} tests", flush=True)
           result = unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(selected))
           raise SystemExit(not result.wasSuccessful())
           PYTHON

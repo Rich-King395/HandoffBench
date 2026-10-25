@@ -149,8 +149,9 @@ class GUIOwlMessageCompatibilityTests(unittest.TestCase):
 
     def test_adapter_version_records_public_date_policy(self):
         descriptor = GUIOwlAgent().descriptor
-        self.assertEqual(descriptor["adapter_version"], 3)
+        self.assertEqual(descriptor["adapter_version"], 4)
         self.assertEqual(descriptor["date_source"], "public_goal_only_no_host_date")
+        self.assertIn("key supports one API31 key", descriptor["upstream_differences"]["unsupported"])
         self.assertEqual(descriptor["history_image_limit"], 5)
         self.assertEqual(descriptor["coordinate_denominator"], 1000)
         self.assertFalse(descriptor["drag_enabled"])
@@ -266,6 +267,7 @@ class GUIOwlRunnerCompatibilityTests(unittest.TestCase):
                 replies = ["Action: Incomplete.\n<tool_call>{"] + [native_reply(f"Own action {index}.") for index in range(1, 21)]
                 with patch.object(api, "request_action", side_effect=replies) as request:
                     result = self.run_case(agent=agent, device=device, mode=mode,
+                        max_decisions=20,
                         checker=runner_fakes.FakeChecker(runner_fakes.RunnerTests.successful_takeover_checks()),
                         **({"prefix_max_decisions": 20, "resume_max_decisions": 20} if mode == "takeover" else {}))
                 self.assertEqual(result["termination_reason"], "budget_exhausted")

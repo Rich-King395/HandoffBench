@@ -96,7 +96,7 @@ class GalleryRoundTwoContractTests(unittest.TestCase):
     def run_case(self, *, replay=True, mode="takeover", stage="checkpoint", page="entry", preflight=True):
         config, current_task, scenario = documents()
         device = AppDevice(SOURCE, state=page)
-        agent = Mock()
+        agent = Mock(spec=["decide"])
         agent.decide.side_effect = AssertionError("These preflight/replay tests never call an Agent")
         with tempfile.TemporaryDirectory() as directory, patch(
             "resumebench.evaluation.apps.gallery_evidence.read_gallery_snapshot", return_value=snapshot(config["checks"][stage])

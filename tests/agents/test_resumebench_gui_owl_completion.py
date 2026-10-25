@@ -150,6 +150,7 @@ class GUIOwlAnswerRunnerTests(unittest.TestCase):
                     options = {"prefix_max_decisions": 20, "resume_max_decisions": 20} if mode == "takeover" else {}
                     with patch.object(api, "request_action", side_effect=replies) as request:
                         result = self.run_case(device=device, agent=self.agent(), mode=mode,
+                            max_decisions=20,
                             checker=runner_fakes.FakeChecker(checks), **options)
                     self.assertEqual(request.call_count, 20)
                     self.assertEqual(sum(result["counts"]["decisions"].values()), 20)

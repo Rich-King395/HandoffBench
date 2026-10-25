@@ -37,7 +37,7 @@ class ExtendedActionTests(unittest.TestCase):
                        for duration in (0, -1, True, 1.5, float("nan"), float("inf"),
                                         "1000;id", None, []))
         invalid.extend({"action": "keyevent", "key": key}
-                       for key in (None, 66, [], {}, "enter", "KEYCODE_ENTER", "BACK",
+                       for key in (None, 66, [], {}, "BOGUS", "KEYCODE_BOGUS", "289",
                                    "ENTER;id", "ENTER\ninput keyevent HOME", "$(id)"))
         invalid.extend([
             {"action": "keyevent", "key": "ENTER", "coords": [1, 2]},
@@ -86,14 +86,15 @@ class ExtendedActionTests(unittest.TestCase):
 
     def test_android_and_appium_map_only_named_keyevents(self):
         for backend in (AndroidDevice, AppiumDevice):
-            for key in ("ENTER", "APP_SWITCH"):
+            for key, code in (("ENTER", "ENTER"), ("APP_SWITCH", "APP_SWITCH"),
+                              ("enter", "ENTER"), ("KEYCODE_ENTER", "ENTER"), ("BACK", "BACK")):
                 with self.subTest(backend=backend.__name__, key=key):
                     device = backend("fake-device")
                     with patch("resumebench.devices.android.subprocess.run", return_value=success()) as process:
                         device.execute({"action": "keyevent", "key": key, "coords": []})
                     process.assert_called_once()
                     self.assertEqual(shlex.split(process.call_args.args[0][-1]),
-                                     ["input", "keyevent", "KEYCODE_" + key])
+                                     ["input", "keyevent", "KEYCODE_" + code])
                     if isinstance(device, AppiumDevice):
                         self.assertIsNone(device._driver)
 

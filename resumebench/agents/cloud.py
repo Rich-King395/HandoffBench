@@ -366,7 +366,7 @@ class CloudScreenshotAgent:
             "timeout_seconds": configured("timeout_seconds", api.DEFAULT_TIMEOUT_SECONDS),
             "total_timeout_seconds": configured("total_timeout_seconds", api.DEFAULT_TOTAL_TIMEOUT_SECONDS),
             "proxy_mode": configured("proxy_mode", api.DEFAULT_PROXY_MODE),
-            "max_output_tokens": configured("max_output_tokens", 2048),
+            "max_output_tokens": configured("max_output_tokens", getattr(api, "DEFAULT_MAX_OUTPUT_TOKENS", 2048)),
             "configuration_validated": configuration is not None,
             "enable_thinking": False, "thinking_strategy": self.thinking_strategy,
             "max_retries": api.MAX_CONNECTION_RETRIES, "sdk_max_retries": 0,

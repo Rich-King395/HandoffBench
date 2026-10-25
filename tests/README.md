@@ -33,4 +33,4 @@ python -m unittest tests.core.test_resumebench_replay_checkpoint
 
 OpenAI / Claude 接口测试：`python -m unittest tests.agents.test_resumebench_cloud_transport tests.agents.test_resumebench_cloud_agents tests.cli.test_resumebench_cloud_cli`。全部使用模拟HTTP响应与公开合成图片，不需要密钥或外部网络；覆盖请求协议、连接重试总时限、坐标转换、观察隔离、两模式CLI分派及源码冻结。
 
-通用模型框架对齐测试：`python -m unittest tests.agents.test_resumebench_generic_gui`。以安装的SDK与MockTransport核对Qwen、DeepSeek、OpenAI、Claude相同的英文任务行为主体和本任务全部自身动作文字历史；分别验证Qwen的0–999坐标与factor32图片、DeepSeek的像素坐标／先文后图／JSON对象约束，以及OpenAI／Claude的原图片和像素协议。共享格式解析兼容唯一完整JSON的围栏或解释包装，拒绝歧义、截断及错误参数；不调用云端模型。
+通用模型框架对齐测试：`python -m unittest tests.agents.test_resumebench_generic_gui`。以安装的SDK与MockTransport核对Qwen、DeepSeek、OpenAI、Claude相同的英文任务行为主体和本任务全部自身动作文字历史；分别验证Qwen的0–999坐标与factor32图片、DeepSeek的像素坐标／先文后图／JSON对象约束，以及OpenAI／Claude的原图片和像素协议。DeepSeek／OpenAI／Claude格式解析兼容唯一完整JSON的围栏或解释包装；Qwen v7保持裸JSON要求，拒绝歧义、截断及错误参数；不调用云端模型。

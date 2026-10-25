@@ -46,7 +46,8 @@ class NewAppObservationBoundaryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder, patch(reader, return_value=deepcopy(secret)) as read:
             directory = Path(folder) / "run"
             result = run_task(task=task, mode="takeover", device=device, agent=agent, checker=checker,
-                              scenario=scenario, flow=flow, run_dir=directory, settle_seconds=0)
+                              scenario=scenario, flow=flow, run_dir=directory, settle_seconds=0,
+                              max_decisions=20)
             self.assertGreater(read.call_count, 0)
             self.assertTrue(all(call.args[2] == task_id for call in read.call_args_list))
             private_name = "chrome_snapshot.json" if chrome else "antennapod_snapshot.json"
