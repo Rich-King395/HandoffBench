@@ -6,8 +6,6 @@ can bypass an unavailable independent terminal evaluator.
 """
 from __future__ import annotations
 
-from resumebench.core.budgets import MAX_AGENT_DECISIONS
-
 SCORING_POLICY_VERSION = 2
 FORCED_FAILURE_REASONS = {"budget_exhausted", "agent_failed"}
 
@@ -33,7 +31,7 @@ def forced_failure_basis(report, *, mode, budgets=None):
     if budgets is not None and report.get("budgets") is not None and report["budgets"] != budgets:
         return None
     limit = effective.get("task")
-    if type(limit) is not int or not 1 <= limit <= MAX_AGENT_DECISIONS:
+    if type(limit) is not int or limit < 1:
         return None
     counts = report.get("counts")
     decisions = counts.get("decisions") if isinstance(counts, dict) else None
@@ -57,10 +55,11 @@ def forced_failure_basis(report, *, mode, budgets=None):
     else:
         if decisions["task"] or status not in {"VALID", "NOT_TRIGGERED"}:
             return None
-        for name in ("prefix", "resume"):
-            cap = effective.get(name)
-            if type(cap) is not int or not 1 <= cap <= MAX_AGENT_DECISIONS or decisions[name] > cap:
-                return None
+        # Takeover phases share the task budget. Prefix/resume entries are
+        # intentionally null in the current budget policy and are retained
+        # only as phase-accounting keys in the decision counters.
+        if effective.get("prefix") is not None or effective.get("resume") is not None:
+            return None
         if status == "VALID":
             if report.get("recovery_success") is not False:
                 return None
@@ -72,7 +71,7 @@ def forced_failure_basis(report, *, mode, budgets=None):
     if report.get("phase", phase) != phase:
         return None
     if reason == "budget_exhausted":
-        if total != limit and decisions[phase] != effective[phase]:
+        if total != limit:
             return None
         return "budget_exhausted"
     # A fail declaration consumes a decision in the current control phase.

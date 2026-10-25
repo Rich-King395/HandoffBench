@@ -14,7 +14,10 @@ import time
 import uuid
 
 from resumebench.core.config import ConfigError, load_suite
-from resumebench.core.budgets import BUDGET_POLICY, MAX_AGENT_DECISIONS, resolve_budgets
+from resumebench.core.budgets import (
+    BUDGET_POLICY, DEFAULT_AGENT_DECISIONS,
+    resolve_budgets,
+)
 from resumebench.core.numbering import (
     NUMBERING_PATH, NUMBERING_VERSION, RETIRED_PATH, ensure_active_task_ids,
     instance_id, resolve_task_id, retired_instances,
@@ -35,15 +38,17 @@ def add_arguments(parser):
                         help="Numbering used by --start-id/--end-id (default public); legacy uses internal task IDs")
     parser.add_argument("--mode", choices=["no_takeover", "takeover"], required=True,
                         help="Run without user takeover, or with a named takeover scenario")
-    parser.add_argument("--agent", choices=["qwen", "deepseek", "openai", "claude", "ui_voyager", "phonebuddy", "gui_owl", "holo"], default=None,
+    parser.add_argument("--agent", choices=["qwen", "deepseek", "openai", "claude", "ui_voyager", "ui_venus", "openmobile", "mai_gym", "phonebuddy", "gui_owl", "holo", "qwen35", "lfm25_vl"], default=None,
                         help="ResumeBench GUI Agent provider (default qwen)")
     parser.add_argument("--tasks-config", type=Path, help="Independent ResumeBench task registry")
     parser.add_argument("--takeover-config", type=Path, help="ResumeBench scenarios YAML (takeover only)")
     parser.add_argument("--scenario", help="Named task-specific user takeover")
     parser.add_argument("--max-decisions", type=int,
-                        help="Shared total Agent decision budget in either mode (default and maximum 20)")
-    parser.add_argument("--prefix-max-decisions", type=int, help="Prefix phase cap within the shared total (1-20)")
-    parser.add_argument("--resume-max-decisions", type=int, help="Resume phase cap within the shared total (1-20)")
+                        help=f"Shared total Agent decision budget in either mode (positive integer, default {DEFAULT_AGENT_DECISIONS})")
+    parser.add_argument("--prefix-max-decisions", type=int,
+                        help="Deprecated compatibility option; takeover phases now use only --max-decisions")
+    parser.add_argument("--resume-max-decisions", type=int,
+                        help="Deprecated compatibility option; takeover phases now use only --max-decisions")
     parser.add_argument("--validate-only", action="store_true", help="Validate configs offline without ADB or model")
     parser.add_argument("--check-device", action="store_true", help="Read-only environment/initial-page check; no Agent")
     parser.add_argument("--adb", default=None, help="ADB executable path (or ADB_PATH environment variable)")
@@ -119,7 +124,10 @@ def provenance(paths):
     names += [prompts / name for name in ("ui_voyager_qwen3vl_instruct.md",
                                          "UI_VOYAGER_LICENSE", "ui_voyager_source.json",
                                          "gui_owl_mobile_use.txt", "GUI_OWL_LICENSE", "gui_owl_source.json",
-                                         "holo_mobile_system.txt", "holo_tools.json", "holo_source.json")]
+                                         "holo_mobile_system.txt", "holo_tools.json", "holo_source.json",
+                                         "ui_venus_2_system.txt", "ui_venus_2_source.json",
+                                         "openmobile_2_system.txt", "openmobile_2_source.json",
+                                         "mai_gym_mobile_use_windows_wise_system.j2", "mai_gym_source.json")]
     return [{"path": str(Path(path).resolve()), "sha256": hashlib.sha256(Path(path).read_bytes()).hexdigest()}
             for path in dict.fromkeys(map(str, names))]
 
@@ -285,7 +293,7 @@ class _CompactResults:
 def main(args, parser):
     try:
         agent_name = getattr(args, "agent", None) or "qwen"
-        if agent_name not in {"qwen", "deepseek", "openai", "claude", "ui_voyager", "phonebuddy", "gui_owl", "holo"}:
+        if agent_name not in {"qwen", "deepseek", "openai", "claude", "ui_voyager", "ui_venus", "openmobile", "mai_gym", "phonebuddy", "gui_owl", "holo", "qwen35", "lfm25_vl"}:
             raise ValueError("Unknown GUI Agent provider")
         if args.validate_only and args.check_device:
             raise ValueError("Choose either offline --validate-only or live --check-device")
@@ -309,7 +317,7 @@ def main(args, parser):
         suite = load_suite(args.tasks_config or CONFIG_DIR / "tasks.json", mode=args.mode,
                            scenario_id=args.scenario, takeover_path=args.takeover_config)
         budgets = resolve_budgets(args.mode, scenario=suite["scenario"],
-                                  max_decisions=MAX_AGENT_DECISIONS if args.max_decisions is None else args.max_decisions,
+                                  max_decisions=DEFAULT_AGENT_DECISIONS if args.max_decisions is None else args.max_decisions,
                                   prefix_max_decisions=args.prefix_max_decisions,
                                   resume_max_decisions=args.resume_max_decisions)
         available_tasks = suite["tasks"]
@@ -368,6 +376,15 @@ def main(args, parser):
             elif agent_name == "claude":
                 from resumebench.agents.claude import ClaudeAgent
                 agent = ClaudeAgent()
+            elif agent_name == "mai_gym":
+                from resumebench.agents.mai_gym import MAIGymAgent
+                agent = MAIGymAgent()
+            elif agent_name == "openmobile":
+                from resumebench.agents.openmobile import OpenMobileAgent
+                agent = OpenMobileAgent()
+            elif agent_name == "ui_venus":
+                from resumebench.agents.ui_venus import UIVenusAgent
+                agent = UIVenusAgent()
             elif agent_name == "ui_voyager":
                 from resumebench.agents.ui_voyager import UIVoyagerAgent
                 agent = UIVoyagerAgent()
@@ -380,6 +397,12 @@ def main(args, parser):
             elif agent_name == "holo":
                 from resumebench.agents.holo import HoloAgent
                 agent = HoloAgent()
+            elif agent_name == "qwen35":
+                from resumebench.agents.qwen35 import Qwen35Agent
+                agent = Qwen35Agent()
+            elif agent_name == "lfm25_vl":
+                from resumebench.agents.lfm25_vl import LFM25VLAgent
+                agent = LFM25VLAgent()
             else:
                 from resumebench.agents.qwen import QwenAgent
                 agent = QwenAgent()
@@ -397,7 +420,9 @@ def main(args, parser):
             experiment_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ_") + uuid.uuid4().hex[:8]
             output_mode = "check_device" if args.check_device else "replay" if args.replay_takeover else args.mode
             output = (ROOT / "results" / experiment_name(
-                agent_name, [output_mode], [task["id"] for task in tasks], run_id=experiment_id)).resolve()
+                agent_name, [output_mode], [task["id"] for task in tasks],
+                budget=0 if output_mode in {"check_device", "replay"} else budgets["task"],
+                run_id=experiment_id)).resolve()
         sources = list(suite["config_paths"])
         if prepare_replay_entry:
             sources.extend(online.source_paths())

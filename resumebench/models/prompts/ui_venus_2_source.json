@@ -1,0 +1,28 @@
+{
+  "repository": "https://github.com/inclusionAI/UI-Venus",
+  "commit": "1ffbaf653fb3d5d08e9ea14b013865496d68408e",
+  "prompt_source": "models/mobile/mobile_example.py:SYSTEM_PROMPT",
+  "prompt_sha256": "627c1f85167d72994d7d3c9da686456d1e9fd0eb3c8438605a1a8596f6e5efa3",
+  "model_repository": "inclusionAI/UI-Venus-2-9B",
+  "model_revision": "90d6dfe13ece735f82793635b69bcc10c710e2ab",
+  "profile": {
+    "temperature": 1.0,
+    "max_tokens": 16384,
+    "history_images": 2,
+    "repetition_penalty": 1.05,
+    "frequency_penalty": 0.3,
+    "max_retries": 0
+  },
+  "profile_sources": {
+    "temperature": "model card agentic recommendation",
+    "history_images": "scripts/mobile.sh",
+    "penalties": "models/mobile/mobile_example.py"
+  },
+  "upstream_differences": [
+    "Zero transport and SDK retries; one request per decision.",
+    "Drag uses continuous Appium touch to implement the documented drag action.",
+    "Type replaces via Appium without rewriting parentheses or vertical bars.",
+    "LaunchApp uses public Benchmark app aliases or explicit Android package; no name-resolution model.",
+    "Strict single-call parsing rejects malformed output instead of guessing parameters."
+  ]
+}

@@ -158,6 +158,20 @@ class ClockEditPreparationTests(unittest.TestCase):
         self.assertEqual(report["final_check"], "clock_2005_baseline")
         self.assertEqual(report["final_inventory"]["6:45AM"]["days"], list(preparation.DAYS))
 
+    def test_activation_waits_for_alarm_rows_before_inspecting_inventory(self):
+        ready = recorded("baseline")
+        # Keep the real RecyclerView attributes while its rows are loading.
+        loading = mutate(ready, lambda root: [node(root, "alarm_recycler_view").remove(child)
+                                             for child in list(node(root, "alarm_recycler_view"))])
+        previous_app = {**ready, "activity": ["com.example.previous/.Main"]}
+        with tempfile.TemporaryDirectory() as directory:
+            helper, device, _, report = self.helper(directory, [previous_app, loading, ready])
+            helper.run("clean")
+        self.assertEqual(device.execute_control.call_count, 1)
+        self.assertEqual(device.execute_control.call_args.args[0],
+                         {"op": "activate_app", "package": preparation.PACKAGE})
+        self.assertEqual(len(report["final_inventory"]), 2)
+
     def test_entry_only_expands_the_label_scoped_owned_row(self):
         with tempfile.TemporaryDirectory() as directory:
             helper, device, _, report = self.helper(directory, [fixture(expanded=False), fixture()])

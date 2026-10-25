@@ -2,8 +2,6 @@
 
 更新：2026-09-21。本批在现有六个 App 中各增加两个简单参数实例，ID 为 **2034–2045**。保留单 App、短流程、明确目标及每个实例专属的接管入口。不同参数计为不同实例，沿用已有六个操作模板，不增加模板数。
 
-**本批阶段：12 个新实例已正式发布，设备工程验收通过。** 本批发布时规模为 **10 App／34 模板／46 实例／50 场景**，后续全库规模见 [CAPABILITIES.md](../../../CAPABILITIES.md)；24 条两模式参考、36 次独立接管重放及 12 个初态反例审计全部通过，另完成原 Tasks 2017、Gallery 2023 的四条参考抽样。实际结果持续写入本轮报告（本地归档：`artifacts/resumebench-first-instance-implementation-20260921/REPORT.md`），工程参考不算模型成绩，本轮不调用模型。
-
 ## 实例与接管
 
 | ID | App／源任务模板 | 公开目标 | 固定入口及接管 | 恢复要求 |
@@ -26,14 +24,12 @@
 - 每个新实例有两条受维护的公开 XML 控件参考路径。模型运行仍使用统一 Agent 接口，接管期间不向 Agent 提供观察或用户动作历史。
 - 批次冻结模板和参数身份；保留实例成功率，新增 `template_equal_weight`。先平均有效重复，再依次对场景、实例、模板等权平均，并明确缺失评分和覆盖范围；不把 reference/replay 算入模型成绩。
 
-六个源任务及其余任务的配置语义保持不变，见逐项对照（本地归档：`artifacts/resumebench-first-instance-implementation-20260921/old-config-semantics.json`）。没有把新实例伪装成源任务 ID，也没有复制独立 runner。
-
 ## 工程验收契约
 
 本批已完成 **24 条两模式参考＋36 次独立接管重放＝60 次设备运行**，全部通过。每例两模式各一次、独立重放三次；准备、初态反例与源模板抽样另列。
 
 1. 每条运行开始前加载同一 `catalog-v3` 快照，再准备本实例并核验初态。正式两模式从任务初态开始；独立重放才使用接管入口或专属 checkpoint。
-2. 普通和接管模式都最多 20 次总决策，包括结束；接管后不增加额度。公开参考路径的步数是工程可行性证据，不保证模型能以同样步数完成。
+2. 普通和接管模式都最多 30 次总决策，包括结束；接管后不增加额度。公开参考路径的步数是工程可行性证据，不保证模型能以同样步数完成。
 3. 验证目标、持久化和保护项。Contacts 保留原 Provider 记录身份；Clock 验证完整可见闹钟清单及声明字段；文件验证路径与字节，不声称 inode 身份不变。
 4. 检查初态不能通过终态评分。错误对象、重复追加、误删保护数据等适用反例应失败，证据缺失应报错。Tasks 的回退必须由业务证据确认两项已完成且交还后恰好一项回退。
 5. 运行来源冻结，结果及证据封存。每次结束后保留现场，由下一次开始前恢复；不增加末尾 reset。
@@ -51,8 +47,4 @@
 
 ## 准备阶段历史
 
-最初的只读检查与草案保留在准备目录（本地归档：`artifacts/resumebench-first-instance-batch-20260921`），包含 参数草案（本地归档：`artifacts/resumebench-first-instance-batch-20260921/instances.draft.json`）、复用审计和计划验收队列。原准备说明存于历史副本（本地归档：`artifacts/resumebench-first-instance-implementation-20260921/docs-draft/FIRST_INSTANCE_BATCH.before.md`）。这些文件记录当时未注册、未操作设备的阶段，不由正式运行器加载。
-
 本批交付时规划的Maps、Calendar、VLC、Wikipedia各两个实例，现已在[第二批](SECOND_INSTANCE_BATCH.md)完成。当前下一批候选与实施顺序见[最新拓展计划](EXPANSION_PLAN.md)；尚未实现的候选不计入当前支持数量。
-
-本页保留第一批参数实例的历史交付范围。后续Amazon / YouTube新操作模板2058–2061见本轮报告（本地归档：`artifacts/resumebench-online-templates-20260922/REPORT.md`），当前总规模以[能力清单](../../../CAPABILITIES.md)为准。

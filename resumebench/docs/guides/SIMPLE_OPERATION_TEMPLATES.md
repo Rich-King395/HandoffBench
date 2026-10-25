@@ -13,7 +13,7 @@
 
 任务限定在各自`/sdcard/ResumeBench/<task_id>`的合成数据内，不使用个人文件。四个任务是新的操作流程；后续更改文件名等参数才登记为这些模板的参数实例，当前没有提前增加派生实例。
 
-场景ID依次为`markor_2142_discard_rename_draft`、`filemanager_2143_fill_folder_name`、`filemanager_2144_complete_copy`、`gallery_2145_complete_trash`。接管由Appium UiAutomator2按控件定位推进，不使用固定像素坐标。Agent接管期间无观察／决策／控制；交还后只得到新公开观察及自身历史。两模式均最多20次总决策，包含done，接管前后共享。
+场景ID依次为`markor_2142_discard_rename_draft`、`filemanager_2143_fill_folder_name`、`filemanager_2144_complete_copy`、`gallery_2145_complete_trash`。接管由Appium UiAutomator2按控件定位推进，不使用固定像素坐标。Agent接管期间无观察／决策／控制；交还后只得到新公开观察及自身历史。两模式均最多30次总决策，包含done，接管前后共享。
 
 ## 证据与准备
 
@@ -54,7 +54,7 @@ Markor终态要证明原路径消失、新路径内容与初态源文件一致�
 | 2144复制文件 | 10 | 9 | 3/3 |
 | 2145移入回收站 | 9 | 8 | 3/3 |
 
-两模式均在共享20次决策内，含结束决策；用户接管操作单独记数。工程结果不算模型成功率，也不能证明任意自然路径的触发率或任意重复次数下的稳定性。后续仅复用这些成熟模板的参数例仍采用每例两模式参考各一次的轻量验收，不机械重复本批新流程重放。
+两模式均在共享30次决策内，含结束决策；用户接管操作单独记数。工程结果不算模型成功率，也不能证明任意自然路径的触发率或任意重复次数下的稳定性。后续仅复用这些成熟模板的参数例仍采用每例两模式参考各一次的轻量验收，不机械重复本批新流程重放。
 
 首次`acceptance-v1`完成2142普通参考后，接管参考在交还后按一次Back仅收起键盘，下一步找不到draft.txt而停止；接管本身VALID。修复公开参考为“收起键盘→退出保护笔记”后，`acceptance-v2`仅运行余19条并全部通过。沿用普通参考1条有效证据，保留首轮失败；这不是一个冻结版本首次20/20全过。两个版本间仅Markor接管参考JSON与其生成函数改变，任务、flow、判据和普通参考均未改变。
 
@@ -67,5 +67,3 @@ Markor终态要证明原路径消失、新路径内容与初态源文件一致�
   --device emulator-5556 --appium-url http://127.0.0.1:4725 \
   --output artifacts/simple-operation-acceptance-new
 ```
-
-本轮原始证据位于维护者本地`artifacts/resumebench-simple-operation-templates-20260924/`。`acceptance-v1/summary.json`保留首轮1通过／1失败，`acceptance-v2/summary.json`记录续验19/19通过；汇总见`final-audit.json`与`REPORT.md`，来源分别封存于`source-v1/`和`source-v2/`。公共基线晋级证据为`.runtime/environment-baselines/catalog-v8.promotion/result.json`。旧28份manifest、全部旧任务配置记录和76条参数记录保持。相关离线测试已通过；其中一项旧测试的snapshot-only名单漏掉上一批2130–2135，改为按注册App核对并定向复核通过，原失败日志保留。

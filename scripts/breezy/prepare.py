@@ -116,6 +116,10 @@ class BreezyPreparer:
             state = 'entry'
         if state not in ('baseline', 'entry'):
             raise FixtureError('unsupported_breezy_preparation_state')
+        if self.spec.get('source_task_id') == 2104:
+            from scripts.breezy.city_prepare import run_city_preparation
+            return run_city_preparation(self, state, manifest_path=manifest_path,
+                                        seed_owned_settings=seed_owned_settings)
         if 'source_task_id' in self.spec:
             return self.run_instance(state, manifest_path=manifest_path,
                                      seed_owned_settings=seed_owned_settings)

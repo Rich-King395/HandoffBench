@@ -195,7 +195,38 @@ def color_result_is_visible(state, *, allow_empty_loading=False):
         return False
     x1, y1, x2, y2 = bounds(link)
     vx1, vy1, vx2, vy2 = viewport(parents[link])
+    # Amazon exposes links behind its native bottom tabs as displayed WebView
+    # children; tapping there activates Cart instead of the product.
+    bars = [n for n in nodes if n.get("package") == PACKAGE
+            and n.get("resource-id") == PREFIX + "bottom_fixed_bar_container"
+            and n.get("displayed") == "true"]
+    if len(bars) > 1:
+        raise AmazonPreparationError("Ambiguous Amazon bottom navigation")
+    if bars:
+        bx1, by1, bx2, by2 = bounds(bars[0])
+        if max(x1, bx1) < min(x2, bx2) and max(y1, by1) < min(y2, by2):
+            return False
     return vx1 <= x1 < x2 <= vx2 and vy1 <= y1 < y2 <= vy2
+
+
+def color_controls_below_tabs(state):
+    root = guard_window(state)
+    rows = [n for n in root.iter('node') if n.get('resource-id') == 'inline-twister-row-color_name']
+    bars = [n for n in root.iter('node') if n.get('resource-id') == PREFIX+'bottom_fixed_bar_container'
+            and n.get('displayed') == 'true']
+    if len(rows) != 1 or len(bars) != 1 or any(
+            n.get('class') == 'android.widget.RadioButton' for n in rows[0].iter('node')):
+        return False
+    rectangles = []
+    for node in (rows[0], bars[0]):
+        match = re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', node.get('bounds', ''))
+        if not match:
+            return False
+        x1, y1, x2, y2 = map(int, match.groups())
+        if x1 >= x2 or y1 >= y2:
+            return False
+        rectangles.append((x1, y1, x2, y2))
+    return rectangles[0][1] >= rectangles[1][1]
 
 
 class AmazonPreparer:
@@ -208,6 +239,32 @@ class AmazonPreparer:
         self.source_id = self.instance["source_task_id"] if self.instance else self.task_id
         self.query = self.instance["parameters"]["query"] if self.instance else "notebook"
         self.names = name_map(self.instance) if self.instance else {}
+        self.color_preparation_checker = None
+        rules = {}
+        if self.source_id == 2059 and self.instance is None:
+            # Reuse child preparation layout checks without changing scoring.
+            from scripts.amazon.instance_config import direct_search_scope
+            rules = {name: deepcopy(checker.config["checks"][name]) for name in (
+                "amazon_2059_scrolled_results", "amazon_2059_scrolled_result_available")}
+            for rule in rules.values():
+                direct_search_scope(rule)
+            document = deepcopy(rules["amazon_2059_scrolled_results"])
+            document["conditions"] = [c for c in document["conditions"] if c["name"] != "exact_loaded_results_document"]
+            rules["amazon_2059_results_document"] = document
+        if self.source_id == 2059:
+            from resumebench.evaluation.checks import Checker
+            notice = deepcopy(checker.config["checks"][self.name("amazon_delivery_hong_kong_notice")])
+            notice["conditions"] = [c for c in notice["conditions"] if c["name"] not in {
+                "color_row", "correct_selected_radio", "only_one_selected_color"}]
+            for condition in notice["conditions"]:
+                if condition["name"] in {"known_delivery_message", "native_dismiss", "native_change_address"}:
+                    condition["equals"].update(displayed="true", enabled="true")
+            rules[self.name("amazon_2059_delivery_before_colors")] = notice
+            product = deepcopy(checker.config["checks"][self.name("amazon_2059_green_ready")])
+            product["conditions"] = [c for c in product["conditions"] if c["name"] not in {
+                "color_row", "correct_selected_radio", "only_one_selected_color"}]
+            rules[self.name("amazon_2059_product_before_colors")] = product
+            self.color_preparation_checker = Checker({"version": checker.config["version"], "checks": rules})
         self.directory, self.report = Path(directory), report
         self.deadline = time.monotonic() + timeout
         self.report.update(actions=[], captures=[], checks=[])
@@ -230,18 +287,29 @@ class AmazonPreparer:
 
     def check(self, name, state):
         name = self.name(name)
-        verdict = self.checker.check(name, state)
+        checker = (self.color_preparation_checker if self.color_preparation_checker is not None
+                   and name in self.color_preparation_checker.names else self.checker)
+        verdict = checker.check(name, state)
         self.report["checks"].append({"name": name, **verdict})
         if verdict.get("status") not in {"true", "false"}:
             raise AmazonPreparationError(f"Cannot evaluate Amazon state: {name}")
         return verdict["status"] == "true"
 
-    def wait(self, name, *, seconds=35):
+    def wait(self, name, *, seconds=35, allow_delivery_notice=False):
         limit = min(self.deadline, time.monotonic() + seconds)
+        color_scrolls = 0
         while time.monotonic() < limit:
             state = self.capture(name)
-            if self.check(name, state):
+            if self.check(name, state) or (allow_delivery_notice and self.check("amazon_2059_delivery_before_colors", state)):
                 return state
+            if (self.source_id == 2059 and name in {"amazon_2059_green", "amazon_2059_green_ready"}
+                    and color_scrolls < 2 and self.check("amazon_2059_product_before_colors", state)
+                    and color_controls_below_tabs(state)):
+                self.act({"op": "swipe", "target": {"by": "xpath", "value":
+                    "//android.webkit.WebView[@scrollable='true' and .//*[@resource-id='title_feature_div']"
+                    " and .//*[@resource-id='image-block']]"},
+                    "direction": "up", "percent": 0.2, "duration_ms": 600})
+                color_scrolls += 1
             time.sleep(min(0.3, max(0, limit - time.monotonic())))
         raise AmazonPreparationError(f"Amazon did not reach {name} within its bounded wait")
 
@@ -257,6 +325,7 @@ class AmazonPreparer:
         record["status"] = "completed"
 
     def home(self):
+        from scripts.amazon.startup import guest_welcome, SKIP_TARGET
         self.act({"op": "activate_app", "package": PACKAGE})
         # Bringing the online WebView back can first expose only native chrome
         # and a product-summary placeholder. Observe without acting until a
@@ -265,6 +334,7 @@ class AmazonPreparer:
         known = ("amazon_home", "amazon_search_editor", "amazon_notebook_results",
                  "amazon_2054_goal", "amazon_2054_handoff", "amazon_product_shell", "amazon_results_shell")
         recognized = False
+        skipped_welcome = False
         while time.monotonic() < limit:
             try:
                 state = self.capture("activated")
@@ -272,6 +342,10 @@ class AmazonPreparer:
                 # Android may still expose the previous foreground window just
                 # after activate_app returns. Observe only; never act on it.
                 time.sleep(min(.3, max(0, limit - time.monotonic())))
+                continue
+            if not skipped_welcome and guest_welcome(state):
+                self.act({"op": "click", "target": SKIP_TARGET})
+                skipped_welcome = True
                 continue
             recognized = any(self.check(name, state) for name in known)
             if recognized:
@@ -374,6 +448,8 @@ class AmazonPreparer:
         while True:
             if (not self.check("amazon_2059_results_document", state)
                     or initial and not self.check("amazon_2059_results", state)):
+                if self.instance is None:
+                    raise AmazonPreparationError("Amazon left the verified task2059 results during scrolling")
                 raise AmazonPreparationError("Amazon left the exact color-result document during loading")
             # Validate the real direct container and unique link geometry even
             # when no target has loaded. Two actual lists remain an error.
@@ -392,7 +468,7 @@ class AmazonPreparer:
         """Reveal a live result below sponsored cards without choosing a substitute."""
         for attempt in range(MAX_COLOR_RESULT_SCROLLS + 1):
             guard_window(state)
-            if self.instance is not None and self.source_id == 2059:
+            if self.source_id == 2059:
                 state = self.observe_color_result_loading(state, initial=attempt == 0)
             # The Filters toolbar normally scrolls out of view. Only after
             # entering through the original result-page contract may we use
@@ -421,14 +497,14 @@ class AmazonPreparer:
         state = self.search_taja_color_product()
         self.reveal_color_result(state)
         self.act({"op": "click", "target": "amazon_2059_green_result"})
-        state = self.wait("amazon_2059_green")
+        state = self.wait("amazon_2059_green", allow_delivery_notice=True)
         dismissed = False
-        # The native notice appeared after the first complete product capture
-        # during calibration. Observe the known green page for a bounded settle
-        # interval so an early capture cannot silently skip normalization.
+        # The notice can hide loading color controls or arrive after a complete
+        # capture; observe the known product for a bounded settle interval.
         settle_until = min(self.deadline, time.monotonic() + 8)
         while True:
-            if self.check("amazon_delivery_hong_kong_notice", state):
+            if (self.check("amazon_delivery_hong_kong_notice", state)
+                    or self.check("amazon_2059_delivery_before_colors", state)):
                 self.act({"op": "click", "target": "amazon_delivery_dismiss"})
                 state = self.wait("amazon_2059_green_ready")
                 dismissed = True

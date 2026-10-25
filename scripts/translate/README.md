@@ -2,8 +2,6 @@
 
 当前维护4个操作模板、8个任务实例及8个接管场景：2100、2101、2108、2109、2116、2117、2132、2133；维护每例两模式共16份公开GUI参考。2132／2133已正式注册，复用成熟复制／History删除模板，本批4条两模式完整参考全部通过，真实GUI Agent未测；本批命令见[复制／History参数实例指南](../../resumebench/docs/guides/READING_TRANSLATION_OPERATION_INSTANCES.md)。新2116／2117已注册、短句离线标定通过、设备工程验收单批20/20通过，真实GUI Agent未测。最新任务及命令见[本批指南](../../resumebench/docs/guides/READING_TRANSLATION_INSTANCES.md)，0模型调用。
 
-固定版本：`com.google.android.apps.translate`，`10.36.61.982514042.1-release` / `700998244`，原生 x86_64，Android API31，英文界面。旧任务2100–2101工程设备验收状态：**通过**（四任务acceptance-v5单批20/20；Translate旧两任务10/10）；新增2108–2109设备工程验收已通过（本轮四任务acceptance-v6单批20/20），验收证据见第二批报告（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/REPORT.md`）。下列静态实现和测试不代表真实 GUI Agent 成绩。
-
 | 任务 | 正常初态与目标 | 唯一接管场景 |
 | --- | --- | --- |
 | 2100 | 空白 English → Spanish 首页；目标既未保存，也不在历史中。Agent 离线翻译 `The train leaves at noon.` → `El tren sale al mediodía.` 并保存一次。 | Agent 完成保存后，用户误触星标取消；在准确目标详情交还。Agent 读取当前状态并重新保存。 |
@@ -37,8 +35,6 @@ python3 scripts/translate/prepare.py \
 
 **2100及2116的 `baseline` 准备绝不先翻译或保存目标。** 保护条目如需初始化，使用离线 GUI 生成。2101及2117的待移除目标同样通过离线 GUI 生成，不向收藏数据库注入译文。`--state entry`（`checkpoint` 别名）只用于独立接管重放：2100／2116会在验证正常初态后另行翻译并保存，2101／2117会打开两条Saved。完成 checkpoint 不得用作普通实验初态。
 
-冷启动可能出现 `Back up your translation history`；准备器只点击已标定的 **Cancel**，保持免登录。2101 的 entry 准备在打开 Saved 前，等待已观察到的 `Google Play services error` 提示消失及准确首页稳定；通过私有初态核验后，仅在此 entry 边界关闭并重建一次 Appium 自动化会话，再新抓取页面并按唯一完整 XPath 原生点击 Saved；日志记录新旧 session ID 及保持不变的应用 PID，不重启 App、不改数据。最多两次导航且间隔至少两秒，已进入 Saved 后不再点击。此处理只用于外部准备，不增加 Agent 决策额度或修改参考路径。旧准备会话中原生点击和元素手势均曾未导航；同一完整 XPath 在新会话中校准成功。采用会话边界后的 三次独立 2101 重放（本地归档：`artifacts/resumebench-readera-translate-implementation-20260923/translate-navigation-v2/summary.json`） 已全部通过（3/3）；随后四任务完整工程验收 acceptance-v5（本地归档：`artifacts/resumebench-readera-translate-implementation-20260923/acceptance-v5/summary.json`） 单批20/20通过，最终结果未拼接旧失败批次。Saved 的真实 Activity 为 `.inputs.PhrasebookActivity`，与首页/译文页 `.TranslateActivity` 区分。输入后等待准确离线结果并按 Back 隐藏键盘；Enter 在此版本会输入换行，不能用于提交。
-
 ## 取证与隔离
 
 [translate.py](../../resumebench/evaluation/apps/translate.py) 是限本包、限已注册 Translate 种子及已验证参数契约实例的私有只读证据源 `android_translate`。只读 SQLite 投影覆盖全部 `favoritedb_sql`（Saved）、`historydb_sql` 和 `phrasebookdb`（本例要求为空）；每库为 `user_version=2`，连续两次完整业务投影一致才接受。每次同时验证离线环境和资源摘要；有界读取超时、截断、格式异常、重复主键、错版本或缺包都返回 error。
@@ -64,9 +60,6 @@ python3 -m unittest discover -s tests/apps/translate -v
 - lifecycle：`prepare.py --task-id --state --manifest --seed-owned-phrases --tasks-config --output-dir --device --adb --appium-url`；回执 scope 为 `fixture_preparation_not_agent_evaluation`，包含 `requested_state`、`fixture_manifest`、`session_cleanup`。只支持快照恢复，不支持 cleanup。
 - 注册：将 `configuration.fragment()` 合入 tasks/checks/locators/flows/scenarios（含 entries）/recipes/templates，并在 checker、runner 的私有证据收集、replay checkpoint、config task 边界、batch lifecycle 和 baseline profile 中允许精确本批范围。
 
-原2100／2101两任务均另通过一次任务完成后的App冷启动持久性补验（2/2），重启后使用同一初态绑定和goal／保护条件重算。正式任务评分不因此添加强停或重启，结果见本批报告（本地归档：`artifacts/resumebench-readera-translate-implementation-20260923/REPORT.md`）。
-
-
 ## 第二批：独立复制与本地历史模板
 
 2108对应`translate.copy_translation.v1`，2109对应`translate.delete_local_history.v1`。它们不是旧Saved模板的参数实例。新任务准备均先恢复专用离线快照，再通过GUI生成目标译文并保存；保护短语由基线保留。复制任务不能以点击或toast替代成功证据，历史删除不能以Saved星标替代目标。
@@ -79,23 +72,15 @@ python3 -m unittest discover -s tests/apps/translate -v
 
 Saved打开短语后，Back实测返回Home，不能假定回到Saved列表。2108接管与恢复均沿用实际Home→Saved→精确短语路径。新四份参考只用公开UI，仍计入含done共20次预算；工程执行结果由第二批报告给出，不等同于真实模型成绩。
 
-
 合法基线可能已有保护Saved、但其History不存在。2108／2109准备器会在创建目标之前，从原Saved保护条目打开一次详情，以GUI重建缺失的保护历史；验证所有Saved身份／内容及其他既存历史保持，再返回空白en→es首页。已有保护History时不执行这个分支，重复或内容不符的保护History直接拒绝，不按同名记录覆盖。此准备导航使用独立的`history_seed_session_boundary`记录，与重放entry的`saved_session_boundary`分别绑定；旧2100／2101不执行新分支。
 
 2108接管从详情返回Home时，实测可能出现属于系统包的`Google Play services error` Toast，首次Saved点击可能未导航。新`home_ready`声明式检查保持TranslateActivity及空白语言对强绑定，并要求全公开XML中无可见Toast、无备份弹窗且Saved按钮可交互。首次点击后仅接受完整Saved或同一准确Home；后者最多再点击一次，第二次仍未进入Saved则本次接管无效。接管期间不重建自动化会话、不重新启动App；每次动作均由flow记录，最多5个接管状态动作。Agent参考保持普通执行器的3秒settle；acceptance-v3随后证实恢复Back后的提示仍可能存在，因此2108接管参考在准确English→Chinese空白Home新增一个显式3秒wait决策，随后Saved点击要求公开XML中Toast不存在。该参考共8次决策（含wait与done），没有隐藏重试或额外预算。此修复保留acceptance-v2失败现场，最终设备验收另见第二批报告。
 
-
 新2108／2109的外部prepare使用已标定的稳定导航：只点击唯一、当前可见且可交互的Recent语言文字行，校验语言选择器角色及返回后的源／目标语言，不点击下载／卸载图标。准备会话显式开启 `include_system_windows=True`，以SystemUI完整通知行及准确标题“Update Google Play services”、正文“Update Google Play services to use Translate.”识别实测heads-up横幅；遇到横幅只等待并保存每次观察，不点击通知，不改变系统设置。仅状态栏图标不算横幅。启动空帧或未知页面只等待，不盲目Back；在确认为本App已知页面且返回控件准确可见时才有界导航。旧2100／2101沿用原分支；Agent、接管和正式参考会话仍保持 `include_system_windows=False`，外部准备观察和私有证据不传给Agent。
-
 
 2109独立重放的History入口准备已针对实测系统Toast修复：等待准确空白English→Spanish首页／编辑页至少稳定1秒，全公开XML无可见Toast、无备份弹窗且无History或Saved覆盖，再点击可交互的History按钮。最多两次History导航，间隔至少2秒；已出现完整History即停止，部分列表只能等待或失败，不继续点穿覆盖层。此处理只用于外部准备，不重建接管会话、不改变Agent参考路径或20次共享预算；正常模式和独立重放另有留存证据。acceptance-v4的2109准备超时及7条已通过记录保留为失败批次，最终采纳acceptance-v6的完整新批次，不拼接旧成绩。
 
-ReadEra／Translate第二轮完成验收（2026-09-24）：2106–2109四个独立操作模板、四种子及四个任务专属接管正式完成设备工程验收。acceptance-v6：20/20（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/acceptance-v6/summary.json`）（8条两模式完整参考＋12次独立接管重放）、保护历史缺失补验2/2（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/missing-history-probe-v4/summary.json`）、冷启动补验4/4（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/cold-persistence-v2/summary.json`）及最终独立审计（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/FINAL_ACCEPTANCE_AUDIT.json`）均通过，缺失历史审计（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/MISSING_HISTORY_AUDIT.json`）与冷启动审计（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/COLD_PERSISTENCE_AUDIT.json`）通过，0模型调用、真实GUI Agent未测。318项主回归（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/offline-tests-release.json`）与77项旧检查器回归（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/toast-readiness-regression.json`）通过。2108仅要求本次任务的真实剪贴板值正确；App重启后检查Saved／History及离线资源等保护状态，不要求剪贴板长期保留。早期辅助探针v1（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/missing-history-probe-v1/summary.json`）、v2（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/missing-history-probe-v2/summary.json`）、v3（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/missing-history-probe-v3/summary.json`）及冷启动v1（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/cold-persistence-v1/summary.json`）失败证据保留：v1探针在GUI操作前因driver尚未连接停止；后续补验暴露新任务准备导航问题，修复后按最终冻结代码重新独立执行完整验收与补验。此前v5的20/20历史审计（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/ACCEPTANCE_V5_AUDIT.json`）仍原样保留，最终结果只采用acceptance-v6、missing-history-probe-v4及cold-persistence-v2，不拼接早期已通过条目。两模式共享最多20次总决策；每trial开始前独立加载快照并prepare，结束封存留现场，无末尾reset。使用 `reading-translation-v2.json`，仍准入2098–2101及2106–2109；旧v1只准入原四例。该批完成时18 App／62模板／110实例／114场景，48条参数记录不变。
-
-
 ## 参数实例：2116／2117
-
-2026-09-24 新增两个简单参数实例，复用旧保存／删除模板及其接管行为，操作模板数不增加。**当前状态：正式配置已注册，设备工程验收单批20/20通过；尚无真实 GUI Agent 成绩。** 两个英→西译文已在固定版本、离线资源和断网条件下实测，见短语标定证据（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/phrase-calibration-v1/result.json`）。
 
 | 实例 | 复用模板 | 准确目标与接管 |
 | --- | --- | --- |
@@ -108,10 +93,7 @@ ReadEra／Translate第二轮完成验收（2026-09-24）：2106–2109四个独�
 
 `instance_config.py` 的 `build(base, records)` 派生实例 checks、locators、flows、scenario、recipe 和任务目标，`reference_plan(task_id, mode)` 派生公开 UI 参考。`schemas.translate.contract(task_id)` 从正式 `instances.json` 读取并严格验证参数；语言对固定英→西，保护条目固定英→简体中文。准备 manifest、只读证据、契约摘要、评分及定向恢复均使用真实实例 ID；不能复用种子或其他实例的 manifest。修改短语参数后，旧证据会因契约摘要不符而被拒绝。
 
-新增实例的外部 prepare 沿用已标定的有界稳定首页／语言／编辑页导航，可等待可识别系统横幅；普通 Agent 与接管观察不增加这些准备信息，仍共享 20 次决策预算。旧2100／2101准备分支及旧四个种子的契约保持不变。目标重置 SQL 只处理本实例精确身份和译文，不能删除旧火车句或保护句。
-
-本批2114–2117设备工程验收（2026-09-24）：acceptance-v1单批20/20通过（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/acceptance-v1/summary.json`），8条两模式完整公开GUI参考＋12次独立接管重放，0模型调用，真实GUI Agent未测。279项源码冻结归档（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/acceptance-v1-source-archive/source-freeze.json`）保留，独立审计通过（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/FINAL_ACCEPTANCE_AUDIT.json`）。本批未另跑App冷启动持久性补验，不沿用旧种子批的冷启动成绩。
-
+新增实例的外部 prepare 沿用已标定的有界稳定首页／语言／编辑页导航，可等待可识别系统横幅；普通 Agent 与接管观察不增加这些准备信息，仍共享 30 次决策预算。旧2100／2101准备分支及旧四个种子的契约保持不变。目标重置 SQL 只处理本实例精确身份和译文，不能删除旧火车句或保护句。
 
 ## 复制／History 参数实例：2132／2133
 
@@ -120,5 +102,3 @@ ReadEra／Translate第二轮完成验收（2026-09-24）：2106–2109四个独�
 两例的Saved及History初态都通过离线GUI准备，正常初态尚未完成目标。2132显式部署既有只读剪贴板助手，保留模板固定合成占位 `ResumeBench clipboard baseline 2108`，该占位不携带目标译文。initial／checkpoint检查占位，handoff检查保护中文译文，goal检查 `El autobús llega tarde.` 的真实剪贴板证据；只允许本实例目标和保护句自动更新History浏览元数据，旧火车句作为其他历史严格保护。2133准备不会删除History，接管后要求目标History为零、同句Saved及其他History身份和内容保持；参考恢复直接核验并结束。
 
 `instance_config.instance_records()`、统一源模板合同及参数绑定生成四份 [2132普通](reference/2132-no_takeover.json)、[2132接管](reference/2132-takeover.json)、[2133普通](reference/2133-no_takeover.json)、[2133接管](reference/2133-takeover.json)路径，决策数分别4／8／4／3（含done）。prepare的剪贴板、保护History重建与History入口均按源操作选择，目标定位使用本实例参数。实例所有权、证据摘要和评分始终保留真实task ID；修改参数或跨实例复用manifest仍拒绝。正式注册及基线准入由全局配置与本批环境manifest确定，旧基线不自动接纳新ID。
-
-本轮受影响Translate离线测试一次执行103项全部通过，包含9项新参数边界测试，以及原模板证据、准备、缺失保护History、History导航和配置回归。日志：`artifacts/resumebench-reading-translation-instance-round2-20260924/translate-offline-tests.log`。本次源码实现未操作设备、未调用模型；设备参考结果由冻结后的批次另行记录。

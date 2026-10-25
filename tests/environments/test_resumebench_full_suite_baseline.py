@@ -25,7 +25,8 @@ class FullSuiteBaselineTests(unittest.TestCase):
 
     def test_frozen_contract_covers_active_catalog_and_preserves_retired_scope(self):
         contract = baseline.profile_contract("full_suite_v1")
-        tasks = json.loads((PROJECT_ROOT / "resumebench/configs/tasks.json").read_text())["tasks"]
+        tasks = [task for task in json.loads((PROJECT_ROOT / "resumebench/configs/tasks.json").read_text())["tasks"]
+                 if task["id"] <= 2200]
         active_ids = {task["id"] for task in tasks}
         retired_ids = set(retired_instances())
         self.assertEqual(len(active_ids), 177)
@@ -56,6 +57,87 @@ class FullSuiteBaselineTests(unittest.TestCase):
             changed["manifest_sha256"] = baseline.manifest_digest(changed)
             with self.assertRaises(baseline.BaselineError):
                 baseline.validate_baseline(changed)
+
+    def test_v2_adds_only_maps_units_and_keeps_v1_frozen(self):
+        old = baseline.profile_contract("full_suite_v1")
+        new = baseline.profile_contract("full_suite_v2")
+        active = [t for t in json.loads((PROJECT_ROOT / "resumebench/configs/tasks.json").read_text())["tasks"]
+                  if t["id"] <= 2202]
+        self.assertEqual(set(new["allowed_task_ids"]), {t["id"] for t in active} | set(retired_instances()))
+        self.assertEqual(set(new["allowed_task_ids"]) - set(old["allowed_task_ids"]), {2201,2202})
+        self.assertEqual(len(old["allowed_task_ids"]),201)
+        for key in ("environment","app_versions"):
+            self.assertEqual(new[key],old[key])
+        before = deepcopy(old)
+        controller = _Controller(serial="emulator-5560", adb_path="adb", appium_url="http://localhost:4729",
+            avd_dir="/tmp/full.avd", emulator_binary="/tmp/emulator", profile="full_suite_v2")
+        for tid in (2011,2201,2202):
+            controller.set_task_context(tid)
+            self.assertEqual(controller.task_context["component"],"catalog_v14")
+            self.assertEqual(full.component_view(controller).profile,"catalog_v14")
+        with self.assertRaises(baseline.BaselineError):
+            self.controller().set_task_context(2201)
+        self.assertEqual(baseline.profile_contract("full_suite_v1"),before)
+        with tempfile.TemporaryDirectory() as folder:
+            manifest=baseline.load_baseline(baseline_file(Path(folder),profile="full_suite_v2"),task_ids=[2201,2202])
+            self.assertEqual(manifest["verification"],new["verification"])
+        calls=[]
+        with tempfile.TemporaryDirectory() as folder, \
+                patch.object(full,"normalize_component",side_effect=lambda c, component=None: calls.append(component) or {"passed":True}), \
+                patch.object(full,"initialize_offline_translate",return_value={"passed":True}), \
+                patch.object(full,"verify_component_inputs",return_value={"passed":True}), \
+                patch.object(_Controller,"verify_public_baseline",return_value={"passed":True}):
+            result=full.verify_full_suite_baseline(controller,Path(folder)/"full")
+        self.assertTrue(result["passed"])
+        self.assertEqual(calls[:-1],list(baseline.full_suite_components("full_suite_v2")))
+
+    def test_v3_adds_only_seven_gallery_instances_and_preserves_v2(self):
+        old = baseline.profile_contract("full_suite_v2")
+        new = baseline.profile_contract("full_suite_v3")
+        active = [t for t in json.loads((PROJECT_ROOT / "resumebench/configs/tasks.json").read_text())["tasks"] if t['id'] <= 2209]
+        self.assertEqual(set(new["allowed_task_ids"]), {t["id"] for t in active} | set(retired_instances()))
+        self.assertEqual(set(new["allowed_task_ids"]) - set(old["allowed_task_ids"]), set(range(2203,2210)))
+        for key in ("environment", "app_versions"):
+            self.assertEqual(new[key],old[key])
+        with tempfile.TemporaryDirectory() as folder:
+            manifest=baseline.load_baseline(baseline_file(Path(folder),profile="full_suite_v3"),task_ids=list(range(2203,2210)))
+            self.assertEqual(manifest["verification"],new["verification"])
+        controller = _Controller(serial="emulator-5560", adb_path="adb", appium_url="http://localhost:4729",
+            avd_dir="/tmp/full.avd", emulator_binary="/tmp/emulator", profile="full_suite_v3")
+        for tid in range(2203,2210):
+            controller.set_task_context(tid)
+            self.assertEqual(full.component_view(controller).profile,"catalog_v15")
+
+    def test_v4_admits_chrome_in_the_browser_component_and_keeps_v3_frozen(self):
+        old=baseline.profile_contract('full_suite_v3');new=baseline.profile_contract('full_suite_v4')
+        active=[t for t in json.loads((PROJECT_ROOT/'resumebench/configs/tasks.json').read_text())['tasks'] if t['id']<=2216]
+        self.assertEqual(set(new['allowed_task_ids']),{t['id'] for t in active}|set(retired_instances()))
+        self.assertEqual(set(new['allowed_task_ids'])-set(old['allowed_task_ids']),set(range(2210,2217)))
+        self.assertEqual(new['environment'],old['environment']);self.assertEqual(new['app_versions'],old['app_versions'])
+        self.assertEqual(new['verification']['default_component'],'catalog_v15')
+        for tid in range(2210,2217):
+            self.assertEqual(baseline.full_suite_component_for_task(tid,'full_suite_v4'),'browser_podcast_v5')
+            with self.assertRaises(baseline.BaselineError):baseline.full_suite_component_for_task(tid,'full_suite_v3')
+        with tempfile.TemporaryDirectory() as folder:
+            baseline.load_baseline(baseline_file(Path(folder),profile='full_suite_v4'),task_ids=list(range(2210,2217)))
+
+    def test_v5_admits_only_seven_breezy_cities_and_keeps_v4_frozen(self):
+        old = baseline.profile_contract('full_suite_v4'); new = baseline.profile_contract('full_suite_v5')
+        active = json.loads((PROJECT_ROOT/'resumebench/configs/tasks.json').read_text())['tasks']
+        self.assertEqual(set(new['allowed_task_ids']), {t['id'] for t in active} | set(retired_instances()))
+        self.assertEqual(set(new['allowed_task_ids']) - set(old['allowed_task_ids']), set(range(2217,2224)))
+        self.assertEqual(new['environment'], old['environment'])
+        self.assertEqual(new['app_versions'], old['app_versions'])
+        for tid in range(2217,2224):
+            self.assertEqual(baseline.full_suite_component_for_task(tid,'full_suite_v5'), 'habit_weather_v8')
+            with self.assertRaises(baseline.BaselineError): baseline.full_suite_component_for_task(tid,'full_suite_v4')
+        for component in baseline.full_suite_components('full_suite_v4'):
+            if component != 'habit_weather_v7':
+                self.assertEqual(new['verification']['components'][component], old['verification']['components'][component])
+        self.assertEqual(baseline.profile_contract('habit_weather_v8')['verification'],
+                         baseline.profile_contract('habit_weather_v7')['verification'])
+        with tempfile.TemporaryDirectory() as folder:
+            baseline.load_baseline(baseline_file(Path(folder),profile='full_suite_v5'),task_ids=list(range(2217,2224)))
 
     def test_task_context_is_validated_and_cannot_mutate_parent_profile(self):
         controller = self.controller()

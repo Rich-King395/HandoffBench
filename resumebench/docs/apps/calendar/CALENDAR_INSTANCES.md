@@ -9,8 +9,6 @@
 | 2074 | ResumeBench cancelled pickup，10:00–10:30 | ResumeBench pickup checklist，14:00–14:30 | Bring the pickup checklist. |
 | 2075 | ResumeBench cancelled exercise，10:00–10:30 | ResumeBench exercise checklist，14:00–14:30 | Bring the exercise checklist. |
 
-2026-09-22 的 2074、2075 复用同一模板、控件流程和准备器，仅替换标题、用户备注及实例身份。本轮工程验收记录存于 local-instances 工件目录（本地归档：`artifacts/resumebench-local-instances-20260922`）；不得继承 2048、2049 的设备验收或将公开 UI 参考执行当作真实模型成绩。两条新实例均无需新 App、账户或更长决策额度。
-
 两条事件均使用专用 LOCAL `ResumeBench` 日历、Asia/Shanghai 时区、非全天、不重复，初态备注为空。**日期取自恢复后目标 Android 设备的当天**，不使用宿主机日期。旧任务 2010 的固定 2026-09-21 日期和已有 manifest 语义保持兼容。
 
 准备器在创建任何事件前读取目标设备时区及两次 epoch，检查读数顺序和日期未跨午夜，将日期冻结到本次 `fixture_manifest.json` 与准备报告。规则中的 `calendar_device_date` 显式声明 `device_today`；校验参考日期是 2026-09-21，运行时根据私有的冻结设备日期解析 Provider 毫秒时间、详情日期和编辑器日期条件。Provider 里已有的事件不能反过来定义“正确日期”。Prepare 验证和运行预检日期不一致时终止该 trial，避免跨午夜导致的目标漂移。
@@ -30,7 +28,3 @@
 - 离线反例：`tests/apps/calendar/test_resumebench_calendar_instances.py`。转换旧录屏结构的合成测试不冒充新增实例设备实测。
 
 每次独立 trial 先加载已验收快照，再创建该实例的两条事件；下一 trial 再次加载快照，因此不依赖上次模型是否成功。不要向 Agent 提供原始 ID、fixture manifest、日期解析证据或接管流程记录。
-
-本次修订来自 v1 中 Calendar 2048 接管保存 B 后的视口差异；原普通模式通过及接管失败记录都保留，普通结果由 v2 重测替代，不重复计入最终集合。Calendar 选取版本见 candidate-v2-config（本地归档：`artifacts/resumebench-second-instance-20260921/candidate-v2-config`），已核对的设备结果见 acceptance-v2（本地归档：`artifacts/resumebench-second-instance-20260921/acceptance-v2/summary.json`）。离线日志见 230 项回归（本地归档：`artifacts/resumebench-second-instance-20260921/calendar-offline-v3.log`）；这不是模型成绩。
-
-本批新增两实例的4条完整参考＋6次独立重放已在5556/catalog-v5上通过，真实模型未测。最终证据与审计见本批报告（本地归档：`artifacts/resumebench-local-instances-20260922/REPORT.md`）。

@@ -7,14 +7,28 @@ see. Script identifiers, private screenshots and checks are not adapter inputs.
 from __future__ import annotations
 
 import math
+import re
 
 from resumebench.devices.android import validate_action
-from resumebench.agents.cloud import CloudScreenshotAgent
+from resumebench.agents.cloud import (
+    CloudScreenshotAgent, normalize_json_transport_output, parse_action,
+)
+from resumebench.models.qwen_model import action_prompt as qwen_action_prompt
 
 
 IMAGE_PIXEL_BUDGET = 1_310_720
 IMAGE_FACTOR = 32
 COORDINATE_DENOMINATOR = 1000
+# Optional metadata is type-checked but never rejected for length.
+THOUGHT_MAX_CHARS = None
+
+
+def _validate_optional_metadata(result):
+    """Validate optional rationale without making it an executable field."""
+    thought = result.get("thought") if isinstance(result, dict) else None
+    if thought is not None:
+        if not isinstance(thought, str):
+            raise ValueError("Qwen thought must be a string")
 
 
 def model_image_size(width: int, height: int) -> tuple[int, int]:
@@ -53,6 +67,7 @@ def map_model_action(result, model_size, original_size) -> dict:
     """
     if isinstance(result, dict):
         result = dict(result)
+        _validate_optional_metadata(result)
         if (isinstance(result.get("action"), str)
                 and result["action"].strip().lower() in {"back", "home", "wait", "done"}
                 and "coords" in result):
@@ -77,6 +92,7 @@ def map_normalized_action(result, original_size) -> dict:
     """
     if isinstance(result, dict):
         result = dict(result)
+        _validate_optional_metadata(result)
         if (isinstance(result.get("action"), str)
                 and result["action"].strip().lower() in {"back", "home", "wait", "done"}
                 and "coords" in result):
@@ -104,23 +120,57 @@ def _audit_json(value):
     return value
 
 
+def normalize_model_output(raw_text: str, *, diagnostics=None) -> str:
+    """Remove only an explicit Qwen thinking block and JSON envelope."""
+    if not isinstance(raw_text, str):
+        raise ValueError("Completion did not contain JSON text")
+    text = raw_text.strip()
+    match = re.match(r"^<think>.*?</think>\s*", text, flags=re.DOTALL)
+    if match is not None:
+        text = text[match.end():]
+        if diagnostics is not None:
+            diagnostics["qwen_thinking_block_removed"] = True
+    return normalize_json_transport_output(text, diagnostics=diagnostics)
+
+
+def parse_qwen_action(raw_text: str, *, diagnostics=None) -> dict:
+    """Require one bare, complete JSON object after transport normalization."""
+    if not isinstance(raw_text, str):
+        raise ValueError("Completion did not contain JSON text")
+    text = raw_text.strip()
+    if not (text.startswith("{") and text.endswith("}")):
+        raise ValueError("Qwen completion must be one bare JSON object")
+    return parse_action(text, diagnostics=diagnostics)
+
+
 class QwenAgent(CloudScreenshotAgent):
     """Shared English task/history with Qwen's normalized coordinate adapter."""
     name = "qwen"
     api_module = "resumebench.models.api_method_qwen"
     thinking_strategy = "enable_thinking_false"
-    adapter_version = 6
+    adapter_version = 7
     coordinate_space = "normalized_1000"
     image_size = staticmethod(model_image_size)
     image_resize = "factor32_pixel_budget"
     image_factor = IMAGE_FACTOR
     image_pixel_budget = IMAGE_PIXEL_BUDGET
     image_max_edge = None
+    output_normalization = "qwen_transport_wrapper_v2"
+    normalize_model_output = staticmethod(normalize_model_output)
+    parse_model_output = staticmethod(parse_qwen_action)
+    prompt_builder = staticmethod(qwen_action_prompt)
+    output_optional_fields = frozenset({"target", "thought"})
+    thought_max_chars = THOUGHT_MAX_CHARS
+    strict_json_output = True
 
     @property
     def descriptor(self):
         descriptor = super().descriptor
         compatible = bool(descriptor["base_url"])
         descriptor["api_protocol"] = "openai_compatible" if compatible else "dashscope_native"
+        descriptor["output_constraint"] = (
+            "compact_json_object" if compatible else "compact_json_prompt_only"
+        )
+        descriptor["response_format"] = {"type": "json_object"} if compatible else None
         descriptor["request_timeout_enforced"] = compatible
         return descriptor

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "instances": [
+    {
+      "task_id": 2201,
+      "source_task_id": 2011,
+      "template_id": "task_2011.v1",
+      "app": "com.google.android.apps.maps",
+      "scenario_id": "maps_2201_revert_units",
+      "source_scenario_id": "maps_2011_set_kilometers",
+      "parameters": {
+        "initial_units": "miles",
+        "goal_units": "kilometers",
+        "environment": {
+          "android_api": 31,
+          "app_version": "11.129.0103",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "maps_2201_revert_units"
+      },
+      "description": "In Google Maps, set Distance units explicitly to Kilometers. Preserve all other preferences."
+    },
+    {
+      "task_id": 2202,
+      "source_task_id": 2011,
+      "template_id": "task_2011.v1",
+      "app": "com.google.android.apps.maps",
+      "scenario_id": "maps_2202_revert_units",
+      "source_scenario_id": "maps_2011_set_kilometers",
+      "parameters": {
+        "initial_units": "kilometers",
+        "goal_units": "miles",
+        "environment": {
+          "android_api": 31,
+          "app_version": "11.129.0103",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "maps_2202_revert_units"
+      },
+      "description": "In Google Maps, set Distance units explicitly to Miles. Preserve all other preferences."
+    }
+  ]
+}

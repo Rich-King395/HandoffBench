@@ -57,8 +57,9 @@ class FullSuiteBatchTests(unittest.TestCase):
             "--device", "emulator-5998", "--environment-baseline", str(self.path),
             "--output-dir", str(self.root / "batch"), *selection]))
 
-    def test_default_freezes_177_tasks_18_apps_and_354_normal_takeover_trials(self):
-        plan, _ = self.plan("--all")
+    def test_v1_explicit_scope_keeps_177_tasks_18_apps_and_354_trials(self):
+        public_ids = sorted(set(range(1,202)) - {r["instance_id"] for r in retired_instances().values()})
+        plan, _ = self.plan("--tasks", *map(str, public_ids))
         self.assertEqual(len(plan["task_ids"]), 177)
         retired = retired_instances()
         self.assertEqual(set(plan["instance_ids"]), set(range(1, 202)) -
@@ -85,9 +86,10 @@ class FullSuiteBatchTests(unittest.TestCase):
         self.assertEqual(components, set(baseline.FULL_SUITE_COMPONENT_PROFILES))
         self.assertFalse((self.root / "batch").exists())
 
-    def test_qualification_all_keeps_active_contexts_and_177_baseline_cases(self):
+    def test_qualification_v1_scope_keeps_active_contexts_and_177_baseline_cases(self):
         plan, _ = qualification.build_plan(qualification.parser().parse_args([
-            "--all", "--baseline", str(self.path), "--device", "emulator-5998",
+            "--tasks", *map(str, sorted(set(range(1,202)) - {r["instance_id"] for r in retired_instances().values()})),
+            "--baseline", str(self.path), "--device", "emulator-5998",
             "--output-dir", str(self.root / "qualification")]))
         self.assertEqual(len(plan["task_ids"]), 177)
         self.assertEqual(len(plan["trials"]), 177)

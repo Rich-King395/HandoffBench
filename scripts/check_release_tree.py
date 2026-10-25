@@ -46,6 +46,8 @@ LOCAL_ONLY = re.compile(r"local[- ]only|仅本地|本地归档", re.IGNORECASE)
 def placeholder(value: str) -> bool:
     """Only recognizable dummy values, never a blanket exemption for tests."""
     value = value.strip().strip("\"'")
+    if value in {"synthetic-secret", "synthetic-local-key", "synthetic-credential", "private-test-key", "SECRET_TEST_TOKEN"}:
+        return True
     if not value or value.upper() in {"EMPTY", "NONE", "NULL", "CHANGEME", "REPLACE_ME"}:
         return True
     if re.fullmatch(r"\$\{?[A-Za-z_]\w*\}?|<[^<>]+>", value):

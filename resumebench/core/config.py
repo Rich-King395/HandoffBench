@@ -10,7 +10,6 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import yaml
 
 from resumebench.evaluation.checks import Checker, CheckConfigError
-from resumebench.core.budgets import MAX_AGENT_DECISIONS
 from resumebench.core.instances import get_instance, source_task_id
 from resumebench.devices.geometry import validate_destination_anchor
 
@@ -100,6 +99,10 @@ def _reference(name, names, label):
 
 def _additional_edit_variant(task_id, source):
     from resumebench.core.instances import get_instance
+    if source == "android_chrome":
+        record = get_instance(task_id)
+        return bool(record and record['source_task_id'] in {2082,2083,2090}
+                    and record['parameters'].get('takeover_variant') == 'additional_title')
     allowed = {"android_tasks": (2017, "additional_note"),
                "android_loop": (2102, "additional_note"),
                "android_wikipedia": (2026, "additional_description")}
@@ -116,6 +119,25 @@ def _ui_check_reference(name, checker, label):
     if not checker.required_evidence([name]):
         return
     rule = checker.config["checks"][name]
+    if rule.get("source") == "fossify_gallery":
+        from resumebench.core.instances import get_instance
+        identity = rule.get("root", "").rsplit("/", 1)[-1]
+        record = get_instance(int(identity)) if identity.isdigit() else None
+        ui = rule.get("ui_check")
+        if (record and record["app"] == "org.fossify.gallery" and rule["root"] == f"/sdcard/ResumeBench/{record['task_id']}"
+                and record["parameters"].get("takeover_variant") in {"rollback_favorite", "additional_favorite"}
+                and ui and ui != name and not checker.required_evidence([ui])
+                and checker.config["checks"][ui].get("package") == record["app"]):
+            return
+    if rule.get('source') == 'android_chrome' and rule.get('kind') in {
+            'rollback_checkpoint','rollback_handoff','user_title_handoff'}:
+        from resumebench.schemas.chrome import task_spec
+        spec = task_spec(rule['task_id'])
+        ui = rule.get('ui_check')
+        if (spec.get('takeover_variant') and ui and ui != name
+                and not checker.required_evidence([ui])
+                and checker.config['checks'][ui].get('package') == spec.get('app', 'com.android.chrome')):
+            return
     if (rule.get("source") == "android_youtube" and source_task_id(rule.get("task_id")) == 2057
             and rule.get("kind") in {"initial", "checkpoint"}):
         ui = rule.get("ui_check")
@@ -258,7 +280,8 @@ def _private_app_evidence_binding(task, checker, names, *, resume=False):
             if initial.get("kind") != "initial" or goal.get("kind") != "goal":
                 raise ConfigError(f"{source} requires initial-kind preflight and goal-kind terminal check")
             if resume and any(rule.get("kind") != "goal" and not (
-                    source == "android_loop" and rule.get("kind") == "goal_after_note"
+                    ((source == "android_loop" and rule.get("kind") == "goal_after_note")
+                     or (source == "android_chrome" and rule.get("kind") == "user_title_resume"))
                     and _additional_edit_variant(task["id"], source)) for rule in selected):
                 raise ConfigError(f"{source} recovery checks must use the goal kind")
         elif source in {"android_vlc", "android_wikipedia", "android_youtube"}:
@@ -282,6 +305,8 @@ def _private_app_evidence_binding(task, checker, names, *, resume=False):
                     for rule in selected):
                 raise ConfigError("Tasks recovery checks must use the goal kind")
         elif source == "fossify_gallery":
+            if goal.get('favorite_sets') is not None or initial.get('favorite_sets') is not None or initial.get('user_favorite') is not None:
+                raise ConfigError('Gallery ordinary initial/goal cannot use a progress boundary')
             if initial.get("preserve_media") or initial.get("preserve_media_from"):
                 raise ConfigError("An initial Gallery inventory cannot require an earlier media binding")
             for rule in selected:
@@ -582,8 +607,6 @@ def _scenarios(config, tasks, checker, flows):
         _reference(scenario["flow_id"], flows, f"{name}.flow_id")
         for key in ("prefix_max_decisions", "resume_max_decisions"):
             _int(scenario[key], f"{name}.{key}")
-            if scenario[key] > MAX_AGENT_DECISIONS:
-                raise ConfigError(f"{name}.{key} cannot exceed {MAX_AGENT_DECISIONS} decisions")
         for key in ("user_intent", "goal_policy"):
             if key in scenario:
                 _string(scenario[key], f"{name}.{key}")
@@ -615,7 +638,7 @@ def _scenarios(config, tasks, checker, flows):
         flow = flows[scenario["flow_id"]]
         flow_checks = [flow["before_check"], flow["after_check"],
                        *(state["check"] for state in flow["states"].values())]
-        if any(checker.config["checks"][check].get("source") in {"android_tasks", "android_wikipedia", "android_chrome", "android_antennapod", "android_readera", "android_translate", "android_loop", "android_breezy"}
+        if any(checker.config["checks"][check].get("source") in {"fossify_gallery", "android_tasks", "android_wikipedia", "android_chrome", "android_antennapod", "android_readera", "android_translate", "android_loop", "android_breezy"}
                for check in [entry["check"], *flow_checks]):
             _private_app_evidence_binding(tasks[entry["task_id"]], checker,
                                           [entry["check"], *flow_checks])

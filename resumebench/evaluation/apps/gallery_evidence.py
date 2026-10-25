@@ -57,7 +57,7 @@ def _image_spec(spec):
 
 def validate_gallery_rule(rule, name="Gallery check"):
     required = {"source", "package", "root", "expectation", "directories", "media"}
-    if not isinstance(rule, dict) or not required <= set(rule) or set(rule) - (required | {"preserve_media", "preserve_media_from", "ui_check"}):
+    if not isinstance(rule, dict) or not required <= set(rule) or set(rule) - (required | {"preserve_media", "preserve_media_from", "ui_check", "favorite_sets", "user_favorite"}):
         raise GalleryEvidenceError(f"{name}: invalid Gallery rule fields")
     if rule["source"] != SOURCE or rule["package"] != PACKAGE or rule["expectation"] != "media_set":
         raise GalleryEvidenceError(f"{name}: unsupported Gallery source or expectation")
@@ -85,6 +85,27 @@ def validate_gallery_rule(rule, name="Gallery check"):
             raise GalleryEvidenceError("gallery_preservation_source_requires_png_path")
     if "ui_check" in rule and (not isinstance(rule["ui_check"], str) or not rule["ui_check"].strip()):
         raise GalleryEvidenceError("invalid_gallery_ui_check")
+    if "favorite_sets" in rule or "user_favorite" in rule:
+        from resumebench.core.instances import get_instance
+        record = get_instance(int(rule["root"].rsplit("/", 1)[-1]))
+        variant = record["parameters"].get("takeover_variant") if record else None
+        if record is None or record["app"] != PACKAGE:
+            raise GalleryEvidenceError("gallery_favorite_extension_requires_registered_instance")
+        if "favorite_sets" in rule:
+            targets = {record["parameters"].get(k) for k in ("first_target_path", "second_target_path")}
+            choices = rule["favorite_sets"]
+            if (variant != "rollback_favorite" or record["source_task_id"] != 2022
+                    or not isinstance(choices, list) or not choices
+                    or rule.get('ui_check') not in {f"gallery_{record['task_id']}_"+s for s in ('entry_ui','a_viewer_ui','b_viewer_ui','protected_viewer')}
+                    or any(spec.get('favorite') != 0 for spec in rule['media'].values())
+                    or any(not isinstance(c, list) or any(not isinstance(p, str) for p in c)
+                           or len(c) != len(set(c)) or set(c) - targets for c in choices)):
+                raise GalleryEvidenceError("invalid_gallery_rollback_favorite_sets")
+        if "user_favorite" in rule:
+            if (variant != "additional_favorite" or record["source_task_id"] not in {2018, 2022, 2023}
+                    or rule["user_favorite"] != record["parameters"]["protected_path"]
+                    or rule["media"].get(rule["user_favorite"], {}).get("favorite") != 0):
+                raise GalleryEvidenceError("invalid_gallery_user_favorite_policy")
 
 
 def image_metadata(data):
@@ -169,7 +190,25 @@ def _validate_snapshot(snapshot, root):
 def evaluate_gallery(rule, state):
     validate_gallery_rule(rule)
     evidence = _validate_snapshot(state.get("gallery"), rule["root"])
-    expected = rule["media"]
+    expected = deepcopy(rule["media"])
+    if "favorite_sets" in rule:
+        if "favorites" not in evidence:
+            raise GalleryEvidenceError("missing_authoritative_gallery_favorites")
+        actual = {row["path"] for row in evidence.get("favorites", [])}
+        if not any(actual == set(c) for c in rule["favorite_sets"]):
+            return {"status": "false", "source": SOURCE, "reason": "favorite_progress_does_not_match"}
+        for path, spec in expected.items():
+            spec["favorite"] = int(path in actual)
+    if "user_favorite" in rule:
+        path = rule["user_favorite"]
+        effect_id = f"gallery_{rule['root'].rsplit('/', 1)[-1]}_protected_favorite"
+        active = state.get("active_user_effects", {})
+        effect = {"source": SOURCE, "target": path, "field": "favorite", "value": 1}
+        if (not isinstance(active, dict) or (active and (active != {effect_id: effect}
+                or type(active[effect_id].get('value')) is not int))):
+            raise GalleryEvidenceError("invalid_active_gallery_favorite_effect")
+        if effect_id in active:
+            expected[path]["favorite"] = 1
     conditions = []
 
     def condition(name, value):
@@ -409,3 +448,36 @@ def read_gallery_snapshot(adb_path, serial, root, *, deadline=None):
         report.update(status="error", reason=str(exc), error_type=type(exc).__name__)
     report["finished_at"] = datetime.now(timezone.utc).isoformat()
     return report
+
+
+def validate_gallery_user_effects(scenario, task, flow, checker):
+    """Authorize only a registered protected image's persisted favorite flag."""
+    from resumebench.core.instances import get_instance
+    from resumebench.core.user_effects import UserEffectConfigError
+    record = get_instance(task['id'])
+    if (record is None or record['parameters'].get('takeover_variant') != 'additional_favorite'
+            or record['app'] != PACKAGE or task['app'] != PACKAGE):
+        raise UserEffectConfigError('Gallery effect requires its registered additional-favorite instance')
+    path = record['parameters']['protected_path']; prefix=f"gallery_{task['id']}_"
+    effect = {'source':SOURCE,'target':path,'field':'favorite','value':1}
+    expected = {prefix+'protected_favorite': {**effect,'evidence_check':flow['after_check']}}
+    rules=checker.config['checks'];goal=rules[task['rule_key']]
+    if (scenario['user_effects'] != expected or goal.get('user_favorite') != path
+            or any(type(e.get('value')) is not int for e in scenario['user_effects'].values())):
+        raise UserEffectConfigError('Gallery effect must match the exact protected path and goal policy')
+    validate_gallery_rule(goal)
+    handoff=rules[flow['after_check']]
+    initial=rules[task['preparation']['initial_check']]
+    expected_handoff=deepcopy(initial);expected_handoff.pop('ui_check',None)
+    expected_handoff['media'][path]['favorite']=1
+    if {k:v for k,v in handoff.items() if k!='ui_check'} != expected_handoff:
+        raise UserEffectConfigError('Gallery effect needs exact unchanged private handoff inventory plus one favorite')
+    expected_resume=deepcopy(goal);expected_resume.pop('user_favorite');expected_resume.pop('ui_check',None)
+    expected_resume['media'][path]['favorite']=1
+    if not any({k:v for k,v in rules[n].items() if k!='ui_check'}==expected_resume for n in scenario['resume_checks']):
+        raise UserEffectConfigError('Gallery effect requires an exact favorite-preserving resume goal')
+    ui=rules.get(handoff.get('ui_check'),{})
+    from resumebench.core.user_effects import _required_exact
+    if ui.get('package')!=PACKAGE or not _required_exact(ui.get('conditions',[]),path.rsplit('/',1)[-1]):
+        raise UserEffectConfigError('Gallery handoff must show the exact protected image')
+    return {prefix+'protected_favorite':effect}

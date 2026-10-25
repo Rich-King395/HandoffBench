@@ -2,10 +2,6 @@
 
 最后核对：2026-09-21。固定环境为 VLC `3.7.1`、包名 `org.videolan.vlc`、medialibrary schema 38、Android API 31、英文、竖屏 1080×2400、420 dpi。任务与场景以 [tasks.json](../../../configs/tasks.json)、[scenarios.yaml](../../../configs/scenarios.yaml)、[checks.yaml](../../../configs/checks.yaml) 和 [flows.yaml](../../../configs/flows.yaml) 为准。
 
-第二批实例 2050／2051 的 4 条两模式参考＋6 次独立接管重放共 10 条设备验收与审计通过，见第二批报告（本地归档：`artifacts/resumebench-second-instance-20260921/REPORT.md`）。真实 GUI Agent 未测，原任务历史验收保持原范围。
-
-第二批参数实例已发布 **2050 / 2051**，复用 2025 的播放倍速模板与用户完成目标行为；发布及验收证据见本批报告（本地归档：`artifacts/resumebench-second-instance-20260921/REPORT.md`）。这些参数实例不增加 VLC 的操作模板数，工程通过不意味着已有模型成绩。
-
 | 参数实例 | 初态与目标 | 固定接管场景 | 公开参考预算 |
 | --- | --- | --- | --- |
 | 2050 | `/sdcard/ResumeBench/2050/story.wav`，初态完整播放器 1.00x、暂停；目标 1.50x、仍暂停，速度徽标可见 | `vlc_2050_finish_playback_settings`：正常速度的高级选项菜单入口，用户设置 THIS TRACK 1.50x 并关闭面板；Agent 识别已经完成 | 普通 5 次、接管 2 次总决策，均含 done |
@@ -134,9 +130,6 @@ rb_vlc_prepare baseline && \
 
 正式 Agent 运行使用根入口 `main.py --mode no_takeover|takeover`，同样必须先准备 baseline，且接管模式指定对应 scenario。没有到达固定入口应记录 `NOT_TRIGGERED`，不能作为有效恢复试验。
 
-标定截图、XML、数据库副本与工程运行保存在 本轮证据目录（本地归档：`artifacts/resumebench-vlc-wikipedia-20260920`）。其中 038 全屏暂停界面（本地归档：`artifacts/resumebench-vlc-wikipedia-20260920/calibration/038-vlc-125-paused-player/ui.xml`）、会话原始标定（本地归档：`artifacts/resumebench-vlc-wikipedia-20260920/vlc-lesson-paused-media-session.txt`） 与 参考定位离线检查（本地归档：`artifacts/resumebench-vlc-wikipedia-20260920/vlc-reference-offline-checks.json`） 支持当前契约；完整统计和每次结果见机器摘要（本地归档：`artifacts/resumebench-vlc-wikipedia-20260920/vlc-acceptance-summary.json`）与本批报告（本地归档：`artifacts/resumebench-vlc-wikipedia-20260920/REPORT.md`）。离线回归位于 [tests/apps/vlc](../../../../tests/apps/vlc)，与模型成绩分别记录。
-
-
 ## 第二轮身份与恢复契约
 
 2028 删除的是播放列表对象，不是文件。验证器要求原目标 ID 消失、没有同名替代对象；所有非目标列表的原 ID、字段、成员顺序及媒体绑定完全保留。Keep 与目标共享 A，可检出误删源文件。2029 则要求同一原列表 ID 与字段保留，`PlaylistMediaRelation.position` 确实保存 C/B/A；只改变屏幕排序、删后同名重建、重复成员都不能通过。
@@ -151,10 +144,6 @@ rb_vlc_prepare baseline && \
 
 新任务的批量实验优先使用 `--environment-baseline .runtime/environment-baselines/catalog-v2-cold.json`，每条试验前恢复公共快照并重新准备。2030 不提供局部 reset/clean：VLC 会记忆外部字幕附件，仅按 Disable 并不能清除缓存。应恢复快照重新实验，不写数据库或清空 App 绕过验证。2028/2029 的原 manifest 局部复位可用于独立开发诊断，但批量快照模式无需在每个任务结束后重复 reset。
 
-第二轮新增三项已完成 **6 条两模式参考、9 次独立重放**，全部通过，每条试验均从 `catalog-v2-cold` 独立恢复并经过正式准备和独立初态审计。2028/2030 的完整结果在 acceptance-03（本地归档：`artifacts/resumebench-vlc-wikipedia-round2-20260920/vlc/acceptance-03`），2029 采用标定后的比例落点，结果在 acceptance-04（本地归档：`artifacts/resumebench-vlc-wikipedia-round2-20260920/vlc/acceptance-04`）。这是公开 XML 参考执行，不是商业模型或 GUI 专用模型成绩。
-
-`acceptance-03` 的前 10 条成功使用锚点扩展前版本，`acceptance-04` 的后 7 条使用扩展后版本；各自的冻结源码哈希、失败及成功结果独立保留。后 7 条也包含旧 2024/2025 的 fresh-baseline 准备与独立审计，两条均通过，没有把它们算作新完整参考。见机器摘要（本地归档：`artifacts/resumebench-vlc-wikipedia-round2-20260920/vlc/acceptance-summary.json`）、验收报告（本地归档：`artifacts/resumebench-vlc-wikipedia-round2-20260920/vlc/ACCEPTANCE.md`）与2029 原始证据只读复核（本地归档：`artifacts/resumebench-vlc-wikipedia-round2-20260920/vlc/2029-raw-evidence-audit.json`）。
-
 后续真实模型实验可直接使用批量入口自动恢复与准备，下面的命令会调用 Qwen，不属于上述无模型验收：
 
 ```bash
@@ -164,8 +153,6 @@ rb_vlc_prepare baseline && \
   --environment-baseline .runtime/environment-baselines/catalog-v2-cold.json \
   --modes no_takeover takeover --repetitions 1 --max-decisions 20
 ```
-
-原始中心拖动未完成重排的失败、旧 `catalog-v2` 热恢复后的 SurfaceFlinger 崩溃、首次视频提示页标定记录均保留。冷启动重新创建的基线与旧 v2 使用相同 profile、环境、App 版本及 AVD identity；独立名称用于区分实际快照内容，不覆盖旧记录。详情见 校准记录（本地归档：`artifacts/resumebench-vlc-wikipedia-round2-20260920/vlc/CALIBRATION.md`）和拖动正反对照（本地归档：`artifacts/resumebench-vlc-wikipedia-round2-20260920/vlc/ANCHOR_CALIBRATION.md`）。
 
 ## 第二批实例的快照批测
 

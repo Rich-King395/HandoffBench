@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 import yaml
 
 from resumebench.agents.reference import validate_plan
@@ -79,6 +79,84 @@ class AmazonTemplateContractTests(unittest.TestCase):
         self.assertEqual(targets,[self.locators['amazon_2059_green_result'],self.locators['amazon_delivery_dismiss'],self.locators['amazon_home_tab']])
         self.assertFalse(report['delivery_notice_normalization']['target_color_selected'])
         device.close.assert_not_called()
+
+    @staticmethod
+    def notice_before_colors():
+        def omit_colors(root):
+            for parent in root.iter('node'):
+                for node in list(parent):
+                    if node.get('resource-id') == 'inline-twister-row-color_name':
+                        parent.remove(node)
+        return changed('amazon-taja-delivery-notice', omit_colors)
+
+    def test_known_delivery_notice_can_be_dismissed_before_color_controls_load(self):
+        notice = self.notice_before_colors()
+        self.assertEqual(self.status('amazon_2059_green', notice), 'false')
+        device = Mock(); device.execute_control.return_value = {'success': True}
+        device.capture.side_effect = [notice, recorded('amazon-alternate-taja'), recorded('amazon-home')]
+        with tempfile.TemporaryDirectory() as directory:
+            report = {}
+            worker = prepare.AmazonPreparer(device, self.checker, self.locators, self.tasks[2059], directory, report)
+            worker.search_taja_color_product = Mock(return_value=recorded('amazon-taja-short-query-results'))
+            worker.reveal_color_result = Mock(return_value=recorded('amazon-taja-short-query-results'))
+            self.assertEqual(self.status('amazon_2059_initial', worker.normalize_color_delivery_notice()), 'true')
+            self.assertTrue(report['delivery_notice_normalization']['dismissed'])
+            self.assertEqual([a['action']['target'] for a in report['actions']], [self.locators[name] for name in
+                ('amazon_2059_green_result', 'amazon_delivery_dismiss', 'amazon_home_tab')])
+
+    def test_early_delivery_notice_still_requires_exact_product_and_visible_known_controls(self):
+        state = self.notice_before_colors()
+        with tempfile.TemporaryDirectory() as directory:
+            worker = prepare.AmazonPreparer(Mock(), self.checker, self.locators, self.tasks[2059], directory, {})
+            self.assertTrue(worker.check('amazon_2059_delivery_before_colors', state))
+            for old, new in ((TAJA_GREEN_RESULT_SPEC, 'A different product'),
+                             ('Dismiss', 'Continue'), ('Hong Kong', 'Unknown region'),
+                             ('displayed="true"', 'displayed="false"'), ('enabled="true"', 'enabled="false"')):
+                self.assertFalse(worker.check('amazon_2059_delivery_before_colors', {**state, 'xml':state['xml'].replace(old,new)}))
+            self.assertFalse(worker.checker.check('amazon_2059_green', state)['status'] == 'true')
+            worker.device.execute_control.assert_not_called()
+
+    def test_exact_product_color_controls_below_native_tabs_are_revealed_before_full_check(self):
+        def occluded(root):
+            row = next(n for n in root.iter('node') if n.get('resource-id') == 'inline-twister-row-color_name')
+            for child in list(row):
+                row.remove(child)
+            row.set('bounds', '[0,2244][1080,2277]')
+        state = changed('amazon-alternate-taja', occluded)
+        self.assertEqual(self.status('amazon_2059_green_ready', state), 'false')
+        device = Mock(); device.execute_control.return_value = {'success': True}
+        device.capture.side_effect = [state, recorded('amazon-alternate-taja')]
+        with tempfile.TemporaryDirectory() as directory:
+            worker = prepare.AmazonPreparer(device, self.checker, self.locators, self.tasks[2059], directory, {})
+            self.assertEqual(self.status('amazon_2059_green_ready', worker.wait('amazon_2059_green_ready')), 'true')
+            action = device.execute_control.call_args.args[0]
+            self.assertEqual(action['op'], 'swipe'); self.assertEqual(action['percent'], 0.2)
+            self.assertEqual(device.execute_control.call_count, 1)
+            for old, new in ((TAJA_GREEN_RESULT_SPEC, 'Wrong product'), ('[0,2244][1080,2277]', '[0,1000][1080,1500]')):
+                wrong = {**state, 'xml':state['xml'].replace(old,new)}
+                self.assertFalse(worker.check('amazon_2059_product_before_colors', wrong)
+                                 and prepare.color_controls_below_tabs(wrong))
+
+    def test_color_reveal_stops_after_two_scrolls_and_keeps_original_deadline(self):
+        def occluded(root):
+            row = next(n for n in root.iter('node') if n.get('resource-id') == 'inline-twister-row-color_name')
+            for child in list(row):
+                row.remove(child)
+            row.set('bounds', '[0,2244][1080,2277]')
+        state = changed('amazon-alternate-taja', occluded)
+        device = Mock(); device.execute_control.return_value = {'success': True}
+        device.capture.return_value = state
+        with tempfile.TemporaryDirectory() as directory:
+            worker = prepare.AmazonPreparer(device, self.checker, self.locators, self.tasks[2059], directory, {})
+            clock = [0]; worker.deadline = 3
+            def elapse(_):
+                clock[0] += 1
+            with patch.object(prepare.time, 'monotonic', side_effect=lambda:clock[0]), \
+                    patch.object(prepare.time, 'sleep', side_effect=elapse), \
+                    self.assertRaisesRegex(prepare.AmazonPreparationError, 'bounded wait'):
+                worker.wait('amazon_2059_green_ready')
+            self.assertEqual(device.execute_control.call_count, 2)
+            self.assertEqual(clock[0], worker.deadline)
 
     def test_unrecognized_delivery_message_is_not_dismissed(self):
         def unknown(root):

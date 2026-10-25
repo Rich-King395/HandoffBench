@@ -14,8 +14,8 @@ from unittest.mock import Mock, patch
 from PIL import Image
 
 from resumebench.models import api_method_qwen as api
-from resumebench.models.cloud_common import CloudModelOutputError, action_prompt
-from resumebench.models.qwen_model import MODEL_ID
+from resumebench.models.cloud_common import CloudModelOutputError
+from resumebench.models.qwen_model import MODEL_ID, action_prompt
 from resumebench.models.qwen_transport import QwenAPIError
 
 
@@ -46,7 +46,7 @@ class QwenConfigurationTests(unittest.TestCase):
         self.assertEqual(configuration.timeout_seconds, 120)
         self.assertIsNone(configuration.total_timeout_seconds)
         self.assertEqual(configuration.proxy_mode, "environment")
-        self.assertEqual(configuration.max_output_tokens, 2048)
+        self.assertEqual(configuration.max_output_tokens, 4096)
         self.assertEqual(api.MAX_CONNECTION_RETRIES, 0)
         self.assertFalse(api.TOTAL_DEADLINE_ENFORCED)
         self.assertFalse(api.NATIVE_TIMEOUT_ENFORCED)
@@ -130,7 +130,7 @@ class DeploymentCoordinateProtocolTests(unittest.TestCase):
         self.assertNotIn("PRIVATE_SENTINEL", prompt)
         self.assertEqual(self.call.call_args.kwargs, {
             "api_key": TEST_KEY, "base_url": BASE_URL, "model": MODEL_ID,
-            "enable_thinking": False, "timeout_seconds": 120, "max_tokens": 2048,
+            "enable_thinking": False, "timeout_seconds": 120, "max_tokens": 4096,
         })
 
     def test_history_keeps_all_public_action_texts_without_private_fields(self):
@@ -154,6 +154,77 @@ class DeploymentCoordinateProtocolTests(unittest.TestCase):
                                  coordinate_space="normalized_1000"))
                 self.assertEqual('"long_press"' in prompt, allow_long_press)
                 self.assertEqual('"drag"' in prompt, allow_drag)
+
+    def test_qwen_prompt_has_compact_json_constraint(self):
+        self.invoke()
+        prompt = self.call.call_args.args[0][0]["content"][1]["text"]
+        self.assertTrue(prompt.endswith(
+            "Do not output explanations, plans, coordinate calculations, Markdown, or code fences "
+            "outside the JSON object. The optional thought field, when present, must be a string; "
+            "it is metadata only and is not an action."
+        ))
+
+    def test_qwen_transport_normalization_only_removes_explicit_wrappers(self):
+        from resumebench.agents.qwen import normalize_model_output, parse_qwen_action
+
+        diagnostics = {}
+        normalized = normalize_model_output(
+            "<think>inspect the screenshot</think>\n"
+            '{"type":"json_object","action":"tap","coords":[14,63]}',
+            diagnostics=diagnostics,
+        )
+        self.assertEqual(parse_qwen_action(normalized),
+                         {"action": "tap", "coords": [14, 63]})
+        self.assertTrue(diagnostics["qwen_thinking_block_removed"])
+        self.assertTrue(diagnostics["json_transport_wrapper_removed"])
+        for raw in (
+            "Here is the action: {\"action\":\"tap\",\"coords\":[14,63]}",
+            "```json\n{\"action\":\"tap\",\"coords\":[14,63]}\n```",
+            '{"action":"tap","coords":[14,63]} {"action":"done"}',
+            '{"action":"tap"',
+        ):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                parse_qwen_action(normalize_model_output(raw))
+
+    def test_qwen_actions_allow_bounded_thought_without_history_leak(self):
+        from resumebench.agents.qwen import QwenAgent
+
+        with patch.object(api, "validate_configuration", return_value=self.configuration), \
+             patch.object(api, "request_action", return_value=
+                          '{"action":"tap","coords":[14,63],"thought":"brief rationale"}'):
+            agent = QwenAgent()
+            result = agent.decide(
+                {"screenshot": str(self.image), "width": 64, "height": 96},
+                "Public goal", [],
+            )
+            self.assertEqual(result["action"], "tap")
+            self.assertEqual(result["thought"], "brief rationale")
+
+    def test_qwen_actions_allow_long_thought_but_reject_non_string_thought(self):
+        from resumebench.agents.qwen import QwenAgent
+
+        for thought in (123,):
+            with self.subTest(thought_type=type(thought).__name__), \
+                 patch.object(api, "validate_configuration", return_value=self.configuration), \
+                 patch.object(api, "request_action", return_value=
+                              json.dumps({"action": "tap", "coords": [14, 63], "thought": thought})):
+                agent = QwenAgent()
+                self.assertIsNone(agent.decide(
+                    {"screenshot": str(self.image), "width": 64, "height": 96},
+                    "Public goal", [],
+                ))
+        long_thought = "x" * 10000
+        with patch.object(api, "validate_configuration", return_value=self.configuration), \
+             patch.object(api, "request_action", return_value=
+                          json.dumps({"action": "tap", "coords": [14, 63],
+                                      "thought": long_thought})):
+            agent = QwenAgent()
+            result = agent.decide(
+                {"screenshot": str(self.image), "width": 64, "height": 96},
+                "Public goal", [],
+            )
+            self.assertEqual(result["action"], "tap")
+            self.assertEqual(result["thought"], long_thought)
 
     def test_raw_text_is_never_extracted_repaired_or_stripped(self):
         for raw_text in ("  " + RAW_ACTION + "\n", "```json\n" + RAW_ACTION + "\n```",

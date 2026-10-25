@@ -9,7 +9,12 @@ from pathlib import Path
 import time
 
 from resumebench.devices.android import validate_action
-from resumebench.core.budgets import BUDGET_POLICY, MAX_AGENT_DECISIONS, resolve_budgets
+from resumebench.core.budgets import BUDGET_POLICY, DEFAULT_AGENT_DECISIONS, resolve_budgets
+from resumebench.core.agent_protocol import (
+    ActionResult, AgentProtocolError, ControlEvent, DecisionContext,
+    PUBLIC_PROTOCOL_VERSION, SubtaskCompletion, TaskStart, notify,
+    uses_public_protocol,
+)
 from resumebench.core.instances import get_instance, source_task_id
 from resumebench.core.numbering import numbering_metadata
 from resumebench.core.takeover import checked, check_many, execute_takeover
@@ -90,8 +95,12 @@ class RunRecorder:
                 or (self.task_app == "org.isoron.uhabits" and source_task_id(self.task_id) in {2102, 2103, 2110, 2111})
                 or (self.task_app == "org.breezyweather" and source_task_id(self.task_id) in {2104, 2105, 2112, 2113})
                 or (self.task_app == "org.tasks" and source_task_id(self.task_id) == 2017 and variant == "additional_note")
-                or (self.task_app == "org.wikipedia" and source_task_id(self.task_id) == 2026 and variant == "additional_description")):
-            if self.task_app == "com.android.chrome":
+                or (self.task_app == "org.wikipedia" and source_task_id(self.task_id) == 2026 and variant == "additional_description")
+                or (self.task_app == "org.fossify.gallery" and variant in {"rollback_favorite", "additional_favorite"})):
+            if self.task_app == "org.fossify.gallery":
+                from resumebench.evaluation.apps.gallery_evidence import read_gallery_snapshot as read_private
+                key = "gallery"
+            elif self.task_app == "com.android.chrome":
                 from resumebench.evaluation.apps.chrome import read_chrome_snapshot as read_private
                 key = "chrome_snapshot"
             elif self.task_app == "de.danoeh.antennapod":
@@ -116,7 +125,10 @@ class RunRecorder:
                 from resumebench.evaluation.apps.breezy import read_breezy_snapshot as read_private
                 key = "breezy_snapshot"
             try:
-                if key == "tasks_snapshot":
+                if key == "gallery":
+                    snapshot = read_private(device.adb_path, device.serial,
+                                            f"/sdcard/ResumeBench/{self.task_id}", deadline=deadline)
+                elif key == "tasks_snapshot":
                     snapshot = read_private(device.adb_path, device.serial, deadline=deadline)
                 else:
                     snapshot = read_private(device.adb_path, device.serial, self.task_id, deadline=deadline)
@@ -300,7 +312,7 @@ class RunRecorder:
 
 
 def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow=None,
-             max_decisions=MAX_AGENT_DECISIONS, prefix_max_decisions=None, resume_max_decisions=None,
+             max_decisions=DEFAULT_AGENT_DECISIONS, prefix_max_decisions=None, resume_max_decisions=None,
              settle_seconds=3, metadata=None, preflight=False, preflight_only=False, takeover_only=False,
              replay_preparer=None, prepared_calendar_date=None):
     if mode not in {"no_takeover", "takeover"}:
@@ -324,6 +336,7 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
     budgets = resolve_budgets(mode, max_decisions=max_decisions, scenario=scenario,
                               prefix_max_decisions=prefix_max_decisions,
                               resume_max_decisions=resume_max_decisions)
+    public_protocol = uses_public_protocol(agent) if not (preflight_only or takeover_only) else False
     if not isinstance(settle_seconds, (int, float)) or not 0 <= settle_seconds <= 60:
         raise ValueError("Invalid settling duration")
     from resumebench.core.user_effects import validate_user_effects
@@ -356,6 +369,9 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
               "counts": {"decisions": {"task": 0, "prefix": 0, "resume": 0},
                          "agent_gui_actions": 0, "takeover_actions": 0},
               "termination_reason": None, "evaluation_status": "not_evaluated"}
+    if public_protocol:
+        result["public_agent_protocol"] = {"version": PUBLIC_PROTOCOL_VERSION,
+                                           "subtask_completions": 0}
     numbering = numbering_metadata(task["id"])
     if numbering:
         result.update(numbering, task_id_space="legacy")
@@ -388,6 +404,8 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
             agent_started = None
 
     pending_done = False
+    pending_control_return = False
+    control_returned = False
     goal = task["description"]
     if task.get("visible_contract"):
         goal += "\n\n" + task["visible_contract"]
@@ -525,6 +543,10 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
             if preflight_only:
                 result["termination_reason"] = "preflight_only"
                 return result
+        if public_protocol:
+            # Preflight can finalize public dates in the task goal. Notify only
+            # after that work, including when takeover precedes the first turn.
+            notify(agent, "on_task_start", TaskStart(task["id"], goal, budgets["task"]))
         while True:
             stop_agent_clock()
             # A takeover never refills the shared task budget. Once exhausted,
@@ -533,8 +555,9 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
             if not takeover_only and sum(result["counts"]["decisions"].values()) >= budgets["task"]:
                 terminal("agent_done" if pending_done else "budget_exhausted", done=pending_done)
                 break
-            # Entry detection precedes the next decision and prefix phase cap,
-            # provided there is still global budget for Agent recovery.
+            # Entry detection precedes the next decision, provided there is
+            # still global budget for Agent recovery. Prefix and resume are
+            # phases for accounting only; neither gets a separate GUI cap.
             if phase == "prefix":
                 private = recorder.capture(device, actor="evaluator", phase=phase)
                 entry = checked(checker, scenario["entry_check"], private)
@@ -546,6 +569,10 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
                     result["not_triggered_reason"] = "entry_check_error"
                     break
                 if entry["status"] == "true":
+                    if public_protocol:
+                        notify(agent, "on_control_event", ControlEvent(
+                            "suspended", None, sum(result["counts"]["decisions"].values()),
+                            budgets["task"]))
                     # Mark before executing. Invalid flows are never retried.
                     result["takeover_status"] = "TAKEOVER_INVALID"
                     phase = "takeover"
@@ -572,6 +599,7 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
                         break
                     phase = "resume"
                     pending_done = False
+                    pending_control_return = public_protocol
                     recorder.event("resume_start", {"history_length": len(history)}, phase=phase)
                     # Never reuse private/gallery observations. The normal loop
                     # below captures a fresh, ordinary Agent input.
@@ -584,32 +612,56 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
             if pending_done:
                 terminal("agent_done", done=True)
                 break
-            if result["counts"]["decisions"][phase] >= budgets[phase]:
-                terminal("budget_exhausted")
-                break
-
             agent_started = time.monotonic()
             observation = recorder.capture(device, actor="agent", phase=phase)
-            result["counts"]["decisions"][phase] += 1
-            decision_number = sum(result["counts"]["decisions"].values())
             # Only normal observations, original goal/public contract and the
             # Agent's own per-task history enter the adapter.
             visible = {k: observation[k] for k in ("xml", "screenshot", "width", "height") if k in observation}
+            used = sum(result["counts"]["decisions"].values())
+            if pending_control_return:
+                notify(agent, "on_control_event", ControlEvent(
+                    "returned", deepcopy(visible), used, budgets["task"]))
+                pending_control_return = False
+                control_returned = True
+            if public_protocol:
+                notify(agent, "on_decision_start", DecisionContext(
+                    used + 1, used,
+                    budgets["task"] - used,
+                    budgets["task"]))
+            result["counts"]["decisions"][phase] += 1
+            decision_number = used + 1
             try:
                 decision = agent.decide(visible, goal, deepcopy(history))
             except Exception as exc:
                 result["termination_reason"] = "agent_error"
                 result["error"] = {"type": type(exc).__name__, "message": str(exc)}
                 break
+            recorded_decision = ({"kind": "subtask_completion", "scope": decision.scope,
+                                  "action": deepcopy(decision.action)}
+                                 if isinstance(decision, SubtaskCompletion) else decision)
             recorder.agent_trace({"decision_number": decision_number, "screenshot": visible.get("screenshot"),
-                                  "decision": decision, "history": deepcopy(history)})
-            recorder.event("agent_decision", {"decision_number": decision_number, "decision": decision},
+                                  "decision": recorded_decision, "history": deepcopy(history)})
+            recorder.event("agent_decision", {"decision_number": decision_number, "decision": recorded_decision},
                            actor="agent", phase=phase)
             try:
-                action = validate_action(decision, task["environment"]["width"],
+                scoped = isinstance(decision, SubtaskCompletion)
+                if scoped and (not public_protocol or not control_returned or phase != "resume"
+                               or decision.scope != "verification"):
+                    raise ValueError("Verification completion requires opted-in returned control")
+                action = validate_action(decision.action if scoped else decision, task["environment"]["width"],
                                          task["environment"]["height"], allow_done=True)
+                if scoped and action["action"] not in {"done", "fail"}:
+                    raise ValueError("Verification completion requires a native done or fail action")
             except (ValueError, TypeError) as exc:
                 recorder.event("invalid_decision", {"reason": str(exc)}, actor="agent", phase=phase)
+                continue
+            if scoped:
+                remember_action({**action, "completion_scope": "verification"})
+                result["public_agent_protocol"]["subtask_completions"] += 1
+                recorder.event("subtask_completion", {"decision_number": decision_number,
+                               "scope": decision.scope, "action": action}, actor="agent", phase=phase)
+                # A real decision was consumed. Do not execute a fake wait,
+                # score the original task or request another decision here.
                 continue
             if action["action"] == "done":
                 remember_action(action)
@@ -624,16 +676,29 @@ def run_task(*, task, mode, device, agent, checker, run_dir, scenario=None, flow
             executing = deepcopy(action)
             if "wait_seconds" not in decision:
                 executing["wait_seconds"] = settle_seconds
-            execution = recorder.execute(device, executing, actor="agent", phase=phase)
-            if execution is False or (isinstance(execution, dict) and execution.get("success") is False):
-                raise RuntimeError("Device reported Agent action failure")
+            try:
+                execution = recorder.execute(device, executing, actor="agent", phase=phase)
+                if execution is False or (isinstance(execution, dict) and execution.get("success") is False):
+                    raise RuntimeError("Device reported Agent action failure")
+            except Exception:
+                if public_protocol:
+                    try:
+                        notify(agent, "on_action_result", ActionResult(decision_number, False))
+                    except AgentProtocolError as callback_error:
+                        recorder.event("agent_notification_error", {"message": str(callback_error)},
+                                       actor="agent", phase=phase)
+                raise
             if action["action"] != "wait":
                 result["counts"]["agent_gui_actions"] += 1
             recorder.event("agent_action", {"action": action, "execution": execution}, actor="agent", phase=phase)
             remember_action(action)
+            if public_protocol:
+                notify(agent, "on_action_result", ActionResult(decision_number, True))
     except Exception as exc:
         if result["termination_reason"] in {"budget_exhausted", "agent_failed"}:
             result["evaluation_status"] = "error"
+        elif isinstance(exc, AgentProtocolError):
+            result["termination_reason"] = "agent_error"
         else:
             result["termination_reason"] = "device_error"
         result["error"] = {"type": type(exc).__name__, "message": str(exc)}

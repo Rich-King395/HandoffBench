@@ -46,9 +46,3 @@
 目标要求只收藏原目标、保护联系人未收藏，所有姓名／电话／邮箱／字段类型及原始身份保持。初态、收藏错人、同时收藏两人、同名删除重建、借用其它实例结果都不能通过。私有 Provider、准备记录和接管步骤不传给 Agent；Agent 接管前的动作历史保持，恢复时获得新公共观察。
 
 实现及实例离线回归已完成，包含初态非成功、错人／跨实例拒绝、同名重建拒绝和事务身份隔离。公共参考计划在 [reference/](../../../../scripts/contacts/reference/)，各实例两模式各一条。
-
-2026-09-21 本轮核对：2036、2037 已在专用 `emulator-5556` 上分别通过普通／接管参考和三次独立接管重放，共 4 条参考、6 次重放；实测参考决策数分别为 3／5。2036 证据在 contacts-2036-v1/summary.json（本地归档：`artifacts/resumebench-first-instance-implementation-20260921/contacts-2036-v1/summary.json`），2037 在 remaining-v1/summary.json（本地归档：`artifacts/resumebench-first-instance-implementation-20260921/remaining-v1/summary.json`）。初态反例审计（本地归档：`artifacts/resumebench-first-instance-implementation-20260921/initial-goal-audit.json`）使用已封存的真实初始 UI、Provider 快照及冻结判据，确认初态检查为 true、未收藏初态对目标判据为 false。
-
-工程参考不计算模型成功率。第一批 **12 个新实例的 60 条设备验收已全部通过**；最终封存审计（本地归档：`artifacts/resumebench-first-instance-implementation-20260921/audit-history/acceptance-audit-20260921T055124_984813Z.json`）核对全部 60 条记录及独立恢复代次，无 pending 或审计问题。完整初态反例审计（本地归档：`artifacts/resumebench-first-instance-implementation-20260921/initial-goal-audit-20260921T054810_124908Z.json`）覆盖 12／12，均为 initial=true、goal=false。两个实例当前已正式注册且工程验收通过；发布与模型验证状态以 [CAPABILITIES.md](../../../../CAPABILITIES.md) 为准。本轮没有两例的真实 GUI Agent 成绩。
-
-2026-09-22 追加 2072、2073：沿用现有准备器、Provider 身份绑定及渲染器，新增四份公开参考计划，没有为不同姓名复制准备脚本。参数资料见本轮记录（本地归档：`artifacts/resumebench-local-instances-20260922/clock-contacts-records.json`）；2072、2073 各自两模式参考与三次独立接管重放通过，计4参考＋6重放，参考实测3／5次决策，包含于本轮acceptance-v1单批60/60（本地归档：`artifacts/resumebench-local-instances-20260922/acceptance-v1/summary.json`）。每次从catalog-v5恢复后准备并重新绑定原联系人身份，未继承2036、2037成绩。真实 GUI Agent 未测试，模型调用0。 本轮最终独立审计（本地归档：`artifacts/resumebench-local-instances-20260922/audit-acceptance-v1-final.json`）已通过。

@@ -95,7 +95,7 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
         self.assertEqual(request["model"], MODEL_ID)
         self.assertEqual(request["extra_body"], {"enable_thinking": ENABLE_THINKING})
         self.assertEqual(request["max_tokens"], 2048)
-        self.assertNotIn("response_format", request)
+        self.assertEqual(request["response_format"], {"type": "json_object"})
         self.client.close.assert_called_once()
         self.native_call.assert_not_called()
 
@@ -112,7 +112,7 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
         encoded = content[0]["image_url"]["url"].split(",", 1)[1]
         self.assertEqual(base64.b64decode(encoded, validate=True), self.image.read_bytes())
         self.assertIn("Coordinate protocol: normalized_1000", content[1]["text"])
-        self.assertNotIn("response_format", request)
+        self.assertEqual(request["response_format"], {"type": "json_object"})
         self.assertEqual(request["extra_body"], {"enable_thinking": False})
 
     def test_local_png_and_jpeg_are_encoded_without_resizing_or_pixel_changes(self):
@@ -167,6 +167,7 @@ assert not {'dotenv', 'openai', 'dashscope'} & set(sys.modules)
         request = self.client.chat.completions.create.call_args.kwargs
         self.assertEqual(request["model"], "custom-qwen")
         self.assertEqual(request["extra_body"], {"enable_thinking": True})
+        self.assertEqual(request["response_format"], {"type": "json_object"})
         self.assertEqual(request["max_tokens"], 32)
 
     def test_response_text_and_coordinate_values_are_not_rewritten(self):

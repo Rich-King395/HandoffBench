@@ -25,7 +25,7 @@ TRANSLATE = frozenset((2100, 2101, 2108, 2109)) | frozenset(
 LOOP = frozenset((2102, 2103, 2110, 2111)) | frozenset(
     row["task_id"] for source in (2102, 2103, 2110, 2111) for row in instances_for_source(source))
 BREEZY = frozenset((2104, 2105, 2112, 2113)) | frozenset(
-    row["task_id"] for source in (2105, 2113) for row in instances_for_source(source))
+    row["task_id"] for source in (2104, 2105, 2113) for row in instances_for_source(source))
 NEW_FILE_SEEDS = {2142: "markor", 2143: "filemanager", 2144: "filemanager", 2145: "gallery"}
 TASK_IDS = frozenset(NEW_FILE_SEEDS) | READERA | TRANSLATE | LOOP | BREEZY | frozenset(range(2012, 2034)) | INSTANCE_IDS | CHROME | ANTENNAPOD | frozenset(row["task_id"] for source in (2025, 2026, 2028, 2031, 2032) for row in instances_for_source(source))
 SCOPE = "batch_apps_fixture_not_agent_evaluation"

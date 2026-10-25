@@ -1,5 +1,7 @@
 # 通用模型 GUI 框架与模型适配
 
+2026-10-01归档说明：下文所引历史副本已完整移至本机 `../_archive/20261001-legacy-consolidation/D-GARA-generic-adapters-v3`，原路径保留兼容链接；源码与 `.validation`、`.isolation`、历史结果均保留，新实验继续使用正式仓库。归档不改变通用模型协议或历史成绩。
+
 **2026-09-28：独立副本 `D-GARA-generic-adapters-v3` 的修复已合入正式目录，当前框架为 `generic_gui_v3`。** 本文说明合并后的协议；合并前副本验证与合并后正式目录回归分别记录。历史实验仍以各自冻结版本解释，未据合并或小样本宣称全库成绩恢复。
 
 Qwen、DeepSeek、OpenAI、Claude 共用 [gui_policy.py](../../models/gui_policy.py) 中的英文任务行为主体、本任务全部自身动作文字历史及动作校验。图片准备、坐标协议、API输出约束和消息顺序由各模型适配器明确声明。UI-Voyager、GUI-Owl、PhoneBuddy 保持各自原生协议，本轮不修改。
@@ -16,7 +18,7 @@ Qwen、DeepSeek、OpenAI、Claude 共用 [gui_policy.py](../../models/gui_policy
 | 动作 | `tap`、`text`、`swipe`、`long_press`、`drag`、`back`、`home`、`wait`、`done` |
 | 格式兼容 | 只提取唯一、完整且可解析的JSON动作对象；拒绝多个候选对象、截断内容及其他歧义 |
 | 动作校验 | 不猜测坐标协议、不裁剪越界点、不补必需参数、不改动作别名；未知字段或不合法的字段值仍拒绝 |
-| 推理与预算 | 显式关闭思考，默认输出上限2048 token；普通与接管均最多20次决策，接管前后共享总额度 |
+| 推理与预算 | 显式关闭思考，默认输出上限2048 token；普通与接管均最多30次决策，接管前后共享总额度 |
 
 提示仍要求只返回一个JSON动作对象。格式兼容允许从附有解释或代码围栏的回复中取出唯一完整对象；解释中的完整数值坐标对／四元组不作为动作候选，JSON字符串中的反引号仍视为数据。它不把解释文字变成动作，也不修复JSON语法或动作参数。裸JSON与提取后的JSON走同一动作校验。无法唯一确定对象、拒绝、空回复、输出截断或非法动作均消耗一次无效决策，不重采样、不执行GUI动作。
 
@@ -55,7 +57,6 @@ Qwen支持 `QWEN_MODEL`、`QWEN_TIMEOUT_SECONDS`（仅兼容SDK生效）、`QWEN
 结果记录 `framework=generic_gui_v3`、`prompt_version=3`、动作协议v5、模型协议附录v1，以及各模型适配器版本、图片策略、坐标空间、消息顺序、输出约束和传输配置。公共英文主体记录 `shared_prompt_sha256`（兼容字段 `prompt_sha256` 同值），模型协议附录记录 `protocol_sha256`；详细请求审计保存完整 `request_prompt_sha256`。历史仍为 `history_limit=null`、`history_scope=current_task_only_retained_across_takeover`。精简模式仍只保留五类结果文件。
 
 v1使用最近5条自身动作，v2改为本任务全部自身动作；两版均曾统一四模型的图片和像素坐标。v3恢复Qwen、DeepSeek各自已有适配，在共同任务行为主体之外声明模型差异，并加入有界的格式兼容。旧Qwen v4的中文提示／归一化坐标、旧DeepSeek v2的中文提示／图片像素及旧OpenAI/Claude v1均保持原版本身份；恢复某些适配参数不等于复现旧版全部协议。
-
 
 历史v1的244项离线验证见 `artifacts/generic-gui-framework-v1-20260927/REPORT.md`，历史v2的156项离线验证见 `artifacts/generic-gui-history-v2-20260927/REPORT.md`；这些结果不代表v3通过。后续比较应分别记录版本，保留所有旧成功、失败、未运行与不可评分项，不跨版本拼接配对成绩。
 

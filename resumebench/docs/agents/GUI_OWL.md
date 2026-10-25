@@ -1,32 +1,44 @@
 # GUI-Owl-1.5（2B／4B／8B Instruct）
 
-ResumeBench 的 `--agent gui_owl` 共用同一原生适配器，支持 GUI-Owl-1.5 的 2B／4B／8B Instruct 权重；默认仍为 [4B-Instruct](https://huggingface.co/mPLUG/GUI-Owl-1.5-4B-Instruct)。主机 GPU 推理、Android 执行动作，普通和接管模式共用现有运行器与20次总决策预算。它是专用 GUI 模型，不使用 Qwen 商业 API，也不需要商业密钥。
+当前正式适配器为 **v4（2026-10-20）**。官方system prompt、原生工具名、坐标、图片处理、历史和采样保持；新增确定性的单键执行，范围为AOSP Android12/API31的289个KeyEvent常量。`clear`、`KEYCODE_CLEAR`、`28`均发出一个KEYCODE_CLEAR；它不是“清空文本框”的宏，字段是否响应由Android/App决定。数字编码与数字键名区分，例如`0`是UNKNOWN编码，`KEYCODE_0`才是数字0键。拒绝shell片段、按键组合、多键序列和未知编码，不自动重试或追加模型调用。按键仍计一次共享GUI决策。常量来源固定为[AOSP android-12.0.0_r1](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-12.0.0_r1/core/java/android/view/KeyEvent.java)。
+
+基线与Recovery共用严格原生映射：越过0–1000的坐标在两边均拒绝，不把像素坐标猜测为归一化坐标；PhoneBuddy的扁平points同样不再由Recovery单独修复。合法动作保持原格式。HandoffRecovery的显式native完成模式使用原生结束信号，不要求额外输出字段，任务成功仍取Benchmark独立评分。旧协议／历史成绩不重标为v4。
+
+## 正式合入状态（2026-10-01）
+
+2026-10-01完成语义修复时适配器为 **v3**，2B／4B／8B共享 `answer(text) → done(reason=text)`；完成仍由独立任务与恢复判据确认，不以回答文本算成功。已合入适配器和4份相关测试文件，152项定向离线回归通过，覆盖原生协议、三尺寸请求一致性、接管历史、30步预算、终态评分、批测与精简报告。本轮没有新增API请求、设备操作或模型成绩。
+
+新实验直接在正式仓库运行 `scripts/run_resumebench_batch.py --agent gui_owl`。旧v3副本已归档到本机 `../_archive/20261001-legacy-consolidation/`，原目录名仅保留历史路径兼容链接；新实验不要从归档副本启动。以下按日期保留历史验收和部署记录，不表示当前服务在线或设备空闲。合并及归档证据仅本地：`artifacts/legacy-consolidation-20261001/summary.json`。
+
+ResumeBench 的 `--agent gui_owl` 共用同一原生适配器，支持 GUI-Owl-1.5 的 2B／4B／8B Instruct 权重；默认仍为 [4B-Instruct](https://huggingface.co/mPLUG/GUI-Owl-1.5-4B-Instruct)。主机 GPU 推理、Android 执行动作，普通和接管模式共用现有运行器与30次总决策预算。它是专用 GUI 模型，不使用 Qwen 商业 API，也不需要商业密钥。
 
 ## 4B v3重测准备
 
-2026-09-30已在GPU1／8002启动4B，复用与8B相同的v3副本及Worker3／4；两份177任务计划和一次合成界面真实请求通过，正式批次未启动。旧8B闲置服务已停止，权重保留。副本补齐SDK与剪贴板缓存，旧8B实例61的环境失败需单列比较；主目录仍v2。请使用[本次完整启动命令](../guides/GUI_OWL_4B_V3_RETEST.md)，不要用下方旧4B默认GPU0示例覆盖当前配置。
+2026-09-30已在GPU1／8002启动4B，复用与8B相同的v3副本及Worker3／4；两份177任务计划和一次合成界面真实请求通过，正式批次未启动。旧8B闲置服务已停止，权重保留。副本补齐SDK与剪贴板缓存，旧8B实例61的环境失败需单列比较；当时主目录为v2，2026-10-01已合入v3。请使用[本次完整启动命令](../guides/GUI_OWL_4B_V3_RETEST.md)，不要用下方旧4B默认GPU0示例覆盖当前配置。
 
 ## 三种规模的一致性核对（2026-09-29）
 
-2B／4B／8B共用同一客户端和输出解析，v3的answer完成兼容同时适用于三者。新增4项跨规模回归通过，54次模拟HTTP请求验证共同输入／历史／采样与动作处理，0次新增真实模型调用。三份checkpoint的七个生成／图像／模板／分词文件逐字节一致；4B当前服务未启动，本轮只核对其历史服务配置，未做v3设备重测。v3仍在独立副本，主目录保持v2；不要混用旧4B成绩和新v3结果。统一参数、失败归因与完整GUI能力的比较边界见[三尺寸评测规范](GUI_OWL_SCALE_COMPARISON.md)。
+2B／4B／8B共用同一客户端和输出解析，v3的answer完成兼容同时适用于三者。新增4项跨规模回归通过，54次模拟HTTP请求验证共同输入／历史／采样与动作处理，0次新增真实模型调用。三份checkpoint的七个生成／图像／模板／分词文件逐字节一致；4B当前服务未启动，本轮只核对其历史服务配置，未做v3设备重测。当时v3在独立副本、主目录为v2；2026-10-01已合入，不要混用旧4B成绩和新v3结果。统一参数、失败归因与完整GUI能力的比较边界见[三尺寸评测规范](GUI_OWL_SCALE_COMPARISON.md)。
 
 ## v3真实设备重测（2026-09-29，独立副本）
 
 同一Clock97／Loop64各普通／接管、两尺寸共8次重测已结束，约7分32秒。8B四次全部成功，两次接管及恢复有效，四个原生answer都正常结束；2B一次成功（接管未触发）、两次原始评分失败、一次Clock准备失败。2B Clock普通遭遇父节点描述判据问题，原始分数保持；Loop普通20步耗尽。共63次模型回复、57次真实GUI动作，无API异常／无效动作。完成兼容已验证，不能视为全库性能评估。
 
-实际执行来自独立v3副本，正式目录仍为v2以保护后台Claude批次；Clock准备和判据另待修复。详见逐次结果与隔离审计（仅本地：`artifacts/gui-owl-answer-v3-device-retest-20260929T045438Z/REPORT.md`）。
+该历史执行来自独立v3副本，当时正式目录保留v2以保护后台Claude批次（2026-10-01已合入v3）；Clock准备和判据另待修复。详见逐次结果与隔离审计（仅本地：`artifacts/gui-owl-answer-v3-device-retest-20260929T045438Z/REPORT.md`）。
 
 ## 完成动作修复状态（2026-09-29）
 
-原生`answer`明确结束任务并输出回答，原先当作不支持动作属于适配遗漏。独立副本`../D-GARA-gui-owl-answer-20260929`已实现adapter v3：合法answer→done，text原样保存为reason，随后运行独立任务及恢复评分；不把文字声明直接算成功，不继续请求或点击。terminate(success/failure)保持，提示词／历史／采样／20步预算保持。102项离线测试通过，18条历史answer已离线验证映射，其余92条动作不变；当时仅离线验证；随后真实重测见上节。
+原生`answer`明确结束任务并输出回答，原先当作不支持动作属于适配遗漏。独立副本`../D-GARA-gui-owl-answer-20260929`已实现adapter v3：合法answer→done，text原样保存为reason，随后运行独立任务及恢复评分；不把文字声明直接算成功，不继续请求或点击。terminate(success/failure)保持，提示词／历史／采样／30步预算保持。102项离线测试通过，18条历史answer已离线验证映射，其余92条动作不变；当时仅离线验证；随后真实重测见上节。
 
-正式目录仍为v2；为保护正在运行的Claude冻结批次，修复待其结束后合并。下方历史实验原样保留。补丁、导入证明和测试见修复报告（仅本地：`artifacts/gui-owl-answer-compatibility-20260929/REPORT.md`）。
+2026-10-01已将上述v3适配器与完成动作、跨规模回归选择性合入正式目录；未覆盖其他模型的后续修复。下方历史实验原样保留。补丁、导入证明和测试见修复报告（仅本地：`artifacts/gui-owl-answer-compatibility-20260929/REPORT.md`）。
 
 ## 2B／8B 独立服务（2026-09-29）
 
 **两服务已完成部署与合成截图接口验收。** 两版本各两次合成截图推理（点击目标、带一条自身历史完成），随后双服务同时各一次推理均通过；50项离线回归、177实例／354次两模式离线计划检查通过。该部署阶段没有操作Android或产生正式任务成绩，详见部署报告（仅本地：`artifacts/gui-owl-2b8b-deployment-20260929/REPORT.md`）。新版本沿用现有 `mobile_use` 协议、截图／历史策略与决策预算，不修改正在运行的商业模型客户端，也不改 `.env` 的默认4B配置。
 
 以下本机路径以正式仓库根目录为起点；`../../local-models/` 是维护者本地资产，不随源码分发。其他机器应先按部署指南建立自己的模型服务，并使用实际路径。
+
+2026-10-01起，本机4B权重也统一位于 `../../local-models/gui-owl-1.5/4b/model/`，旧 `.runtime/models/GUI-Owl-1.5-4B-Instruct/` 保留兼容链接。中央启动入口 `bash ../../local-models/gui-owl-1.5/4b/start.sh` 复用已验收的4B v3本机服务配置（GPU1／8002、显存比例0.60），对应原 `.runtime/gui-owl-4b-v3/start-server.sh`；不改变通用启动脚本的默认资源设置。模型权重及服务运行环境无需重新下载。
 
 | 版本 | 官方固定 revision | 本机模型目录 | GPU／端口 | 服务 tmux |
 | --- | --- | --- | --- | --- |
@@ -87,7 +99,7 @@ GUI_OWL_VARIANT=2b GUI_OWL_MODEL_DIR=/your/models/gui-owl-2b \
 
 ## 4B 历史接入记录
 
-2026-09-27 原生协议兼容修复已更新为 **adapter v2**：默认直接使用公开任务说明，不再拼入服务器日期；合法 Action 描述中的 `<`／`>` 与JSON文本内的工具标签字面量可以解析。最近4张历史截图＋当前截图、较早Action摘要、坐标及20步预算保持不变。修复完成84项定向离线回归，尚未产生v2正式任务成绩。
+2026-09-27 原生协议兼容修复已更新为 **adapter v2**：默认直接使用公开任务说明，不再拼入服务器日期；合法 Action 描述中的 `<`／`>` 与JSON文本内的工具标签字面量可以解析。最近4张历史截图＋当前截图、较早Action摘要、坐标及30步预算保持不变。修复完成84项定向离线回归，尚未产生v2正式任务成绩。
 
 后续使用主目录的 `scripts/run_resumebench_batch.py --agent gui_owl`。2026-09-28 已将本机快捷入口 `.runtime/gui-owl/run-worker5.py` 从历史v1隔离副本转到同一正式入口，沿用Worker5和模型服务参数，包含原生协议及Maps入口修复；两模式 `--validate-only` 校验通过。旧隔离副本仍保留。模型服务与权重未变，服务在线时无需为客户端修复重启。
 
@@ -152,7 +164,7 @@ GUI_OWL_MAX_TOKENS=2048
 - 公开任务中的日期约定原样传递；不读取宿主机日期，也不额外引入私有设备状态。Calendar／Tasks已在公共goal中给出实验日期时，沿用该约定，避免快照日期与服务器日期冲突。
 - 原生坐标在0–1000范围内，映射到实际显示尺寸；1000端点对应最后一个像素。非法坐标、重复JSON键、非有限数、多工具调用和非法字段直接拒绝，不自动修复。
 - `click`、`long_press`、`swipe`、`type`、`system_button`、`open`、`wait`、`terminate` 映射为既有受校验动作。遵守等待／长按时长，`terminate(failure)` 明确判失败；`terminate(success)` 仍由独立判据验证任务是否完成。
-- `open` 使用公开 App 别名或 Android 包名，本地解析，不调用云端辅助模型。`key`、`answer`、`interact` 没有当前基准适用的动作语义，明确报无效；不自行添加原生协议未定义的拖拽工具。文本与按键遵守共享设备校验限制。
+- `open` 使用公开 App 别名或 Android 包名，本地解析，不调用云端辅助模型。`answer(text)` 映射为 `done`，回答保留为 `reason`，随后由独立任务／恢复判据评分；v4支持单个API31原生`key`；`interact`仍明确报无效；不自行添加原生协议未定义的拖拽工具。文本与按键遵守共享设备校验限制。
 - v2解析器读取Action前缀后解码一个完整JSON对象，再验证结束标签；JSON字符串里的 `<tool_call>`、`</tool_call>` 不再被误计为实际调用。多个真实调用、残缺JSON、重复键、非有限数与尾随说明仍判无效，不增加重试额度。
 - 适配器 descriptor 记录官方来源、提示词哈希、历史策略、生成设置、坐标映射和上游差异；新增 `date_source=public_goal_only_no_host_date`。服务资源设置另见 `gui-owl-service.json`。因此评估应报告具体适配器／服务配置，不能只用模型名推导完全相同的实验条件。
 
@@ -160,7 +172,7 @@ GUI_OWL_MAX_TOKENS=2048
 
 已对固定上游 `mobile_use/utils.py` 独立比对：原生prompt字节完全一致，0–11条历史的消息布局与8组尺寸的截图缩放均匹配，因此保持当前移动端原生协议。该提交的 `android_world_v3.5/android_world/agents/gui_owl.py` 同样直接使用goal、不注入宿主日期；本次只采用这一适合benchmark的日期策略，没有混用AndroidWorld的其他历史或坐标格式。
 
-离线测试覆盖日期冲突、显式公开日期的原生格式、合法标签文本、无效JSON及多调用拒绝、真实SDK的MockTransport序列化、接管历史和共享20步预算。测试：[兼容回归](../../../tests/agents/test_resumebench_gui_owl_compatibility.py)、[原有协议测试](../../../tests/agents/test_resumebench_gui_owl.py)。未运行真实模型任务；旧v1结果保留原样，不能直接作为v2成绩或推断修复带来的成功率增益。
+离线测试覆盖日期冲突、显式公开日期的原生格式、合法标签文本、无效JSON及多调用拒绝、真实SDK的MockTransport序列化、接管历史和共享30步预算。测试：[兼容回归](../../../tests/agents/test_resumebench_gui_owl_compatibility.py)、[原有协议测试](../../../tests/agents/test_resumebench_gui_owl.py)。未运行真实模型任务；旧v1结果保留原样，不能直接作为v2成绩或推断修复带来的成功率增益。
 
 ## 验证记录
 
@@ -177,5 +189,3 @@ GUI_OWL_MAX_TOKENS=2048
 三次共30次真实本地模型回复均被原生协议解析，无无效决策或API重试。完整初态模式各执行一次，未因失败重跑；入口诊断另列。由于完整接管运行没有到达入口，真实的接管前历史保留尚未由本次设备运行覆盖，已由离线历史隔离测试覆盖。时间为运行器区间，包含独立验证与接管，不含外部准备和模型加载。
 
 模型服务已在GPU0运行，启动时约21GB显存，`http://127.0.0.1:8002/v1`；GPU1已有PhoneBuddy服务保持独立。本机服务停止后可执行 `bash .runtime/gui-owl/start-local.sh`，该本机启动器优先选择合入后的原目录，否则使用隔离副本。服务正在运行时不需要重复启动。
-
-2026-09-27 状态更新：隔离副本完成的177实例 no_takeover 批次已结束，174例可评分、84例成功（48.3%）、3例不可评分；这是该次实际模型成绩，不是全实例工程验收全通过。历史结果目录为 `results/gui_owl_no_takeover_177tasks_20260926T125311_226879299/`。本轮主目录接入后43项适配器／CLI检查通过，并以一张公共合成图完成一次本地请求；没有启动新的正式任务批次。

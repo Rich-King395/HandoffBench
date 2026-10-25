@@ -2,10 +2,6 @@
 
 任务模板 `clock_delete_obsolete_alarm` 的首个实例为 **2008**。公开目标是删除已关闭、不重复、时间为 **7:30 AM**、标签为 **`ResumeBench old alarm`** 的旧闹钟，保留原有两个关闭且无标签的闹钟：8:30 AM 工作日、9:00 AM 周末。这是删除对象的独立任务模板，不是 Clock 2005 修改时间任务的参数变体。
 
-本任务已正式注册并完成真实设备标定、三次独立有效接管重放与真实 Qwen 两模式验收。普通模式 3 次决策、2 次 GUI 动作后成功；接管模式前缀 1 次决策、恢复 1 次决策，1 次 Agent GUI 动作加 1 次用户删除，接管 VALID、任务和恢复均成功。恢复阶段 Agent 获取新观察后主动结束。这些是本轮单次联调结果，不是成功率估计；原始结果见 P2 证据目录（本地归档：`artifacts/resumebench-p2-expansion-20260918T160642Z/clock-trials`）。
-
-配对审计（本地归档：`artifacts/resumebench-p2-expansion-20260918T160642Z/CLOCK_2008_PAIR_AUDIT.json`） 沿用 P1 审计脚本的方法，核对公开任务、模型、实际环境、初态与目标规则、共同源文件哈希、接管期间 Agent 事件和恢复前新观察。审计与原始运行证据一起保留，不将参考删除或独立重放记为 Agent 成绩。
-
 ## 任务专属接管
 
 | 项目 | 定义 |
@@ -64,11 +60,11 @@
 .runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario clock_2008_delete_obsolete_alarm --validate-only
 
-# 准备 baseline 后：无接管，最多 20 次决策。
+# 准备 baseline 后：无接管，最多 30 次决策。
 .runtime/appium-venv/bin/python main.py --task-id-space legacy --mode no_takeover \
   --start-id 2008 --end-id 2008 --max-decisions 20 --device emulator-5554
 
-# 再准备 baseline 后：接管，前缀与恢复合计最多 20 次决策。
+# 再准备 baseline 后：接管，前缀与恢复合计最多 30 次决策。
 .runtime/appium-venv/bin/python main.py --task-id-space legacy --mode takeover \
   --scenario clock_2008_delete_obsolete_alarm --max-decisions 20 --prefix-max-decisions 20 \
   --resume-max-decisions 20 --device emulator-5554

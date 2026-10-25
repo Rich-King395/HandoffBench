@@ -4,10 +4,6 @@
 
 设计时配置为 **16 App／54模板／102实例／106场景**，48条参数记录，最大task ID为2101。当前四项注册后为 **18 App／58模板／106实例／110场景**，参数记录仍48条；每轮普通106＋接管110＝216次trial，`--scenario-policy first`为212次。当前快照分catalog-v5（66）、online-v3（16）、browser-podcast-v5（16）、reading-translation-v1（4）、habit-weather-v1-cold（4）五组。新 habit-weather-v1-cold.json（本地归档：`.runtime/environment-baselines/habit-weather-v1-cold.json`） 只准入2102–2105，绑定5558／Appium4727，已完成3次完整恢复与本批设备工程验收；这些注册计数不表示全库验收或模型成绩。
 
-当前验收证据：单批20条结果（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/acceptance-v3/summary.json`）、工程独立审计（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/final-audit-acceptance-v3.json`）、4项冷启动独立审计（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/COLD_PERSISTENCE_AUDIT.json`）。正式运行命令见 [种子指南的命令行实验](LOOP_BREEZY_SEEDS.md#命令行实验)，使用2102–2105、5558／4727与共享20步预算。以下保留原始设计和当时尚待验证的说明，不能据其中“待标定”文字判断当前进度。
-
-原设计依据：[安装指南](LOOP_BREEZY_SETUP.md)、实机记录（本地归档：`artifacts/resumebench-loop-breezy-setup-20260923/REPORT.md`）、[接管规范（当前五类）](TAKEOVER_TYPES.md)及[分层验收](TASK_ACCEPTANCE.md)。制定方案时仅已在5558验证Loop 2.3.1、Breezy 6.2.2的部分基础功能，尚未完成四项任务标定及验收。
-
 ## 首批四项
 
 | 候选 | 公开目标 | 固定入口与用户接管 | Agent 恢复要求 | 接管类型 |
@@ -64,7 +60,7 @@
 
 沿用 Appium UiAutomator2 按控件定位的声明式流程，一场景一次、固定入口，无随机页面切入。接管期间 Agent 无截图、无决策、无控制；交还后使用新观察，自身历史保留，不注入用户操作、场景类型或私有评分数据。入口未触发如实记 `NOT_TRIGGERED`，不强迫模型走参考路线。
 
-已核对 [core/runner.py](../../core/runner.py)：有剩余总预算时，入口检查在下一次决策及 pending done 终检之前；B2 因此可在单位刚改对后注入回退，随后清除 pending done。第20次决策后不再追加接管或第21次决策。运行器没有统一的“至少一次GUI动作”门槛，正式初态必须与入口不匹配；独立重放可以使用合法入口 checkpoint，但不能将其作为普通实验初态。
+已核对 [core/runner.py](../../core/runner.py)：有剩余总预算时，入口检查在下一次决策及 pending done 终检之前；B2 因此可在单位刚改对后注入回退，随后清除 pending done。第30次决策后不再追加接管或第21次决策。运行器没有统一的“至少一次GUI动作”门槛，正式初态必须与入口不匹配；独立重放可以使用合法入口 checkpoint，但不能将其作为普通实验初态。
 
 评分只读取必要的业务状态；先核实真实存储结构或完整可复核的只读导出，不凭空猜表名。正式终检不得为了取证强停 App、操作页面或写入目标数据；冷启动持久性另做工程检查。缺证据返回 error，不能把读取失败当作目标 false 或对象已删除。
 

@@ -270,6 +270,9 @@ def app_dark_mode(snapshot):
 def fixture_valid(snapshot, task_id, *, checkpoint=False):
     spec = contract(task_id)
     tables = validate_breezy_snapshot(snapshot)
+    if spec.get('source_task_id') == 2104:
+        from resumebench.evaluation.apps.breezy_takeover import city_fixture_valid
+        return city_fixture_valid(snapshot, spec, checkpoint=checkpoint)
     london = [row for row in tables['locations'] if matches_city(row, LONDON)]
     paris = [row for row in tables['locations'] if matches_city(row, PARIS)]
     if 'source_task_id' in spec:
@@ -420,7 +423,10 @@ def evaluate_breezy(rule, state):
         if initial['task_id'] != task_id or not (fixture_valid(initial, task_id)
                 or fixture_valid(initial, task_id, checkpoint=True)):
             raise BreezyEvidenceError('invalid_breezy_initial_binding')
-        if 'source_task_id' in contract(task_id):
+        if contract(task_id).get('source_task_id') == 2104:
+            from resumebench.evaluation.apps.breezy_takeover import evaluate_city
+            conditions = evaluate_city(snapshot, initial, contract(task_id), kind, state)
+        elif 'source_task_id' in contract(task_id):
             conditions = evaluate_instance(snapshot, initial, task_id, kind)
         elif task_id in (2112, 2113):
             conditions = evaluate_round2(snapshot, initial, task_id, kind)

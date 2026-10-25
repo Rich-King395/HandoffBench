@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "task_id": 2216,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "0_return_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.android.chrome:id/menu_button"
+        }
+      }
+    },
+    {
+      "name": "1_return_bookmarks",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "text": "Bookmarks"
+        }
+      }
+    },
+    {
+      "name": "2_open_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "resource-id": "com.android.chrome:id/menu_button"
+        }
+      }
+    },
+    {
+      "name": "3_open_bookmarks",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "text": "Bookmarks"
+        }
+      }
+    },
+    {
+      "name": "4_target_options",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "content-desc": "ResumeBench Study Draft Options"
+        }
+      }
+    },
+    {
+      "name": "5_edit_name",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "text": "Edit"
+        }
+      }
+    },
+    {
+      "name": "6_select_name_word",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 1000
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "class": "android.widget.EditText",
+          "text": "ResumeBench Study Draft"
+        }
+      }
+    },
+    {
+      "name": "7_selection_options",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "resource-id": "android:id/overflow",
+          "content-desc": "More options"
+        }
+      }
+    },
+    {
+      "name": "8_select_whole_name",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "resource-id": "android:id/floating_toolbar_menu_item_text",
+          "text": "Select all"
+        }
+      }
+    },
+    {
+      "name": "9_type_new_name",
+      "action": {
+        "action": "text",
+        "input_text": "ResumeBench Study Notes"
+      }
+    },
+    {
+      "name": "10_commit_name",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 4
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "content-desc": "Navigate up"
+        }
+      }
+    },
+    {
+      "name": "11_verify_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.chrome:id/title",
+              "text": "ResumeBench Study Notes"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.chrome:id/title",
+              "text": "ResumeBench Study Draft"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.chrome:id/title",
+              "text": "ResumeBench User Reading 2216"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "description": "Public GUI engineering reference; no models or private observations inform decisions.",
+  "include_system_windows": true,
+  "scenario_id": "chrome_2216_additional_title"
+}

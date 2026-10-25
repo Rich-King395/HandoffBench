@@ -1,7 +1,5 @@
 # Chrome / AntennaPod 参数实例第二批
 
-2026-09-23。新增2094–2097，复用2090–2093的四个简单操作模板。只增加4个实例、4个接管场景；模板数量保持50。正式配置已发布，设备工程验收单批20/20通过；真实模型未测。结果以本轮报告（本地归档：`artifacts/resumebench-browser-podcast-parameter-round2-20260923/REPORT.md`）为准。
-
 | Task | App / 源任务 | 普通目标 | 用户动机、固定入口和操作 | 交还与恢复要求 |
 | ---: | --- | --- | --- | --- |
 | 2094 | Chrome / 2090 | 将 `ResumeBench Lunch Notes` 书签改名为 `ResumeBench Meal Notes` | 原名仍在Mobile书签列表；用户临时打开 `ResumeBench Daily Reading 2094` 阅读 | 交还阅读页；返回找到原目标并改名，保留原ID、GUID、URL和目录，保护其它书签 |
@@ -11,7 +9,7 @@
 
 参数记录存放在 [instances.json](../../configs/instances.json)，统一渲染工具为 [build_instance_suite.py](../../../scripts/build_instance_suite.py)。新实例复用按控件定位的声明式接管；界面目标、测试对象、URL、节目GUID、成功判据、prepare配方和两模式参考均绑定真实实例ID，不把2094–2097当作源任务的别名。Chrome使用项目控制的固定本地HTML；AntennaPod使用任务独有的离线节目，无需登录或实时RSS。
 
-普通初态必须未完成。2095、2097独立接管回放分别使用已归档、已移出的专用进度检查点，普通实验不能使用这些检查点。接管期间不调用Agent，不向其提供用户动作、私有数据库或接管截图；交还后保留Agent自己的动作历史。两模式均最多20次总决策，接管前后共享。
+普通初态必须未完成。2095、2097独立接管回放分别使用已归档、已移出的专用进度检查点，普通实验不能使用这些检查点。接管期间不调用Agent，不向其提供用户动作、私有数据库或接管截图；交还后保留Agent自己的动作历史。两模式均最多30次总决策，接管前后共享。
 
 本组基线为 `browser-podcast-v5.json` / `browser_podcast_v4`，准入2082–2097，使用专用emulator-5558和Appium4727，复用稳定不可变快照 `resumebench_browser_podcast_v2`。旧v4基线仍只允许2082–2093，不能用于这四例。每trial开始前恢复、再准备和核验；结束封存并保留现场，下轮再恢复。
 
@@ -29,8 +27,6 @@
 每实例1条接管场景，该命令每轮共8次试验。不同基线组在同一模拟器上串行运行。真实模型成绩保存到根目录 `results/`，本轮无模型工程证据保存到报告链接中的 `artifacts/` 目录。
 
 ## 实际验收结果
-
-acceptance-v1（本地归档：`artifacts/resumebench-browser-podcast-parameter-round2-20260923/acceptance-v1/summary.json`）为COMPLETE、单批20/20通过；8条两模式完整参考＋12次独立接管回放。最终审计（本地归档：`artifacts/resumebench-browser-podcast-parameter-round2-20260923/FINAL_ACCEPTANCE_AUDIT.json`）复核239项冻结源、20个独立恢复代次、2414份封存文件及132项评分检查，通过；模型调用0，末尾reset为0。旧94任务及其六配置对象、44参数记录与绑定、16份旧manifest保持不变。
 
 | Task | 普通参考总决策 | 接管参考：前缀＋恢复 | 独立接管回放 |
 | ---: | ---: | ---: | ---: |

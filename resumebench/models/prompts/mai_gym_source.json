@@ -1,0 +1,38 @@
+{
+  "model": "Tongyi-MAI/MAI-Gym-9B",
+  "model_revision": "176656ae6a034a0ebf57e8fa67e73015b6e2d98a",
+  "upstream_repo": "https://github.com/Tongyi-MAI/MAI-Gym",
+  "upstream_commit": "dc279a3735f0d59f9b9b9806f1fc8cd99c28e6f9",
+  "prompt_file": "mai_gym_mobile_use_windows_wise_system.j2",
+  "prompt_sha256": "42f6199d3d069fe66efa001812ed6f08f27eaca39725beda254619da79499085",
+  "history_profile": "windows_wise",
+  "window_size": 10,
+  "overlap": 2,
+  "observation": "original_png",
+  "image_processing": "checkpoint_processor",
+  "coordinate_mapping": "min(int(float(c) / 999 * axis_size), axis_size - 1)",
+  "sampling_profile": "explicit_experiment_temperature_0_top_p_1_not_claimed_official_evaluation_defaults",
+  "native_protocol": "think_and_mobile_use_json_action_type",
+  "native_schema_extension": false,
+  "formal_readiness": "registered_native_service_validated_input_drag_full_suite_pending",
+  "upstream_differences": [
+    "max_parse_retries_0_instead_of_3",
+    "sdk_max_retries_0",
+    "invalid_format_one_counted_decision_instead_of_hidden_retries_and_forced_failure",
+    "strict_one_mobile_use_call_and_finite_bounded_arguments",
+    "exact_999_edge_clamp",
+    "public_18_benchmark_app_list",
+    "host_Appium_append_text_no_clear_or_implicit_Enter",
+    "host_continuous_drag_600ms_hold_600ms_move",
+    "host_wait_default_1_second",
+    "ask_user_stops_requires_user_input_without_fabricated_answer"
+  ],
+  "preserved_parser_quirks": [
+    "menu_maps_to_home",
+    "terminate_with_non_null_answer_maps_to_answer_before_status"
+  ],
+  "verification_limits": [
+    "Official public agent files do not specify the complete device execution backend.",
+    "Cannot claim official input/gesture timing equivalence before real-device validation."
+  ]
+}

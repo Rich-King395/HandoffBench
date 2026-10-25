@@ -99,7 +99,7 @@ class EnvironmentBatchTests(unittest.TestCase):
             self.assertEqual(trial["environment"]["verification_level"], "light")
             self.assertEqual(trial["stages"]["prepare"]["manifest_binding"], "fresh_environment_generation")
             self.assertIn("--initialize", trial["stages"]["prepare"]["argv"])
-            self.assertEqual(trial["budgets"]["task"], 20)
+            self.assertEqual(trial["budgets"]["task"], 30)
         self.assertFalse((self.root / "batch").exists())
 
     def test_rejects_other_tasks_and_stale_manifest_map_offline(self):
@@ -123,7 +123,7 @@ class EnvironmentBatchTests(unittest.TestCase):
             self.assertNotIn("cleanup", trial["stages"])
             self.assertEqual(trial["stages"]["prepare"]["manifest_binding"], "fresh_environment_generation")
             self.assertIn("--initialize", trial["stages"]["prepare"]["argv"])
-            self.assertEqual(trial["budgets"]["task"], 20)
+            self.assertEqual(trial["budgets"]["task"], 30)
         self.assertFalse((self.root / "batch").exists())
 
     def test_catalog_v2_rejects_new_instances_and_expanded_all(self):
@@ -159,7 +159,7 @@ class EnvironmentBatchTests(unittest.TestCase):
             self.assertEqual(set(trial["stages"]), {"prepare", "run", "environment_restore_before"})
             self.assertEqual(trial["stages"]["prepare"]["manifest_binding"], "fresh_environment_generation")
             self.assertIn("--initialize", trial["stages"]["prepare"]["argv"])
-            self.assertEqual(trial["budgets"]["task"], 20)
+            self.assertEqual(trial["budgets"]["task"], 30)
         self.assertFalse((self.root / "batch").exists())
 
     def test_catalog_v3_rejects_second_batch_and_expanded_all(self):
@@ -197,7 +197,7 @@ class EnvironmentBatchTests(unittest.TestCase):
             self.assertEqual(set(trial["stages"]), {"prepare", "run", "environment_restore_before"})
             self.assertEqual(trial["stages"]["prepare"]["manifest_binding"], "fresh_environment_generation")
             self.assertIn("--initialize", trial["stages"]["prepare"]["argv"])
-            self.assertEqual(trial["budgets"]["task"], 20)
+            self.assertEqual(trial["budgets"]["task"], 30)
         self.assertFalse((self.root / "batch").exists())
 
     def test_catalog_v1_keeps_its_original_28_tasks_and_rejects_expanded_all(self):
@@ -272,7 +272,7 @@ class EnvironmentBatchTests(unittest.TestCase):
         self.assertEqual(len(manager.seals), 4)
         for item in summary["trials"]:
             self.assertEqual(item["status"], "COMPLETE")
-            self.assertEqual(item["run"]["budgets"]["task"], 20)
+            self.assertEqual(item["run"]["budgets"]["task"], 30)
             self.assertNotIn("cleanup", item["stages"])
             self.assertNotIn("environment_reset", item["stages"])
             self.assertTrue(item["environment"]["restore_deferred"])

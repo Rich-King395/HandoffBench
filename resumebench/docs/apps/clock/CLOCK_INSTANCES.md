@@ -34,10 +34,4 @@
 
 代码、Clock 的 8 个参数实例公共参考计划及实例离线回归已实现。离线测试明确标记合成的新时间／标签界面，覆盖初态不能通过终态、跨实例拒绝和固定 2001 创建路径隔离。
 
-2026-09-21 本轮核对：2034、2035 在专用 `emulator-5556` 上分别完成普通／接管参考和三次独立接管重放，共 4 条参考、6 次重放通过。参考实测决策数各为 3／2；原始记录见 remaining-v1/summary.json（本地归档：`artifacts/resumebench-first-instance-implementation-20260921/remaining-v1/summary.json`）。初态反例审计（本地归档：`artifacts/resumebench-first-instance-implementation-20260921/initial-goal-audit.json`）从已封存普通运行重新加载初态和冻结检查，确认两例初态检查为 true、目标检查为 false。
-
-第一批 **12 个新实例的 60 条设备验收已全部通过**，含每实例两模式参考与三次独立重放；最终封存审计（本地归档：`artifacts/resumebench-first-instance-implementation-20260921/audit-history/acceptance-audit-20260921T055124_984813Z.json`）核对 60 条记录、60 个独立恢复代次，无 pending 或审计问题。完整初态反例审计（本地归档：`artifacts/resumebench-first-instance-implementation-20260921/initial-goal-audit-20260921T054810_124908Z.json`）也已覆盖 12／12，全部 initial=true、goal=false。两例当前已正式注册且工程验收通过；发布状态以 [CAPABILITIES.md](../../../../CAPABILITIES.md) 为准。本轮没有两例的真实 GUI Agent 成绩。
-
-2026-09-22 追加 2070、2071：沿用现有准备器和渲染器，没有为参数变化复制准备脚本或新增动作类型。参数资料见本轮记录（本地归档：`artifacts/resumebench-local-instances-20260922/clock-contacts-records.json`）；2070、2071 各自两模式参考与三次独立接管重放通过，计4参考＋6重放，包含于本轮acceptance-v1单批60/60（本地归档：`artifacts/resumebench-local-instances-20260922/acceptance-v1/summary.json`）。原始试验均从catalog-v5快照恢复后重新准备，未继承2034、2035成绩。真实 GUI Agent 未测试，模型调用0。 本轮最终独立审计（本地归档：`artifacts/resumebench-local-instances-20260922/audit-acceptance-v1-final.json`）已通过。
-
 公共参考计划位于 [reference/](../../../../scripts/clock/reference/)，正常／接管各四个。它们只从公共 UI 定位后发送标准 Agent 动作，不在参考执行中直接操作数据库。

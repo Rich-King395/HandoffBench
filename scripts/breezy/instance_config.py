@@ -58,6 +58,10 @@ def build(base, records):
         if tid in seen:
             raise ValueError('duplicate_breezy_instance')
         seen.add(tid)
+        if source == 2104:
+            from scripts.breezy.city_config import add_city_instance
+            add_city_instance(result, base, record)
+            continue
         old, prefix = f'breezy_{source}_', f'breezy_{tid}_'
         render = lambda item: _rebind(item, record)
         task = render(next(row for row in base['tasks']['tasks'] if row['id'] == source))
@@ -134,6 +138,9 @@ def fragment_from_records(records):
 
 def reference_plan_from_record(record, mode):
     validate_record(record)
+    if record['source_task_id'] == 2104:
+        from scripts.breezy.city_config import city_reference
+        return city_reference(record, mode)
     result = _rebind(reference(record['source_task_id'], mode), record, inverse_labels=True)
     result['description'] = 'Public GUI parameter-instance engineering reference; zero model calls, not model performance.'
     for step in result['steps']:

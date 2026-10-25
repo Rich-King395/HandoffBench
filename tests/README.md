@@ -29,8 +29,6 @@ python -m unittest tests.core.test_resumebench_replay_checkpoint
 
 测试资源通过 [paths.py](paths.py) 定位，不依赖本机绝对路径。含测试的新增子目录必须包含 `__init__.py` 包标记，确保标准 `unittest discover` 能递归发现；新增或调整目录后应核对 discovery 的用例 ID 与数量。新增离线用例应把所需最小输入放入维护的 fixtures，保留来源和 SHA-256；不要从 `artifacts/`、`LOGFINAL/` 或 `.runtime/` 读取测试数据。运行时生成的收据、截图占位文件和模拟可执行文件应写入测试临时目录。
 
-历史验收记录保留在维护者的本地归档中，不作为干净 clone 的依赖；旧版测试说明存于本地归档 `artifacts/resumebench-release-prep-20260924/before/tests/README.md`。当前 App 与任务能力见 [CAPABILITIES.md](../CAPABILITIES.md)。
-
 目录精简后，部分已退役任务的参数仍作为显式离线输入保留，用于验证布局差异、对象身份和保护项；这些fixtures不注册任务或授权设备运行。活跃目录与退役命令的边界由`tests/core/test_resumebench_pruned_catalog.py`及编号测试单独验证。
 
 OpenAI / Claude 接口测试：`python -m unittest tests.agents.test_resumebench_cloud_transport tests.agents.test_resumebench_cloud_agents tests.cli.test_resumebench_cloud_cli`。全部使用模拟HTTP响应与公开合成图片，不需要密钥或外部网络；覆盖请求协议、连接重试总时限、坐标转换、观察隔离、两模式CLI分派及源码冻结。

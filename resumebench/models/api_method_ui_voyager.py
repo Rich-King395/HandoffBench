@@ -154,15 +154,18 @@ def _prompt(task_goal, history):
 
 
 def request_action(image_path, task_goal, screen_width, screen_height, *,
-                   configuration: UIVoyagerConfiguration, history=None) -> str | None:
+                   configuration: UIVoyagerConfiguration, history=None,
+                   response_format_extension="") -> str | None:
     """Send the original PNG once, without server-side JSON constraints/retries."""
     image_data = base64.b64encode(Path(image_path).read_bytes()).decode("ascii")
     # Upstream inserts the image at this marker, before its closing request.
     # Only replace our final marker: a literal <image> in the user's goal or
     # own action history must remain text and never select a different image.
     prompt_prefix, _, prompt_suffix = _prompt(task_goal, history).rpartition("<image>")
+    if not isinstance(response_format_extension, str):
+        raise TypeError("response_format_extension must be text")
     messages = [
-        {"role": "system", "content": runtime_system_prompt()},
+        {"role": "system", "content": runtime_system_prompt() + response_format_extension},
         {"role": "user", "content": [
             {"type": "text", "text": prompt_prefix},
             {"type": "image_url", "image_url": {"url": "data:image/png;base64," + image_data}},

@@ -1,7 +1,5 @@
 # Markor 与 Fossify File Manager：任务、准备与运行
 
-原四项任务已登记到 ResumeBench 的任务库，分别覆盖新建笔记、追加既有笔记、移动文件和重命名文件。2013、2014 各有一个回退接管，连同原四场景共 **4 个任务、6 个场景**；当前全项目统计见 [CAPABILITIES.md](../../../../CAPABILITIES.md)。普通模式与接管模式使用相同的公开目标、初始数据和最多 20 次 Agent 决策。原四场景设备回放、真实模型结果及失败记录见 原验收报告（本地归档：`artifacts/resumebench-markor-files-20260919/REPORT.md`），新增回退场景另行验收，不能继承原场景的成功成绩。
-
 ## 第五批创建笔记参数实例：2187–2188
 
 2026-09-25：两例已注册，复用2012创建笔记模板和2150／2151的成熟路径。`catalog-v13`公共环境晋级已通过，本组两模式完整参考设备工程验收4/4通过，2次接管均VALID且恢复成功，真实模型未测，见[第五批指南](../../guides/TAKEOVER_BALANCE_BATCH5.md)。
@@ -40,11 +38,9 @@
 
 正式参数来自 [instances.json](../../../configs/instances.json)。共享准备命令为 `scripts/markor/prepare.py --task-id 2038` 和 `scripts/filemanager/prepare.py --task-id 2040`；第二个实例替换 ID 即可。其余设备、`--state`、`--tasks-config`、所有权 manifest 参数与旧 wrapper 一致。源任务 wrapper 继续使用原合同；新实例不冒充旧 ID。快照路径下每次开始前恢复并重新准备，试验后保留现场；手动 reset/clean 仍要求本实例原始 manifest 和明确的 `--reset-owned-files`。
 
-无模型参考 JSON 位于 [Markor reference](../../../../scripts/markor/reference) 和 [File Manager reference](../../../../scripts/filemanager/reference)，由各目录的 `reference_plan.py` 从参数生成。参考代理只使用公开 XML 定位并通过普通 Agent 动作执行，适用同一 20 步预算，不读取私有文件内容。设备参考实测决策数为 Markor 普通 5／接管 6、文件管理普通 8／接管 2；不作为真实模型步数。Markor 输入后校验完整可见正文、显式 Save 可用后保存并确认不可用；最终是否落盘仍由独立文件评分判定。文件管理使用系统 Select all 替换 basename，参考运行需启用计划声明的 `include_system_windows`。
+无模型参考 JSON 位于 [Markor reference](../../../../scripts/markor/reference) 和 [File Manager reference](../../../../scripts/filemanager/reference)，由各目录的 `reference_plan.py` 从参数生成。参考代理只使用公开 XML 定位并通过普通 Agent 动作执行，适用同一 30 步预算，不读取私有文件内容。设备参考实测决策数为 Markor 普通 5／接管 6、文件管理普通 8／接管 2；不作为真实模型步数。Markor 输入后校验完整可见正文、显式 Save 可用后保存并确认不可用；最终是否落盘仍由独立文件评分判定。文件管理使用系统 Select all 替换 basename，参考运行需启用计划声明的 `include_system_windows`。
 
 参考路径可以通过 `scripts/run_resumebench_reference.py --plan <JSON> --tasks-config resumebench/configs/tasks.json --validate-only` 离线核对。实际设备执行使用已发布配置、已分配的设备和配套恢复流程；只验证 JSON 不代表设备已通过。
-
-2038–2041 已在专用 `emulator-5556` 上各完成两模式参考和三次独立接管重放，共 8 条参考、12 次重放通过；remaining-v1/summary.json（本地归档：`artifacts/resumebench-first-instance-implementation-20260921/remaining-v1/summary.json`）保存逐条工程记录。第一批 12 实例全部 60／60 条设备验收通过，最终封存审计（本地归档：`artifacts/resumebench-first-instance-implementation-20260921/audit-history/acceptance-audit-20260921T055124_984813Z.json`）确认记录与独立恢复代次完整、无 pending 或问题；完整初态反例审计（本地归档：`artifacts/resumebench-first-instance-implementation-20260921/initial-goal-audit-20260921T054810_124908Z.json`）确认 12／12 实例 initial=true、goal=false。正式配置已经发布，版本和摘要见 publication.json（本地归档：`artifacts/resumebench-first-instance-implementation-20260921/publication.json`）。本轮没有四个实例的真实 GUI Agent 成绩。
 
 ## 任务与用户接管
 
@@ -79,8 +75,6 @@
 独立重放入口分别由 [prepare_markor_2013_rollback.py](../../../../scripts/markor/prepare_markor_2013_rollback.py) 和 [prepare_filemanager_2014_rollback.py](../../../../scripts/filemanager/prepare_filemanager_2014_rollback.py) 通过 GUI 构造，仍绑定原始文件 manifest。文件管理的已归档中途状态只允许用于无模型 `--replay-takeover` 的显式检查点，不能替换真实 Agent 初态。正常及真实接管模式始终使用本页原 baseline。完整命令、证据边界和验收计划见 [ROLLBACK_SCENARIOS.md](../../guides/ROLLBACK_SCENARIOS.md)；下方通用命令仍以原四场景为示例。
 
 ## 固定环境与控件定位
-
-原任务的初次标定设备为 `emulator-5554`，本批参数实例使用恢复专用 `emulator-5556`；环境均为 Android API 31、英文 `en-US`、1080×2400、420 dpi、竖屏。Markor 使用 `net.gsantner.markor` **2.10.9 / versionCode 146**；Fossify File Manager 使用 `org.fossify.filemanager` **1.6.1 / versionCode 13**。APK 来源和校验值见 APK_SOURCES.json（本地归档：`artifacts/resumebench-markor-files-20260919/APK_SOURCES.json`）。两款 App 的“管理所有文件”权限属于已准备的设备环境。准备工具不安装 App、不授予权限、不清空 App 数据，也不修改这些环境要求。
 
 运行需要现有 Appium UiAutomator2 服务，默认地址为 `http://127.0.0.1:4723`。下方命令使用项目内同时具备 Agent 和 Appium 依赖的 Python 环境；如使用其他 Python，请先安装该环境需要的依赖，避免把终端中激活的两个虚拟环境误当作一个。
 
@@ -127,15 +121,6 @@ esac
 
 **当前 `emulator-5554` 已由本轮 seed 创建过四项目录**，应继续使用其原始 manifest，不再为同一批文件伪造新归属：
 
-```bash
-rb_manifest="artifacts/resumebench-markor-files-20260919/file-fixtures/$rb_task_id/seed/file_fixture_manifest.json"
-"$rb_python" "$rb_prepare" \
-  --device emulator-5554 --adb "$rb_adb" \
-  --state baseline --reset-owned-files \
-  --fixture-manifest "$rb_manifest" \
-  --output-dir "artifacts/file-apps-prepare/$rb_task_id"
-```
-
 对于自己首次创建的数据，把 `rb_manifest` 改为那次准备输出的真实 manifest 路径。不要把其他设备或其他数据来源的记录当成本次文件的归属依据。每次准备生成独立结果目录，检查终端的 `passed: true` 后再开始测试。`result.json` 保存操作、检查、文件证据和 Appium 会话清理结果。
 
 复位仅处理配方明确允许、且由 manifest 约束的任务路径。它会把这些路径恢复为初态，因此应先保留上次运行的评分和故障证据，再显式复位。若 Agent 创建了未声明的额外文件，准备器会拒绝自动删除；先审阅失败记录并确定其归属，不要清空整个共享存储或应用数据。
@@ -167,7 +152,7 @@ rb_manifest="artifacts/resumebench-markor-files-20260919/file-fixtures/$rb_task_
   --scenario "$rb_scenario" --max-decisions 20
 ```
 
-每次运行前都应核对准备结果，不能直接把普通模式留下的成功页面当作接管模式初态。接管前缀和恢复共享 20 次总决策，接管后不补满额度；`done` 也属于一次决策。Agent 必须在额度内主动结束且目标验证为真才算成功。20 次内没有完成并结束即失败。未到达固定入口的接管试验记录为 `NOT_TRIGGERED`，不冒充恢复成功。
+每次运行前都应核对准备结果，不能直接把普通模式留下的成功页面当作接管模式初态。接管前缀和恢复共享 30 次总决策，接管后不补满额度；`done` 也属于一次决策。Agent 必须在额度内主动结束且目标验证为真才算成功。20 次内没有完成并结束即失败。未到达固定入口的接管试验记录为 `NOT_TRIGGERED`，不冒充恢复成功。
 
 文件选择需要长按。Qwen 和 DeepSeek 的当前 ResumeBench 动作协议已明确列出 `long_press`，两模式能力相同；UI-Voyager 使用其原生动作适配。
 
@@ -189,7 +174,7 @@ rb_manifest="artifacts/resumebench-markor-files-20260919/file-fixtures/$rb_task_
   --scenario "$rb_scenario" --replay-takeover
 ```
 
-回放结果 `VALID` 证明本次接管按既定 UI 契约执行，不能单独证明 Agent 能恢复，也不能替代独立持久化文件检查。以入口为起点的诊断和以 baseline 为起点的完整试验分别报告。正式评测日志默认写入根目录 `results/`，按模型、模式、任务数和时间命名；布局见 [results 说明](../../../../results/README.md)。
+回放结果 `VALID` 证明本次接管按既定 UI 契约执行，不能单独证明 Agent 能恢复，也不能替代独立持久化文件检查。以入口为起点的诊断和以 baseline 为起点的完整试验分别报告。正式评测日志默认写入根目录 `results/`，按模型、模式、任务数和时间命名；布局见 [results 说明](../../guides/BATCH.md)。
 
 本页提供逐任务 CLI；四项新任务的配方尚未登记到通用批测工具，不能据此声称通用 batch 已支持它们。当前轮次专用验收记录与操作以报告为准。
 
@@ -222,5 +207,3 @@ rb_manifest="artifacts/resumebench-markor-files-20260919/file-fixtures/$rb_task_
 未满足目标的完整证据返回 `false`；证据无法可靠取得返回 `error`，并与 Agent 未完成、设备错误、接管无效分别保留。准备器的归属检查和评分器的目标检查职责不同：初态准备可以写入合成数据，但正式评分只读，不能把准备器用作 Agent 运行过程中的额外工具或成功修复器。
 
 ## 新回退场景本轮实测
-
-新增的2013/2014回退场景各三次无模型重放通过。真实Qwen中，Markor普通模式6步成功，Undo接管后3+4=7步恢复成功；首次交还先执行了一次保存原文的多余动作，随后才重新追加。File Manager普通9步、接管模式7步均完成任务，但接管模式批量移动绕过入口，NOT_TRIGGERED、恢复成绩null；picker记忆的起始目录不同解释了两步差异，不能归为接管改善。当前baseline尚未归一化该隐式记忆，严格成本对照需要额外控制。详见本轮报告（本地归档：`artifacts/resumebench-rollback-20260919/REPORT.md`）及文件管理轨迹审计（本地归档：`artifacts/resumebench-rollback-20260919/audit-filemanager-agent-pair.md`）。

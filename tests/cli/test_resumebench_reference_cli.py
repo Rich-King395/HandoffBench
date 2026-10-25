@@ -20,7 +20,8 @@ ROOT = PROJECT_ROOT
 
 
 class ReferenceCliTests(unittest.TestCase):
-    def validate(self, *, task_id=2016, current_task_id=2016, include_system_windows=False):
+    def validate(self, *, task_id=2016, current_task_id=2016, include_system_windows=False,
+                 max_decisions=None, reference_decisions=1):
         with tempfile.TemporaryDirectory() as directory:
             directory = Path(directory)
             current_task = task("android_tasks")
@@ -31,7 +32,8 @@ class ReferenceCliTests(unittest.TestCase):
             (directory / "tasks.json").write_text(json.dumps({"version": 1, "checks_file": "checks.json", "tasks": [current_task]}))
             (directory / "plan.json").write_text(json.dumps({"version": 1, "task_id": task_id, "mode": "no_takeover",
                 "include_system_windows": include_system_windows,
-                "steps": [{"name": "finish", "action": {"action": "done"}}]}))
+                "steps": [{"name": str(i), "action": {"action": "wait"}} for i in range(reference_decisions - 1)]
+                         + [{"name": "finish", "action": {"action": "done"}}]}))
             original_import = builtins.__import__
             forbidden = ("appium", "openai", "dashscope", "resumebench.devices.appium", "resumebench.agents.qwen",
                          "resumebench.agents.deepseek", "resumebench.agents.ui_voyager", "resumebench.models")
@@ -50,7 +52,8 @@ class ReferenceCliTests(unittest.TestCase):
                 module = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(module)
                 code = module.main(["--plan", str(directory / "plan.json"), "--tasks-config", str(directory / "tasks.json"),
-                                    "--output-dir", str(directory / "uncreated"), "--validate-only"])
+                                    "--output-dir", str(directory / "uncreated"), "--validate-only",
+                                    *(["--max-decisions", str(max_decisions)] if max_decisions is not None else [])])
             process.assert_not_called()
             network.assert_not_called()
             self.assertFalse((directory / "uncreated").exists())
@@ -61,12 +64,22 @@ class ReferenceCliTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(result["scope"], "reference_validation_not_model_evaluation")
         self.assertEqual(result["model_calls"], 0)
+        self.assertEqual(result["max_decisions"], 30)
         self.assertEqual(result["reference_decisions"], 1)
         self.assertEqual(result["configuration"], "valid")
         self.assertEqual(result["task_id"], 2016)
         self.assertEqual(result["instance_id"], instance_id(2016))
         self.assertEqual(result["numbering_version"], NUMBERING_VERSION)
         self.assertEqual(result["observation_profile"], "public_ui_active_window")
+
+    def test_reference_budget_and_long_plan_are_configurable_offline(self):
+        code, result = self.validate(max_decisions=250, reference_decisions=250)
+        self.assertEqual(code, 0)
+        self.assertEqual(result["max_decisions"], 250)
+        self.assertEqual(result["reference_decisions"], 250)
+        for invalid in (0, -1):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "positive integer"):
+                self.validate(max_decisions=invalid)
 
     def test_reference_plan_keeps_stable_identity_when_public_number_overlaps(self):
         code, result = self.validate(task_id=157, current_task_id=157)
@@ -104,13 +117,15 @@ class ReferenceCliTests(unittest.TestCase):
                  patch("subprocess.run", side_effect=AssertionError("No device processes")), \
                  patch("socket.socket", side_effect=AssertionError("No network calls")), \
                  contextlib.redirect_stdout(output):
-                self.assertEqual(reference.main(["--plan", str(path), "--output-dir", str(root / "results")]), 0)
+                self.assertEqual(reference.main(["--plan", str(path), "--output-dir", str(root / "results"),
+                                                 "--max-decisions", "250"]), 0)
             result = json.loads(output.getvalue())
             self.assertEqual(result["task_id"], 157)
             self.assertEqual(result["instance_id"], 1)
             self.assertEqual(result["numbering_version"], NUMBERING_VERSION)
             self.assertEqual(json.loads((captured["run_dir"] / "result.json").read_text()), result)
             self.assertEqual(captured["metadata"]["plan"], plan)
+            self.assertEqual(captured["max_decisions"], 250)
             self.assertEqual(captured["metadata"]["instance_id"], 1)
             self.assertEqual(path.read_bytes(), original_plan)
             source = next(row for row in captured["metadata"]["sources"]

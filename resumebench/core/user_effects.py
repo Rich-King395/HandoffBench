@@ -32,6 +32,15 @@ def validate_user_effects(scenario, task, flow, checker):
         raise UserEffectConfigError("user_effects must be a nonempty object")
     rules = checker.config["checks"]
     goal = rules[task["rule_key"]]
+    if goal.get("source") == "android_breezy":
+        from resumebench.evaluation.apps.breezy_takeover import validate_user_effects as validate_breezy_user_effects
+        return validate_breezy_user_effects(scenario, task, flow, checker)
+    if goal.get("source") == "android_chrome":
+        from resumebench.evaluation.apps.chrome_takeover import validate_user_effects as validate_chrome_user_effects
+        return validate_chrome_user_effects(scenario, task, flow, checker)
+    if goal.get("source") == "fossify_gallery":
+        from resumebench.evaluation.apps.gallery_evidence import validate_gallery_user_effects
+        return validate_gallery_user_effects(scenario, task, flow, checker)
     if goal.get("source") == "android_loop":
         from resumebench.evaluation.apps.loop import validate_loop_user_effects
         return validate_loop_user_effects(scenario, task, flow, checker)

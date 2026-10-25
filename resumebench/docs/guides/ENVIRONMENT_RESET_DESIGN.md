@@ -1,10 +1,6 @@
 # 实验环境恢复层设计
 
-2026-09-20历史建设阶段状态：**三任务试点已验收；10 App / 28 task 的 `catalog-v1` 公共快照已创建，全量工程验收尚未完成**。实际命令、版本范围和限制见[使用说明](ENVIRONMENT_RESET.md)；原试点证据见历史报告（本地归档：`artifacts/resumebench-environment-reset-20260920/REPORT.md`），全任务进度见全库报告（本地归档：`artifacts/resumebench-environment-catalog-20260920/REPORT.md`），Maps 2007 路线菜单准备差异仍待处理。公共快照创建通过不代表 28 个任务初态和 32 个接管场景全部通过。
-
 现行注册规模为18 App／66模板／130实例／134接管。本批2122–2129已注册、设备工程验收合计40条通过（中断前20＋续验20），使用catalog-v6的74例本地准入范围；其他四组基线、命令与状态见[恢复层使用说明](ENVIRONMENT_RESET.md)。以下原试点的28任务范围及成绩保留为历史记录。
-
-依据：重复实验初态审计（本地归档：`artifacts/resumebench-initial-state-audit-20260920/REPORT.md`）。原 prepare/run/cleanup 路径保留；[BATCH.md](BATCH.md) 的显式 `--environment-baseline` 按 manifest 的版本契约准入。schema 1 保留原试点，schema 2 的 `catalog_v1` 绑定全部 App 版本、权限与公共业务初态。正式批测默认采用 `before_each_trial` 和 `--environment-verification light`；`qualify_resumebench_environment.py`的恢复功能验证保留full核验及前后恢复；`run_resumebench_acceptance.py`逐任务工程验收采用每trial开始前恢复、light就绪核验和任务prepare，结束封存留现场。下面的设计约束不改变历史成绩。
 
 该历史阶段的本机全任务 manifest 为 `.runtime/environment-baselines/catalog-v1.json`，使用 `emulator-5556` / Appium 4725，不带 `--fixture-manifests`。该阶段工程验收仅执行独立准备及接管重放，不调用 Agent，不产生模型成功率。`catalog_v1` 创建／恢复时固定上海时间 2026-09-20 12:00，试验内自然走时；在线服务及未来 TLS 日期兼容仍是外部条件，不能通过快照保证。完整命令和限制以使用说明为准。
 
@@ -18,7 +14,7 @@
 - 用户接管期间及交还后保持现场，由 Agent 处理变化。环境恢复不能代替 Agent 完成恢复，也不能清除本轮需要保留的用户编辑。
 - trial 结束后保存终态证据和评分，保留现场；在下一 trial 开始前再加载一次公共快照。保留成功、失败和无效实验的原始记录。
 - 恢复不要求任务成功；它依据基线和实验归属处理数据。初始检查确认恢复效果，任务成功检查只负责评测。
-- 准备、复位、校验不调用 GUI 模型，不进入 Agent 历史，不计入 20 次决策额度。环境加载、核验和待恢复状态单独记录，不复用表示 Agent 接管恢复成绩的 `recovery_success`。
+- 准备、复位、校验不调用 GUI 模型，不进入 Agent 历史，不计入 30 次决策额度。环境加载、核验和待恢复状态单独记录，不复用表示 Agent 接管恢复成绩的 `recovery_success`。
 
 ## 2. 何时恢复
 
@@ -128,7 +124,7 @@ Android Emulator 官方快照保存 OS 设置、应用状态和用户数据，�
 | `resumebench/batch/planning.py` | 将基线版本、before_each_trial 策略、light / full 核验范围和超时纳入固定计划与来源记录 |
 | `resumebench/batch/lifecycle_legacy.py` / `lifecycle_apps.py` | 保留 task prepare；根据后端选择整机恢复或经验证的局部复位，不串行调用不适用的旧清理器 |
 | `scripts/<app>/` | 原准备器继续建立任务初态；局部恢复逐步解除对正确终态的依赖，并补准备中途的记录 |
-| `resumebench/core/runner.py` | 保留初态检查、20 步预算、用户接管与评分；不插入实验复位操作 |
+| `resumebench/core/runner.py` | 保留初态检查、30 步预算、用户接管与评分；不插入实验复位操作 |
 | `resumebench/batch/reporting.py` | 单列环境恢复结果、耗时、初态有效率、未运行与基础设施错误 |
 
 v1 先接批量入口；只跑一个 task 也使用批测的一项计划，从而共享同一生命周期。底层 `main.py` 继续负责已准备环境的评测，不额外维护另一套自动恢复逻辑。维护入口 `scripts/manage_resumebench_environment.py` 已提供 create/status/recover，命令见使用说明。

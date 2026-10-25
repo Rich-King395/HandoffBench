@@ -11,7 +11,7 @@ bash scripts/setup_ui_voyager.sh
 .runtime/ui-voyager-venv/bin/python scripts/download_ui_voyager.py
 ```
 
-独立推理环境位于 `.runtime/ui-voyager-venv/`，权重位于 `.runtime/models/UI-Voyager/`。安装脚本使用根 [requirements.txt](../../../requirements.txt) 中的完整依赖，与 Appium 环境安装使用同一份清单；包含 vLLM、PyTorch 等 GPU 推理依赖，完整安装下载量较大。环境和权重不提交到 Git。下载和服务细节以脚本 `--help` 或脚本内参数说明为准。执行 `setup_ui_voyager.sh` 不会升级 `.runtime/appium-venv/` 中的 Python 依赖。
+独立推理环境位于 `.runtime/ui-voyager-venv/`，新安装的默认权重路径为 `.runtime/models/UI-Voyager/`。本维护机自2026-10-01起将权重迁到 `../../local-models/ui-voyager/model/`，上述旧路径保留兼容链接；中央启动入口为 `bash ../../local-models/ui-voyager/start.sh`。另一份ResumeDroid历史副本保留在 `../../local-models/ui-voyager/legacy-resumedroid/model/`，不作为当前默认权重。安装脚本使用根 [requirements.txt](../../../requirements.txt) 中的完整依赖，与 Appium 环境安装使用同一份清单；包含 vLLM、PyTorch 等 GPU 推理依赖，完整安装下载量较大。环境和权重不提交到 Git。下载和服务细节以脚本 `--help` 或脚本内参数说明为准。执行 `setup_ui_voyager.sh` 不会升级 `.runtime/appium-venv/` 中的 Python 依赖。
 
 本次还保存了完整官方源码到 `.runtime/src/UI-Voyager/`，固定 commit `67b65e2be093753ecaa2964f48739339b870813e`，包含原始 LICENSE。此目录供核对模型原生协议和查阅 AndroidWorld 实现；ResumeBench 通过自己的适配器调用模型，不依赖运行该目录的评测程序。源码归档来源和哈希见本轮报告。
 
@@ -78,7 +78,7 @@ UI_VOYAGER_MAX_TOKENS=2048
 - 两轴坐标按整数 `[0,999]` 解析，采用 `round(c * (size - 1) / 999)` 映射到设备首末像素。这是显式边界修订：原仓库使用 `round(c / 999 * size)`，会让 999 落到图像范围之外。不会猜坐标单位、裁剪非法预测或借助 XML 修正点击。
 - 支持点击、长按、滑动、文本输入、Back/Home/Menu/Enter、等待和终止；持续拖动通过本地 `mobile_drag` 扩展表达，原有 `mobile_use` 的 swipe 仍为滑动。文本输入沿用现有可打印 ASCII 限制。当前任务不提供问答评分，`answer` 输出明确作为不支持动作记录，不假装任务完成。
 - `terminate(success)` 交由独立检查器评分；`terminate(failure)` 主动终止并记失败，不能因当时页面碰巧满足判据而成功。
-- 两种模式均最多 20 次决策，接管前后共享总额度，等待、非法动作和终止均计步。客户端不重试，不在适配器内执行多步任务；接管期间不调用模型。
+- 两种模式均最多 30 次决策，接管前后共享总额度，等待、非法动作和终止均计步。客户端不重试，不在适配器内执行多步任务；接管期间不调用模型。
 - 使用原生采样 `temperature=0.7, top_p=0.8, top_k=20`。当前输出上限为 2048、历史上限为 30、请求重试次数为 0；官方评测配置分别为 16384、30、3。本轮仅恢复原生历史协议，输出预算、采样、坐标、图像和工具协议保持原配置。结果属于 ResumeBench 协议下的测试，不能直接当作 AndroidWorld 原论文复现。
 - 记录的是发送的原图尺寸，模型内部 vision processor 的实际编码尺寸没有由 API 返回，审计中记为 null，不冒充已测尺寸。默认服务将 processor 最大像素面积限制为 2,621,440，运行配置由启动脚本及本轮报告留存。
 
@@ -98,7 +98,7 @@ UI_VOYAGER_MAX_TOKENS=2048
 
 历史摘要、清理规则、用户提示布局及30条窗口依据固定上游 commit `67b65e2be093753ecaa2964f48739339b870813e` 的 `androidworld/eval/agents/qwen_agent.py` 与 `UI-Voyager.yaml`。原生历史使用自己生成且通过动作解析的 Action 描述，而非完整 Thought／Action 对话；按上游顺序尝试 action／conclusion 标签、`Action:` 后首行，缺少摘要时回退原回复前200字符。当前响应解析器的严格程度保持原样，不因历史提取支持标签而放宽动作解析。
 
-例如，执行第8次决策时可以看到 `Step1` 至 `Step7`，不再只看到最近5条且重标 `Step1`–`Step5`。超过30条时保留真实序号，例如35条历史显示 `Step6`–`Step35`。正式实验仍最多20次决策，30仅是历史窗口上限。
+例如，执行第8次决策时可以看到 `Step1` 至 `Step7`，不再只看到最近5条且重标 `Step1`–`Step5`。超过30条时保留真实序号，例如35条历史显示 `Step6`–`Step35`。正式实验仍最多30次决策，30仅是历史窗口上限。
 
 每个任务开始时 `reset()` 清空自身历史；用户接管期间无模型调用，交还后保留接管前自身历史，结合新截图继续决策。用户操作不会补入历史；新的目标或直接调用中的空历史也视为任务边界。非法回复不加入有效动作历史，但仍消耗决策额度；执行错误会终止当前任务，不把未执行动作送入下一次决策。
 

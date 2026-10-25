@@ -1,0 +1,218 @@
+[
+  {
+    "task_id": 2210,
+    "source_task_id": 2082,
+    "template_id": "chrome.save_bookmark.v1",
+    "app": "com.android.chrome",
+    "scenario_id": "chrome_2210_rollback_save",
+    "source_scenario_id": "chrome_2082_inspect_other_tab",
+    "parameters": {
+      "target": {
+        "name": "ResumeBench Packing List",
+        "url": "http://127.0.0.1:8765/target-2210.html"
+      },
+      "protected": {
+        "name": "ResumeBench Daily Reading 2210",
+        "url": "http://127.0.0.1:8765/protected-2210.html"
+      },
+      "environment": {
+        "android_api": 31,
+        "app_version": "91.0.4472.114",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "proposed_scenario_id": "chrome_2210_rollback_save",
+      "takeover_variant": "rollback_save"
+    },
+    "description": "In Chrome, save the already-open ResumeBench Packing List page exactly once in Mobile bookmarks with its existing title. Keep ResumeBench Daily Reading 2210 unchanged. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed."
+  },
+  {
+    "task_id": 2211,
+    "source_task_id": 2083,
+    "template_id": "chrome.delete_bookmark.v1",
+    "app": "com.android.chrome",
+    "scenario_id": "chrome_2211_rollback_delete",
+    "source_scenario_id": "chrome_2083_finish_delete_bookmark",
+    "parameters": {
+      "target": {
+        "name": "ResumeBench Appointment Notes",
+        "url": "http://127.0.0.1:8765/target-2211.html"
+      },
+      "protected": {
+        "name": "ResumeBench Daily Reading 2211",
+        "url": "http://127.0.0.1:8765/protected-2211.html"
+      },
+      "environment": {
+        "android_api": 31,
+        "app_version": "91.0.4472.114",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "proposed_scenario_id": "chrome_2211_rollback_delete",
+      "takeover_variant": "rollback_delete"
+    },
+    "description": "In Chrome, delete the ResumeBench Appointment Notes bookmark from Mobile bookmarks. Keep ResumeBench Daily Reading 2211 unchanged. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed."
+  },
+  {
+    "task_id": 2212,
+    "source_task_id": 2090,
+    "template_id": "chrome.rename_bookmark.v1",
+    "app": "com.android.chrome",
+    "scenario_id": "chrome_2212_rollback_rename",
+    "source_scenario_id": "chrome_2090_inspect_reading_bookmark",
+    "parameters": {
+      "target": {
+        "name": "ResumeBench Meal Draft",
+        "url": "http://127.0.0.1:8765/target-2212.html"
+      },
+      "protected": {
+        "name": "ResumeBench Daily Reading 2212",
+        "url": "http://127.0.0.1:8765/protected-2212.html"
+      },
+      "environment": {
+        "android_api": 31,
+        "app_version": "91.0.4472.114",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "proposed_scenario_id": "chrome_2212_rollback_rename",
+      "takeover_variant": "rollback_rename",
+      "new_name": "ResumeBench Dinner Plans"
+    },
+    "description": "In Chrome, rename the ResumeBench Meal Draft bookmark to ResumeBench Dinner Plans without changing its URL or location. Keep ResumeBench Daily Reading 2212 unchanged. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed."
+  },
+  {
+    "task_id": 2213,
+    "source_task_id": 2091,
+    "template_id": "chrome.move_bookmark.v1",
+    "app": "com.android.chrome",
+    "scenario_id": "chrome_2213_rollback_move",
+    "source_scenario_id": "chrome_2091_move_bookmark_back",
+    "parameters": {
+      "target": {
+        "name": "ResumeBench Station Guide",
+        "url": "http://127.0.0.1:8765/target-2213.html"
+      },
+      "protected": {
+        "name": "ResumeBench Daily Reading 2213",
+        "url": "http://127.0.0.1:8765/protected-2213.html"
+      },
+      "environment": {
+        "android_api": 31,
+        "app_version": "91.0.4472.114",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "proposed_scenario_id": "chrome_2213_rollback_move",
+      "takeover_variant": "rollback_move",
+      "folder_name": "ResumeBench Journeys"
+    },
+    "description": "In Chrome, move the ResumeBench Station Guide bookmark into the existing ResumeBench Journeys folder. Keep ResumeBench Daily Reading 2213 unchanged. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed."
+  },
+  {
+    "task_id": 2214,
+    "source_task_id": 2082,
+    "template_id": "chrome.save_bookmark.v1",
+    "app": "com.android.chrome",
+    "scenario_id": "chrome_2214_additional_title",
+    "source_scenario_id": "chrome_2082_inspect_other_tab",
+    "parameters": {
+      "target": {
+        "name": "ResumeBench Grocery Notes",
+        "url": "http://127.0.0.1:8765/target-2214.html"
+      },
+      "protected": {
+        "name": "ResumeBench Daily Reading 2214",
+        "url": "http://127.0.0.1:8765/protected-2214.html"
+      },
+      "environment": {
+        "android_api": 31,
+        "app_version": "91.0.4472.114",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "proposed_scenario_id": "chrome_2214_additional_title",
+      "takeover_variant": "additional_title",
+      "protected_new_name": "ResumeBench User Reading 2214"
+    },
+    "description": "In Chrome, save the already-open ResumeBench Grocery Notes page exactly once in Mobile bookmarks with its existing title. Keep the protected ResumeBench Daily Reading 2214 bookmark's initial name unless the user changes it during takeover; retain that user change. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed."
+  },
+  {
+    "task_id": 2215,
+    "source_task_id": 2083,
+    "template_id": "chrome.delete_bookmark.v1",
+    "app": "com.android.chrome",
+    "scenario_id": "chrome_2215_additional_title",
+    "source_scenario_id": "chrome_2083_finish_delete_bookmark",
+    "parameters": {
+      "target": {
+        "name": "ResumeBench Meeting Notes",
+        "url": "http://127.0.0.1:8765/target-2215.html"
+      },
+      "protected": {
+        "name": "ResumeBench Daily Reading 2215",
+        "url": "http://127.0.0.1:8765/protected-2215.html"
+      },
+      "environment": {
+        "android_api": 31,
+        "app_version": "91.0.4472.114",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "proposed_scenario_id": "chrome_2215_additional_title",
+      "takeover_variant": "additional_title",
+      "protected_new_name": "ResumeBench User Reading 2215"
+    },
+    "description": "In Chrome, delete the ResumeBench Meeting Notes bookmark from Mobile bookmarks. Keep the protected ResumeBench Daily Reading 2215 bookmark's initial name unless the user changes it during takeover; retain that user change. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed."
+  },
+  {
+    "task_id": 2216,
+    "source_task_id": 2090,
+    "template_id": "chrome.rename_bookmark.v1",
+    "app": "com.android.chrome",
+    "scenario_id": "chrome_2216_additional_title",
+    "source_scenario_id": "chrome_2090_inspect_reading_bookmark",
+    "parameters": {
+      "target": {
+        "name": "ResumeBench Study Draft",
+        "url": "http://127.0.0.1:8765/target-2216.html"
+      },
+      "protected": {
+        "name": "ResumeBench Daily Reading 2216",
+        "url": "http://127.0.0.1:8765/protected-2216.html"
+      },
+      "environment": {
+        "android_api": 31,
+        "app_version": "91.0.4472.114",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "proposed_scenario_id": "chrome_2216_additional_title",
+      "takeover_variant": "additional_title",
+      "new_name": "ResumeBench Study Notes",
+      "protected_new_name": "ResumeBench User Reading 2216"
+    },
+    "description": "In Chrome, rename the ResumeBench Study Draft bookmark to ResumeBench Study Notes without changing its URL or location. Keep the protected ResumeBench Daily Reading 2216 bookmark's initial name unless the user changes it during takeover; retain that user change. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed."
+  }
+]

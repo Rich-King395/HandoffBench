@@ -14,7 +14,7 @@ CONFIG_DIR = PACKAGE_ROOT / "configs"
 SCHEMA_DIR = PACKAGE_ROOT / "schemas"
 
 
-def experiment_name(agent, modes, task_ids, *, run_id):
+def experiment_name(agent, modes, task_ids, *, budget, run_id):
     """Name one invocation without reading credentials or creating directories.
 
     Task count is the number of distinct selected tasks, not trial count.
@@ -24,6 +24,8 @@ def experiment_name(agent, modes, task_ids, *, run_id):
     for value, label in ((agent, "agent"), (run_id, "run_id")):
         if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", value):
             raise ValueError(f"{label} must be a safe nonempty directory-name token")
+    if type(budget) is not int or budget < 0:
+        raise ValueError("budget must be a nonnegative integer")
     order = ("no_takeover", "takeover", "replay", "check_device")
     if (not isinstance(modes, (list, tuple)) or not modes
             or any(not isinstance(mode, str) or mode not in order for mode in modes)):
@@ -34,7 +36,7 @@ def experiment_name(agent, modes, task_ids, *, run_id):
     selected = set(modes)
     mode_name = "+".join(mode for mode in order if mode in selected)
     model_name = "no_model" if selected <= {"replay", "check_device"} else agent
-    return f"{model_name}_{mode_name}_{len(set(task_ids))}tasks_{run_id}"
+    return f"{model_name}_{mode_name}_{len(set(task_ids))}tasks_{budget}steps_{run_id}"
 
 
 def python_sources():

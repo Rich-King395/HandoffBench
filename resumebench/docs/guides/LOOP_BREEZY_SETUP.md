@@ -21,8 +21,6 @@
 - Loop SHA256：`e3da224511dc61cda2e8d55f400ea4be51f58afceba832717a833a143832bc1a`。
 - Breezy SHA256：`1d95a963ac4176f4b3563056a700b7fc5c5540aeb3ddcd83bfb8fcc5000bd167`。
 
-来源、签名指纹、APK 元数据及官方功能依据保存在安装来源记录（本地归档：`artifacts/resumebench-loop-breezy-setup-20260923/package-sources.json`）。使用官方原版包；没有修改 APK、替换签名或配置个人天气 API Key。
-
 ## Loop 功能验证与自动化边界
 
 [官方说明](https://github.com/iSoron/uhabits/blob/v2.3.1/README.md)明确支持离线使用且无需账户。设备实测创建了合成习惯 **ResumeBench Read Daily**，频率为每天、不设置提醒。长按当日打卡格完成一次记录，统计显示 **Total 1**；冷启动后习惯与 **Total 1** 仍保留。
@@ -51,8 +49,6 @@ Breezy 支持手动城市，当前验证使用 **London**，无需登录或使�
 
 ## 开发快照与后续接入
 
-候选开发快照 **`resumebench_loop_breezy_setup_v1`** 已保存并重载，两个命令均返回 `OK`。加载后 ADB 曾短暂显示 offline，针对 `emulator-5558` 执行一次 reconnect 后恢复；新 Appium 会话复查 Loop 的 **Total 1** 与 Breezy 的 **London／°C／每日预报** 均通过。快照文件摘要及执行回执见快照记录（本地归档：`artifacts/resumebench-loop-breezy-setup-20260923/trial/development-snapshot.json`）。
-
 这是开发现场快照，**不是正式 `--environment-baseline` manifest**，也未验收批量无人值守恢复；正式目录尚无这两款 App 的任务准入项。本轮在所有功能检查完成后发生会话中断，随后恢复本地 Appium 服务并补齐结果封存，已完成检查与原始失败记录均保留。末尾不执行环境 reset，下次正式试验仍按选定基线恢复。
 
 旧快照保持原样，加载旧基线会恢复其原有应用和数据状态，不能假定本次安装会自动出现在所有旧快照里。后续注册任务时，需要另行创建接纳新应用的正式快照／manifest，并补齐以下内容：
@@ -60,7 +56,7 @@ Breezy 支持手动城市，当前验证使用 **London**，无需登录或使�
 1. 简单、规则明确的任务目标及任务专属用户接管。
 2. prepare、固定接管入口、控件声明式操作和恢复状态验证。
 3. 初态／目标／受保护数据判据，冷启动后的持久性证据。
-4. 两模式共享最多 20 次决策的工程验收，再分别记录实际 GUI 模型结果。
+4. 两模式共享最多 30 次决策的工程验收，再分别记录实际 GUI 模型结果。
 
 已安装现场的启动命令（从仓库根目录执行，勿与同设备实验并行）：
 
@@ -71,5 +67,3 @@ Breezy 支持手动城市，当前验证使用 **London**，无需登录或使�
 .runtime/android-sdk/platform-tools/adb -s emulator-5558 shell am start -W \
   -n org.breezyweather/.ui.main.MainActivity
 ```
-
-安装、功能检查、失败记录和最终快照状态汇总见准备报告（本地归档：`artifacts/resumebench-loop-breezy-setup-20260923/REPORT.md`）。该目录是准备证据，不构成正式任务运行时的代码依赖。

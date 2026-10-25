@@ -65,8 +65,6 @@ Breezy 的实时天气数值、预报缓存、手动刷新时间及动态背景�
 4. 必要配置、判据、准备器和公共执行循环回归已通过。反例覆盖未保存、重复对象、改错对象、删除重建、历史或其他偏好变化、错误国家的同名城市，以及证据读取失败。
 5. 正式配置与基线准入已同步，能力清单分别记录“正式注册”“设备工程验收”“真实模型未测”。公开参考通过不算模型成功率。
 
-证据：单批20条结果（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/acceptance-v3/summary.json`）、独立工程审计（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/final-audit-acceptance-v3.json`）、三次完整恢复（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/baseline-restores-cold-summary.json`）、四项冷启动结果（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/cold-persistence-v1/summary.json`）、冷启动独立审计（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/COLD_PERSISTENCE_AUDIT.json`）。独立审计核验1781份原工程封存文件与362份冷启动封存文件；失败及中断批次另行保留，未拼接为成功批次。
-
 天气地理搜索依赖在线服务。已证实的网络或上游故障应保留原始证据并与模型失败分开；不能在没有证据时把所有未完成都归因于网络。天气内容自然变化不影响本批城市保存与单位配置的主要判据。
 
 ## 命令行实验

@@ -47,10 +47,6 @@ Contacts：仅创建空库中的合成 Alex，或把已核验的本任务旧/新
 
 文件 App 必须继续使用原始所有权 manifest；不能为已有未知数据临时编造一份 manifest。下列路径是此前已建立的任务归属证据，实际迁移环境时应指向对应的原始 manifest。
 
-```bash
-RB_MANIFEST_2013=artifacts/resumebench-markor-files-20260919/file-fixtures/2013/seed/file_fixture_manifest.json
-RB_MANIFEST_2014=artifacts/resumebench-markor-files-20260919/file-fixtures/2014/seed/file_fixture_manifest.json
-
 .runtime/appium-venv/bin/python scripts/markor/prepare_markor_2013.py \
   --device emulator-5554 --state baseline --reset-owned-files \
   --fixture-manifest "$RB_MANIFEST_2013"
@@ -64,7 +60,7 @@ RB_MANIFEST_2014=artifacts/resumebench-markor-files-20260919/file-fixtures/2014/
 
 ## 从正常初态运行 Qwen 两模式
 
-两种模式的公开目标、原始数据与模型配置相同，均使用 **20 次总决策**。接管前后共享预算，例如前缀用 6 步，恢复最多剩 14 步；不在交还后补足另一个 20 步。用户控件动作单独记录，不算 Agent 决策。模型失败、未触发与基础设施错误分别报告，不偷偷重试或扩充额度。
+两种模式的公开目标、原始数据与模型配置相同，均使用 **30 次总决策**。接管前后共享预算，例如前缀用 6 步，恢复最多剩 14 步；不在交还后补足另一个 20 步。用户控件动作单独记录，不算 Agent 决策。模型失败、未触发与基础设施错误分别报告，不偷偷重试或扩充额度。
 
 以 Calendar 为例，先独立准备 baseline，再运行普通模式：
 
@@ -138,5 +134,3 @@ File Manager 2014 此时的持久文件位置已不同于真实任务初态，�
 接管期间 Agent 暂停观察和决策。中间截图、Undo 的逐步变化、用户动作、私有 Provider/文件内容及场景标签均不加入 Agent 输入。交还后重新截图，Agent 保留原先自己的动作历史并继续追加；历史中的“输入过”或“移动过”不会被自动删除或修正。这正是本轮恢复试验要检验的状态不一致。
 
 评价仍区分任务最终成功、接管是否有效和恢复判据；`NOT_TRIGGERED`、`TAKEOVER_INVALID`、模型失败不能合并成恢复成功。独立入口重放与 baseline 开始的真实 Agent 试验分开报告。本轮没有把最终成功率之外的全部新研究指标一并实现。
-
-验收次序、固定次数和不隐藏重试的约定见 PLAN.md（本地归档：`artifacts/resumebench-rollback-20260919/PLAN.md`）。设备重放、真实 Agent 结果、失败记录及复位证据见本轮报告（本地归档：`artifacts/resumebench-rollback-20260919/REPORT.md`）。12/12次无模型重放通过；真实Qwen的Calendar/Markor有效触发并恢复成功，Contacts/File Manager没有自然触发，尚无本轮恢复样本。Contacts的自动复位报错和后续独立复位也单独保留。

@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "task_id": 2223,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "initial_locations",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "content-desc": "Location list"
+        }
+      }
+    },
+    {
+      "name": "initial_add",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "content-desc": "Add a new location"
+        }
+      }
+    },
+    {
+      "name": "initial_query",
+      "action": {
+        "action": "text",
+        "input_text": "Prague"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "class": "android.widget.EditText"
+        }
+      }
+    },
+    {
+      "name": "initial_search",
+      "action": {
+        "action": "keyevent",
+        "key": "ENTER"
+      }
+    },
+    {
+      "name": "final_select_exact_city",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "class": "android.widget.TextView",
+          "text": "Czechia, Prague"
+        },
+        "ancestor": {
+          "equals": {
+            "package": "org.breezyweather",
+            "class": "android.view.View",
+            "clickable": "true"
+          },
+          "descendant": {
+            "equals": {
+              "package": "org.breezyweather",
+              "class": "android.widget.TextView",
+              "text": "Prague"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "final_save_city",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "text": "Save"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Weather sources"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Cancel"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "verify_saved_city_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Locations"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "resource-id": "org.breezyweather:id/title1",
+              "text": "London"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "resource-id": "org.breezyweather:id/title1",
+              "text": "Prague"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "description": "Public UI engineering reference; zero model calls, not model performance."
+}

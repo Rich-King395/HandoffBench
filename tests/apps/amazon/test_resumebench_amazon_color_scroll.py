@@ -3,7 +3,7 @@ from copy import deepcopy
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 import xml.etree.ElementTree as ET
 import yaml
 
@@ -44,6 +44,62 @@ class ColorResultScrollingTests(unittest.TestCase):
         self.assertEqual(worker.reveal_color_result(state), state)
         device.execute_control.assert_not_called()
         device.capture.assert_not_called()
+
+    def test_native_bottom_navigation_occludes_an_otherwise_visible_green_link(self):
+        def cover_link(root):
+            link = next(n for n in root.iter('node') if n.get('content-desc') == TAJA_GREEN_RESULT_SPEC
+                        and n.get('clickable') == 'true')
+            bar = next(n for n in root.iter('node') if n.get('resource-id') == prepare.PREFIX+'bottom_fixed_bar_container')
+            bar.set('bounds', link.get('bounds'))
+        hidden = changed('amazon-taja-short-query-results', cover_link)
+        self.assertFalse(prepare.color_result_is_visible(hidden))
+        visible = recorded('amazon-taja-short-query-scrolled')
+        worker, device = self.worker([visible])
+        self.assertEqual(worker.reveal_color_result(hidden), visible)
+        self.assertEqual(device.execute_control.call_count, 1)
+
+    def test_base_preparation_observes_partial_cards_after_scroll_without_another_action(self):
+        loading = recorded('amazon-taja-child-loading')
+        ready = recorded('amazon-taja-child-loaded')
+        worker, device = self.worker([loading, ready])
+        with patch.object(prepare.time, 'sleep'):
+            self.assertEqual(worker.reveal_color_result(recorded('amazon-taja-short-query-below-fold')), ready)
+        self.assertEqual(device.execute_control.call_count, 1)
+        self.assertEqual(device.capture.call_count, 2)
+
+    def test_base_preparation_observes_empty_loading_document_after_scroll_without_another_action(self):
+        def empty_search(root):
+            search = next(n for n in root.iter('node') if n.get('resource-id') == 'search')
+            for child in list(search):
+                search.remove(child)
+        loading = changed('amazon-taja-child-loading', empty_search)
+        ready = recorded('amazon-taja-child-loaded')
+        worker, device = self.worker([loading, ready])
+        with patch.object(prepare.time, 'sleep'):
+            self.assertEqual(worker.reveal_color_result(recorded('amazon-taja-short-query-below-fold')), ready)
+        self.assertEqual(device.execute_control.call_count, 1)
+        self.assertEqual(device.capture.call_count, 2)
+
+    def test_base_preparation_accepts_loaded_sponsored_carousel_without_changing_scoring_rules(self):
+        state = recorded('amazon-taja-child-scrolled-ad')
+        worker, device = self.worker([])
+        self.assertFalse(worker.checker.check('amazon_2059_scrolled_results', state)['status'] == 'true')
+        self.assertTrue(worker.check('amazon_2059_scrolled_results', state))
+        self.assertFalse(worker.check('amazon_2059_scrolled_result_available', state))
+
+    def test_duplicate_or_malformed_bottom_navigation_is_rejected(self):
+        for count, rect in ((2, '[0,2100][1080,2274]'), (1, 'invalid')):
+            def add_bar(root):
+                for parent in root.iter('node'):
+                    for node in list(parent):
+                        if node.get('resource-id') == prepare.PREFIX+'bottom_fixed_bar_container':
+                            parent.remove(node)
+                for _ in range(count):
+                    ET.SubElement(root[0], 'node', {'package': prepare.PACKAGE,
+                        'resource-id': prepare.PREFIX+'bottom_fixed_bar_container',
+                        'displayed': 'true', 'bounds': rect})
+            with self.subTest(count=count, rect=rect), self.assertRaises(prepare.AmazonPreparationError):
+                prepare.color_result_is_visible(changed('amazon-taja-short-query-results', add_bar))
 
     def test_real_scroll_can_remove_filters_toolbar_without_losing_product_identity(self):
         scrolled = recorded('amazon-taja-short-query-scrolled')
@@ -200,7 +256,13 @@ class ColorResultScrollingTests(unittest.TestCase):
             with self.subTest(case=mutate.__name__):
                 self.assertNotEqual(self.checker.check('amazon_2059_scrolled_results', state)['status'], 'true')
                 worker, device = self.worker([state])
-                with self.assertRaises(prepare.AmazonPreparationError):
+                # A valid empty document may load, but never pass at the deadline.
+                clock = [0.0]; worker.deadline = 1.0
+                def elapse(_):
+                    clock[0] += 1.0
+                with patch.object(prepare.time, 'monotonic', side_effect=lambda:clock[0]), \
+                        patch.object(prepare.time, 'sleep', side_effect=elapse), \
+                        self.assertRaises(prepare.AmazonPreparationError):
                     worker.reveal_color_result(recorded('amazon-taja-short-query-below-fold'))
                 self.assertEqual(device.execute_control.call_count, 1)
 

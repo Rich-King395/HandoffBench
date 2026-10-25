@@ -1,6 +1,6 @@
 # PhoneBuddy
 
-ResumeBench 通过 `--agent phonebuddy` 使用 **PhoneBuddyAI/PhoneBuddy-4B**。主机 GPU 运行模型，Android 模拟器执行动作；普通模式、接管模式以及批量实验均走同一个任务运行器，每个 trial 最多20次决策，接管前后共享预算，`finish` 也计一次。
+ResumeBench 通过 `--agent phonebuddy` 使用 **PhoneBuddyAI/PhoneBuddy-4B**。主机 GPU 运行模型，Android 模拟器执行动作；普通模式、接管模式以及批量实验均走同一个任务运行器，每个 trial 最多30次决策，接管前后共享预算，`finish` 也计一次。
 
 ## 固定版本与依赖
 
@@ -24,6 +24,8 @@ PHONEBUDDY_GPU=0 bash scripts/start_phonebuddy.sh
 已有同版本权重可通过 `PHONEBUDDY_MODEL_DIR` 指向原目录，启动时校验全部文件；`PHONEBUDDY_PYTHON` 可指定兼容环境。需要额外包路径时使用 `PHONEBUDDY_PYTHONPATH`。这几个变量属于启动服务的 shell 配置，不通过客户端 `.env` 自动设置。
 
 本维护机已复用校验过的本地权重和兼容推理环境，无需再次运行安装、下载命令。服务停止后，在本机可用下列启动器恢复（该文件属于 `.runtime`，不随源码发布）：
+
+2026-10-01起，本机权重实际位于 `../../local-models/phonebuddy-4b/model/`；原ResumeDroid版本目录保留兼容链接。同日旧项目归档后，Python环境也独立保存到 `../../local-models/phonebuddy-4b/runtime/`：`venv/` 为模型依赖环境，`python/` 为CPython解释器，`vlm-python/` 为兼容包路径。启动器直接使用这些新位置，不再依赖旧Project源码或其editable注入。中央入口 `bash ../../local-models/phonebuddy-4b/start.sh` 与下面的本机启动器使用同一配置；迁移不改变模型版本或生成参数。
 
 ```bash
 bash .runtime/phonebuddy/start-local.sh

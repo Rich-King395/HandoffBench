@@ -17,6 +17,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from resumebench.core.config import load_suite
+from resumebench.core.budgets import DEFAULT_AGENT_DECISIONS, decision_budget
 from resumebench.agents.reference import ReferenceAgent
 from resumebench.paths import SCHEMA_DIR, python_sources
 from resumebench.core.numbering import NUMBERING_PATH, NUMBERING_VERSION, instance_id
@@ -32,9 +33,12 @@ def main(argv=None):
     parser.add_argument("--appium-url", default="http://127.0.0.1:4723")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "artifacts/reference-validation")
     parser.add_argument("--validate-only", action="store_true")
+    parser.add_argument("--max-decisions", type=int, default=DEFAULT_AGENT_DECISIONS,
+                        help=f"Shared Agent decision budget (positive integer, default {DEFAULT_AGENT_DECISIONS})")
     parser.add_argument("--calendar-preparation-manifest", type=Path)
     parser.add_argument("--calendar-preparation-sha256")
     args = parser.parse_args(argv)
+    decision_budget(args.max_decisions, "--max-decisions")
     plan_bytes = args.plan.read_bytes()
     plan = json.loads(plan_bytes)
     agent = ReferenceAgent(plan)
@@ -58,6 +62,7 @@ def main(argv=None):
     if args.validate_only:
         print(json.dumps({"configuration": "valid", "scope": agent.descriptor["scope"],
                           "task_id": plan["task_id"], "reference_decisions": len(plan["steps"]), "model_calls": 0,
+                          "max_decisions": args.max_decisions,
                           **numbering,
                           "observation_profile": observation_profile}))
         return 0
@@ -84,7 +89,7 @@ def main(argv=None):
     try:
         result = run_task(task=task, mode=plan["mode"], device=device, agent=agent, checker=suite["checks"],
                           run_dir=run_dir, scenario=suite["scenario"], flow=suite["flow"],
-                          max_decisions=20, metadata=metadata, preflight=True,
+                          max_decisions=args.max_decisions, metadata=metadata, preflight=True,
                           **({"prepared_calendar_date": prepared_calendar_date} if prepared_calendar_date is not None else {}))
     finally:
         try:

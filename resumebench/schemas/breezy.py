@@ -94,13 +94,16 @@ def validate_record(record):
     if (not isinstance(record, dict) or set(record) != fields
             or type(record['task_id']) is not int or record['task_id'] <= 0
             or record['task_id'] in TASKS or type(record['source_task_id']) is not int
-            or record['source_task_id'] not in (2105, 2113)
+            or record['source_task_id'] not in (2104, 2105, 2113)
             or record['app'] != PACKAGE
             or record['template_id'] != TEMPLATES[record['source_task_id']]
             or record['source_scenario_id'] != SCENARIOS[record['source_task_id']]
             or not isinstance(record['description'], str) or not record['description'].strip()):
         raise ValueError('invalid_breezy_instance_identity')
     source, params = record['source_task_id'], record['parameters']
+    if source == 2104:
+        from resumebench.schemas.breezy_takeover import validate_city_parameters
+        return validate_city_parameters(record)
     expected = ({'initial_temperature_unit': 'c', 'goal_temperature_unit': 'f'}
                 if source == 2105 else {'initial_dark_mode': 'dark', 'goal_dark_mode': 'light'})
     if (not isinstance(params, dict) or set(params) != set(expected) | {'proposed_scenario_id'}
@@ -126,7 +129,7 @@ def instance_contract(record):
 
 def task_ids():
     from resumebench.core.instances import instances_for_source
-    records = [record for source in (2105, 2113) for record in instances_for_source(source)]
+    records = [record for source in (2104, 2105, 2113) for record in instances_for_source(source)]
     for record in records:
         validate_record(record)
     return tuple(sorted((*TASKS, *(record['task_id'] for record in records))))

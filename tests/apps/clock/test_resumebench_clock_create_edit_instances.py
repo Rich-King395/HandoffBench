@@ -55,6 +55,23 @@ class ClockCreateEditInstancesTests(unittest.TestCase):
         cls.fragment = instance_config.build(cls.base, cls.rows)
         cls.checker = Checker({"version": 2, "checks": cls.fragment["checks"]})
 
+    def test_activation_waits_for_alarm_rows_before_instance_inventory(self):
+        ready = recorded("baseline")
+        loading = mutate(ready, lambda root: [node(root, "alarm_recycler_view").remove(child)
+                                             for child in list(node(root, "alarm_recycler_view"))])
+        previous_app = {**ready, "activity": ["com.example.previous/.Main"]}
+        device = Mock()
+        device.capture.side_effect = [previous_app, loading, ready]
+        with tempfile.TemporaryDirectory() as folder:
+            report = {}
+            helper = prep.ClockInstancePreparer(device, Mock(), Path(folder), report,
+                                                instance=self.rows[1])
+            helper.run("clean")
+        self.assertEqual(device.execute_control.call_count, 1)
+        self.assertEqual(device.execute_control.call_args.args[0],
+                         {"op": "activate_app", "package": prep.PACKAGE})
+        self.assertEqual(len(report["final_inventory"]), 2)
+
     def test_contract_rejects_ambiguous_labels_times_and_other_templates(self):
         for source in self.rows:
             for key, value in (("enabled", False), ("hour_24", True), ("label", "a\"b"), ("repeat_days", [])):

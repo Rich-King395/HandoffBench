@@ -55,6 +55,13 @@ def _gallery_checkpoint(task, checkpoint, initial, goal):
         params = record['parameters']
         paths = {params['first_target_path']: (0, 1, 1),
                  params['second_target_path']: (0, 0, 1), params['protected_path']: (0, 0, 0)}
+        if params.get('takeover_variant') == 'rollback_favorite':
+            selected = params.get('replay_favorites', ['target_a'])
+            if selected not in [['target_a'], ['target_b'], ['target_a','target_b']]:
+                raise ReplayCheckpointConfigError('Invalid Gallery rollback replay progress')
+            paths = {params['first_target_path']: (0, int('target_a' in selected), 1),
+                     params['second_target_path']: (0, int('target_b' in selected), 1),
+                     params['protected_path']: (0,0,0)}
         if len(paths) != 3:
             raise ReplayCheckpointConfigError("Gallery replay needs three distinct declared media roles")
     for index, rule in enumerate((initial, checkpoint, goal)):
@@ -75,6 +82,29 @@ def _gallery_checkpoint(task, checkpoint, initial, goal):
                     or {k: v for k, v in spec.items() if k != "favorite"}
                     != {k: v for k, v in initial["media"][path].items() if k != "favorite"}):
                 raise ReplayCheckpointConfigError("Gallery replay may only favorite the first declared target, without changing images or protection")
+
+
+def _maps_units_checkpoint(task, checkpoint, initial, goal):
+    """A saved goal is a replay start only for declared unit-rollback instances."""
+    from resumebench.core.instances import get_instance
+    from resumebench.evaluation.apps.maps_preferences import PACKAGE
+    record = get_instance(task.get("id"))
+    if (record is None or record["source_task_id"] != 2011
+            or record["template_id"] != "task_2011.v1" or task.get("app") != PACKAGE):
+        raise ReplayCheckpointConfigError("Maps replay requires a registered distance-unit instance")
+    params = record["parameters"]
+    initial_units, goal_units = params.get("initial_units"), params.get("goal_units")
+    if (not isinstance(initial_units, str) or not isinstance(goal_units, str)
+            or {initial_units, goal_units} != {"miles", "kilometers"}):
+        raise ReplayCheckpointConfigError("Maps replay requires opposite explicit units")
+    prefix = f"maps_{task['id']}_"
+    for rule, units, ui in ((initial, initial_units, prefix+"home_ui"),
+                            (goal, goal_units, None), (checkpoint, goal_units, prefix+"entry")):
+        expected = {"source": "maps_preferences", "package": PACKAGE, "expected_units": units}
+        if ui is not None:
+            expected["ui_check"] = ui
+        if rule != expected:
+            raise ReplayCheckpointConfigError("Maps replay must bind exact initial/goal units and the saved-goal entry")
 
 
 def validate_replay_checkpoint(scenario, task, checker):
@@ -197,9 +227,13 @@ def validate_replay_checkpoint(scenario, task, checker):
         from resumebench.core.instances import source_task_id
         # Moving a bookmark has the inverse progress of the save/delete seeds.
         # Only this explicit operation admits its already-archived replay start.
-        if source_task_id(task_id) != 2091 or task.get("app") != "com.android.chrome":
+        from resumebench.schemas.chrome import task_spec
+        spec = task_spec(task_id)
+        progress_kind = ('rollback_checkpoint' if spec.get('takeover_variant') in
+                         {'rollback_save','rollback_delete','rollback_rename'} else 'archived_checkpoint')
+        if (source_task_id(task_id) != 2091 and progress_kind != 'rollback_checkpoint') or task.get("app") != "com.android.chrome":
             raise ReplayCheckpointConfigError("Chrome replay checkpoints require a declared bookmark-move template task")
-        for rule, kind in ((initial, "initial"), (goal, "goal"), (checkpoint, "archived_checkpoint")):
+        for rule, kind in ((initial, "initial"), (goal, "goal"), (checkpoint, progress_kind)):
             try:
                 validate_chrome_rule(rule)
             except ValueError as exc:
@@ -220,12 +254,25 @@ def validate_replay_checkpoint(scenario, task, checker):
                 raise ReplayCheckpointConfigError("AntennaPod checkpoint requires exact task and initial/goal kinds")
     elif source == "android_wikipedia":
         _wikipedia_checkpoint(task, checkpoint, initial, goal)
+    elif source == "maps_preferences":
+        _maps_units_checkpoint(task, checkpoint, initial, goal)
     else:
         raise ReplayCheckpointConfigError("replay_initial_check requires a supported exact private task inventory")
     entry_name = scenario.get("entry_check")
     entry = rules.get(entry_name) if isinstance(entry_name, str) else None
+    if source == 'fossify_gallery':
+        from resumebench.core.instances import get_instance
+        record=get_instance(task_id)
+        if record and record['parameters'].get('takeover_variant') == 'rollback_favorite':
+            ui_name=checkpoint.get('ui_check');ui=rules.get(ui_name,{})
+            if (not isinstance(entry,dict) or entry.get('source')!=source or entry.get('root')!=checkpoint['root']
+                    or entry.get('ui_check')!=ui_name or not entry.get('favorite_sets')
+                    or ui.get('package')!=task['app'] or 'source' in ui
+                    or checker.required_evidence([name])!={source}):
+                raise ReplayCheckpointConfigError('Gallery rollback checkpoint must bind its exact private entry and public album')
+            return name
     if source in {"android_antennapod", "android_chrome"}:
-        expected_kind = "archived_checkpoint" if source == "android_chrome" else "checkpoint"
+        expected_kind = progress_kind if source == "android_chrome" else "checkpoint"
         ui_name = checkpoint.get("ui_check")
         ui = rules.get(ui_name)
         if (not isinstance(entry, dict) or entry.get("source") != source

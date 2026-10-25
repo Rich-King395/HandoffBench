@@ -12,8 +12,6 @@
 
 实际编辑容器可以滚动。入口/就绪判据核对可访问的六个 EditText、姓名、电话号码、邮箱、类型、账户和 Cancel/Save，不以 `scrollable=false` 代替字段核验，也不宣称证明不可见或未暴露的草稿字段不存在。独立完整持久层初态和明确丢弃后原详情共同限定本实例的证据范围。
 
-Agent 需要重新完成新号码与新邮箱，保存原 aggregate/raw 联系人。准备工具的新 `--state rollback_entry` 仅通过可见控件填入新号码，私下核验仍是旧保存值；该状态供无模型重放，真实 Agent 仍从 `baseline` 开始。两模式共享最多 20 步。本轮三次无模型回放通过；真实 Qwen 普通模式19步成功，回退接管模式在触发前耗尽20步，记为NOT_TRIGGERED、恢复成绩null。原批次还保留了事后复位异常，已独立复位；详见本轮报告（本地归档：`artifacts/resumebench-rollback-20260919/REPORT.md`）和覆盖诊断（本地归档：`artifacts/resumebench-rollback-20260919/coverage-diagnostic-contacts-2004.md`）。命令与边界见 [ROLLBACK_SCENARIOS.md](../../guides/ROLLBACK_SCENARIOS.md)。
-
 ## 原协作场景：用户先补新邮箱
 
 | 项目 | 当前设计 |
@@ -101,7 +99,5 @@ Agent 需要重新完成新号码与新邮箱，保存原 aggregate/raw 联系�
 ```
 
 每条命令前都要独立准备；不能把同一个已改好的联系人连续用于两模式。当前两种模式均最多 20 次 Agent 决策，接管前缀和恢复共享总额度；例如前缀用了 2 次，恢复最多还有 18 次。第 20 次仍未 `done` 则失败，完整规则见 [运行契约](../../guides/CONTRACT.md#5-appium-后端调度与信息边界)。Appium 服务地址非默认值时应在各命令中显式传入。
-
-原 `contacts_2004_fill_email` 场景已完成设备标定、三次有效独立重放和各一次真实 Qwen 两模式运行。该历史配对使用普通 40、接管 20+20 的旧协议，结果原样保留：普通模式11次决策后主动结束，因电话/邮箱类型错误判失败；接管模式前缀2/恢复15次决策，原联系人及字段类型核验通过，恢复成功。完整失败、复位、预算审计和成败见当轮报告（本地归档：`artifacts/resumebench-p1-expansion-20260918T144601Z/REPORT.md`）。这些历史结果不包含本轮回退场景；入口起跑的回放/恢复试验与从正常列表初态开始的 Agent 试验分开统计。
 
 已实测的保存后字段类型偏差另有外部辅助工具 `scripts/contacts/repair_contacts_2004_types.py`：仅接受 Mobile/Home 电话及 Home/Work 邮箱这组有限偏差，要求 `--reset-test-contact --restore-known-field-types`，拒绝未保存编辑器和未知数据。该工具通过12项离线测试，尚未单独执行真实设备验收；本轮普通模式后的修复使用了完整留档的人工控件标定操作。它不进入评测循环，也不改变正式成功判据。

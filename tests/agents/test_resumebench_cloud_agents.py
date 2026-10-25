@@ -21,6 +21,7 @@ from resumebench.agents.cloud import (
     CloudAgentRequestError, IMAGE_MAX_EDGE, IMAGE_PIXEL_BUDGET,
     map_image_pixel_action, model_image_size, parse_action,
 )
+from resumebench.agents.deepseek import normalize_model_output
 from resumebench.agents.qwen import QwenAgent
 from resumebench.agents.deepseek import DeepSeekAgent
 from resumebench.agents.openai import OpenAIAgent
@@ -45,6 +46,75 @@ def configuration(api):
 
 
 class PixelActionTests(unittest.TestCase):
+    def test_openai_normalization_removes_explicit_thinking_and_keeps_action_only(self):
+        from resumebench.agents.openai import normalize_model_output
+
+        diagnostics = {}
+        normalized = normalize_model_output(
+            '<think>Inspect the visible button and decide one action.</think>\n'
+            '{"action":"tap","coords":[100,200],"thought":"Tap Continue."}',
+            diagnostics=diagnostics,
+        )
+        self.assertEqual(json.loads(normalized), {
+            "action": "tap", "coords": [100, 200], "thought": "Tap Continue."
+        })
+        self.assertTrue(diagnostics["openai_thinking_block_removed"])
+
+        with self.assertRaises(ValueError):
+            normalize_model_output(
+                'analysis before action {"action":"done"} and another '
+                '{"action":"back"}'
+            )
+
+    def test_deepseek_transport_wrappers_are_normalized_without_action_repair(self):
+        diagnostics = {}
+        raw = '{"type":"json_object","action":"tap","coords":[100,200]}'
+        normalized = normalize_model_output(raw, diagnostics=diagnostics)
+        self.assertEqual(parse_action(normalized), {"action": "tap", "coords": [100, 200]})
+        self.assertTrue(diagnostics["deepseek_transport_wrapper_removed"])
+
+        diagnostics = {}
+        normalized = normalize_model_output(
+            "<think>choose the visible control</think>\n"
+            '{"action":"done"}', diagnostics=diagnostics)
+        self.assertEqual(parse_action(normalized), {"action": "done"})
+        self.assertNotIn("<think>", normalized)
+
+    def test_deepseek_normalization_does_not_repair_action_content(self):
+        wrapped = normalize_model_output(
+            '{"type":"json_object","action":"tap","coords":[100,200],'
+            '"corrected_plan":"tap again"}')
+        with self.assertRaises(ValueError):
+            map_image_pixel_action(parse_action(wrapped), (705, 1568), (705, 1568))
+
+        control = parse_action(normalize_model_output(
+            '{"action":"text","input_text":"\\b"}'))
+        with self.assertRaises(ValueError):
+            map_image_pixel_action(control, (705, 1568), (705, 1568))
+
+    def test_all_commercial_agents_remove_only_explicit_json_transport_wrapper(self):
+        raw = '{"type":"json_object","action":"tap","coords":[100,200]}'
+        for agent_class in AGENTS:
+            with self.subTest(agent=agent_class.__name__):
+                diagnostics = {}
+                normalized = agent_class.normalize_model_output(raw, diagnostics=diagnostics)
+                self.assertEqual(parse_action(normalized), {"action": "tap", "coords": [100, 200]})
+                self.assertTrue(diagnostics.get("json_transport_wrapper_removed") or
+                                diagnostics.get("deepseek_transport_wrapper_removed"))
+
+    def test_all_commercial_agents_do_not_repair_unknown_fields_or_control_chars(self):
+        for agent_class in AGENTS:
+            with self.subTest(agent=agent_class.__name__):
+                unknown = agent_class.normalize_model_output(
+                    '{"type":"json_object","action":"tap","coords":[100,200],'
+                    '"corrected_plan":"tap again"}')
+                with self.assertRaises(ValueError):
+                    map_image_pixel_action(parse_action(unknown), (705, 1568), (705, 1568))
+                control = agent_class.normalize_model_output(
+                    '{"action":"text","input_text":"\\b"}')
+                with self.assertRaises(ValueError):
+                    map_image_pixel_action(parse_action(control), (705, 1568), (705, 1568))
+
     def test_image_limits_cover_portrait_landscape_square_and_never_upscale(self):
         cases = ((1080, 2400), (2400, 1080), (2048, 2048), (1568, 1568),
                  (3840, 2160), (333, 777), (17, 33), (1, 100000))
@@ -276,6 +346,168 @@ assert not {'dotenv', 'openai', 'anthropic', 'httpx', 'dashscope'} & set(sys.mod
                 self.assertTrue(request.call_args.kwargs["allow_drag"])
                 self.assertEqual(self.audit(agent_class.name)["model_size"], list(expected_size))
         self.assertEqual(history, before)
+
+    def test_prompt_hash_changes_only_for_scoped_recovery_context(self):
+        context = {
+            "scope": "execution",
+            "handoff": {
+                "remaining_objective": "Finish the visible task",
+                "completion_conditions": ["The value is saved"],
+            },
+        }
+        for agent_class in AGENTS:
+            api = self.api(agent_class)
+            with self.subTest(agent=agent_class.name), \
+                 patch.object(api, "validate_configuration", return_value=configuration(api)), \
+                 patch.object(api, "request_action", return_value='{"action":"done"}') as request:
+                agent = agent_class()
+                agent.decide(self.observation, "Public goal", [])
+                baseline_audit = self.audit(agent_class.name)
+                self.assertEqual(baseline_audit["baseline_prompt_sha256"],
+                                 baseline_audit["request_prompt_sha256"])
+                self.assertFalse(baseline_audit["recovery_context_present"])
+                self.assertIsNone(baseline_audit["recovery_context_sha256"])
+                self.assertEqual(baseline_audit["prompt_hash_delta_source"], "none")
+
+                agent.decide(self.observation, "Public goal", [], recovery_context=context)
+                recovery_audit = self.audit(agent_class.name)
+                self.assertNotEqual(recovery_audit["baseline_prompt_sha256"],
+                                    recovery_audit["request_prompt_sha256"])
+                self.assertTrue(recovery_audit["recovery_context_present"])
+                self.assertRegex(recovery_audit["recovery_context_sha256"], r"^[0-9a-f]{64}$")
+                self.assertEqual(recovery_audit["prompt_hash_delta_source"], "recovery_context")
+                self.assertIn("The value is saved", request.call_args.args[1])
+                self.assertIn("Before returning done, check every completion_condition", request.call_args.args[1])
+                self.assertIn("condition_updates", request.call_args.args[1])
+                self.assertIn('status=\"satisfied\"', request.call_args.args[1])
+                self.assertIn("Use condition_updates: [] when no condition became satisfied",
+                              request.call_args.args[1])
+                self.assertNotIn("Recovery context", request.call_args.args[1])
+
+                with self.assertRaises(ValueError):
+                    agent.decide(self.observation, "Public goal", [],
+                                 recovery_context={"scope": "original"})
+
+    def test_recovery_feedback_is_not_forwarded_and_native_history_is_preserved(self):
+        history = [{"action": "tap", "target": "OWN_NATIVE_ACTION", "coords": [10, 20]}]
+        for agent_class in AGENTS:
+            api = self.api(agent_class)
+            for policy in ("conditions", "native"):
+                for scope, final in (("execution", False), ("verification", False),
+                                     ("verification", True)):
+                    context = {"scope": scope, "completion_policy": policy,
+                        "condition_status": [{"condition": "The value is saved", "status": "pending"}]}
+                    if scope == "execution":
+                        context["handoff"] = {"remaining_objective": "Finish saving",
+                                              "completion_conditions": ["The value is saved"]}
+                    else:
+                        context["verification"] = {"objective": "Read the saved value",
+                            "required_evidence": ["The value is saved"], "final_confirmation": final}
+                    with self.subTest(agent=agent_class.name, policy=policy, scope=scope, final=final), \
+                         patch.object(api, "validate_configuration", return_value=configuration(api)), \
+                         patch.object(api, "request_action", return_value='{"action":"done"}') as request:
+                        agent = agent_class()
+                        agent.decide(self.observation, "Public goal", history, recovery_context=context)
+                        expected = request.call_args.args[1]
+                        expected_history = [{"action": "tap", "target": "OWN_NATIVE_ACTION"}]
+                        self.assertEqual(request.call_args.kwargs["history"], expected_history)
+                        with_feedback = deepcopy(context)
+                        with_feedback["last_action_feedback"] = {
+                            "action": "tap", "target": "FEEDBACK_ONLY_TARGET", "result": "success",
+                            "state_changed": True}
+                        saved_context = deepcopy(with_feedback)
+                        agent.decide(self.observation, "Public goal", history, recovery_context=with_feedback)
+                        prompt = request.call_args.args[1]
+                        self.assertEqual(prompt, expected)
+                        self.assertNotIn("Last action feedback:", prompt)
+                        self.assertNotIn("FEEDBACK_ONLY_TARGET", prompt)
+                        self.assertIn("Public goal", prompt)
+                        self.assertIn("[pending] The value is saved", prompt)
+                        self.assertEqual(request.call_args.kwargs["history"], expected_history)
+                        self.assertEqual(history[0]["coords"], [10, 20])
+                        self.assertEqual(with_feedback, saved_context)
+
+    def test_condition_updates_switch_is_independent_of_native_termination(self):
+        claims = [{"condition_id": "c1", "status": "satisfied", "evidence": "Saved value visible"}]
+        for agent_class in AGENTS:
+            api = self.api(agent_class)
+            for active in (False, True):
+                with self.subTest(agent=agent_class.name, active=active), \
+                     patch.object(api, "validate_configuration", return_value=configuration(api)), \
+                     patch.object(api, "request_action", return_value=json.dumps(
+                         {"action": "done", **({"condition_updates": claims} if active else {})})) as request:
+                    context = {"scope": "execution", "completion_policy": "native",
+                        "condition_updates_enabled": active,
+                        "handoff": {"remaining_objective": "Finish saving", "completion_conditions": ["Saved value visible"]}}
+                    action = agent_class().decide(self.observation, "Public goal", [],
+                        recovery_context=context, allow_condition_updates=active)
+                    self.assertEqual(action["action"], "done")
+                    goal = request.call_args.args[1]
+                    self.assertIn("diagnostics", goal)
+                    self.assertNotIn("Last action feedback", goal)
+                    if active:
+                        self.assertEqual(action["condition_updates"], claims)
+                        self.assertIn("c1 [pending]", goal)
+                        self.assertIn('"condition_updates":', goal)
+                    else:
+                        self.assertNotIn("condition_updates", action)
+                        self.assertNotIn('"condition_updates":', goal)
+
+    def test_explicit_switch_keeps_transport_guidance_and_condition_ids_consistent(self):
+        conditions = ["Name is saved", "Email is saved"]
+        for agent_class in AGENTS:
+            api = self.api(agent_class)
+            for active, policy in ((False, "conditions"), (True, "native")):
+                with self.subTest(agent=agent_class.name, active=active, policy=policy), \
+                     patch.object(api, "validate_configuration", return_value=configuration(api)), \
+                     patch.object(api, "request_action", return_value='{"action":"done"}') as request:
+                    context = {"scope": "execution", "completion_policy": policy,
+                        "condition_updates_enabled": active,
+                        "condition_status": [{"condition": conditions[0], "status": "satisfied"},
+                                             {"condition": conditions[1], "status": "pending"}],
+                        "handoff": {"remaining_objective": "Finish saving", "completion_conditions": conditions}}
+                    agent = agent_class()
+                    agent.decide(self.observation, "Public goal", [], recovery_context=context,
+                                 allow_condition_updates=active)
+                    kwargs = request.call_args.kwargs
+                    self.assertEqual(kwargs["completion_conditions"], conditions if active else [conditions[1]])
+                    full_prompt = agent.prompt_builder(request.call_args.args[1], 56, 112, [],
+                        coordinate_space=agent.coordinate_space, completion_conditions=kwargs["completion_conditions"],
+                        constraints=kwargs["constraints"], recovery_scope=kwargs["recovery_scope"])
+                    self.assertNotIn("After a successful action, include condition_updates", full_prompt)
+                    if active:
+                        self.assertIn("c2 [pending] Email is saved", full_prompt)
+                        self.assertNotIn("Return done only when every condition in Completion condition status", full_prompt)
+                    else:
+                        self.assertIn("Do not output condition_updates", full_prompt)
+
+    def test_explicit_native_completion_keeps_all_provider_action_schemas(self):
+        context = {"scope": "execution", "completion_policy": "native",
+                   "handoff": {"remaining_objective": "Save the original value",
+                               "completion_conditions": ["The value is saved"]}}
+        for agent_class in AGENTS:
+            api = self.api(agent_class)
+            with self.subTest(agent=agent_class.name), \
+                 patch.object(api, "validate_configuration", return_value=configuration(api)), \
+                 patch.object(api, "request_action", return_value='{"action":"done"}') as request:
+                agent = agent_class()
+                agent.decide(self.observation, "Public goal", [])
+                baseline = self.audit(agent_class.name)
+                self.assertEqual(baseline["baseline_prompt_sha256"], baseline["request_prompt_sha256"])
+                result = agent.decide(self.observation, "Public goal", [], recovery_context=context)
+                self.assertEqual(result["action"], "done")
+                goal = request.call_args.args[1]
+                self.assertIn("Public goal", goal)
+                self.assertIn("The value is saved", goal)
+                self.assertIn("existing done action", goal)
+                self.assertNotIn('"condition_updates":', goal)
+                self.assertEqual(request.call_args.kwargs["completion_conditions"], ["The value is saved"])
+                request.assert_called()
+                self.assertEqual(request.call_count, 2)
+                broken = {**context, "completion_check_required": True}
+                with self.assertRaises(ValueError):
+                    agent.decide(self.observation, "Public goal", [], recovery_context=broken)
+
 
     def test_nested_values_under_history_allowlisted_keys_are_not_forwarded(self):
         api = self.api(OpenAIAgent)
@@ -632,7 +864,7 @@ class CloudRunnerTests(unittest.TestCase):
                  patch.object(api, "request_action", side_effect=request):
                 result = self.run_case(agent=agent_class(), device=ImageDevice("start", ["entry", "handoff"]),
                                        mode="takeover", checker=fakes.FakeChecker(fakes.RunnerTests.successful_takeover_checks()),
-                                       prefix_max_decisions=20, resume_max_decisions=20)
+                                       prefix_max_decisions=20, resume_max_decisions=20, max_decisions=20)
             self.assertEqual(result["termination_reason"], "budget_exhausted")
             self.assertEqual(result["counts"]["decisions"], {"task": 0, "prefix": 1, "resume": 19})
             self.assertEqual(result["counts"]["agent_gui_actions"], 1)

@@ -22,8 +22,7 @@ class ForcedFailureBatchTests(unittest.TestCase):
         self.configure()
 
     def configure(self, mode="no_takeover", *, triggered=True, reason="budget_exhausted"):
-        budgets = {"task": 20, "prefix": 20 if mode == "takeover" else None,
-                   "resume": 20 if mode == "takeover" else None}
+        budgets = {"task": 20, "prefix": None, "resume": None}
         self.trial = {"task_id": 2008, "mode": mode, "scenario_id": "scenario" if mode == "takeover" else None,
                       "agent": "qwen", "budgets": budgets}
         config = {"task": self.task, "mode": mode, "checks": Checker.config,
@@ -96,11 +95,12 @@ class ForcedFailureBatchTests(unittest.TestCase):
                 if triggered:
                     self.assertEqual(run["resume_check"]["reason"], "Resume evidence unavailable")
 
-    def test_phase_budget_exhaustion_before_shared_total_is_a_known_failure(self):
+    def test_phase_limit_does_not_prove_shared_budget_exhaustion(self):
         self.configure("takeover")
         self.trial["budgets"]["resume"] = 5
         self.report["counts"]["decisions"]["resume"] = 5
-        self.assertEqual(self.verify()["score_basis"], "budget_exhausted")
+        with self.assertRaisesRegex(batch.BatchError, "budget"):
+            self.verify()
 
     def test_twentieth_decision_api_device_and_preflight_errors_are_diagnostics_only(self):
         for reason in ("agent_error", "device_error", "preflight_error", "entry_check_error", "takeover_invalid"):

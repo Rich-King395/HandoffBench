@@ -88,8 +88,8 @@ def validate_plan(plan):
     elif "scenario_id" in plan:
         raise ValueError("Normal reference must not include a scenario")
     steps = plan["steps"]
-    if not isinstance(steps, list) or not 1 <= len(steps) <= 20:
-        raise ValueError("Reference path must fit the shared 20-decision budget")
+    if not isinstance(steps, list) or not steps:
+        raise ValueError("Reference path must contain at least one decision")
     names = set()
     for step in steps:
         if (not isinstance(step, dict) or set(step) - {"name", "action", "selector", "guards", "direction", "destination", "destination_anchor", "wait_if_visible"}

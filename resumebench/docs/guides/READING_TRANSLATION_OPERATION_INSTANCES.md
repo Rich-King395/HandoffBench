@@ -13,7 +13,7 @@
 
 固定入口及用户动作沿用源模板，实际定位与判据绑定到本实例的目标。ReadEra复用两份受控PDF／EPUB，交换目标与保护角色；Translate复用2116／2117已标定短句，保持无帐号及Android离线环境。复制目标以真实系统剪贴板判定，删除历史以完整持久库存判定，不以点击或提示代替业务结果。
 
-两模式最多20次总决策，接管前后共享；接管期间Agent无观察、决策或控制，交还后仅得到新公开观察和自身动作历史。参考执行使用公开XML和GUI动作，其结果不代表模型成绩。
+两模式最多30次总决策，接管前后共享；接管期间Agent无观察、决策或控制，交还后仅得到新公开观察和自身动作历史。参考执行使用公开XML和GUI动作，其结果不代表模型成绩。
 
 ## 准备与恢复
 
@@ -29,14 +29,6 @@
 
 完成注册和基线晋级后，维护者命令如下；输出目录须未存在：
 
-```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_acceptance.py --task-id-space legacy \
-  --tasks 2130 2131 2132 2133 --kinds reference \
-  --baseline .runtime/environment-baselines/reading-translation-v4.json \
-  --device emulator-5558 --appium-url http://127.0.0.1:4727 \
-  --output artifacts/resumebench-reading-translation-instance-round2-20260924/acceptance-v1
-```
-
 真实GUI Agent两模式实验可使用：
 
 ```bash
@@ -50,7 +42,3 @@
 可先追加 `--validate-only` 查看计划；正式模型结果写入根目录results。本批无模型测试，不据参考成功推断自然触发或模型恢复成功率。
 
 ## 当前状态
-
-配置134任务／138场景加载通过，旧2274条配置记录及64条参数记录语义保持。v4晋级通过；acceptance-v1单批8/8轻量设备参考全部通过，205项定向离线回归通过。工程结果与失败记录保存在本地 `artifacts/resumebench-reading-translation-instance-round2-20260924/`，完成后在此补记实际范围。
-
-8条参考决策数分别为2130：4／5、2131：4／5、2132：4／8、2133：4／3（普通／接管，包含done）。4个接管均VALID且恢复判据通过；0独立重放、0模型调用，未另作冷启动持久性补验。实测报告见本地归档 `artifacts/resumebench-reading-translation-instance-round2-20260924/REPORT.md`。

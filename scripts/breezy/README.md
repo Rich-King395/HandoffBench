@@ -26,7 +26,7 @@
 
 天气缓存、刷新时间、动态背景和地理缓存状态允许变化。SharedPreferences 仅排除精确的三个刷新记账键：`weather_update_last_timestamp`、`weather_manual_update_last_timestamp`、`weather_manual_update_last_location_id`；刷新策略、温度和其他设置仍受保护。实时温度和天气类型不参与任务评分。温度目标检查持久枚举 `temperature_unit=c`，不以地区默认或界面上碰巧出现 `°C` 替代。缺表、缺证据、非法投影或读取不稳定返回 error；只搜索、未保存、错国家同名城市或额外城市不能算成功。
 
-`reference/` 仅使用公开截图/XML与普通动作，普通/接管路径均受共享20次总决策限制，包含done；接管后不补额度。首批2104、2105的普通参考各7步，接管参考分别11/13步；冷启动各一次，城市、来源、温度与其他受保护偏好均保持。参考工程验收不算真实模型成绩；能力统计见根目录 [CAPABILITIES.md](../../CAPABILITIES.md)。
+`reference/` 仅使用公开截图/XML与普通动作，普通/接管路径均受共享30次总决策限制，包含done；接管后不补额度。首批2104、2105的普通参考各7步，接管参考分别11/13步；冷启动各一次，城市、来源、温度与其他受保护偏好均保持。参考工程验收不算真实模型成绩；能力统计见根目录 [CAPABILITIES.md](../../CAPABILITIES.md)。
 
 ## 批量实验与验收证据
 
@@ -40,11 +40,7 @@
   --modes no_takeover takeover --repetitions 1 --max-decisions 20
 ```
 
-该命令会调用所选模型，结果写入根目录 `results/`；每次自动恢复并准备，无末尾reset。一次执行本批四项时使用 `--tasks 2102 2103 2104 2105`。本次已完成的是0模型工程验收：单批20条（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/acceptance-v3/summary.json`）、独立工程审计（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/final-audit-acceptance-v3.json`）、4项冷启动独立审计（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/COLD_PERSISTENCE_AUDIT.json`）。完整任务合同见 [种子指南](../../resumebench/docs/guides/LOOP_BREEZY_SEEDS.md)。
-
 ## 第二轮：2112 / 2113
-
-2026-09-24：两个新操作模板已注册，包含在本轮完整20/20工程验收（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/acceptance-v3/summary.json`）中；冷启动持久性检查4/4（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/cold-persistence-v1/summary.json`）及最终独立审计（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/final-audit-acceptance-v3.json`）、冷启动独立审计（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/COLD_PERSISTENCE_AUDIT.json`）通过，0模型调用、真实模型未测。详见[第二轮指南](../../resumebench/docs/guides/LOOP_BREEZY_ROUND2_PLAN.md)，不继承旧任务的成绩。
 
 | 任务 | 公开目标 | 初态与固定入口 | 用户接管 |
 | --- | --- | --- | --- |
@@ -53,12 +49,9 @@
 
 新配置工厂集中在 `round2_configuration.py`，由原 `configuration.fragment()` 合并；旧2104/2105配置对象与合同保持。新准备分支只扩展2112/2113：不改系统主题，不修改网络或通知权限，不直接写数据库。2112城市搜索仅是初态准备的在线前提；任务本身不要求获得新预报。恢复仍为每次任务前加载不可变快照，新准入版本为 `habit_weather_v2`；旧v1记录不覆盖。
 
-删除目标按准备后 Paris 的精确 formatted_id 与完整 GeoNames 身份绑定，不能以改名、隐藏或删除 London 代替；目标关联参数需要随目标删除。2113只允许 `dark_mode` 从`light`改为`dark`，`system`、页面颜色或`Location-based dark mode`都不能代替该持久值。私有库存仅用于评分，不进入公开参考或模型输入。公开参考均包含显式done，仍共用20次总决策额度。
+删除目标按准备后 Paris 的精确 formatted_id 与完整 GeoNames 身份绑定，不能以改名、隐藏或删除 London 代替；目标关联参数需要随目标删除。2113只允许 `dark_mode` 从`light`改为`dark`，`system`、页面颜色或`Location-based dark mode`都不能代替该持久值。私有库存仅用于评分，不进入公开参考或模型输入。公开参考均包含显式done，仍共用30次总决策额度。
 
 2112 新增城市后的首次预报刷新期间，Breezy 即使显示可点击的 Edit 按钮，也会暂时拒绝打开地点设置。准备器因此先到 Paris，以公开控件执行可逆的“打开地点设置→关闭”就绪核验，再回 London。核验最多75秒、12次打开尝试，两次至少间隔5秒，并受准备总截止时间约束；`entry`交还前也确认面板已经关闭、停在 Paris 详情。无天气数值、刷新报错但编辑可用仍可通过；不能编辑则记录准备失败。此过程不改评分、不占 Agent 决策，也不改变正式接管每个声明动作只执行一次的语义。
-
-新2112／2113的参数保护比较只忽略重插入产生的整数主键`_id`，按`location_formatted_id/source/parameter/value`完整比较业务内容。原始库存仍保留并校验主键；重复业务键、孤立关联、数量或值变化仍失败，城市的全部字段、绝对`list_order`与受保护偏好不放宽，旧2104／2105的评分语义不变。固定版本源码与SQL复现、历史失败诊断重算及66项离线回归见修复证据（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/parameter-projection-proof/README.md`）。v1／v2失败记录保留，正式成绩仅采用重新独立运行的v3完整批次。
-
 
 ## 参数实例：2120 / 2121
 
@@ -71,4 +64,4 @@
 
 `instance_config.py` 提供参数记录、六文件配置片段和公开参考路径。`prepare.py` 从统一恢复快照出发，只通过现有 GUI 控件建立实例初态；2121 若发现非华氏度初态会报错，不接管其他设置的所有权。每个实例和重放使用独立 manifest，绑定真实 task ID、完整合同 hash 和 parameters hash。城市、来源、顺序、参数与非目标设置完整保护，其他三个操作模板及旧温度模板保持原有评分语义。物理 UI 检查名称始终对应真实 Celsius/Fahrenheit、Light/Dark，不随目标反向替换。
 
-新实例使用 `habit-weather-v3` 已准入恢复基线，普通和接管执行共享20次总决策额度。普通参考分别7/6步，接管参考分别13/11步，均包含 done。参数实例不能继承种子设备验收或模型成绩；当前批次的工程状态以根目录 [CAPABILITIES.md](../../CAPABILITIES.md) 和本批验收报告为准。
+新实例使用 `habit-weather-v3` 已准入恢复基线，普通和接管执行共享30次总决策额度。普通参考分别7/6步，接管参考分别13/11步，均包含 done。参数实例不能继承种子设备验收或模型成绩；当前批次的工程状态以根目录 [CAPABILITIES.md](../../CAPABILITIES.md) 和本批验收报告为准。

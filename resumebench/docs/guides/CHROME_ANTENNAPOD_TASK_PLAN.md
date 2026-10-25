@@ -1,18 +1,6 @@
 # Chrome 与 AntennaPod 新 App 准备及任务计划
 
-更新：2026-09-23。下列设计已分别注册为 **2082、2083、2084、2085**，当前规模为 **14 App／46 操作模板／86 任务实例／90 接管场景**。本页保留最初设计及安装证据；实际配置和入口标定修订如下。正式工程验收20/20通过，0模型调用，最终状态以实现报告（本地归档：`artifacts/resumebench-chrome-antennapod-implementation-20260923/REPORT.md`）为准。
-
 ## 1. 2026-09-22 安装阶段证据与边界
-
-准备设备为 `emulator-5558`。Chrome 固定版本为 **91.0.4472.114**，包名 `com.android.chrome`；AntennaPod 为 **3.12.2**，包名 `de.danoeh.antennapod`，来自 F-Droid。版本记录分别见 Chrome 包信息（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/packages/com.android.chrome.txt`）与 AntennaPod 包信息（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/packages/de.danoeh.antennapod.txt`）。
-
-Chrome 已在免账号状态下打开 HTTPS 网页及受控本地网页，并实测保存书签、冷启动后保留书签、删除书签；见 HTTPS 页面（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/screens/chrome-public-ready.png`）、保存结果（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/screens/chrome-bookmarks.png`）、冷启动结果（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/screens/chrome-bookmarks-cold.png`）、删除结果（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/screens/chrome-bookmark-deleted.png`）。这些证据支持书签任务方向，不等于下文两个接管流程已验收。
-
-AntennaPod 已免账号订阅受控 RSS 并显示两个单集，实测收藏、加入队列、移出队列；冷启动后 UI 仍保留收藏和队列。见 RSS 预览（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/screens/antenna-direct-feed.png`）、订阅结果（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/screens/antenna-subscribed.png`）、加入队列（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/screens/antenna-enqueued.png`）、冷启动结果（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/screens/antenna-cold-queue.png`）、移出队列（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/screens/antenna-queue-removed.png`）。40 秒受控 WAV 已下载、播放并暂停，见 下载（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/screens/antenna-download.png`）、播放（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/screens/antenna-playing.png`）、暂停（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/screens/antenna-paused.png`）。媒体会话两次处于播放状态 `state=3`，位置从 0 ms（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/antenna-playing-a.txt`） 推进到 3072 ms（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/antenna-playing-b.txt`），随后为 暂停状态 `state=2`（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/antenna-paused-media.txt`）。这些是安装阶段的基础功能证据；2026-09-23 的正式实现与验收另列于下节和实现报告，不反写安装阶段结论。
-
-恢复原系统代理后，AntennaPod 还成功加载公开 NPR `Planet Money` 的远程 RSS 和单集预览，见 NPR 预览界面（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/screens/antenna-npr-ready.png`）。该节目仅为缓存预览，未点击订阅；它不能与已订阅的受控节目混记。只读 数据库及下载核验（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/antennapod-validation.json`）显示数据库完整性为 `ok`，受控节目有两个单集、旅行单集已收藏、移除后队列为空，下载音频与源文件字节哈希一致、时长 40000 ms、播放位置 5562 ms；受控节目 `state=0`，NPR 预览 `state=1`。另一个 BBC RSS 在 App 中遇到连接关闭，同代理下宿主机也报 TLS EOF；来源连通记录（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/external-feed-host-check.json`）记录 NPR 为 HTTP 200、BBC 请求失败，因此本次只证明上述来源和受控素材可用，不宣称所有公开播客源均可访问。
-
-现有标定素材为两个 HTML 页面、一个 RSS 和两个 40 秒合成 WAV，位于 fixtures（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/fixtures`）：
 
 | 对象 | 稳定身份 | 用途 |
 | --- | --- | --- |
@@ -23,8 +11,6 @@ AntennaPod 已免账号订阅受控 RSS 并显示两个单集，实测收藏、�
 | 周末单集 | `Weekend Reading`；GUID `resumebench-calibration-weekend-20260922` | 浏览对象／保护队列成员 |
 
 标定时通过宿主机本地服务及 `adb reverse tcp:8765 tcp:8765` 提供素材，不依赖第三方搜索结果和节目更新，但仍依赖本地 HTTP 服务与端口转发。安装阶段结束时临时服务与转发已停止，素材和已下载音频保留；重新访问这些本地 URL 需先恢复服务与路由。正式接入时须将版本化素材部署、服务就绪、端口恢复、内容及音频完整性检查纳入准备流程；Android 快照本身不能恢复宿主机进程或保证转发有效。公开网页仅用于联网能力验证，首批任务优先使用受控素材。
-
-本次 AntennaPod 请求本地 RSS 时曾受系统代理影响返回 502；临时将 `http_proxy` 设为 `:0` 后验证通过，随后已精确恢复原代理 `10.0.2.2:7890` 和空排除列表，见 原代理记录（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/proxy-before.txt`）与 恢复记录（本地归档：`artifacts/resumebench-chrome-antennapod-setup-20260922/proxy-restored.txt`）。正式 prepare 必须使用可重复部署的离线素材方案，或预先建立并验证适用于本地 RSS／音频的代理排除规则；不能要求 Agent 在任务执行期间修改生产环境的全局代理，也不能把本次临时关闭代理当成已经完成正式网络准备。
 
 ## 当前实现与标定修订
 

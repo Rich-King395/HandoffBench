@@ -142,7 +142,7 @@ class CliTests(unittest.TestCase):
                 self.assertCountEqual(summary["task_ids"], expected_ids)
                 self.assertEqual(summary["configuration"], "valid")
                 self.assertFalse(summary["device_checked"])
-                self.assertEqual(summary["budgets"]["task"], 20)
+                self.assertEqual(summary["budgets"]["task"], 30)
                 self.assertEqual(summary["budget_policy"], "shared_total_v1")
                 self.assertEqual(summary["agent"], "qwen")
 
@@ -154,7 +154,7 @@ class CliTests(unittest.TestCase):
                 self.assertEqual(completed.returncode, 0, completed.stderr)
                 summary = json.loads(completed.stdout)
                 self.assertEqual(summary["agent"], "deepseek")
-                self.assertEqual(summary["budgets"]["task"], 20)
+                self.assertEqual(summary["budgets"]["task"], 30)
 
     def test_same_session_entry_flag_rejects_agent_runs_and_other_apps_offline(self):
         for flags, expected in (
@@ -196,7 +196,7 @@ class CliTests(unittest.TestCase):
                 summary = json.loads(completed.stdout)
                 self.assertEqual(summary["agent"], "ui_voyager")
                 self.assertEqual(summary["task_ids"], [2001])
-                self.assertEqual(summary["budgets"]["task"], 20)
+                self.assertEqual(summary["budgets"]["task"], 30)
 
     def test_takeover_rejects_another_tasks_scenario_or_multi_task_range(self):
         for scenario, first, last in (
@@ -284,10 +284,10 @@ class CliTests(unittest.TestCase):
     def test_invalid_budgets_and_calibrated_dimensions_are_rejected(self):
         for args, fragment in (
             (["--mode", "no_takeover", "--max-decisions", "0"], "positive"),
-            (["--mode", "no_takeover", "--max-decisions", "21"], "20"),
-            (["--mode", "takeover", "--scenario", "maps_157_inspect_place", "--max-decisions", "40"], "20"),
-            (["--mode", "takeover", "--scenario", "maps_157_inspect_place", "--prefix-max-decisions", "21"], "20"),
-            (["--mode", "takeover", "--scenario", "maps_157_inspect_place", "--resume-max-decisions", "30"], "20"),
+            (["--mode", "no_takeover", "--max-decisions", "-1"], "positive"),
+            (["--mode", "takeover", "--scenario", "maps_157_inspect_place", "--max-decisions", "0"], "positive"),
+            (["--mode", "takeover", "--scenario", "maps_157_inspect_place", "--prefix-max-decisions", "0"], "positive"),
+            (["--mode", "no_takeover", "--max-decisions", "20.5"], "invalid int"),
             (["--mode", "takeover", "--scenario", "maps_157_inspect_place", "--resume-max-decisions", "-1"], "positive"),
             (["--mode", "no_takeover", "--width", "1440"], "--width conflicts"),
             (["--mode", "no_takeover", "--height", "2560"], "--height conflicts"),
@@ -302,7 +302,51 @@ class CliTests(unittest.TestCase):
                              "--max-decisions", "7", "--validate-only")
         self.assertEqual(completed.returncode, 0, completed.stderr)
         summary = json.loads(completed.stdout)
-        self.assertEqual(summary["budgets"], {"task": 7, "prefix": 20, "resume": 20})
+        self.assertEqual(summary["budgets"], {"task": 7, "prefix": None, "resume": None})
+
+    def test_takeover_accepts_an_extended_shared_total(self):
+        completed = self.cli("--mode", "takeover", "--scenario", "maps_157_inspect_place",
+                             "--max-decisions", "30", "--validate-only")
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        summary = json.loads(completed.stdout)
+        self.assertEqual(summary["budgets"], {"task": 30, "prefix": None, "resume": None})
+
+    def test_both_modes_accept_totals_above_old_ceilings(self):
+        from tests.integration.test_resumebench_private_apps_integration import task
+        rules = {name: {"package": "org.tasks", "activity": "org.tasks/.Main",
+                       "conditions": [{"name": "page", "equals": {"text": name}}]}
+                 for name in ("home", "goal", "entry", "handoff")}
+        documents = {
+            "checks.json": {"version": 7, "checks": rules},
+            "tasks.json": {"version": 1, "checks_file": "checks.json", "tasks": [task("android_tasks")]},
+            "locators.json": {"version": 1, "locators": {"button": {"by": "id", "value": "synthetic"}}},
+            "flows.json": {"version": 2, "locators_file": "locators.json", "flows": {"synthetic": {
+                "timeout_seconds": 2, "before_check": "entry", "after_check": "handoff",
+                "initial_state": "start", "max_transitions": 2,
+                "states": {"start": {"check": "entry", "action": {"op": "back"}, "next": "end"},
+                           "end": {"check": "handoff", "terminal": True}}}}},
+            "scenarios.yaml": {"version": 2, "flows_file": "flows.json",
+                "entries": {"synthetic": {"task_id": 2016, "check": "entry"}},
+                "scenarios": [{"id": "synthetic", "entry_id": "synthetic", "flow_id": "synthetic",
+                               "prefix_max_decisions": 250, "resume_max_decisions": 250,
+                               "resume_checks": ["goal"]}]},
+        }
+        # A small real suite keeps this budget regression independent of the
+        # full catalog's YAML loading time and the subprocess's 20s deadline.
+        for name, document in documents.items():
+            (self.directory / name).write_text(json.dumps(document))
+        for mode in ("no_takeover", "takeover"):
+            extra = ["--scenario", "synthetic", "--prefix-max-decisions", "201",
+                     "--resume-max-decisions", "201"] if mode == "takeover" else []
+            completed = self.cli("--mode", mode, "--tasks-config", self.directory / "tasks.json",
+                                 "--max-decisions", "250", "--validate-only", *extra)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            self.assertEqual(json.loads(completed.stdout)["budgets"],
+                             {"task": 250, "prefix": None, "resume": None})
+            completed = self.cli("--mode", mode, "--tasks-config", self.directory / "tasks.json",
+                                 "--max-decisions", "0", "--validate-only", *extra)
+            self.assertEqual(completed.returncode, 2, completed.stderr)
+            self.assertIn("positive integer", completed.stderr)
 
     def test_offline_and_live_validation_flags_cannot_be_combined(self):
         completed = self.cli("--mode", "no_takeover", "--validate-only", "--check-device")

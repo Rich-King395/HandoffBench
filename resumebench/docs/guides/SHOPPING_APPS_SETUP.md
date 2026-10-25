@@ -9,8 +9,6 @@
 | Amazon Shopping / `com.amazon.mShop.android.shopping` | `32.17.0.100` / `1243230206`，minSdk 31 | base + arm64-v8a + hdpi | 启动、跳过登录、搜索 `notebook`、打开商品详情、Appium 截图与控件读取通过 |
 | Etsy / `com.etsy.android` | `7.95.0` / `79500148`，minSdk 29 | base + x86_64 + xxhdpi | 启动、登录入口、Continue as guest、截图与控件读取通过；首页与已提交的商品搜索显示加载错误，在线内容未通过 |
 
-Amazon 包从 APKPure 的公开原版下载端点取得，Etsy 包从 APKCombo 的公开下载页面取得。安装前用 `apksigner` 验证原始 APK，并与两家官网 `/.well-known/assetlinks.json` 为准确包名公布的证书逐一匹配；安装后再验证设备上六个 base/split 文件的 SHA-256 与源文件一致。没有修改或重新签名 APK。具体来源与摘要见来源核验（本地归档：`artifacts/resumebench-shopping-apps-install-20260921/research/SOURCE_RESEARCH.md`）和安装记录（本地归档：`artifacts/resumebench-shopping-apps-install-20260921/installation.json`）。
-
 Etsy 部分下载页面标注的系统要求与实际取得的版本不同；此处兼容性以 `7.95.0 / 79500148` 的实际 APK 清单及成功安装为依据，不推广到其他版本。
 
 ## 当前状态
@@ -46,5 +44,3 @@ SHOPPING_ADB="$PWD/.runtime/android-sdk/platform-tools/adb"
 ```
 
 下一轮用户指定先做 [Amazon Shopping 与 YouTube 的游客任务](AMAZON_YOUTUBE_EXPANSION_PLAN.md)，首批不需要测试账号；Etsy 在线内容继续作为待排查项。若以后拓展账号中的云端清单、收藏和购物车，再单独准备账号和恢复方案，不能依赖 Android 快照回滚。实际注册时再补齐 task、固定接管入口、控件流程、成功判据和恢复验收。
-
-完整验证证据见本次报告（本地归档：`artifacts/resumebench-shopping-apps-install-20260921/REPORT.md`）。

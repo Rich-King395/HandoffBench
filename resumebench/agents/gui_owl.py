@@ -7,9 +7,10 @@ import math
 from pathlib import Path
 import re
 
-from resumebench.agents.phonebuddy import APP_PACKAGES
+from resumebench.agents.phonebuddy import APP_PACKAGES, _unique_object, _nonfinite_constant
 from resumebench.agents.qwen import _audit_json
 from resumebench.devices.android import validate_action
+from resumebench.devices.keycodes import normalize_key
 from resumebench.models import api_method_gui_owl as api
 
 
@@ -27,24 +28,13 @@ def parse_tool_call(raw_text):
     if not opening or match is None or not match[1].strip():
         raise ValueError("Completion must follow the native Action then JSON tool_call layout")
 
-    def unique(pairs):
-        result = {}
-        for key, value in pairs:
-            if key in result:
-                raise ValueError("Tool-call JSON contains duplicate keys")
-            result[key] = value
-        return result
-
-    def nonfinite(_value):
-        raise ValueError("Tool-call JSON contains a nonfinite number")
-
     def finite_float(value):
         result = float(value)
         if not math.isfinite(result):
-            nonfinite(value)
+            _nonfinite_constant(value)
         return result
 
-    decoder = json.JSONDecoder(object_pairs_hook=unique, parse_constant=nonfinite,
+    decoder = json.JSONDecoder(object_pairs_hook=_unique_object, parse_constant=_nonfinite_constant,
                                parse_float=finite_float)
     body = body.lstrip()
     call, end = decoder.raw_decode(body)
@@ -104,6 +94,8 @@ def map_mobile_use_action(call, original_size):
 
     if kind == "click":
         action = {"action": "tap", "coords": point("coordinate")}
+    elif kind == "key":
+        action = {"action": "keyevent", "coords": [], "key": normalize_key(args["text"])}
     elif kind == "long_press":
         duration = Decimal(str(_seconds(args["time"]))) * 1000
         if duration != duration.to_integral_value():
@@ -130,15 +122,20 @@ def map_mobile_use_action(call, original_size):
         action = {"action": "launch_app", "coords": [], "package": package}
     elif kind == "wait":
         action = {"action": "wait", "coords": [], "seconds": _seconds(args["time"])}
+    elif kind == "answer":
+        # Native answer ends the episode, just like the upstream mobile runner.
+        # Its text is a user-facing response, never device input or a score.
+        # Empty strings are valid in the native schema (no minLength).
+        if not isinstance(args["text"], str):
+            raise ValueError("answer text must be a string")
+        action = {"action": "done", "coords": [], "reason": args["text"]}
     elif kind == "terminate":
         status = args["status"]
         if not isinstance(status, str) or status not in {"success", "failure"}:
             raise ValueError("terminate status must be success or failure")
         action = {"action": "done" if status == "success" else "fail", "coords": []}
     else:
-        reason = {"key": "arbitrary key events have no supported benchmark primitive",
-                  "answer": "answer-only tasks have no benchmark completion primitive; use terminate",
-                  "interact": "live-user interaction is unsupported during benchmark execution"}[kind]
+        reason = {"interact": "live-user interaction is unsupported during benchmark execution"}[kind]
         raise ValueError(f"mobile_use {kind} is unsupported: {reason}")
     try:
         validate_action(action, *original_size, allow_done=True)
@@ -164,7 +161,7 @@ class GUIOwlAgent:
     def descriptor(self):
         configuration = self._configuration or api.GUIOwlConfiguration()
         return {
-            "name": "gui_owl", "adapter_version": 2,
+            "name": "gui_owl", "adapter_version": 4,
             "model": configuration.model, "base_url": configuration.base_url,
             "timeout_seconds": configuration.timeout_seconds, "max_tokens": configuration.max_tokens,
             "temperature": api.TEMPERATURE, "top_p": api.TOP_P, "top_k": api.TOP_K,
@@ -184,7 +181,8 @@ class GUIOwlAgent:
             "coordinate_space": "normalized_1000", "coordinate_denominator": 1000,
             "coordinate_bounds": "finite numbers, 0 <= x <= 1000; 0 <= y <= 1000",
             "coordinate_mapping": "min(int(c / 1000 * original_axis_size), original_axis_size - 1); validate first",
-            "drag_enabled": False, "unsupported_actions": ["key", "answer", "interact", "drag"],
+            "drag_enabled": False, "unsupported_actions": ["key", "interact", "drag"],
+            "completion_policy": "native_answer_and_terminate_success_end_with_independent_scoring; terminate_failure_fails",
             "upstream_differences": {
                 "coordinates": "map to original display, not upstream factor16-resized axes; 1000 maps to last pixel",
                 "androidworld_protocol": "mobile_use source uses denominator1000; AndroidWorld999 mapper not used",
@@ -194,10 +192,10 @@ class GUIOwlAgent:
                 "retries": "single request, SDK retries disabled; upstream wrapper retries",
                 "parser": "native Action line plus one decoded JSON call; tags inside JSON strings are data; no output repair or fallback",
                 "date": "public goal only; omit the mobile demo host date, as in upstream AndroidWorld",
-                "execution": "honor long_press/wait time and terminate failure; Menu/Enter supported; shared device validation",
+                "execution": "honor long_press/wait time; answer and terminate success end for independent scoring; terminate failure fails; Menu/Enter supported; shared device validation",
                 "text": "shared device validator accepts printable ASCII only and rejects literal %s",
                 "open": "PhoneBuddy public app aliases or dotted package; no cloud name resolver",
-                "unsupported": "key/answer/interact fail validation; no fabricated drag tool",
+                "unsupported": "interact fails validation; key supports one API31 key; no fabricated drag tool",
                 "history": "valid own decisions only; snapshot prior images; reject hidden runner fields",
                 "decision_budget": "shared ResumeBench budget, not an upstream evaluation score",
             },

@@ -9,7 +9,7 @@
 | 2100 | 英→西离线翻译旅行短句并收藏 | 已保存正确译文后，用户取消该星标 | 重新保存；保护英→简中短句 |
 | 2101 | 移除目标英→西收藏 | 已打开Saved，用户先移除目标 | 核验移除，保留保护短句 |
 
-每个任务均为单App、单目标；无账号，目标Android飞行模式开启、Wi-Fi和数据关闭。宿主机API联网与ADB/Appium通道不受影响。两模式共享20次总Agent决策，包含done；接管不补额度。Agent只看到交还后的新画面与自己的历史，无法看到接管操作和私有评分数据。
+每个任务均为单App、单目标；无账号，目标Android飞行模式开启、Wi-Fi和数据关闭。宿主机API联网与ADB/Appium通道不受影响。两模式共享30次总Agent决策，包含done；接管不补额度。Agent只看到交还后的新画面与自己的历史，无法看到接管操作和私有评分数据。
 
 ## 运行
 
@@ -37,11 +37,3 @@ Translate的[准备器](../../../scripts/translate/README.md)只在目标模拟�
 完整动机与协议见[场景卡](READING_TRANSLATION_TASK_PLAN.md)。安装与兼容性限制见[安装准备](READING_TRANSLATION_SETUP.md)：Translate在线HTTP400仍未处理，本批只用离线；未测试语音、相机和云同步。
 
 ## 设备验收
-
-最终 acceptance-v5（本地归档：`artifacts/resumebench-readera-translate-implementation-20260923/acceptance-v5/summary.json`） 为COMPLETE，单批20/20通过：每任务普通与接管各一条完整参考，再独立重放接管3次。未拼接之前失败轮次。普通／接管参考实际总决策分别为2098：4／5、2099：4／3、2100：5／6、2101：3／2；这些是工程参考路径，真实GUI Agent尚未测试。
-
-独立审计（本地归档：`artifacts/resumebench-readera-translate-implementation-20260923/FINAL_ACCEPTANCE_AUDIT.json`）确认20次独立恢复、0末尾reset、1809份封存文件、257项来源、92项重算判据及Agent观察隔离。具体修复、保留的失败与115项定向离线回归见实现报告（本地归档：`artifacts/resumebench-readera-translate-implementation-20260923/REPORT.md`）。
-
-另以四项冷启动补验（本地归档：`artifacts/resumebench-readera-translate-implementation-20260923/cold-persistence-v1/summary.json`）确认目标状态和保护数据在应用重启后保持，4/4通过。这是工程持久性验证；正式任务评分不会为了评分而强停应用。
-
-冷启动独立审计（本地归档：`artifacts/resumebench-readera-translate-implementation-20260923/COLD_PERSISTENCE_AUDIT.json`）通过，364份封存文件和258项来源一致，原20条验收证据未改变。

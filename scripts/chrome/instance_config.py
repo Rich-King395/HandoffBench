@@ -98,10 +98,16 @@ def build(base, records):
                 f'from {spec["folder_name"]} back to Mobile bookmarks, then opens it for a look. The original filing request remains active.')
         result['scenarios']['scenarios'].append(derived_scenario)
         result['recipes'].append(_rebind(recipe, spec, names))
+        if spec.get('takeover_variant'):
+            from scripts.chrome.takeover_config import extend
+            extend(result, spec)
     return result
 
 
 def _reference_from_spec(spec, mode):
+    if spec.get('takeover_variant'):
+        from scripts.chrome.takeover_config import reference_plan
+        return reference_plan(spec, mode)
     from scripts.chrome.seed_config import reference_plan as seed_reference
     from scripts.chrome.extension_config import reference_plan as extension_reference
     source = spec['source_task_id']

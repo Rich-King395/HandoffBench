@@ -121,7 +121,7 @@ class AppiumCliTests(unittest.TestCase):
         self.assertEqual(len({directory.parent for directory in directories}), 1)
         experiment = directories[0].parent
         self.assertEqual(experiment.parent, self.directory / "results")
-        self.assertTrue(experiment.name.startswith("qwen_no_takeover_2tasks_"), experiment.name)
+        self.assertTrue(experiment.name.startswith("qwen_no_takeover_2tasks_30steps_"), experiment.name)
         self.assertEqual(set(experiment.iterdir()), set(directories))
         messages = [json.loads(line) for line in self.stdout.getvalue().splitlines()]
         self.assertEqual([Path(message["run_dir"]) for message in messages if "run_dir" in message], directories)
@@ -148,7 +148,7 @@ class AppiumCliTests(unittest.TestCase):
                 self.runner.assert_called_once()
                 experiment = self.runner.call_args.kwargs["run_dir"].parent
                 self.assertEqual(experiment.parent, self.directory / "results")
-                self.assertTrue(experiment.name.startswith(f"{provider}_{mode}_1tasks_"), experiment.name)
+                self.assertTrue(experiment.name.startswith(f"{provider}_{mode}_1tasks_30steps_"), experiment.name)
 
     def test_default_non_model_directories_distinguish_replay_and_check_device(self):
         for option, mode_label in (("--replay-takeover", "replay"), ("--check-device", "check_device")):
@@ -157,7 +157,7 @@ class AppiumCliTests(unittest.TestCase):
                     "--scenario", "clock_2001_label_alarm", option, default_output=True, forbid_agent=True), 0)
                 experiment = self.runner.call_args.kwargs["run_dir"].parent
                 self.assertEqual(experiment.parent, self.directory / "results")
-                self.assertTrue(experiment.name.startswith(f"no_model_{mode_label}_1tasks_"), experiment.name)
+                self.assertTrue(experiment.name.startswith(f"no_model_{mode_label}_1tasks_0steps_"), experiment.name)
                 self.assertIsNone(self.runner.call_args.kwargs["agent"])
 
     def test_detailed_explicit_output_remains_the_immediate_parent_of_each_task_run(self):
@@ -245,7 +245,7 @@ class AppiumCliTests(unittest.TestCase):
                 self.assertFalse(kwargs["takeover_only"])
                 self.assertEqual(kwargs["metadata"]["scope"], "preflight_only")
 
-    def test_deepseek_selection_in_both_modes_preserves_shared_twenty_step_budget(self):
+    def test_deepseek_selection_in_both_modes_preserves_shared_thirty_step_budget(self):
         for mode in ("no_takeover", "takeover"):
             with self.subTest(mode=mode):
                 self.deepseek_class.reset_mock()
@@ -259,7 +259,7 @@ class AppiumCliTests(unittest.TestCase):
                 kwargs = self.runner.call_args.kwargs
                 self.assertIs(kwargs["agent"], self.deepseek_model)
                 self.assertEqual(kwargs["metadata"]["agent"], self.deepseek_model.descriptor)
-                self.assertEqual(kwargs["max_decisions"], 20)
+                self.assertEqual(kwargs["max_decisions"], 30)
                 self.assertEqual(kwargs["metadata"]["scope"], "agent_evaluation")
                 self.assertTrue(any(source["path"].endswith("api_method_deepseek.py")
                                     for source in kwargs["metadata"]["sources"]))
@@ -278,7 +278,7 @@ class AppiumCliTests(unittest.TestCase):
                 self.deepseek_class.assert_not_called()
                 kwargs = self.runner.call_args.kwargs
                 self.assertIs(kwargs["agent"], self.voyager_model)
-                self.assertEqual(kwargs["max_decisions"], 20)
+                self.assertEqual(kwargs["max_decisions"], 30)
                 self.assertEqual(kwargs["metadata"]["agent"], self.voyager_model.descriptor)
                 self.assertTrue(any(source["path"].endswith("api_method_ui_voyager.py")
                                     for source in kwargs["metadata"]["sources"]))

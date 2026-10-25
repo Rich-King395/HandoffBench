@@ -163,8 +163,9 @@ def _http_client(configuration):
 
 async def _request_with_retries(provider, configuration, endpoint, headers, payload, stats, started):
     deadline = started + configuration.total_timeout_seconds
+    retry_limit = getattr(configuration, "max_connection_retries", MAX_CONNECTION_RETRIES)
     async with _http_client(configuration) as client:
-        for attempt in range(1, MAX_CONNECTION_RETRIES + 2):
+        for attempt in range(1, retry_limit + 2):
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 raise asyncio.TimeoutError()
@@ -177,12 +178,12 @@ async def _request_with_retries(provider, configuration, endpoint, headers, payl
             except Exception as error:
                 safe = safe_error(error)
                 stats["errors"].append(safe)
-                if not _retryable_connection(error) or attempt > MAX_CONNECTION_RETRIES:
+                if not _retryable_connection(error) or attempt > retry_limit:
                     raise
                 delay = RETRY_BACKOFF_SECONDS[attempt - 1]
                 if deadline - time.monotonic() <= delay:
                     raise asyncio.TimeoutError() from None
-                print(f"[{provider} API] {safe['type']}; retry {attempt}/{MAX_CONNECTION_RETRIES} in {delay:g}s",
+                print(f"[{provider} API] {safe['type']}; retry {attempt}/{retry_limit} in {delay:g}s",
                       flush=True)
                 await asyncio.sleep(delay)
 
@@ -232,7 +233,9 @@ def request_text(provider, configuration, endpoint, headers, payload, extract_te
         if not content.strip():
             raise CloudModelOutputError("EmptyCompletion")
         # The prompt contains no key. Redact even an accidental server echo.
-        content = content.replace(configuration.api_key, "[REDACTED]")
+        redaction_key = getattr(configuration, "redaction_key", configuration.api_key)
+        if redaction_key:
+            content = content.replace(redaction_key, "[REDACTED]")
         print(f"--- {provider} 完整模型回复 ---\n{content}\n--------------------------", flush=True)
         return content
     except CloudModelOutputError as error:

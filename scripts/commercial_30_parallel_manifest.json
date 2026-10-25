@@ -1,0 +1,82 @@
+{
+  "budget": 30,
+  "task_selection": "all",
+  "scenario_policy": "first",
+  "isolation": "one device, one Appium port and one baseline per experiment",
+  "experiments": [
+    {
+      "name": "qwen_max_no_takeover",
+      "agent": "qwen",
+      "model": "qwen3.8-max",
+      "mode": "no_takeover",
+      "device": "emulator-5556",
+      "appium_url": "http://127.0.0.1:4725",
+      "baseline": ".runtime/environment-baselines/full-worker1-v1.json"
+    },
+    {
+      "name": "qwen_max_takeover",
+      "agent": "qwen",
+      "model": "qwen3.8-max",
+      "mode": "takeover",
+      "device": "emulator-5560",
+      "appium_url": "http://127.0.0.1:4729",
+      "baseline": ".runtime/environment-baselines/full-worker2-v1.json"
+    },
+    {
+      "name": "gpt_luna_no_takeover",
+      "agent": "openai",
+      "model": "gpt-5.6-luna",
+      "mode": "no_takeover",
+      "device": "emulator-5564",
+      "appium_url": "http://127.0.0.1:4733",
+      "baseline": ".runtime/environment-baselines/full-worker3-v3.json"
+    },
+    {
+      "name": "gpt_luna_takeover",
+      "agent": "openai",
+      "model": "gpt-5.6-luna",
+      "mode": "takeover",
+      "device": "emulator-5566",
+      "appium_url": "http://127.0.0.1:4735",
+      "baseline": ".runtime/environment-baselines/full-worker4-v3.json"
+    },
+    {
+      "name": "claude_opus5_no_takeover",
+      "agent": "claude",
+      "model": "claude-opus-5",
+      "mode": "no_takeover",
+      "device": "emulator-5568",
+      "appium_url": "http://127.0.0.1:4737",
+      "baseline": ".runtime/environment-baselines/full-worker5-v1.json"
+    },
+    {
+      "name": "claude_opus5_takeover",
+      "agent": "claude",
+      "model": "claude-opus-5",
+      "mode": "takeover",
+      "device": "emulator-5570",
+      "appium_url": "http://127.0.0.1:4739",
+      "baseline": ".runtime/environment-baselines/full-worker6-v1.json"
+    },
+    {
+      "name": "deepseek_flash_no_takeover",
+      "agent": "deepseek",
+      "model": "deepseek-flash",
+      "mode": "no_takeover",
+      "device": "emulator-5572",
+      "appium_url": "http://127.0.0.1:4741",
+      "baseline": ".runtime/environment-baselines/full-worker7-v1.json",
+      "status": "ready"
+    },
+    {
+      "name": "deepseek_flash_takeover",
+      "agent": "deepseek",
+      "model": "deepseek-flash",
+      "mode": "takeover",
+      "device": "emulator-5574",
+      "appium_url": "http://127.0.0.1:4743",
+      "baseline": ".runtime/environment-baselines/full-worker8-v1.json",
+      "status": "ready"
+    }
+  ]
+}

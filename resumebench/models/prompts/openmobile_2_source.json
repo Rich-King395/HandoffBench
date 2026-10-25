@@ -1,0 +1,36 @@
+{
+  "repository": "https://github.com/OpenMobile2/OpenMobile2-Code",
+  "commit": "06e8beda67cc888fd5a47c4d27380ae05fc11db7",
+  "runtime": "qwen35_thought_session",
+  "reference_environment": "AndroidWorld GUI-only",
+  "prompt_source": "runtimes/prompts.py:QWEN35_SESSION_SYSTEM_PROMPT_THOUGHT",
+  "prompt_sha256": "340c48f72b0d9a97fbff87cc6b5af52ec75e6d788b8773bb53ec9578d67748c1",
+  "user_prompt": "The user query: {instruction}\n",
+  "model_repository": "OpenMobile-2/OpenMobile-2-9B",
+  "model_revision": "68ebbac4d5bdf725103a22d076122b8aa883a0f2",
+  "request": {
+    "temperature": 0,
+    "enable_thinking": false,
+    "timeout_seconds": 300,
+    "max_retries": 0,
+    "max_tokens": "required_explicit_experiment_setting; upstream_omits_limit",
+    "tools_argument": false
+  },
+  "history": {
+    "format": "native_session_full_assistant_text",
+    "image_slots_including_current": 3,
+    "older_image_placeholder": "This screenshot has been collapsed."
+  },
+  "upstream_differences": [
+    "No SDK, empty-output or missing-Thought retries.",
+    "Reject ambiguous/invalid actions instead of guessing coordinates or silently waiting.",
+    "Native Menu and key execute checked key events rather than upstream no-op.",
+    "Honor declared time values for long_press/wait; reference transform ignores them.",
+    "Type appends exact text with Appium then Enter, without upstream word splitting.",
+    "Output token budget must be configured explicitly."
+  ],
+  "capability_limits": [
+    "Native prompt has no independent continuous drag action; VLC reachability needs real-device acceptance.",
+    "App-native tools are not exposed in this GUI-only profile."
+  ]
+}

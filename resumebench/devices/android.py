@@ -17,6 +17,8 @@ import time
 import uuid
 import xml.etree.ElementTree as ET
 
+from .keycodes import KEYEVENTS as _KEYEVENTS, normalize_key
+
 
 class DeviceError(RuntimeError):
     """A device operation failed, including a timeout or unusable observation."""
@@ -24,7 +26,6 @@ class DeviceError(RuntimeError):
 
 _PACKAGE = re.compile(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)+")
 _METADATA = {"target", "thought", "reason", "meaning"}
-_KEYEVENTS = {"ENTER": "KEYCODE_ENTER", "APP_SWITCH": "KEYCODE_APP_SWITCH"}
 
 
 def _number(value, name, *, positive=False):
@@ -52,6 +53,9 @@ def validate_action(action: dict, width: int, height: int, allow_done=False) -> 
     kind = {"click": "tap", "input": "text", "type": "text"}.get(kind, kind)
     fields = {
         "tap": {"coords"}, "text": {"coords", "input_text"},
+        "replace_text": {"coords", "input_text"}, "save_screenshot": {"coords"},
+        "type_and_enter": {"coords", "input_text"},
+        "append_text": {"coords", "input_text"},
         "double_tap": {"coords", "interval_ms"},
         "swipe": {"coords", "duration_ms"}, "back": {"coords"},
         "drag": {"coords", "duration_ms", "hold_ms"},
@@ -87,7 +91,11 @@ def validate_action(action: dict, width: int, height: int, allow_done=False) -> 
         if not 0 <= value < bound:
             raise ValueError(f"Coordinate {index} is outside the {width}x{height} display")
     result["coords"] = list(coords)
-    if kind == "text":
+    if kind in {"replace_text", "type_and_enter", "append_text"}:
+        if not isinstance(action.get("input_text"), str):
+            raise ValueError(f"{kind} requires string input_text")
+        result["input_text"] = action["input_text"]
+    elif kind == "text":
         text = action.get("input_text")
         if not isinstance(text, str) or not text:
             raise ValueError("text requires nonempty input_text")
@@ -115,10 +123,7 @@ def validate_action(action: dict, width: int, height: int, allow_done=False) -> 
             raise ValueError("double_tap interval_ms must be an integer from 1 to 1000")
         result["interval_ms"] = interval
     elif kind == "keyevent":
-        key = action.get("key")
-        if not isinstance(key, str) or key not in _KEYEVENTS:
-            raise ValueError("keyevent requires key ENTER or APP_SWITCH")
-        result["key"] = key
+        result["key"] = normalize_key(action.get("key"))
     elif kind == "wait":
         result["seconds"] = _number(action.get("seconds", 1), "seconds", positive=True)
     elif kind in ("launch_app", "close_app"):
@@ -240,6 +245,18 @@ class AndroidDevice:
                 # Focus and IME activation are asynchronous on Android.
                 self._wait(self.TEXT_FOCUS_SECONDS, deadline)
             self._shell("input", "text", action["input_text"].replace(" ", "%s"), deadline=deadline)
+        elif kind == "replace_text":
+            self._execute_replace_text(action, deadline)
+        elif kind == "type_and_enter":
+            self._execute_type_and_enter(action, deadline)
+        elif kind == "append_text":
+            self._execute_append_text(action, deadline)
+        elif kind == "save_screenshot":
+            remote = f"/sdcard/DCIM/Camera/resumebench_{uuid.uuid4().hex}.png"
+            self._shell("mkdir", "-p", "/sdcard/DCIM/Camera", deadline=deadline)
+            self._shell("screencap", "-p", remote, deadline=deadline)
+            self._shell("am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE",
+                        "-d", "file://" + remote, deadline=deadline)
         elif kind in ("swipe", "long_press"):
             if action["duration_ms"] / 1000 > min(self.COMMAND_TIMEOUT_SECONDS, self._remaining(deadline)):
                 raise DeviceError(f"Remaining deadline is too short for the requested {kind}")
@@ -274,6 +291,17 @@ class AndroidDevice:
         result = {"success": True, "action": action, "elapsed_seconds": time.monotonic() - started}
         self._emit("device_action", **result)
         return result
+
+    def _execute_append_text(self, action, deadline):
+        if action["input_text"]:
+            raise DeviceError("append_text requires the Appium backend")
+
+    def _execute_type_and_enter(self, action, deadline):
+        if action["input_text"]:
+            raise DeviceError("type_and_enter requires the Appium backend focused-element input")
+
+    def _execute_replace_text(self, action, deadline):
+        raise DeviceError("replace_text requires the Appium backend focused-element input")
 
     def _execute_double_tap(self, action, deadline):
         # Separate ADB input processes cannot guarantee the inter-tap timing.

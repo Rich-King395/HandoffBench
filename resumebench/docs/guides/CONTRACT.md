@@ -6,13 +6,11 @@
 
 固定入口、任务专属用户动机、接管期间 Agent 信息隔离及交还后的恢复协议保持一致。声明式流程仍表达预先设计的用户行为；执行器根据页面检查推进已声明的状态，不自行规划接管任务。
 
-Tasks/Gallery第二批新增2020–2023，覆盖既有待办编辑、列表迁移、图片收藏集合和图片重命名，当时注册规模为8个App／24个任务／28个场景；当前验收状态见第二批报告（本地归档：`artifacts/resumebench-tasks-gallery-round2-20260919/REPORT.md`）。
-
 VLC 2024–2025 与 Wikipedia 2026–2027 首批注册时为10个App／28个任务／32个场景；后续加入 Amazon / YouTube 的历史阶段为12个App／58个任务实例／62个场景。截至该批注册18 App／70模板／146实例／150接管，参数76条；2122–2129设备工程验收合计40条通过（中断前20＋续验20），真实模型未测，见[本批指南](LOCAL_CREATE_EDIT_INSTANCES.md)。各任务准备、目标和验证范围见 [VLC](../apps/vlc/VLC.md)、[Wikipedia](../apps/wikipedia/WIKIPEDIA.md)及根目录[能力清单](../../../CAPABILITIES.md)。
 
 此前2142–2145为四个新模板种子，已注册，设备工程验收已通过，真实模型未测，见[简单操作模板指南](SIMPLE_OPERATION_TEMPLATES.md)。catalog-v8准入84个本地实例，其余分区16＋16＋16＋14；全库全部场景两模式计划296次，first策略292次。此前2134–2141完整参考16/16已通过，旧catalog-v7仍为80例、habit-weather-v4仍为14例。历史2130–2133参数实例与轻量验收见[操作参数实例指南](READING_TRANSLATION_OPERATION_INSTANCES.md)。
 
-2142以同一文件原正文和精确目录证明改名，丢弃的未提交名字不能算已保存；2143必须新增准确的空Reports目录；2144必须同时保留Inbox源文件与Archive副本且字节相同；2145必须保留可恢复的回收站PNG及受保护live图片，单看源路径消失不足以成功。四者继续采用固定入口、声明式接管、公开观察隔离与共享20次决策。
+2142以同一文件原正文和精确目录证明改名，丢弃的未提交名字不能算已保存；2143必须新增准确的空Reports目录；2144必须同时保留Inbox源文件与Archive副本且字节相同；2145必须保留可恢复的回收站PNG及受保护live图片，单看源路径消失不足以成功。四者继续采用固定入口、声明式接管、公开观察隔离与共享30次决策。
 
 当前注册总量为18 App／70操作模板／201任务实例／205接管场景／131条参数记录。第五批2187–2200新增14个成熟参数实例（部分完成6、附加修改8），复用Markor2012、Wikipedia2031、Tasks2017、Loop2102四个已有模板；28条两模式完整参考全部通过设备工程验收（28/28），14次接管均VALID且恢复成功，真实模型未测，见[接管分布第五批](TAKEOVER_BALANCE_BATCH5.md)。本批未改变运行时、参数器、准备器或判据；原187任务、191场景及117条参数记录逐对象与顺序保持。历史第四批2175–2186的24条两模式完整参考均已通过，见[第四批](TAKEOVER_BALANCE_BATCH4.md)；此前2163–2174的24条两模式参考已通过（2165参考修复后定向续验），见[第三批](TAKEOVER_BALANCE_BATCH3.md)。
 
@@ -92,8 +90,6 @@ location 为 `{latitude, longitude, tolerance_m}`，数值须有限且有效。C
 `Checker.check(name,state)` 返回 `status: 'true'|'false'|'error'`：true 表示条件满足；false 表示可核验但不满足；error 表示证据缺损、检查未知、前台状态无法解释或超出核验范围。
 
 可选 `applicability: {conditions:[...], on_mismatch:'unsupported_terminal_view'}` 声明可判定目标真假的页面范围。157 的 maps_route 要求路线概览结构可用：正确概览为 true；错误起点、终点或交通方式为 false；图库、首页及尚未覆盖的终止页为 error，不直接当成 Agent 失败。
-
-Maps 入口和展开详情依靠标题、地点地址、导航按钮、搜索框有无等语义区分，Photo 必须唯一且可点击、已启用。移除像素位置断言后，旧采集 `04_photo_handoff`、`07_returned_card` 也正确归为展开详情；这两个页面中 Photo 横向移位，原坐标不能命中。37 份原证据的结果为：入口 5 个 true、展开详情 7 个 true、图库 6 个 true；路线 2 个 true、4 个 false、31 个 error。详见 配置验收（本地归档：`artifacts/resumebench-appium-migration-20260918/config-validation.json`）。
 
 当前对象身份来自 UI 组合证据，尚无全局 place ID。照片所属地点由强入口与连续页面证据关联；终态检查仍受已覆盖 UI 文案限制。扩展等价终止页时应补判据和版本，不放宽地点匹配来提高通过率。
 
@@ -180,8 +176,6 @@ Calendar 的 `initial_or_valid_takeover` 备注策略表示：无有效接管时
 图片规格可显式声明 `favorite:0|1`（仅整数，不接受布尔值）。此时核验任务范围内 `favorites` 表的完整规范路径集合，不能以 `media.is_favorite` 缓存、按钮图标或页面跳转代替。缺少收藏表证据返回error；有可靠证据但集合错误返回false。未声明该字段的旧规则保持原语义（要求媒体缓存favorite为0），历史快照不含收藏表仍可用于旧规则。
 
 重命名可声明 `preserve_media_from: {新路径: 初态旧路径}`。新旧路径必须一一绑定且在同一任务根目录内；源必须存在于初态、目标必须是初态不存在的新路径，源不能继续出现在终态清单。原始字节数和SHA-256须保持一致，目标和保护图的完整库存另行核验；复制未删除源、重复副本或改错图片不能通过。初态不能声明此映射，也不能用映射替代同路径保护项的`preserve_media`。
-
-固定 Gallery 1.13.1 的重命名回调可能遗留旧路径的 live 缓存行。仅对上述显式映射，且旧活动文件和回收站文件均不存在、旧路径不在收藏表、旧缓存除 ID 外全部采集字段与初态一致、新路径具有唯一 live 媒体行且完整像素及初态原始字节绑定均通过时，媒体集合比较才允许忽略这一条已证明过期的行。未知行、重复行、物理旧文件、错误图片均不适用。原始快照保持不变，判定附带 `ignored_stale_rename_cache` 记录；不要求 Agent 额外刷新缓存。实测失败与修复证据见本轮报告（本地归档：`artifacts/resumebench-tasks-gallery-round2-20260919/REPORT.md`）。
 
 读取范围不扩展到个人相册。固定只读 SQL 无可配置数据库路径；任务子树的符号链接、硬链接、特殊文件、超量或不完整清单被拒绝。当前只支持单帧 PNG，单文件最多1 MiB、单轮活动及回收站合计8 MiB、每棵树最多64条目录/文件记录、单图最多1,048,576像素。读取两份完整树和数据库库存，发现变化即返回 `error`；这不构成文件系统与数据库之间的原子事务。已读到但格式或像素不符合目标的对象不能成功，损坏且无法解码的 PNG 属于证据错误。
 
@@ -314,8 +308,6 @@ handoff（maps_gallery + 滚动证据）
   → 交还 Agent
 ```
 
-这些状态固定了用户“展开详情、看照片并浏览”的意图和进度；每一步的实际控件位置来自当前页面。2026-09-20 在恢复专用设备上重新标定：封面 Photo 会进入单张照片查看器，因此先点击地点标题，再使用按布局互斥的图库入口定位器：完整 Photos 标签存在时只选择标签；确认标签与其标记均不存在时才选择唯一封面 Photo。残缺或重复标签会使定位失败，不自动改点封面。交还允许已标定的独立图库或地点详情内的 Photos 网格；两者均要求 Golden Gate Bridge 身份、唯一图库容器、可用缩略图及实际向上滚动证据。详情内图库额外要求 Photos 选中，单张沉浸式查看器不算图库交还。旧实验记录保留原路径和结果，详见全库恢复报告（本地归档：`artifacts/resumebench-environment-catalog-20260920/REPORT.md`）。
-
 Clock 2001 的流程是“已保存且展开的无标签目标闹钟 → 定位标签并打开编辑框 → 输入 Morning commute → 确认保存 → 交还”。三次控件动作均从声明的页面状态出发；标签控件限定在 7:30 AM 闹钟行内。此流程无需 Maps 专属的缩略图变化检查，其效果由空标签、编辑框内容和保存后同一闹钟标签的连续证据核对。
 
 Contacts 2002 的流程是“空白本地创建表单（允许键盘显示）→ 安全收起键盘 → 核对完整空白表单 → 输入手机号 → 核对未保存且仅填好号码的表单 → 交还”。两次控制操作分别记录；键盘已经隐藏时第一项是有记录的无变化操作，不等于发出一次 Android Back。
@@ -340,15 +332,15 @@ Clock 2005 的接管只取消周六和周日，不重置 Agent 已经修改过�
 
 公开持续拖动动作为 `{"action":"drag","coords":[x_start,y_start,x_end,y_end],"duration_ms":600,"hold_ms":600}`；此处 coords 是经过模型适配器映射的设备像素，模型输出仍遵守各自的 Qwen／DeepSeek／UI-Voyager 坐标协议。按住与移动时长、合法范围及 Appium 执行序列与接管 drag 相同，两点必须不同且在屏幕内。它是一次 Agent 决策、一个 GUI 动作；接管 drag 则计入接管动作，不消耗 Agent 额度。独立的纯 `AndroidDevice` 不执行 drag，会明确报需要 Appium；正式两模式与参考执行均使用 Appium 后端。参考路径用两个公开 XML selector 推导坐标，见 [REFERENCE.md](REFERENCE.md)。三种 Agent 接口均能表达拖动；本轮尚未验证自然模型选择拖动和定位两端的能力。
 
-两种模式的任务总上限均为 **20 次 Agent 决策**。`--max-decisions` 两种模式都接受，默认 20，合法范围为 1–20，不能提高到 20 以上。`no_takeover` 是一个连续阶段；`takeover` 为 `prefix → takeover → resume`，前缀与恢复共享任务总额度。比如前缀用了 7 次，恢复最多还有 13 次；接管不重置计数。
+两种模式默认共享 **20 次 Agent 决策**。`--max-decisions` 两种模式都接受，合法范围为 1–200；提高预算必须在实验记录中显式注明。`no_takeover` 是一个连续阶段；`takeover` 为 `prefix → takeover → resume`，前缀与恢复共享任务总额度。比如总预算为 30 且前缀用了 7 次，恢复阶段可使用剩余 23 次。接管不重置计数。
 
-`--prefix-max-decisions` 与 `--resume-max-decisions` 的默认值各为 20，在任务总额度内分别限制对应阶段，不提供两笔独立额度，也不要求固定分成 10+10。设置较低阶段上限可能让任务提前终止。私有检查、环境预检、流程状态等待与用户接管动作不计入 Agent 决策，接管耗时与动作另记；Agent 自己输出的 `wait` 仍计入决策。
+`--prefix-max-decisions` 与 `--resume-max-decisions` 是已废弃的兼容参数，接受它们不会产生阶段上限，也不会改变总预算；正式实验应只设置 `--max-decisions`。私有检查、环境预检、流程状态等待与用户接管动作不计入 Agent 决策，接管耗时与动作另记；Agent 自己输出的 `wait` 仍计入决策。
 
-`config.json` 与 `result.json` 均记录 `budget_policy="shared_total_v1"`。`budgets.task` 在两种模式下都是本次任务的全程总额度；`budgets.prefix` 与 `budgets.resume` 是接管模式的阶段上限，在普通模式为 null。计数结构仍为 `counts.decisions.task/prefix/resume`：它们分别记录各阶段实际决策数，接管模式的 `task` 计数为 0，全程实际决策数为三个阶段计数之和，不能把 `counts.decisions.task` 误读成全程累计数。
+`config.json` 与 `result.json` 均记录 `budget_policy="shared_total_v1"`。`budgets.task` 在两种模式下都是本次任务的全程总额度；接管模式的 `budgets.prefix` 与 `budgets.resume` 保留为 null，不再作为阶段上限。计数结构仍为 `counts.decisions.task/prefix/resume`：它们分别记录各阶段实际决策数，接管模式的 `task` 计数为 0，全程实际决策数为三个阶段计数之和，不能把 `counts.decisions.task` 误读成全程累计数。
 
 历史两轮扩展采用过无接管 40、接管前缀 20 加恢复 20 的旧协议；Calendar 2003 的更早历史还使用过前缀 20 加恢复 30。历史配置快照、预算和结果原样保留，不回写成当前 20 次总上限，也不当作新协议的实测结果。配对仍须使用相同模型/适配器、应用版本和初态配方，并在每轮外部复位；不能继承上一模式的任务完成状态。
 
-前缀开始及每次 Agent 动作后的下一次 Agent 观察前检查入口，但任务总额度已经耗尽时不再补插接管。第 20 次为 `done` 时进行终态核验；第 20 次非 `done` 时以预算耗尽结束，不调用第 21 次。总额度尚有剩余时，入口仍可在待处理的前缀 `done` 或前缀阶段上限前触发。触发前即标记，之后不再触发，接管无效也不重试。未到达入口则记 NOT_TRIGGERED，不补跑接管。
+前缀开始及每次 Agent 动作后的下一次 Agent 观察前检查入口，但任务总额度已经耗尽时不再补插接管。第 20 次为 `done` 时进行终态核验；第 20 次非 `done` 时以预算耗尽结束，不调用第 21 次。总额度尚有剩余时，入口仍可在待处理的前缀 `done` 前触发。触发前即标记，之后不再触发，接管无效也不重试。未到达入口则记 NOT_TRIGGERED，不补跑接管。
 
 总额度用尽且未完成时，`task_success=false`；有效接管的 `recovery_success` 也为 false。若末次模型调用、动作执行或终态取证发生错误，失败值仍保留，同时记录对应错误原因；批测仍单独识别基础设施或评估错误，不将其混作正常模型成绩。
 
@@ -368,9 +360,7 @@ DeepSeek v1 的 `normalized_1000` 历史结果及 48 次定位对照（本地归
 
 Agent 的底层 API 客户端与提示词维护于 [models/](../../models/)，由运行适配器调用，不包含独立设备执行循环。历史Qwen适配器 v4 使用 [qwen_model.py](../../models/qwen_model.py) 中的 `qwen3.8-flash`，显式关闭思考模式。它只将当前公开截图、原任务及公开约定、自身最近动作传入模型；目前未将 XML 加入模型提示。输入截图按 32 对齐和 1,310,720 像素预算缩放，1080×2400 设备对应 768×1696 的 `screen_model.png`，不绘制像素网格。此预算是实验配置，不代表模型默认上限。
 
-按 [阿里云视觉定位规范](https://help.aliyun.com/zh/model-studio/vision)，v4 明确要求双轴整数坐标 `[0,999]`，使用 `normalized_x * device_width // 1000` 与对应 y 公式直接映射，不经过模型图片像素的二次取整。先验证归一化值、再验证设备像素；1000、负数、浮点和错误类型被拒绝，不猜测坐标格式、不裁剪、不用 XML 校正。back/home/wait/done 不执行坐标。每条观测的 `qwen_coordinates.json` 保留解析后的原始响应、尺寸、映射结果及验证原因；descriptor 明确记录版本、坐标范围、分母与无网格输入。模型别名可能随服务端更新；正式比较还需固定快照。
-
-之前 Qwen v3 要求图片绝对像素，Clock 实测发现模型混用归一化与像素的迹象。其既有结果和源码保留于 Clock v3 报告（本地归档：`artifacts/resumebench-clock-20260918T110534Z/REPORT.md`），不能与 Qwen v4 的单个模式拼接为同版本配对。当时的Qwen v4明确选择归一化协议；当前通用框架已改用输入图片像素坐标，旧实验仍按归档版本解释。
+按 [阿里云视觉定位规范](https://help.aliyun.com/zh/model-studio/vision)，v4 明确要求双轴整数坐标 `[0,999]`，使用 `normalized_x * device_width // 1000` 与对应 y 公式直接映射，不经过模型图片像素的二次取整。先验证归一化值、再验证设备像素；1000、负数、浮点和错误类型被拒绝，不猜测坐标格式、不裁剪、不用 XML 校正。back/path/to/project 不执行坐标。每条观测的 `qwen_coordinates.json` 保留解析后的原始响应、尺寸、映射结果及验证原因；descriptor 明确记录版本、坐标范围、分母与无网格输入。模型别名可能随服务端更新；正式比较还需固定快照。
 
 Agent 的 tap/text/swipe/drag/back/home 等计 GUI 动作；wait、done、无效输出计决策但不计 GUI 动作。Agent text 内部可能有聚焦和输入两条 ADB 命令，仍计一个逻辑动作；drag 内部包含按下、保持、移动和松开，也只计一个逻辑动作。普通 Agent 动作缺省等待 3 秒，可由其动作显式 wait_seconds 覆盖。接管流程默认使用上述状态检查等待；已标定的异步界面可显式配置上述有界settle_seconds，等待后仍须重新取证和通过状态检查。
 
@@ -380,17 +370,15 @@ Agent 的 tap/text/swipe/drag/back/home 等计 GUI 动作；wait、done、无效
 
 `--prepare-replay-entry` 仅允许在 `--mode takeover --replay-takeover` 下对 Amazon 2054／2055 使用，且保留正式 preflight。该开关不创建 Agent，不读取模型配置，不调用模型；其他 task、正常 Agent 两模式或普通参考执行不能使用。
 
-这两个任务的批次 replay 每轮仍先独立恢复专用快照，外部 `prepare` 阶段只准备并审核 `baseline` 首页。运行器在私有准备阶段调用 `prepare_in_session(device, task, checker, locators, directory, state='entry')`，然后用同一设备、同一 Appium 会话执行完整入口预检和原接管 flow。准备复用正式 worker、固定控件、动作及入口检查；此内部导航仅建立工程重放入口，不计为从初态出发的任务成绩，也不传入 Agent 历史。正常两模式及完整参考继续从原首页开始，总预算仍为20次决策。
+这两个任务的批次 replay 每轮仍先独立恢复专用快照，外部 `prepare` 阶段只准备并审核 `baseline` 首页。运行器在私有准备阶段调用 `prepare_in_session(device, task, checker, locators, directory, state='entry')`，然后用同一设备、同一 Appium 会话执行完整入口预检和原接管 flow。准备复用正式 worker、固定控件、动作及入口检查；此内部导航仅建立工程重放入口，不计为从初态出发的任务成绩，也不传入 Agent 历史。正常两模式及完整参考继续从原首页开始，总预算仍为30次决策。
 
 准备证据包含完整动作、截图／XML、检查、`final_state.json`、`receipt.json` 和 `result.json`，由 evaluator 私有目录保存。实际 `session_id` 同时绑定报告、`session_cleanup` 和 receipt，CLI 核对其与当前设备会话一致；runner／batch 另记录并校验结果路径、SHA256及正式入口。仅内部 `verify_stage(..., retained_session=True)` 分支接受这两个 task 的 entry 和 `retained_for_replay` 状态；一般外部准备仍要求 `session_cleanup.status=ok`。内部 helper 从不关闭传入设备；失败留存部分证据并抛出，最终由外层统一关闭。整个 run 的最终 `session_cleanup.status` 仍必须是 `ok`，不能用准备阶段的 retained 状态代替。
 
-Amazon 的已标定 Filters／Sort by 容器本身是 `android.app.Dialog`，仅在严格识别为本 App 的指定面板且没有额外 Dialog 时允许；登录、结账、外国包窗口及未知 Dialog 仍拒绝。此修订用于避免准备／执行之间换会话导致 WebView 可访问性树缺失，不放宽初态、入口或终态判据。两个场景各三次独立恢复重放已通过；最终结果见本轮报告（本地归档：`artifacts/resumebench-amazon-youtube-seeds-20260921/REPORT.md`），失败排查和原始验收记录见 Amazon 排查报告（本地归档：`artifacts/resumebench-amazon-youtube-seeds-20260921/AMAZON_ACCESSIBILITY_PROBE.md`）。
-
-两模式均要求 Agent 在总额度内主动 done 且终态目标核验为 true，才记 `task_success=true`。第 20 次决策为 done 且核验通过可以成功；未 done 而预算耗尽，即使目标已满足也记 false，并标记 `goal_satisfied_without_done=true`。无效模型输出同样消耗预算，最后一次无效输出后仍重新采集终态；终态取证不产生额外 Agent 决策。
+两模式均要求 Agent 在总额度内主动 done 且终态目标核验为 true，才记 `task_success=true`。第 30 次决策为 done 且核验通过可以成功；未 done 而预算耗尽，即使目标已满足也记 false，并标记 `goal_satisfied_without_done=true`。无效模型输出同样消耗预算，最后一次无效输出后仍重新采集终态；终态取证不产生额外 Agent 决策。
 
 `recovery_success=true` 要求有效接管发生、恢复后 Agent done、目标检查与所有 resume_checks 均满足。核验错误本身不自动转为 false；正常预算耗尽或主动声明失败已确定的 false 则保留，不因后续取证／核验错误撤销。null 表示不适用或不可评分，须结合原因解释。可以出现 task_success=true 但 NOT_TRIGGERED，表示任务完成但没有产生恢复试验。
 
-新批测及直接CLI收集的已验证成绩附 `scoring_policy_version=2`、`score_basis`（`terminal_evaluation`、`budget_exhausted` 或 `agent_declared_failure`）。确定失败须核对正常终止、预算／阶段计数及接管状态；执行中的 API 或设备错误不能仅因用尽20次决策就记为可评分失败。终态错误保留单独计数和简短原因，历史诊断记录不自动补分，详见[结果说明](../../../results/README.md)。
+新批测及直接CLI收集的已验证成绩附 `scoring_policy_version=2`、`score_basis`（`terminal_evaluation`、`budget_exhausted` 或 `agent_declared_failure`）。确定失败须核对正常终止、预算／阶段计数及接管状态；执行中的 API 或设备错误不能仅因用尽30次决策就记为可评分失败。终态错误保留单独计数和简短原因，历史诊断记录不自动补分，详见[结果说明](BATCH.md)。
 
 `--replay-takeover` 只允许 takeover 模式。默认从已准备好的有效入口直接重放选定流程，不创建 Agent、不读取 Qwen 配置、不调用模型。场景声明 replay_initial_check 时，先通过上述完整检查点预检；未声明时继续核验原任务初态及允许的入口 UI。有效流程记 `termination_reason: takeover_replay_only`、`takeover_status: VALID`，`task_success` 与 `recovery_success` 均为 null，决策数为零。未声明检查点的场景若仅首页通过初态预检，也不会被自动导航至入口，而是记录 entry_not_ready；声明检查点的场景在错误页面即预检失败。独立重放用于场景验收，不能报告为 Agent 的任务或恢复成绩。
 
@@ -398,8 +386,8 @@ Amazon 的已标定 Filters／Sort by 容器本身是 `android.app.Dialog`，仅
 |---|---|
 | `schema_version` | 2 |
 | `budget_policy` | `shared_total_v1`；同时写入 config.json，标识全程共享总额度协议 |
-| `budgets.task` | 两种模式本次任务全程的 Agent 决策总额度，默认 20，范围 1–20 |
-| `budgets.prefix / budgets.resume` | 接管模式各阶段上限，仍受 budgets.task 的全程上限约束；普通模式为 null |
+| `budgets.task` | 两种模式本次任务全程的 Agent 决策总额度，默认 20，范围 1–200 |
+| `budgets.prefix / budgets.resume` | 保留的兼容字段；当前始终为 null，不控制接管阶段步数 |
 | `run_id / run_dir / mode / task_id / scenario_id` | 运行身份与配置关联 |
 | `phase` | 结束时的 task、prefix、takeover 或 resume |
 | `termination_reason` | agent_done、budget_exhausted、agent_error、device_error、entry_check_error、takeover_invalid、preflight_error、preflight_only、entry_not_ready、takeover_replay_only |
@@ -414,10 +402,10 @@ Amazon 的已标定 Filters／Sort by 容器本身是 `android.app.Dialog`，仅
 | `preflight` | 可用时保存 environment、initial_check_name、initial_check、initial_entry_check、scope 和 passed；scope 为 task_initial_state 或 takeover_replay_checkpoint |
 | `session_cleanup` | 实际 Appium CLI 运行的会话清理状态；清理失败单独记录，不改写已经得到的任务评分 |
 
-`main.py` 默认每次命令建立按模型、接管模式、不同任务数、UTC 时间及随机尾码命名的实验目录，仅保留五个精简文件。以下逐任务目录为 `--save-details` 详细模式布局，此时显式 `--output-dir` 作为 `<run_id>/` 的父目录，兼容批测收集；命名与批测布局见 [results 说明](../../../results/README.md)。旧结果、baseline 和标定产物不覆盖。以下 `config.json`、`result.json` 是运行输出文件名，不属于 `configs/` 中的可维护配置；历史源码路径和已保存配置快照也不会因包目录迁移而回写：
+`main.py` 默认每次命令建立按模型、接管模式、不同任务数、UTC 时间及随机尾码命名的实验目录，仅保留五个精简文件。以下逐任务目录为 `--save-details` 详细模式布局，此时显式 `--output-dir` 作为 `<run_id>/` 的父目录，兼容批测收集；命名与批测布局见 [results 说明](BATCH.md)。旧结果、baseline 和标定产物不覆盖。以下 `config.json`、`result.json` 是运行输出文件名，不属于 `configs/` 中的可维护配置；历史源码路径和已保存配置快照也不会因包目录迁移而回写：
 
 ```text
-results/<模型>_<模式>_<任务数>tasks_<实验ID>/<run_id>/
+results/<模型>_<模式>_<任务数>tasks_<预算步数>steps_<实验ID>/<run_id>/
   config.json        # 任务/场景/流程/定位器/检查、环境、源文件 SHA-256
   result.json        # 结构化结果
   events.jsonl       # actor/phase 标记的调度、私有检查、ADB/Appium 命令和清理事件
@@ -448,5 +436,3 @@ results/<模型>_<模式>_<任务数>tasks_<实验ID>/<run_id>/
 失败动作不会重试，因为通信失败不能证明远端动作未执行。HTTP 请求超时也不能强制撤销已经在 Appium/设备端执行的命令；应检查设备状态，必要时结束遗留会话，重建声明初态后再开始新的运行，不能把失败现场直接当作原入口继续。截图、XML 和前台状态依次采集，并非原子快照；页面检查和有界等待不能保证所有联网内容、动画与后台数据完全一致。
 
 声明式契约目前可复用定位器和完整流程，并支持由唯一可见证据选择的有限无环分支；不支持循环、参数化子流程、录制器或模型辅助补救。分支不能用于重试失败动作；change_check 仅允许所有路径必经的相邻滚动证据对，preserve_fields 仍不能与分支组合。新 App 仍须安装、准备初态、设计任务专属场景，并验证定位器、页面检查和终态评分；使用通用工具不等于所有 App 无需适配。
-
-离线契约/状态机/后端测试与原设备证据回归、Appium 环境及独立重放证据见 迁移报告（本地归档：`artifacts/resumebench-appium-migration-20260918/REPORT.md`）。后续 `qwen3.8-max` 的首页两模式运行与固定入口恢复补充试验见 真实 Agent 联调报告（本地归档：`artifacts/resumebench-real-agent-20260918T083433Z/REPORT.md`）：首页接管运行未触发，只有从标定入口开始的补充试验取得有效恢复成绩，两类初态不能合并统计。

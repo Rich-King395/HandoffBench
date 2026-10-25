@@ -53,7 +53,7 @@ class ReferenceTests(unittest.TestCase):
             with self.subTest(xml=xml), self.assertRaises(ValueError):
                 ReferenceAgent(self.plan()).decide({**self.observation(), "xml": xml}, "goal", [])
 
-    def test_budget_and_early_termination_rejected(self):
+    def test_empty_path_and_early_termination_rejected(self):
         for count in (0, 21):
             plan = self.plan()
             plan["steps"] = [{"name": str(i), "action": {"action": "done"}} for i in range(count)]
@@ -92,6 +92,14 @@ class ReferenceTests(unittest.TestCase):
             plan["include_system_windows"] = invalid
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 validate_plan(plan)
+
+    def test_long_reference_uses_the_runners_configured_budget(self):
+        plan = self.plan()
+        plan["steps"] = [{"name": str(i), "action": {"action": "wait"}} for i in range(249)]
+        plan["steps"].append({"name": "finish", "action": {"action": "done"}})
+        agent = ReferenceAgent(plan)
+        actions = [agent.decide(self.observation(), "goal", []) for _ in range(250)]
+        self.assertEqual(actions, [{"action": "wait"}] * 249 + [{"action": "done"}])
 
     def swipe_plan(self, direction="down"):
         plan = self.plan()

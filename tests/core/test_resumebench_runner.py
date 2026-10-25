@@ -389,16 +389,17 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(result["counts"]["decisions"]["resume"], 1)
         self.assertEqual(result["counts"]["agent_gui_actions"], 1)
 
-    def test_default_total_stops_at_twenty_without_done_including_invalid_and_wait(self):
-        actions = [{"action": "back"}, {"action": "wait"}, {"action": "unknown"}, None] * 5
+    def test_default_total_stops_at_thirty_without_done_including_invalid_and_wait(self):
+        actions = ([{"action": "back"}, {"action": "wait"}, {"action": "unknown"}, None] * 7
+                   + [{"action": "back"}, {"action": "wait"}])
         agent = FakeAgent(actions + [{"action": "done"}])
         result = self.run_case(device=FakeDevice(), agent=agent,
                                checker=FakeChecker({("task_target", "start"): "true"}))
-        self.assertEqual(len(agent.requests), 20)
+        self.assertEqual(len(agent.requests), 30)
         self.assertEqual(len(agent.actions), 1)
-        self.assertEqual(result["budgets"]["task"], 20)
+        self.assertEqual(result["budgets"]["task"], 30)
         self.assertEqual(result["budget_policy"], "shared_total_v1")
-        self.assertEqual(result["counts"]["decisions"], {"task": 20, "prefix": 0, "resume": 0})
+        self.assertEqual(result["counts"]["decisions"], {"task": 30, "prefix": 0, "resume": 0})
         self.assertEqual(result["termination_reason"], "budget_exhausted")
         self.assertIs(result["task_success"], False)
         self.assertTrue(result["goal_satisfied_without_done"])
@@ -408,7 +409,7 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(goal=goal):
                 agent = FakeAgent([{"action": "back"}] * 19 + [{"action": "done"}])
                 result = self.run_case(device=FakeDevice(), agent=agent,
-                                       checker=FakeChecker({("task_target", "start"): goal}))
+                                       checker=FakeChecker({("task_target", "start"): goal}), max_decisions=20)
                 self.assertEqual(len(agent.requests), 20)
                 self.assertEqual(result["termination_reason"], "agent_done")
                 self.assertIs(result["task_success"], expected)
@@ -420,7 +421,7 @@ class RunnerTests(unittest.TestCase):
                 agent = FakeAgent([{"action": "back"}] * 19 + [last, {"action": "done"}])
                 result = self.run_case(device=device, agent=agent, mode="takeover",
                                        checker=FakeChecker(self.successful_takeover_checks()),
-                                       prefix_max_decisions=20, resume_max_decisions=20)
+                                       prefix_max_decisions=20, resume_max_decisions=20, max_decisions=20)
                 self.assertEqual(result["counts"]["decisions"], {"task": 0, "prefix": 7, "resume": 13})
                 self.assertEqual(result["counts"]["takeover_actions"], 1)
                 self.assertEqual(len(agent.requests), 20)
@@ -435,7 +436,7 @@ class RunnerTests(unittest.TestCase):
         agent = FakeAgent([{"action": "back"}] * 20 + [{"action": "done"}])
         result = self.run_case(device=device, agent=agent, mode="takeover",
                                checker=FakeChecker(self.successful_takeover_checks()),
-                               prefix_max_decisions=20, resume_max_decisions=20)
+                               prefix_max_decisions=20, resume_max_decisions=20, max_decisions=20)
         self.assertEqual(result["counts"]["decisions"], {"task": 0, "prefix": 20, "resume": 0})
         self.assertEqual(result["takeover_status"], "NOT_TRIGGERED")
         self.assertEqual(result["counts"]["takeover_actions"], 0)
@@ -490,18 +491,59 @@ class RunnerTests(unittest.TestCase):
         self.assertIs(result["task_success"], False)
         self.assertEqual(result["evaluation_status"], "error")
 
-    def test_direct_runner_rejects_budgets_above_hard_limit_before_any_io(self):
+    def test_direct_runner_accepts_configured_budgets_and_rejects_invalid_types(self):
         for mode, arguments in (("no_takeover", {"max_decisions": 21}),
                                 ("takeover", {"max_decisions": 40}),
                                 ("takeover", {"prefix_max_decisions": 21}),
-                                ("takeover", {"resume_max_decisions": 21}),
-                                ("no_takeover", {"max_decisions": True})):
+                                ("takeover", {"resume_max_decisions": 21})):
             with self.subTest(mode=mode, arguments=arguments):
                 device = FakeDevice(); agent = FakeAgent([])
-                with self.assertRaisesRegex(ValueError, "20"):
-                    self.run_case(device=device, agent=agent, checker=FakeChecker(), mode=mode, **arguments)
-                self.assertFalse(device.captures)
-                self.assertFalse(agent.requests)
+                result = self.run_case(device=device, agent=agent, checker=FakeChecker(), mode=mode, **arguments)
+                self.assertEqual(result["budgets"]["task"], arguments.get("max_decisions", 30))
+        device = FakeDevice(); agent = FakeAgent([])
+        with self.assertRaisesRegex(ValueError, "positive integer"):
+            self.run_case(device=device, agent=agent, checker=FakeChecker(),
+                          mode="no_takeover", max_decisions=True)
+        self.assertFalse(device.captures)
+        self.assertFalse(agent.requests)
+
+    def test_configured_total_above_old_ceilings_stops_at_exact_boundary(self):
+        for last, reason in (({"action": "done"}, "agent_done"),
+                             ({"action": "wait"}, "budget_exhausted")):
+            with self.subTest(reason=reason):
+                agent = FakeAgent([{"action": "wait"}] * 249 + [last, {"action": "done"}])
+                result = self.run_case(device=FakeDevice(), agent=agent, max_decisions=250,
+                    checker=FakeChecker({("task_target", "start"): "true"}))
+                self.assertEqual(result["budgets"], {"task": 250, "prefix": None, "resume": None})
+                self.assertEqual(result["counts"]["decisions"], {"task": 250, "prefix": 0, "resume": 0})
+                self.assertEqual(len(agent.requests), 250)
+                self.assertEqual(len(agent.actions), 1)
+                self.assertEqual(result["termination_reason"], reason)
+                self.assertIs(result["task_success"], reason == "agent_done")
+
+    def test_multiple_takeover_actions_neither_consume_nor_refill_configured_budget(self):
+        for total, prefix, user_actions in ((3, 1, 6), (30, 7, 4), (250, 7, 4)):
+            with self.subTest(total=total):
+                flow = deepcopy(self.flow)
+                flow["max_transitions"] = user_actions + 1
+                for index in range(user_actions):
+                    flow["states"][f"user_{index}"] = {
+                        "check": "entry", "action": {"op": "click", "target": "button"},
+                        "next": f"user_{index + 1}" if index + 1 < user_actions else "end"}
+                flow["initial_state"] = "user_0"
+                device = FakeDevice("start", ["start"] * (prefix - 1) + ["entry"]
+                                    + ["entry"] * (user_actions - 1) + ["handoff"])
+                agent = FakeAgent([{"action": "back"}] * (total - 1) + [{"action": "done"}])
+                result = self.run_case(device=device, agent=agent, mode="takeover", flow=flow,
+                    max_decisions=total, checker=FakeChecker(self.successful_takeover_checks()))
+                self.assertEqual(result["counts"]["decisions"],
+                                 {"task": 0, "prefix": prefix, "resume": total - prefix})
+                self.assertEqual(result["counts"]["takeover_actions"], user_actions)
+                self.assertEqual(result["counts"]["agent_gui_actions"], total - 1)
+                self.assertEqual(len(device.actions), total - 1 + user_actions)
+                self.assertEqual(len(agent.requests), total)
+                self.assertTrue(result["task_success"])
+                self.assertTrue(result["recovery_success"])
 
     def test_final_decision_errors_record_failure_and_preserve_error_cause(self):
         for mode in ("no_takeover", "takeover"):
@@ -518,7 +560,7 @@ class RunnerTests(unittest.TestCase):
                     device = FakeDevice("entry" if mode == "takeover" else "start", transitions)
                     agent = FakeAgent(actions)
                     result = self.run_case(device=device, agent=agent, mode=mode,
-                        checker=FakeChecker(self.successful_takeover_checks()),
+                        checker=FakeChecker(self.successful_takeover_checks()), max_decisions=20,
                         **({"prefix_max_decisions": 20, "resume_max_decisions": 20} if mode == "takeover" else {}))
                     self.assertEqual(len(agent.requests), 20)
                     self.assertEqual(result["termination_reason"], source + "_error")
@@ -721,7 +763,7 @@ class RunnerTests(unittest.TestCase):
                            if mode == "takeover" else {})
                 with self.subTest(mode=mode, done=ends_with_done):
                     result = self.run_case(device=device, agent=agent, checker=FakeChecker(checks),
-                                           mode=mode, **budgets)
+                                           mode=mode, max_decisions=20, **budgets)
                     self.assertEqual(len(agent.requests), 20)
                     self.assertEqual(len(agent.actions), 1)
                     self.assertEqual(agent.requests[0]["history"], [])

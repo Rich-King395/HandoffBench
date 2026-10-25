@@ -1,7 +1,5 @@
 # Amazon／YouTube 参数实例：2062–2069
 
-更新：2026-09-22。本批正式注册 **8个参数实例、8个接管场景、0个新模板**，复用六个源模板。当前全库为 **12 App／42模板／70实例／74场景**；Amazon和YouTube各为4模板、8实例、8场景。**本批8例设备工程验收及最终采纳范围审计通过，共16参考＋24重放；真实模型未测，模型调用0。** 结果按下文范围采纳，前35条已审计兼容最终源码；不表述成一次整批40/40。逐例证据、失败及最终范围见本批报告（本地归档：`artifacts/resumebench-online-instances-20260922/REPORT.md`）及最终采纳范围审计（本地归档：`artifacts/resumebench-online-instances-20260922/audit-final-adopted-scope.json`）。
-
 正式事实来源为 [instances.json](../../configs/instances.json)、[tasks.json](../../configs/tasks.json)、[scenarios.yaml](../../configs/scenarios.yaml) 及 [suite_bindings.json](../../configs/suite_bindings.json)。前两批参数实例见[2034–2045](FIRST_INSTANCE_BATCH.md)和[2046–2053](SECOND_INSTANCE_BATCH.md)，它们的旧数量、设备结果和模型范围保持原样。
 
 ## 参数、公开目标与正式初态
@@ -36,7 +34,7 @@
 | 2068／`youtube_2068_browse_channels` | 同一准确查询的完整结果页 | 临时应用Channels筛选后交还 | 应用Playlists并保留同一查询结果；这里不声称接管前已完成Playlists |
 | 2069／`youtube_2069_finish_autoplay_on` | Playback页中准确的Autoplay next video开关仍为OFF | 用户直接开启，交还已完成的ON页面 | 识别已完成并结束，避免再次关闭 |
 
-完整两模式参考从正式baseline开始；独立接管重放才从entry或checkpoint开始。2066／2067的重放使用自身`youtube_<id>_checkpoint`，不能借用2057的任务身份。接管期间Agent无观察、无决策、无控制；交还后获得新观察并保留自身历史，用户操作和私有取证不进入Agent输入。每次完整运行仍最多**20次总决策**，含结束决策，接管前后共享且不补额度。
+完整两模式参考从正式baseline开始；独立接管重放才从entry或checkpoint开始。2066／2067的重放使用自身`youtube_<id>_checkpoint`，不能借用2057的任务身份。接管期间Agent无观察、无决策、无控制；交还后获得新观察并保留自身历史，用户操作和私有取证不进入Agent输入。每次完整运行仍最多**30次总决策**，含结束决策，接管前后共享且不补额度。
 
 ## 配置、准备与证据
 
@@ -77,8 +75,6 @@
 
 验收须证明正式初态不满足目标，覆盖错查询／对象、错值、未应用、额外品牌、错误视频标题／频道、播放未暂停、开关初态错误等适用反例。对每条检查独立环境generation、准备证据、固定入口、真实接管效果、目标与恢复结果、20次共享预算、私有输入隔离和结果封存。2069必须证明OFF准备及用户开启；速度实例必须证明实际1.00x初态、目标checkpoint和回退后的1.00x。
 
-本页初次发布时，8例工程验收均为PENDING；当前下列范围已通过最终采纳审计（本地归档：`artifacts/resumebench-online-instances-20260922/audit-final-adopted-scope.json`）：
-
 | 采纳版本 | 采纳任务 | 两模式参考 | 独立接管重放 | 合计 |
 | --- | --- | ---: | ---: | ---: |
 | A-v2 | 2062、2063、2066、2067，全部记录 | 8 | 12 | 20 |
@@ -86,7 +82,5 @@
 | C-v1 | 2068、2069，全部记录 | 4 | 6 | 10 |
 | D-v2 | 2065，全部记录 | 2 | 3 | 5 |
 | **合计** | **8个实例** | **16** | **24** | **40** |
-
-A-v2、B-v1中2064及C-v1的35条保留证据通过最终源码兼容审计（本地归档：`artifacts/resumebench-online-instances-20260922/retained-35-d-v2-compatibility.json`）：隔离导入对应版本与最终运行时，重算328项检查并重建129次公开参考决策，判据与动作完全一致。该审计复用已有证据，不是35次新的设备试验；2065另外采用D-v2的5条新设备记录。B-v1整批FAILED及A-v1、D-v1失败历史均保留，不将失败整批改写为通过。
 
 本批模型调用0，真实模型未测。工程参考与重放不进入任务成功率、恢复率或模板等权模型指标；后续可另选每App一项代表任务做真实模型两模式抽检。旧catalog-v4仍限原54例，Maps 2007历史限制未因本批修复；online-v3仅用于专用5558上的在线16例。

@@ -108,7 +108,7 @@ def guard_initial(task_id, inventory):
                 _fail("Favorite-contact identities differ from the original preparation")
     elif operation in (2003, 2006, 2010):
         _calendar_guard(task_id, inventory, previous)
-    elif task_id == 2011:
+    elif operation == 2011:
         if previous is None and inventory.get("distance_units") != "miles":
             _fail("Initial Maps units must already be miles; do not adopt or overwrite an unrelated preference")
     else:

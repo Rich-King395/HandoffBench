@@ -1,6 +1,8 @@
 # OpenAI 与 Claude
 
-**2026-09-28 合并状态：** 独立副本修复已合入正式目录，OpenAI/Claude适配器均为v3 / `generic_gui_v3`。公共英文任务行为主体、完整自身动作文字历史及唯一JSON格式兼容同时适用于两者；API、图片像素协议和20步预算保持。合并前验证与合并后回归分列，不据此宣称真实模型成绩恢复。历史测试与失败记录保留原范围。
+2026-10-01候选整理：Claude HTTP可靠性补丁继续保留为未合入候选，19项离线故障注入通过；旧副本会对完整端点再次追加 `/messages`，不得整份覆盖正式实现。后续只移植有限重试与诊断，并保留当前完整端点直用契约；本次不改变正式Claude重试策略。候选不代表已通过真实接口或设备验收，证据仅本地：`artifacts/legacy-consolidation-20261001/candidates/disposition.json`。
+
+**2026-09-28 合并状态：** 独立副本修复已合入正式目录，OpenAI/Claude适配器均为v3 / `generic_gui_v3`。公共英文任务行为主体、完整自身动作文字历史及唯一JSON格式兼容同时适用于两者；API、图片像素协议和30步预算保持。合并前验证与合并后回归分列，不据此宣称真实模型成绩恢复。历史测试与失败记录保留原范围。
 
 两个独立商业模型适配器共用现有 Runner、任务准备、接管及评分机制：
 
@@ -14,6 +16,8 @@
 2026-09-28 Claude历史复测（合并v3之前）：用户将 `CLAUDE_BASE_URL` 修正为 `https://api.xcdw.us/v1`，实际请求为 `/v1/messages`。本机 `claude-opus-4-6` 两次合成按钮截图请求均返回、0重试（约5.70秒／4.28秒）；一次严格JSON解析与目标定位通过，另一次因JSON外解释和代码块被当时的generic_gui_v2严格解析器拒绝。这里只确认API联通与一次有效动作，该次记录不能证明格式稳定或完整任务通过。证据：`artifacts/claude-api-recheck-20260927T161059Z/REPORT.md`。前述504、后来重复 `/messages/messages` 的404批次作为历史保留。
 
 **2026-09-29 Claude地址修复：** `CLAUDE_BASE_URL` 现在采用完整Messages端点，正式适配器不再追加 `/messages`。本机配置 `https://api.xcdw.us/v1/messages` 原样保留；修复后通过正式 `ClaudeAgent.decide` 请求该地址返回HTTP200，约3.28秒、0重试，合成截图中的Continue按钮定位与围栏JSON解析通过。此前对同一完整端点的文本、合成图片请求也均返回200。三次请求未见认证或限流错误，仅验证当时接口与动作链路可用，未执行完整Android任务；证据见本轮报告（仅本地：`artifacts/claude-full-endpoint-fix-20260929/REPORT.md`）。
+
+**2026-09-30 Claude Opus 4.8接口验收：** 用户本机 `.env` 已设为 `CLAUDE_MODEL=claude-opus-4-8`，完整Messages端点沿用原值。使用该配置完成1次文本请求与1次正式 `ClaudeAgent.decide` 合成截图请求：文本HTTP200、约6.55秒；截图动作约4.80秒，Continue按钮点击 `[240,450]` 定位及唯一围栏JSON解析通过、0重试。本次未见认证或限流错误，未操作Android设备，也不构成完整任务成绩或长期稳定性验证。适配器、英文提示词、完整自身动作历史、2048输出上限与代码默认Haiku型号保持；Opus4.8由本机环境变量选择。证据仅本地：`artifacts/claude-opus48-api-smoke-20260930T133154_464365Z/result.json`。
 
 ## 配置
 
@@ -73,7 +77,7 @@ python scripts/run_resumebench_batch.py \
 - OpenAI 显式 `reasoning.effort=none`、`store=false`；Claude 显式 `thinking.type=disabled`。不启用供应商的托管浏览器、computer-use循环或额外工具。
 - 当前OpenAI/Claude适配器均为v3，使用 `generic_gui_v3` 的[公共英文任务行为主体](GENERIC_GUI.md)与本任务全部自身动作文字历史。两者维持现有接口、先图后文和图片像素协议：最长边1568像素、最大1,150,000像素、不放大，再按两轴分别向下取整映射到设备。Qwen和DeepSeek使用各自的图片、坐标与接口附录，不要求四者完整请求文字或图片尺寸相同。OpenAI/Claude本轮不新增API JSON mode。
 - 两个适配器都使用共同格式兼容：仅从裸JSON、代码围栏或附带解释中提取唯一完整JSON对象；多对象、歧义、截断或非法JSON仍拒绝。提取后继续校验动作字段、必需参数及坐标；不猜坐标、不裁剪、不补参数。非法决策返回Runner计步；有效HTTP响应中的拒绝、输出长度耗尽或空回答也按无效决策计步，不执行截断内容。传输或外层响应协议错误保留为执行诊断。
-- `tap`、`text`、`long_press`、`swipe`、`drag`、`back`、`home`、`wait`、`done` 使用公共动作契约。接管前后共享20次决策，模型不执行接管流程。
+- `tap`、`text`、`long_press`、`swipe`、`drag`、`back`、`home`、`wait`、`done` 使用公共动作契约。接管前后共享30次决策，模型不执行接管流程。
 - 独立模块 [OpenAI客户端](../../models/api_method_openai.py)、[Claude客户端](../../models/api_method_claude.py)、[公共传输](../../models/cloud_common.py)、[公共适配](../../agents/cloud.py)。使用统一依赖中的HTTPX，不额外引入Anthropic SDK或升级本地GPU依赖。
 
 合并前独立副本355项离线回归及最终解析器10项定向回归通过；OpenAI/Claude各1次合成截图真实请求定位通过，Claude围栏回复被正确解析。两者在该次验证中没有进行真实Android任务；这些是副本历史证据，不重复计作合并后回归。描述记录框架v3、提示词v3、动作协议v5、适配器版本、公共主体与模型协议附录哈希，详细审计另保存完整请求提示词哈希。

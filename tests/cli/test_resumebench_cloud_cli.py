@@ -1,4 +1,4 @@
-"""Cloud providers share the existing runner, task identity and 20-decision budget."""
+"""Cloud providers share the existing runner, task identity and default budget."""
 from contextlib import ExitStack, redirect_stdout
 import hashlib
 import io
@@ -70,7 +70,7 @@ class CloudCliTests(unittest.TestCase):
                     forwarded = runner.call_args.kwargs
                     self.assertIs(forwarded["agent"], model)
                     self.assertIs(forwarded["device"], device)
-                    self.assertEqual(forwarded["max_decisions"], 20)
+                    self.assertEqual(forwarded["max_decisions"], 30)
                     self.assertEqual(forwarded["mode"], mode)
                     self.assertEqual(forwarded["scenario"], scenario)
                     self.assertEqual(forwarded["metadata"]["agent"], model.descriptor)
@@ -107,7 +107,7 @@ class CloudCliTests(unittest.TestCase):
                 for trial in plan["trials"]:
                     argv = trial["stages"]["run"]["argv"]
                     self.assertEqual(argv[argv.index("--agent") + 1], provider)
-                    self.assertEqual(argv[argv.index("--max-decisions") + 1], "20")
+                    self.assertEqual(argv[argv.index("--max-decisions") + 1], "30")
                 sources = {item["path"]: item["sha256"] for item in plan["sources"]}
                 for relative in (f"resumebench/agents/{provider}.py", "resumebench/agents/cloud.py",
                                  f"resumebench/models/api_method_{provider}.py", "resumebench/models/cloud_common.py"):

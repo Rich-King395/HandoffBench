@@ -8,9 +8,9 @@ import time
 
 from .cloud_common import (
     CloudModelOutputError, DEFAULT_PROXY_MODE, DEFAULT_TIMEOUT_SECONDS,
-    action_prompt, safe_error, screenshot_base64, validate_values,
+    safe_error, screenshot_base64, validate_values,
 )
-from .qwen_model import ENABLE_THINKING, MODEL_ID
+from .qwen_model import ENABLE_THINKING, MODEL_ID, action_prompt
 from .qwen_transport import QwenAPIError, request_text
 
 ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
@@ -32,7 +32,7 @@ class QwenConfiguration:
     timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS
     total_timeout_seconds: float | None = DEFAULT_TOTAL_TIMEOUT_SECONDS
     proxy_mode: str = DEFAULT_PROXY_MODE
-    max_output_tokens: int = 2048
+    max_output_tokens: int = 4096
 
 
 def _validate_values(configuration):
@@ -74,7 +74,8 @@ def validate_configuration() -> QwenConfiguration:
 
 
 def request_action(image_path, task_goal, screen_width, screen_height, *, configuration: QwenConfiguration,
-                   history=None, allow_long_press=True, allow_drag=True, transport_stats=None) -> str | None:
+                   history=None, allow_long_press=True, allow_drag=True, transport_stats=None,
+                   completion_conditions=None, constraints=None, recovery_scope=None) -> str | None:
     """Send the shared task/history with Qwen's normalized coordinate contract.
 
     Qwen retains its existing single SDK request. The compatible SDK accepts a
@@ -85,7 +86,9 @@ def request_action(image_path, task_goal, screen_width, screen_height, *, config
     encoded = screenshot_base64(image_path, screen_width, screen_height)
     prompt = action_prompt(task_goal, screen_width, screen_height, history,
                            allow_long_press=allow_long_press, allow_drag=allow_drag,
-                           coordinate_space="normalized_1000")
+                           coordinate_space="normalized_1000",
+                           completion_conditions=completion_conditions, constraints=constraints,
+                           recovery_scope=recovery_scope)
     messages = [{"role": "user", "content": [
         {"image": "data:image/png;base64," + encoded,
          "min_pixels": screen_width * screen_height,

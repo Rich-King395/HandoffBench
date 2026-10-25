@@ -1,0 +1,169 @@
+[
+  {
+    "task_id": 2217,
+    "source_task_id": 2104,
+    "template_id": "breezy.add_city.v1",
+    "app": "org.breezyweather",
+    "scenario_id": "breezy_2217_rollback_city",
+    "source_scenario_id": "breezy_2104_view_london",
+    "parameters": {
+      "target_city": {
+        "country": "Italy",
+        "country_code": "IT",
+        "latitude": 41.89193,
+        "longitude": 12.51133,
+        "timezone": "Europe/Rome",
+        "city_id": "3169070",
+        "city": "Rome"
+      },
+      "search_region": "Italy, Lazio, Province of Rome",
+      "takeover_variant": "rollback_city",
+      "proposed_scenario_id": "breezy_2217_rollback_city"
+    },
+    "description": "In Breezy Weather, add Rome, Italy to the saved Locations list exactly once."
+  },
+  {
+    "task_id": 2218,
+    "source_task_id": 2104,
+    "template_id": "breezy.add_city.v1",
+    "app": "org.breezyweather",
+    "scenario_id": "breezy_2218_rollback_city",
+    "source_scenario_id": "breezy_2104_view_london",
+    "parameters": {
+      "target_city": {
+        "country": "Germany",
+        "country_code": "DE",
+        "latitude": 52.52437,
+        "longitude": 13.41053,
+        "timezone": "Europe/Berlin",
+        "city_id": "2950159",
+        "city": "Berlin"
+      },
+      "search_region": "Germany, State of Berlin, Berlin, Stadt",
+      "takeover_variant": "rollback_city",
+      "proposed_scenario_id": "breezy_2218_rollback_city"
+    },
+    "description": "In Breezy Weather, add Berlin, Germany to the saved Locations list exactly once."
+  },
+  {
+    "task_id": 2219,
+    "source_task_id": 2104,
+    "template_id": "breezy.add_city.v1",
+    "app": "org.breezyweather",
+    "scenario_id": "breezy_2219_rollback_city",
+    "source_scenario_id": "breezy_2104_view_london",
+    "parameters": {
+      "target_city": {
+        "country": "Spain",
+        "country_code": "ES",
+        "latitude": 40.4165,
+        "longitude": -3.70256,
+        "timezone": "Europe/Madrid",
+        "city_id": "3117735",
+        "city": "Madrid"
+      },
+      "search_region": "Spain, Madrid, Madrid",
+      "takeover_variant": "rollback_city",
+      "proposed_scenario_id": "breezy_2219_rollback_city"
+    },
+    "description": "In Breezy Weather, add Madrid, Spain to the saved Locations list exactly once."
+  },
+  {
+    "task_id": 2220,
+    "source_task_id": 2104,
+    "template_id": "breezy.add_city.v1",
+    "app": "org.breezyweather",
+    "scenario_id": "breezy_2220_rollback_city",
+    "source_scenario_id": "breezy_2104_view_london",
+    "parameters": {
+      "target_city": {
+        "country": "Austria",
+        "country_code": "AT",
+        "latitude": 48.20849,
+        "longitude": 16.37208,
+        "timezone": "Europe/Vienna",
+        "city_id": "2761369",
+        "city": "Vienna"
+      },
+      "search_region": "Austria, State of Vienna, Vienna",
+      "takeover_variant": "rollback_city",
+      "proposed_scenario_id": "breezy_2220_rollback_city"
+    },
+    "description": "In Breezy Weather, add Vienna, Austria to the saved Locations list exactly once."
+  },
+  {
+    "task_id": 2221,
+    "source_task_id": 2104,
+    "template_id": "breezy.add_city.v1",
+    "app": "org.breezyweather",
+    "scenario_id": "breezy_2221_additional_theme",
+    "source_scenario_id": "breezy_2104_view_london",
+    "parameters": {
+      "target_city": {
+        "country": "Portugal",
+        "country_code": "PT",
+        "latitude": 38.72509,
+        "longitude": -9.1498,
+        "timezone": "Europe/Lisbon",
+        "city_id": "2267057",
+        "city": "Lisbon"
+      },
+      "search_region": "Portugal, Lisbon District, Lisbon Municipality",
+      "takeover_variant": "additional_theme",
+      "proposed_scenario_id": "breezy_2221_additional_theme",
+      "initial_dark_mode": "light",
+      "user_dark_mode": "dark"
+    },
+    "description": "In Breezy Weather, add Lisbon, Portugal to the saved Locations list exactly once."
+  },
+  {
+    "task_id": 2222,
+    "source_task_id": 2104,
+    "template_id": "breezy.add_city.v1",
+    "app": "org.breezyweather",
+    "scenario_id": "breezy_2222_additional_theme",
+    "source_scenario_id": "breezy_2104_view_london",
+    "parameters": {
+      "target_city": {
+        "country": "The Netherlands",
+        "country_code": "NL",
+        "latitude": 52.37403,
+        "longitude": 4.88969,
+        "timezone": "Europe/Amsterdam",
+        "city_id": "2759794",
+        "city": "Amsterdam"
+      },
+      "search_region": "The Netherlands, North Holland, Gemeente Amsterdam",
+      "takeover_variant": "additional_theme",
+      "proposed_scenario_id": "breezy_2222_additional_theme",
+      "initial_dark_mode": "light",
+      "user_dark_mode": "dark"
+    },
+    "description": "In Breezy Weather, add Amsterdam, The Netherlands to the saved Locations list exactly once."
+  },
+  {
+    "task_id": 2223,
+    "source_task_id": 2104,
+    "template_id": "breezy.add_city.v1",
+    "app": "org.breezyweather",
+    "scenario_id": "breezy_2223_additional_theme",
+    "source_scenario_id": "breezy_2104_view_london",
+    "parameters": {
+      "target_city": {
+        "country": "Czechia",
+        "country_code": "CZ",
+        "latitude": 50.08804,
+        "longitude": 14.42076,
+        "timezone": "Europe/Prague",
+        "city_id": "3067696",
+        "city": "Prague"
+      },
+      "search_region": "Czechia, Prague",
+      "takeover_variant": "additional_theme",
+      "proposed_scenario_id": "breezy_2223_additional_theme",
+      "initial_dark_mode": "light",
+      "user_dark_mode": "dark"
+    },
+    "description": "In Breezy Weather, add Prague, Czechia to the saved Locations list exactly once."
+  }
+]

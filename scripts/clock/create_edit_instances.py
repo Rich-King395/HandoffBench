@@ -17,7 +17,7 @@ import tempfile
 from resumebench.batch.legacy_guards import guard_initial
 from scripts.clock.prepare_clock_2001 import (
     ROOT, ClockPreparer, PACKAGE, PREFIX, PreparationError, _clock_foreground,
-    _no_dialog, _nodes, _one, _tree,
+    _alarm_list_ready, _no_dialog, _nodes, _one, _tree,
 )
 from scripts.clock.prepare_clock_2005 import BASELINE, DAYS, WEEKDAYS, ENVIRONMENT, _checked, _days
 from scripts.clock.prepare_clock_2008 import _label, target_row
@@ -189,14 +189,14 @@ class ClockInstancePreparer(ClockPreparer):
         state = self.capture("initial")
         if not _clock_foreground(state):
             self.act({"op": "activate_app", "package": PACKAGE})
-            state = self.wait("clock_foreground", _clock_foreground)
+            state = self.wait("clock_foreground", _alarm_list_ready)
         _no_dialog(state)
         tabs = [n for n in _tree(state).iter() if n.get("content-desc") == "Alarm"]
         if len(tabs) != 1:
             raise PreparationError("Cannot identify Alarm tab")
         if tabs[0].get("selected") != "true":
             self.act({"op": "click", "target": {"by": "accessibility_id", "value": "Alarm"}})
-            state = self.wait("alarm_list", lambda s: bool(_nodes(_tree(s), PREFIX + "alarm_recycler_view")))
+            state = self.wait("alarm_list", _alarm_list_ready)
         inventory = self.inventory(state)
         self.report["initial_inventory"] = inventory
         guard_initial(self.task_id, inventory)

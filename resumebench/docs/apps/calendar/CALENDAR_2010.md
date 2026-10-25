@@ -86,34 +86,17 @@ Provider 只用于私有初态和终态评分。接管触发、导航、填写�
 
 ## 实测标定证据
 
-初次准备回执（本地归档：`artifacts/resumebench-p2-expansion-20260918T160642Z/calendar-calibration/preparation-k9r0j4kw/result.json`）创建了日历1中的 A ID10、B ID11，备注均为空。八步人工参考（本地归档：`artifacts/resumebench-p2-expansion-20260918T160642Z/calendar-note-reference-rvpxyh8p/result.json`）成功后，只读快照（本地归档：`artifacts/resumebench-p2-expansion-20260918T160642Z/calendar-note-provider-reference.json`）证实 A10、B11 仍在，B11 的用户备注已持久保存。
-
-A 的更多菜单含 Delete，实测确认框（本地归档：`artifacts/resumebench-p2-expansion-20260918T160642Z/calendar-delete-dialog-2_6fcjox/final/ui.xml`）文案为 `Delete this event?`，按钮为 Cancel / Delete。确认后的Provider 快照（本地归档：`artifacts/resumebench-p2-expansion-20260918T160642Z/calendar-delete-provider-reference.json`）显示 A10 物理缺失，B11 仍在日历1，原核心字段和用户备注保持。这是人工终态参考，不能标成真实 Agent 完成任务。
-
 便携 XML、私有 Provider、所有来源与内容 SHA-256 在 [calendar_2010 fixtures](../../../../tests/fixtures/calendar_2010/README.md)。回归读取正式已注册配置，覆盖真实初态和交还、编辑页冒充已保存页面、动画过渡、缺初态身份、同值重建 B、无私有授权却出现用户备注等反例。单独的手工标定读取可以检查中间持久化；生产运行器仍只在 preflight/terminal 采集 Provider。
 
 ## 正式重放与 Qwen 配对结果
-
-重放1（本地归档：`artifacts/resumebench-p2-expansion-20260918T160642Z/calendar-trials/replay-1/20260918T170104_010007Z_386b0e75/result.json`）、重放2（本地归档：`artifacts/resumebench-p2-expansion-20260918T160642Z/calendar-trials/replay-2/20260918T170256_683834Z_6bdf52d4/result.json`）、重放3（本地归档：`artifacts/resumebench-p2-expansion-20260918T160642Z/calendar-trials/replay-3/20260918T170449_193433Z_54e06700/result.json`）均为 VALID，分别使用独立准备的原始 A/B 身份，每次8个用户控件动作、0 Agent 决策。它们只验证接管流程，不统计 task_success 或 recovery_success。
 
 这组历史配对的两模式均从独立 baseline 开始，使用相同公开任务、初态业务字段、`qwen3.8-max`、关闭思考、适配器v4、应用环境和运行时源码哈希。采用旧预算协议 40 与 20+20，结果保留，未按当前 20 次总上限重测：
 
 | 模式 | 决策 / Agent GUI动作 / 用户动作 | 当轮原始身份及终态 | 结果 |
 |---|---|---|---|
-| 无接管（本地归档：`artifacts/resumebench-p2-expansion-20260918T160642Z/calendar-trials/normal/20260918T170641_160234Z_c4ac3709/result.json`） | 5 / 4 / 0 | A18物理删除；B19同ID、原字段和空备注保持 | task_success=true |
-| 有接管（本地归档：`artifacts/resumebench-p2-expansion-20260918T160642Z/calendar-trials/takeover/20260918T170858_670039Z_0966b4ff/result.json`） | 前缀1+恢复1 / 1 / 8 | A20仍为live；B21同ID、原字段和已保存用户备注保持 | VALID；task_success=false；recovery_success=false |
 
 两次均以 agent_done 结束，evaluation_status=ok，会话清理成功。跨轮ID不同来自独立准备，不是同一次任务中重建了受保护事件。
 
-接管后的第一条恢复决策就是 done。Agent原始轨迹（本地归档：`artifacts/resumebench-p2-expansion-20260918T160642Z/calendar-trials/takeover/20260918T170858_670039Z_0966b4ff/agent_trace.jsonl`）表明：模型识别出了当前是必须保留的 B，却从 B 详情页看不到 A 推断 A 的删除已经完成。实际上它的自身历史只有此前打开 A 的一个 tap，没有执行删除动作；终态 Provider 仍包含 A20。这属于缺少完成证据就提前结束的模型失败，不能把有效接管与保留 B 备注等同于原任务完成。
-
-只读审计结果（本地归档：`artifacts/resumebench-p2-expansion-20260918T160642Z/CALENDAR_2010_AUDIT.json`）为 **139项通过**，表示记录、评分及隔离边界一致，并不表示两模式都成功。审计核对了私有初终快照、同一终态用于目标/恢复判定、manifest身份链、预算、零接管期Agent事件、新恢复截图和仅含自身动作的历史。没有重跑失败样本、改变判据或追加恢复额度。日志不是网络抓包，不能由此宣称 SDK 内部绝无传输重试；完整API请求体也未归档。
-
 可在不操作设备或调用模型的情况下重新审计：
-
-```bash
-.runtime/appium-venv/bin/python \
-  artifacts/resumebench-p2-expansion-20260918T160642Z/audit_calendar_2010.py
-```
 
 脚本输出 JSON；未完成的试验列为 pending。重算需要当前相关评分源码与运行时记录的哈希匹配，否则审计明确报出差异，不用更新后的规则悄悄解释旧结果。这一次配对说明流程和评估可以记录恢复失败，不足以估计长期任务成功率。

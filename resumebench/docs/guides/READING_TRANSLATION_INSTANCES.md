@@ -13,7 +13,7 @@
 
 ReadEra交换两份原始PDF／EPUB的目标与保护角色，保留内容摘要、文档身份、其他书单与收藏关系，不创建同内容副本。PDF与EPUB阅读页控件不同，2114使用PDF对应的已标定就绪检查。Translate始终保护 `Please open the window.` → `请打开窗户。`（en→zh-CN）及其他Saved记录；新原文、语言对与译文精确绑定，不放宽标点和空格。
 
-接管是控件定位的声明式GUI流程。接管期间Agent没有观察、决策或控制权；交还后保留Agent自身历史，但不会提供用户操作记录或私有评分证据。两模式均最多20次总决策（包含done），接管后不增加预算。
+接管是控件定位的声明式GUI流程。接管期间Agent没有观察、决策或控制权；交还后保留Agent自身历史，但不会提供用户操作记录或私有评分证据。两模式均最多30次总决策（包含done），接管后不增加预算。
 
 ## 基线与准备
 
@@ -44,22 +44,6 @@ ReadEra原材料由基线导入，正式准备器只调整经归属验证的文�
 
 维护者无模型工程验收入口：
 
-```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_acceptance.py --task-id-space legacy \
-  --tasks 2114 2115 2116 2117 \
-  --baseline .runtime/environment-baselines/reading-translation-v3.json \
-  --device emulator-5558 --appium-url http://127.0.0.1:4727 \
-  --output artifacts/resumebench-reading-translation-instances-20260924/acceptance-v1
-```
-
 此入口默认执行8条两模式公开GUI参考和12次独立接管重放，均在开始前加载快照；输出目录必须未存在，不覆盖历史失败记录。该入口不调用商业或专用模型。
 
 ## 当前验收状态
-
-- 两个新短句的设备离线标定（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/phrase-calibration-v1/result.json`）通过，译文与上表一致。
-- 旧配置保留检查（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/config-preservation.json`）通过：2022条原任务、场景／入口、flow、locator、check与recipe记录语义不变。
-- 定向离线回归（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/offline-tests-summary.json`）273项通过：ReadEra 41、Translate 166、core 18、环境43、集成5。旧22份基线manifest字节未改。
-- v3公共环境晋级已通过；新实例的两模式完整参考与独立接管重放单批20/20通过，不从种子或旧第二轮继承通过成绩。
-- 本批无真实GUI Agent测试，0模型调用。完整过程见本轮报告（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/REPORT.md`）。
-
-本批2114–2117设备工程验收（2026-09-24）：acceptance-v1单批20/20通过（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/acceptance-v1/summary.json`），8条两模式完整公开GUI参考＋12次独立接管重放，0模型调用，真实GUI Agent未测。279项源码冻结归档（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/acceptance-v1-source-archive/source-freeze.json`）保留，独立审计通过（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/FINAL_ACCEPTANCE_AUDIT.json`）。本批未另跑App冷启动持久性补验，不沿用旧种子批的冷启动成绩。

@@ -29,7 +29,3 @@
 入口和交还均同时要求公开UI及私有持久状态符合。2089仅显示“剩余队列”页面而没有真实移除目标不能判接管有效；私有取证错误也不能当作有效交还。2088只允许增加目标收藏，2089只允许在保护项后增加目标一次；保护订阅、单集GUID、非目标收藏、队列成员和顺序、下载及播放状态。对象替换、重复入队、错误顺序、误删保护项和播放活动均不能通过。
 
 新 `browser_podcast_v2` profile 已通过公共推广核验；`.runtime/environment-baselines/browser-podcast-v3.json` 在5558／Appium4727准入2082–2089，复用稳定快照 `resumebench_browser_podcast_v2`。旧 `browser-podcast-v2.json` 仍只允许2082–2085，不能用原四种子的20/20工程结果替代本实例验收。
-
-本批离线24项回归（本地归档：`artifacts/resumebench-browser-podcast-instances-20260923/antennapod-offline-tests.json`）通过，含原16项和新增8项，未操作设备或调用模型。四份[公开参考计划](../../../../scripts/antennapod/reference/)长度为2088普通4／接管6、2089普通5／接管11次决策；对应设备参考与每场景3次独立接管重放均通过，属于本批四实例20/20中的10条；参考执行不计为模型成绩。
-
-本批2086–2089设备验收汇总（本地归档：`artifacts/resumebench-browser-podcast-instances-20260923/acceptance-v1/summary.json`）为COMPLETE、单批20/20通过，包含8条完整参考和12次独立重放，每trial独立快照恢复、末尾reset为0；最终审计（本地归档：`artifacts/resumebench-browser-podcast-instances-20260923/FINAL_ACCEPTANCE_AUDIT.json`）通过。各App的两实例分别贡献其中10条，模型调用0、真实模型未测；详情见本批报告（本地归档：`artifacts/resumebench-browser-podcast-instances-20260923/REPORT.md`）。

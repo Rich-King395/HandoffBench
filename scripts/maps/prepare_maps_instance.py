@@ -1,4 +1,4 @@
-"""Prepare an explicitly registered driving-route instance using its own UI contract."""
+"""Prepare a registered Maps route or unit instance using its own UI contract."""
 import argparse
 from pathlib import Path
 import sys
@@ -16,6 +16,9 @@ def main(argv=None):
     from scripts.maps.instance_config import preparation_contract
     from scripts.maps.prepare_maps_157 import main as prepare
     instance = get_instance(selected.task_id)
+    if instance is not None and instance['source_task_id'] == 2011:
+        from scripts.maps.prepare_maps_2011 import main as prepare_units
+        return prepare_units(remaining, instance=instance)
     preparation_contract(instance)
     return prepare(remaining, instance=instance)
 

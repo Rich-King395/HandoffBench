@@ -21,8 +21,6 @@ ResumeBench 的正式 Android 执行后端使用 Appium UiAutomator2。接管动
 
 `.runtime/android-sdk/` 是 SDK overlay：`platform-tools`、`emulator`、`cmdline-tools`、`licenses`、`system-images` 等已有目录链接到安装时由 `RESUMEBENCH_ANDROID_SDK` 指定的既有 SDK，新增 build-tools 留在当前项目中。原 SDK 不被覆盖，也不复制模拟器镜像。现有 cmdline-tools 12 的 `sdkmanager` 需要 Java 17；这里直接下载并校验 Google 的 build-tools 归档，Appium 本身在当前 API 31 设备上使用 Java 11。
 
-安装后的 `/status` 返回 `ready: true`，`aapt` 和 `apksigner` 能正常运行，`pip check` 通过。记录见 environment.json（本地归档：`artifacts/resumebench-appium-migration-20260918/environment.json`）。这份记录只证明服务器与依赖安装通过，不代表设备会话或任务成功。
-
 ## 安装或重复安装
 
 当前 bootstrap 支持 **Linux x86_64**，依赖 Bash、`curl`、`tar`（支持 xz）、`sha256sum`、`sha1sum`、`readlink`、JDK、Python 3.10–3.12 和已有 Android SDK 的 `platform-tools/adb`。Python 版本范围与统一依赖中的 vLLM 要求一致。新机器应先准备这些条件，见[干净环境安装](CLEAN_INSTALL.md)；无需全局 `npm install` 或 `sudo`。

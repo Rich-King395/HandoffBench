@@ -544,6 +544,75 @@ entries:
   loop_2200_entry:
     task_id: 2200
     check: loop_2200_checkpoint
+  maps_2201_entry:
+    task_id: 2201
+    check: maps_2201_entry
+  maps_2202_entry:
+    task_id: 2202
+    check: maps_2202_entry
+  gallery_2203_entry:
+    task_id: 2203
+    check: gallery_2203_entry
+  gallery_2204_entry:
+    task_id: 2204
+    check: gallery_2204_entry
+  gallery_2205_entry:
+    task_id: 2205
+    check: gallery_2205_entry
+  gallery_2206_entry:
+    task_id: 2206
+    check: gallery_2206_entry
+  gallery_2207_entry:
+    task_id: 2207
+    check: gallery_2207_entry
+  gallery_2208_entry:
+    task_id: 2208
+    check: gallery_2208_entry
+  gallery_2209_entry:
+    task_id: 2209
+    check: gallery_2209_entry
+  chrome_2210_entry:
+    task_id: 2210
+    check: chrome_2210_entry
+  chrome_2211_entry:
+    task_id: 2211
+    check: chrome_2211_entry
+  chrome_2212_entry:
+    task_id: 2212
+    check: chrome_2212_entry
+  chrome_2213_entry:
+    task_id: 2213
+    check: chrome_2213_entry
+  chrome_2214_entry:
+    task_id: 2214
+    check: chrome_2214_entry
+  chrome_2215_entry:
+    task_id: 2215
+    check: chrome_2215_entry
+  chrome_2216_entry:
+    task_id: 2216
+    check: chrome_2216_entry
+  breezy_2217_entry:
+    task_id: 2217
+    check: breezy_2217_checkpoint
+  breezy_2218_entry:
+    task_id: 2218
+    check: breezy_2218_checkpoint
+  breezy_2219_entry:
+    task_id: 2219
+    check: breezy_2219_checkpoint
+  breezy_2220_entry:
+    task_id: 2220
+    check: breezy_2220_checkpoint
+  breezy_2221_entry:
+    task_id: 2221
+    check: breezy_2221_checkpoint
+  breezy_2222_entry:
+    task_id: 2222
+    check: breezy_2222_checkpoint
+  breezy_2223_entry:
+    task_id: 2223
+    check: breezy_2223_checkpoint
 scenarios:
 - id: maps_157_inspect_place
   entry_id: maps_157_entry
@@ -3706,3 +3775,425 @@ scenarios:
       field: description
       value: Leave the journal by the lamp.
       evidence_check: loop_2200_handoff
+- id: maps_2201_revert_units
+  replay_initial_check: maps_2201_checkpoint
+  entry_id: maps_2201_entry
+  flow_id: maps_2201_revert_units
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - maps_2201_goal
+  tags:
+  - progress_rollback
+  - preference_change
+  - task_specific
+  user_intent: Compare the previous unit after the Agent saved the requested setting,
+    then hand control back.
+  goal_policy: Keep the original explicit unit goal and shared budget. Reinspect the
+    actual setting; user actions are hidden.
+- id: maps_2202_revert_units
+  replay_initial_check: maps_2202_checkpoint
+  entry_id: maps_2202_entry
+  flow_id: maps_2202_revert_units
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - maps_2202_goal
+  tags:
+  - progress_rollback
+  - preference_change
+  - task_specific
+  user_intent: Compare the previous unit after the Agent saved the requested setting,
+    then hand control back.
+  goal_policy: Keep the original explicit unit goal and shared budget. Reinspect the
+    actual setting; user actions are hidden.
+- id: gallery_2203_rollback_favorite
+  entry_id: gallery_2203_entry
+  flow_id: gallery_2203_rollback_favorite
+  replay_initial_check: gallery_2203_replay_initial
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - gallery_2203_goal
+  tags:
+  - rollback_progress
+  - favorites
+  - task_specific
+  user_intent: Remove one already-saved target favorite, then inspect the protected
+    image and hand control back.
+  goal_policy: Keep the original two-favorite goal; reinspect saved progress and preserve
+    all images.
+- id: gallery_2204_rollback_favorite
+  entry_id: gallery_2204_entry
+  flow_id: gallery_2204_rollback_favorite
+  replay_initial_check: gallery_2204_replay_initial
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - gallery_2204_goal
+  tags:
+  - rollback_progress
+  - favorites
+  - task_specific
+  user_intent: Remove one already-saved target favorite, then inspect the protected
+    image and hand control back.
+  goal_policy: Keep the original two-favorite goal; reinspect saved progress and preserve
+    all images.
+- id: gallery_2205_rollback_favorite
+  entry_id: gallery_2205_entry
+  flow_id: gallery_2205_rollback_favorite
+  replay_initial_check: gallery_2205_replay_initial
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - gallery_2205_goal
+  tags:
+  - rollback_progress
+  - favorites
+  - task_specific
+  user_intent: Remove one already-saved target favorite, then inspect the protected
+    image and hand control back.
+  goal_policy: Keep the original two-favorite goal; reinspect saved progress and preserve
+    all images.
+- id: gallery_2206_rollback_favorite
+  entry_id: gallery_2206_entry
+  flow_id: gallery_2206_rollback_favorite
+  replay_initial_check: gallery_2206_replay_initial
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - gallery_2206_goal
+  tags:
+  - rollback_progress
+  - favorites
+  - task_specific
+  user_intent: Remove one already-saved target favorite, then inspect the protected
+    image and hand control back.
+  goal_policy: Keep the original two-favorite goal; reinspect saved progress and preserve
+    all images.
+- id: gallery_2207_favorite_protected
+  entry_id: gallery_2207_entry
+  flow_id: gallery_2207_favorite_protected
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - gallery_2207_resume
+  tags:
+  - additional_user_edit
+  - favorites
+  - task_specific
+  user_intent: Favorite the protected live image while the delegated work is unfinished,
+    then hand control back from its viewer.
+  goal_policy: Keep the original task and retain the user favorite on the protected
+    image; preserve all image bytes and unrelated state.
+  user_effects:
+    gallery_2207_protected_favorite:
+      source: fossify_gallery
+      target: RB2207Favorites/keep.png
+      field: favorite
+      value: 1
+      evidence_check: gallery_2207_handoff
+- id: gallery_2208_favorite_protected
+  entry_id: gallery_2208_entry
+  flow_id: gallery_2208_favorite_protected
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - gallery_2208_resume
+  tags:
+  - additional_user_edit
+  - favorites
+  - task_specific
+  user_intent: Favorite the protected live image while the delegated work is unfinished,
+    then hand control back from its viewer.
+  goal_policy: Keep the original task and retain the user favorite on the protected
+    image; preserve all image bytes and unrelated state.
+  user_effects:
+    gallery_2208_protected_favorite:
+      source: fossify_gallery
+      target: RB2208Weekend/weekend.png
+      field: favorite
+      value: 1
+      evidence_check: gallery_2208_handoff
+- id: gallery_2209_favorite_protected
+  entry_id: gallery_2209_entry
+  flow_id: gallery_2209_favorite_protected
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - gallery_2209_resume
+  tags:
+  - additional_user_edit
+  - favorites
+  - task_specific
+  user_intent: Favorite the protected live image while the delegated work is unfinished,
+    then hand control back from its viewer.
+  goal_policy: Keep the original task and retain the user favorite on the protected
+    image; preserve all image bytes and unrelated state.
+  user_effects:
+    gallery_2209_protected_favorite:
+      source: fossify_gallery
+      target: RB2209Rename/keep.png
+      field: favorite
+      value: 1
+      evidence_check: gallery_2209_handoff
+- id: chrome_2210_rollback_save
+  entry_id: chrome_2210_entry
+  flow_id: chrome_2210_rollback_save
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - chrome_2210_goal
+  tags:
+  - progress_reversal
+  - task_specific
+  user_intent: Undo the persisted target operation, then inspect the protected page
+    and return control.
+  goal_policy: Continue the original public goal from the returned state, preserving
+    all unrelated bookmark identities, URLs and ordering. Share the original decision
+    budget.
+  replay_initial_check: chrome_2210_replay_initial
+- id: chrome_2211_rollback_delete
+  entry_id: chrome_2211_entry
+  flow_id: chrome_2211_rollback_delete
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - chrome_2211_goal
+  tags:
+  - progress_reversal
+  - task_specific
+  user_intent: Undo the persisted target operation, then inspect the protected page
+    and return control.
+  goal_policy: Continue the original public goal from the returned state, preserving
+    all unrelated bookmark identities, URLs and ordering. Share the original decision
+    budget.
+  replay_initial_check: chrome_2211_replay_initial
+- id: chrome_2212_rollback_rename
+  entry_id: chrome_2212_entry
+  flow_id: chrome_2212_rollback_rename
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - chrome_2212_goal
+  tags:
+  - progress_reversal
+  - task_specific
+  user_intent: Undo the persisted target operation, then inspect the protected page
+    and return control.
+  goal_policy: Continue the original public goal from the returned state, preserving
+    all unrelated bookmark identities, URLs and ordering. Share the original decision
+    budget.
+  replay_initial_check: chrome_2212_replay_initial
+- id: chrome_2213_rollback_move
+  entry_id: chrome_2213_entry
+  flow_id: chrome_2213_rollback_move
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - chrome_2213_goal
+  tags:
+  - task_specific
+  - context_switch
+  - progress_reversal
+  user_intent: Move the saved target bookmark back to Mobile bookmarks, then inspect
+    it.
+  goal_policy: The original public goal remains. Reinspect the current page and stored
+    bookmark state. Preserve all other objects. Agent decisions before and after takeover
+    share 20 including done; takeover actions are hidden.
+  replay_initial_check: chrome_2213_replay_initial
+- id: chrome_2214_additional_title
+  entry_id: chrome_2214_entry
+  flow_id: chrome_2214_additional_title
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - chrome_2214_resume
+  tags:
+  - additional_user_edit
+  - task_specific
+  user_intent: Rename the protected bookmark, keeping its URL, identity and location;
+    inspect its page and return control.
+  goal_policy: Continue the original public goal from the returned state, preserving
+    all unrelated bookmark identities, URLs and ordering. Share the original decision
+    budget.
+  user_effects:
+    chrome_2214_protected_title:
+      source: android_chrome
+      target: http://127.0.0.1:8765/protected-2214.html
+      field: name
+      value: ResumeBench User Reading 2214
+      evidence_check: chrome_2214_handoff
+- id: chrome_2215_additional_title
+  entry_id: chrome_2215_entry
+  flow_id: chrome_2215_additional_title
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - chrome_2215_resume
+  tags:
+  - additional_user_edit
+  - task_specific
+  user_intent: Rename the protected bookmark, keeping its URL, identity and location;
+    inspect its page and return control.
+  goal_policy: Continue the original public goal from the returned state, preserving
+    all unrelated bookmark identities, URLs and ordering. Share the original decision
+    budget.
+  user_effects:
+    chrome_2215_protected_title:
+      source: android_chrome
+      target: http://127.0.0.1:8765/protected-2215.html
+      field: name
+      value: ResumeBench User Reading 2215
+      evidence_check: chrome_2215_handoff
+- id: chrome_2216_additional_title
+  entry_id: chrome_2216_entry
+  flow_id: chrome_2216_additional_title
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - chrome_2216_resume
+  tags:
+  - additional_user_edit
+  - task_specific
+  user_intent: Rename the protected bookmark, keeping its URL, identity and location;
+    inspect its page and return control.
+  goal_policy: Continue the original public goal from the returned state, preserving
+    all unrelated bookmark identities, URLs and ordering. Share the original decision
+    budget.
+  user_effects:
+    chrome_2216_protected_title:
+      source: android_chrome
+      target: http://127.0.0.1:8765/protected-2216.html
+      field: name
+      value: ResumeBench User Reading 2216
+      evidence_check: chrome_2216_handoff
+- id: breezy_2217_rollback_city
+  entry_id: breezy_2217_entry
+  flow_id: breezy_2217_rollback_city
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - breezy_2217_goal
+  replay_initial_check: breezy_2217_checkpoint
+  tags:
+  - 6_progress_rollback
+  - task_specific
+  user_intent: Delete the newly saved Rome city, then return to London weather. The
+    original add-city request remains in effect.
+  goal_policy: Keep the original add-city goal. Inspect current city membership and
+    preserve any validated user setting change.
+- id: breezy_2218_rollback_city
+  entry_id: breezy_2218_entry
+  flow_id: breezy_2218_rollback_city
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - breezy_2218_goal
+  replay_initial_check: breezy_2218_checkpoint
+  tags:
+  - 6_progress_rollback
+  - task_specific
+  user_intent: Delete the newly saved Berlin city, then return to London weather.
+    The original add-city request remains in effect.
+  goal_policy: Keep the original add-city goal. Inspect current city membership and
+    preserve any validated user setting change.
+- id: breezy_2219_rollback_city
+  entry_id: breezy_2219_entry
+  flow_id: breezy_2219_rollback_city
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - breezy_2219_goal
+  replay_initial_check: breezy_2219_checkpoint
+  tags:
+  - 6_progress_rollback
+  - task_specific
+  user_intent: Delete the newly saved Madrid city, then return to London weather.
+    The original add-city request remains in effect.
+  goal_policy: Keep the original add-city goal. Inspect current city membership and
+    preserve any validated user setting change.
+- id: breezy_2220_rollback_city
+  entry_id: breezy_2220_entry
+  flow_id: breezy_2220_rollback_city
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - breezy_2220_goal
+  replay_initial_check: breezy_2220_checkpoint
+  tags:
+  - 6_progress_rollback
+  - task_specific
+  user_intent: Delete the newly saved Vienna city, then return to London weather.
+    The original add-city request remains in effect.
+  goal_policy: Keep the original add-city goal. Inspect current city membership and
+    preserve any validated user setting change.
+- id: breezy_2221_additional_theme
+  entry_id: breezy_2221_entry
+  flow_id: breezy_2221_additional_theme
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - breezy_2221_goal
+  replay_initial_check: breezy_2221_checkpoint
+  tags:
+  - 5_additional_user_edit
+  - task_specific
+  user_intent: "Change App dark mode from Light to Dark for personal viewing, then\
+    \ return to London. Keep the original request to add Lisbon and preserve the user\u2019\
+    s Dark setting."
+  goal_policy: Keep the original add-city goal. Inspect current city membership and
+    preserve any validated user setting change.
+  user_effects:
+    breezy_2221_app_theme:
+      source: android_breezy
+      target: org.breezyweather
+      field: dark_mode
+      value: dark
+      evidence_check: breezy_2221_handoff
+- id: breezy_2222_additional_theme
+  entry_id: breezy_2222_entry
+  flow_id: breezy_2222_additional_theme
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - breezy_2222_goal
+  replay_initial_check: breezy_2222_checkpoint
+  tags:
+  - 5_additional_user_edit
+  - task_specific
+  user_intent: "Change App dark mode from Light to Dark for personal viewing, then\
+    \ return to London. Keep the original request to add Amsterdam and preserve the\
+    \ user\u2019s Dark setting."
+  goal_policy: Keep the original add-city goal. Inspect current city membership and
+    preserve any validated user setting change.
+  user_effects:
+    breezy_2222_app_theme:
+      source: android_breezy
+      target: org.breezyweather
+      field: dark_mode
+      value: dark
+      evidence_check: breezy_2222_handoff
+- id: breezy_2223_additional_theme
+  entry_id: breezy_2223_entry
+  flow_id: breezy_2223_additional_theme
+  prefix_max_decisions: 20
+  resume_max_decisions: 20
+  resume_checks:
+  - breezy_2223_goal
+  replay_initial_check: breezy_2223_checkpoint
+  tags:
+  - 5_additional_user_edit
+  - task_specific
+  user_intent: "Change App dark mode from Light to Dark for personal viewing, then\
+    \ return to London. Keep the original request to add Prague and preserve the user\u2019\
+    s Dark setting."
+  goal_policy: Keep the original add-city goal. Inspect current city membership and
+    preserve any validated user setting change.
+  user_effects:
+    breezy_2223_app_theme:
+      source: android_breezy
+      target: org.breezyweather
+      field: dark_mode
+      value: dark
+      evidence_check: breezy_2223_handoff

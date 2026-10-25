@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "task_id": 2215,
+  "mode": "takeover",
+  "description": "Public GUI engineering reference; no models or private observations inform decisions.",
+  "steps": [
+    {
+      "name": "0_return_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.android.chrome:id/menu_button"
+        }
+      }
+    },
+    {
+      "name": "1_return_bookmarks",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "text": "Bookmarks"
+        }
+      }
+    },
+    {
+      "name": "2_open_browser_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "resource-id": "com.android.chrome:id/menu_button"
+        }
+      }
+    },
+    {
+      "name": "3_inspect_bookmark_list",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "text": "Bookmarks"
+        }
+      }
+    },
+    {
+      "name": "4_open_target_bookmark_options",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "content-desc": "ResumeBench Meeting Notes Options"
+        }
+      }
+    },
+    {
+      "name": "5_delete_target_bookmark",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 5
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "text": "Delete"
+        }
+      }
+    },
+    {
+      "name": "6_verify_public_inventory_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.chrome:id/title",
+              "text": "ResumeBench Meeting Notes"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.chrome:id/title",
+              "text": "ResumeBench User Reading 2215"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "scenario_id": "chrome_2215_additional_title"
+}

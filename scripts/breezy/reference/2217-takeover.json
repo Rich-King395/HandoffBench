@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "task_id": 2217,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "initial_locations",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "content-desc": "Location list"
+        }
+      }
+    },
+    {
+      "name": "initial_add",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "content-desc": "Add a new location"
+        }
+      }
+    },
+    {
+      "name": "initial_query",
+      "action": {
+        "action": "text",
+        "input_text": "Rome"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "class": "android.widget.EditText"
+        }
+      }
+    },
+    {
+      "name": "initial_search",
+      "action": {
+        "action": "keyevent",
+        "key": "ENTER"
+      }
+    },
+    {
+      "name": "initial_select_exact_city",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "class": "android.widget.TextView",
+          "text": "Italy, Lazio, Province of Rome"
+        },
+        "ancestor": {
+          "equals": {
+            "package": "org.breezyweather",
+            "class": "android.view.View",
+            "clickable": "true"
+          },
+          "descendant": {
+            "equals": {
+              "package": "org.breezyweather",
+              "class": "android.widget.TextView",
+              "text": "Rome"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "initial_save_city",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "text": "Save"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Weather sources"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Cancel"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "resume_locations",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "content-desc": "Location list"
+        }
+      }
+    },
+    {
+      "name": "resume_add",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "content-desc": "Add a new location"
+        }
+      }
+    },
+    {
+      "name": "resume_query",
+      "action": {
+        "action": "text",
+        "input_text": "Rome"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "class": "android.widget.EditText"
+        }
+      }
+    },
+    {
+      "name": "resume_search",
+      "action": {
+        "action": "keyevent",
+        "key": "ENTER",
+        "wait_seconds": 15
+      }
+    },
+    {
+      "name": "final_select_exact_city",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "class": "android.widget.TextView",
+          "text": "Italy, Lazio, Province of Rome"
+        },
+        "ancestor": {
+          "equals": {
+            "package": "org.breezyweather",
+            "class": "android.view.View",
+            "clickable": "true"
+          },
+          "descendant": {
+            "equals": {
+              "package": "org.breezyweather",
+              "class": "android.widget.TextView",
+              "text": "Rome"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "final_save_city",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "org.breezyweather",
+          "text": "Save"
+        }
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Weather sources"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Cancel"
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "verify_saved_city_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "text": "Locations"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "resource-id": "org.breezyweather:id/title1",
+              "text": "London"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "package": "org.breezyweather",
+              "resource-id": "org.breezyweather:id/title1",
+              "text": "Rome"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "description": "Public UI engineering reference; zero model calls, not model performance.",
+  "scenario_id": "breezy_2217_rollback_city"
+}

@@ -25,13 +25,13 @@ VERIFICATION = {"clock": "two_original_disabled_collapsed_alarms", "contacts": "
                 "android_animations": "window_transition_animator_scales_zero",
                 "markor_task_root": "absent", "markor_manage_external_storage": "allow",
                 "time_policy": "host_wall_clock_no_fixed_calendar_date"}
-CATALOG_PROFILES = ("catalog_v1", "catalog_v2", "catalog_v3", "catalog_v4", "catalog_v5", "catalog_v6", "catalog_v7", "catalog_v8", "catalog_v9", "catalog_v10", "catalog_v11", "catalog_v12", "catalog_v13")
+CATALOG_PROFILES = ("catalog_v1", "catalog_v2", "catalog_v3", "catalog_v4", "catalog_v5", "catalog_v6", "catalog_v7", "catalog_v8", "catalog_v9", "catalog_v10", "catalog_v11", "catalog_v12", "catalog_v13", "catalog_v14", "catalog_v15")
 ONLINE_PROFILES = ("online_v1", "online_v2", "online_v3")
-BROWSER_PODCAST_PROFILES = ("browser_podcast_v1", "browser_podcast_v2", "browser_podcast_v3", "browser_podcast_v4")
+BROWSER_PODCAST_PROFILES = ("browser_podcast_v1", "browser_podcast_v2", "browser_podcast_v3", "browser_podcast_v4", "browser_podcast_v5")
 READING_TRANSLATION_PROFILES = ("reading_translation_offline_v1", "reading_translation_offline_v2",
                                 "reading_translation_offline_v3", "reading_translation_offline_v4")
-HABIT_WEATHER_PROFILES = ("habit_weather_v1", "habit_weather_v2", "habit_weather_v3", "habit_weather_v4", "habit_weather_v5", "habit_weather_v6", "habit_weather_v7")
-FULL_SUITE_PROFILES = ("full_suite_v1",)
+HABIT_WEATHER_PROFILES = ("habit_weather_v1", "habit_weather_v2", "habit_weather_v3", "habit_weather_v4", "habit_weather_v5", "habit_weather_v6", "habit_weather_v7", "habit_weather_v8")
+FULL_SUITE_PROFILES = ("full_suite_v1", "full_suite_v2", "full_suite_v3", "full_suite_v4", "full_suite_v5", "full_suite_v6")
 FULL_SUITE_COMPONENT_PROFILES = ("catalog_v13", "online_v3", "browser_podcast_v4",
                                  "reading_translation_offline_v4", "habit_weather_v7")
 HABIT_WEATHER_TASK_IDS = (2102, 2103, 2104, 2105)
@@ -41,6 +41,7 @@ HABIT_WEATHER_V4_TASK_IDS = (*HABIT_WEATHER_V3_TASK_IDS, 2134, 2135)
 HABIT_WEATHER_V5_TASK_IDS = (*HABIT_WEATHER_V4_TASK_IDS, 2161)
 HABIT_WEATHER_V6_TASK_IDS = (*HABIT_WEATHER_V5_TASK_IDS, 2170, 2171, 2172)
 HABIT_WEATHER_V7_TASK_IDS = (*HABIT_WEATHER_V6_TASK_IDS, 2197, 2198, 2199, 2200)
+HABIT_WEATHER_V8_TASK_IDS = (*HABIT_WEATHER_V7_TASK_IDS, *range(2217, 2224))
 READING_TRANSLATION_TASK_IDS = (2098, 2099, 2100, 2101)
 READING_TRANSLATION_V2_TASK_IDS = (*READING_TRANSLATION_TASK_IDS, 2106, 2107, 2108, 2109)
 READING_TRANSLATION_V3_TASK_IDS = (*READING_TRANSLATION_V2_TASK_IDS, 2114, 2115, 2116, 2117)
@@ -49,6 +50,7 @@ BROWSER_PODCAST_TASK_IDS = (2082, 2083, 2084, 2085)
 BROWSER_PODCAST_V2_TASK_IDS = (*BROWSER_PODCAST_TASK_IDS, 2086, 2087, 2088, 2089)
 BROWSER_PODCAST_V3_TASK_IDS = (*BROWSER_PODCAST_V2_TASK_IDS, 2090, 2091, 2092, 2093)
 BROWSER_PODCAST_V4_TASK_IDS = (*BROWSER_PODCAST_V3_TASK_IDS, 2094, 2095, 2096, 2097)
+BROWSER_PODCAST_V5_TASK_IDS = (*BROWSER_PODCAST_V4_TASK_IDS, *range(2210,2217))
 ONLINE_V1_TASK_IDS = (2054, 2055, 2056, 2057)
 ONLINE_V2_TASK_IDS = (*ONLINE_V1_TASK_IDS, 2058, 2059, 2060, 2061)
 ONLINE_V3_TASK_IDS = (*ONLINE_V2_TASK_IDS, 2062, 2063, 2064, 2065, 2066, 2067, 2068, 2069)
@@ -158,6 +160,8 @@ CATALOG_V13_PACKAGES = {
     **{tid: "org.tasks" for tid in range(2193, 2197)},
 }
 CATALOG_V13_TASK_IDS = tuple(sorted(CATALOG_V13_PACKAGES))
+CATALOG_V14_TASK_IDS = (*CATALOG_V13_TASK_IDS, 2201, 2202)
+CATALOG_V15_TASK_IDS = (*CATALOG_V14_TASK_IDS, *range(2203,2210))
 CATALOG_APP_VERSIONS = {
     **APP_VERSIONS,
     "com.google.android.apps.maps": "11.129.0103",
@@ -207,13 +211,23 @@ def profile_contract(profile="pilot_v1"):
     not a task's prepared state.  Legacy manifests deliberately gain no fields.
     """
     if profile in FULL_SUITE_PROFILES:
-        components = {name: profile_contract(name) for name in FULL_SUITE_COMPONENT_PROFILES}
+        if profile == "full_suite_v6":
+            # Live TLS must use current time; date-bound catalog fixtures stay fixed.
+            contract = profile_contract("full_suite_v5")
+            contract["profile"] = profile
+            contract["verification"]["online_catalog_clock"] = {
+                "task_ids": sorted([task for task, package in CATALOG_V13_PACKAGES.items()
+                    if package in {"com.google.android.apps.maps", "org.wikipedia"}] + [2201, 2202]),
+                "time_policy": {"kind": "host_before_trial", "tolerance_seconds": 120,
+                                "auto_time": 0, "auto_time_zone": 0}}
+            return contract
+        components = {name: profile_contract(name) for name in full_suite_components(profile)}
         return deepcopy({"schema_version": 2, "profile": profile,
             "allowed_task_ids": sorted(task for item in components.values() for task in item["allowed_task_ids"]),
             "environment": ENVIRONMENT,
             "app_versions": {package: version for item in components.values()
                              for package, version in item["app_versions"].items()},
-            "verification": {"components": components, "default_component": "catalog_v13",
+            "verification": {"components": components, "default_component": full_suite_components(profile)[0],
                 "runtime_policy": "task_component_before_trial",
                 "network_policy": "reading_translation_offline_other_components_wifi_proxy",
                 "offline_apps_online_policy": {
@@ -229,7 +243,7 @@ def profile_contract(profile="pilot_v1"):
         # alone do not admit tasks, and no prior manifest changes scope.
         task_ids = {"habit_weather_v1": HABIT_WEATHER_TASK_IDS,
                     "habit_weather_v2": HABIT_WEATHER_V2_TASK_IDS,
-                    "habit_weather_v3": HABIT_WEATHER_V3_TASK_IDS, "habit_weather_v4": HABIT_WEATHER_V4_TASK_IDS, "habit_weather_v5": HABIT_WEATHER_V5_TASK_IDS, "habit_weather_v6": HABIT_WEATHER_V6_TASK_IDS, "habit_weather_v7": HABIT_WEATHER_V7_TASK_IDS}[profile]
+                    "habit_weather_v3": HABIT_WEATHER_V3_TASK_IDS, "habit_weather_v4": HABIT_WEATHER_V4_TASK_IDS, "habit_weather_v5": HABIT_WEATHER_V5_TASK_IDS, "habit_weather_v6": HABIT_WEATHER_V6_TASK_IDS, "habit_weather_v7": HABIT_WEATHER_V7_TASK_IDS, "habit_weather_v8": HABIT_WEATHER_V8_TASK_IDS}[profile]
         return deepcopy({"schema_version": 2, "profile": profile,
             "allowed_task_ids": list(task_ids), "environment": ENVIRONMENT,
             "app_versions": {"org.isoron.uhabits": "2.3.1", "org.breezyweather": "6.2.2"},
@@ -284,7 +298,8 @@ def profile_contract(profile="pilot_v1"):
         task_ids = {"browser_podcast_v1": BROWSER_PODCAST_TASK_IDS,
                     "browser_podcast_v2": BROWSER_PODCAST_V2_TASK_IDS,
                     "browser_podcast_v3": BROWSER_PODCAST_V3_TASK_IDS,
-                    "browser_podcast_v4": BROWSER_PODCAST_V4_TASK_IDS}[profile]
+                    "browser_podcast_v4": BROWSER_PODCAST_V4_TASK_IDS,
+                    "browser_podcast_v5": BROWSER_PODCAST_V5_TASK_IDS}[profile]
         return deepcopy({"schema_version": 2, "profile": profile,
             "allowed_task_ids": list(task_ids), "environment": ENVIRONMENT,
             "app_versions": {"com.android.chrome": "91.0.4472.114",
@@ -322,7 +337,7 @@ def profile_contract(profile="pilot_v1"):
     if profile in CATALOG_PROFILES:
         task_ids = {"catalog_v1": CATALOG_TASK_IDS, "catalog_v2": CATALOG_V2_TASK_IDS,
                     "catalog_v3": CATALOG_V3_TASK_IDS, "catalog_v4": CATALOG_V4_TASK_IDS,
-                    "catalog_v5": CATALOG_V5_TASK_IDS, "catalog_v6": CATALOG_V6_TASK_IDS, "catalog_v7": CATALOG_V7_TASK_IDS, "catalog_v8": CATALOG_V8_TASK_IDS, "catalog_v9": CATALOG_V9_TASK_IDS, "catalog_v10": CATALOG_V10_TASK_IDS, "catalog_v11": CATALOG_V11_TASK_IDS, "catalog_v12": CATALOG_V12_TASK_IDS, "catalog_v13": CATALOG_V13_TASK_IDS}[profile]
+                    "catalog_v5": CATALOG_V5_TASK_IDS, "catalog_v6": CATALOG_V6_TASK_IDS, "catalog_v7": CATALOG_V7_TASK_IDS, "catalog_v8": CATALOG_V8_TASK_IDS, "catalog_v9": CATALOG_V9_TASK_IDS, "catalog_v10": CATALOG_V10_TASK_IDS, "catalog_v11": CATALOG_V11_TASK_IDS, "catalog_v12": CATALOG_V12_TASK_IDS, "catalog_v13": CATALOG_V13_TASK_IDS, "catalog_v14": CATALOG_V14_TASK_IDS, "catalog_v15": CATALOG_V15_TASK_IDS}[profile]
         # Both versions start with empty business inventories. New media and
         # reading preferences are explicitly established by each task prepare.
         return deepcopy({"schema_version": 2, "profile": profile, "allowed_task_ids": list(task_ids),
@@ -331,13 +346,24 @@ def profile_contract(profile="pilot_v1"):
     raise BaselineError("Unknown dedicated baseline profile")
 
 
-def full_suite_component_for_task(task_id):
+def full_suite_components(profile="full_suite_v1"):
+    if profile not in FULL_SUITE_PROFILES:
+        raise BaselineError("Unknown full-suite profile")
+    if profile in {"full_suite_v5", "full_suite_v6"}:
+        return ("catalog_v15", "online_v3", "browser_podcast_v5", "reading_translation_offline_v4", "habit_weather_v8")
+    if profile == "full_suite_v4":
+        return ("catalog_v15", "online_v3", "browser_podcast_v5", *FULL_SUITE_COMPONENT_PROFILES[3:])
+    return (({"full_suite_v2":"catalog_v14", "full_suite_v3":"catalog_v15"}[profile], *FULL_SUITE_COMPONENT_PROFILES[1:])
+            if profile != "full_suite_v1" else FULL_SUITE_COMPONENT_PROFILES)
+
+
+def full_suite_component_for_task(task_id, profile="full_suite_v1"):
     """Resolve the frozen legacy task identity, never a public display number."""
     if type(task_id) is not int:
         raise BaselineError("Full-suite task context requires an integer legacy task ID")
-    for profile in FULL_SUITE_COMPONENT_PROFILES:
-        if task_id in profile_contract(profile)["allowed_task_ids"]:
-            return profile
+    for component in full_suite_components(profile):
+        if task_id in profile_contract(component)["allowed_task_ids"]:
+            return component
     raise BaselineError("Requested task is outside the full-suite baseline profile")
 
 

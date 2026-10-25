@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "task_id": 2204,
+  "mode": "takeover",
+  "steps": [
+    {
+      "name": "album",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/dir_name",
+          "text": "RB2204Favorites"
+        }
+      }
+    },
+    {
+      "name": "image_0",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/medium_name",
+          "text": "receipt_b.png"
+        }
+      }
+    },
+    {
+      "name": "favorite_0",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/bottom_favorite"
+        }
+      }
+    },
+    {
+      "name": "return_0",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "leave_protected",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "redo_image",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/medium_name",
+          "text": "receipt_b.png"
+        }
+      }
+    },
+    {
+      "name": "redo_favorite",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/bottom_favorite"
+        }
+      }
+    },
+    {
+      "name": "redo_return",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "image_1",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/medium_name",
+          "text": "receipt_a.png"
+        }
+      }
+    },
+    {
+      "name": "favorite_1",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "org.fossify.gallery:id/bottom_favorite"
+        }
+      }
+    },
+    {
+      "name": "return_1",
+      "action": {
+        "action": "back"
+      }
+    },
+    {
+      "name": "finish",
+      "action": {
+        "action": "done"
+      }
+    }
+  ],
+  "description": "Public-UI engineering reference; no model evaluation.",
+  "scenario_id": "gallery_2204_rollback_favorite"
+}

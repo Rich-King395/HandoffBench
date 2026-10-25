@@ -18,6 +18,25 @@ def success(stdout=b""):
 
 
 class ActionTests(unittest.TestCase):
+    def test_api31_keys_are_idempotent_and_execute_one_key_event(self):
+        from resumebench.devices.keycodes import normalize_key, KEYEVENTS
+        self.assertEqual(len(KEYEVENTS), 289)
+        for code in range(289):
+            key = normalize_key(str(code))
+            self.assertEqual(normalize_key(key), key)
+            self.assertEqual(validate_action({"action": "keyevent", "key": key}, 10, 20)["key"], key)
+        for key in ("clear", "KEYCODE_DEL", "KEYCODE_0", "ENTER", "APP_SWITCH"):
+            with self.subTest(key=key), patch("resumebench.devices.android.subprocess.run", return_value=success()) as run:
+                AndroidDevice("emulator-test").execute({"action": "keyevent", "key": key})
+                run.assert_called_once()
+                self.assertEqual(shlex.split(run.call_args.args[0][-1]),
+                                 ["input", "keyevent", KEYEVENTS[normalize_key(key)]])
+        for key in ("clear;id", "KEYCODE_BOGUS", "--longpress", "67 67", "289", "-1", "", None):
+            with self.subTest(key=key), patch("resumebench.devices.android.subprocess.run") as run:
+                with self.assertRaises(ValueError):
+                    AndroidDevice("emulator-test").execute({"action": "keyevent", "key": key})
+                run.assert_not_called()
+
     def test_normalization_and_metadata(self):
         self.assertEqual(validate_action({"action": "CLICK", "coords": [1, 2], "target": "photo"}, 10, 20),
                          {"action": "tap", "coords": [1, 2], "wait_seconds": 0, "target": "photo"})

@@ -233,7 +233,7 @@ class OnlineInstanceAcceptancePlanningTests(unittest.TestCase):
             self.assertEqual({trial['repetition'] for trial in trials if trial['mode'] == 'replay'}, {1, 2, 3})
             self.assertEqual(contexts[tid]['task']['id'], tid)
         for trial in plan['trials']:
-            self.assertEqual(trial['budgets']['task'], 20)
+            self.assertEqual(trial['budgets']['task'], 30)
             self.assertEqual(trial['environment']['reset_policy'], 'before_each_trial')
             self.assertEqual(set(trial['stages']), {'environment_restore_before', 'prepare', 'run'})
             self.assertEqual(trial['stages']['prepare']['manifest_binding'], 'fresh_environment_generation')

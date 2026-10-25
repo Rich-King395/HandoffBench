@@ -242,7 +242,7 @@ class OnlineSnapshotPlanningTests(unittest.TestCase):
             self.assertEqual(trial["prepare_state"], "entry" if trial["mode"] == "replay" and not retained else "baseline")
             self.assertEqual(trial.get("replay_preparation"), "in_session" if retained else None)
             self.assertEqual("--prepare-replay-entry" in trial["stages"]["run"]["argv"], retained)
-            self.assertEqual(trial["budgets"]["task"], 20)
+            self.assertEqual(trial["budgets"]["task"], 30)
         self.assertFalse((self.directory / "unused-output").exists())
 
     def test_new_online_profile_plans_all_eight_tasks_with_same_boundaries(self):
@@ -257,7 +257,7 @@ class OnlineSnapshotPlanningTests(unittest.TestCase):
             retained = trial["mode"] == "replay" and trial["task_id"] in online.IN_SESSION_REPLAY_TASK_IDS
             self.assertEqual(trial.get("replay_preparation"), "in_session" if retained else None)
             self.assertEqual("--prepare-replay-entry" in trial["stages"]["run"]["argv"], retained)
-            self.assertEqual(trial["budgets"]["task"], 20)
+            self.assertEqual(trial["budgets"]["task"], 30)
         self.assertFalse((self.directory / "unused-output").exists())
 
 

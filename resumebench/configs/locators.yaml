@@ -372,6 +372,9 @@ locators:
   tasks_2020_discard:
     by: id
     value: android:id/button2
+  tasks_2020_editor_scroll:
+    by: xpath
+    value: (//*[@class="android.widget.ScrollView"])[2]
   tasks_2021_target_row:
     by: xpath
     value: //*[@resource-id="org.tasks:id/title" and @text="ResumeBench reserve airport
@@ -2010,3 +2013,579 @@ locators:
   loop_2200_notes:
     by: id
     value: org.isoron.uhabits:id/notesInput
+  maps_2201_units:
+    by: xpath
+    value: //android.widget.LinearLayout[@package="com.google.android.apps.maps" and
+      @clickable="true" and .//*[@resource-id="android:id/title" and @text="Distance
+      units"]]
+  maps_2201_initial_unit:
+    by: xpath
+    value: //*[@package="com.google.android.apps.maps" and @resource-id="android:id/text1"
+      and @class="android.widget.CheckedTextView" and @text="Miles"]
+  maps_2202_units:
+    by: xpath
+    value: //android.widget.LinearLayout[@package="com.google.android.apps.maps" and
+      @clickable="true" and .//*[@resource-id="android:id/title" and @text="Distance
+      units"]]
+  maps_2202_initial_unit:
+    by: xpath
+    value: //*[@package="com.google.android.apps.maps" and @resource-id="android:id/text1"
+      and @class="android.widget.CheckedTextView" and @text="Kilometers"]
+  gallery_2203_a_image:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="trip_a.png"]
+  gallery_2203_keep_image:
+    by: xpath
+    value: //*[@resource-id='org.fossify.gallery:id/media_item_holder'][.//*[@resource-id='org.fossify.gallery:id/medium_name'
+      and @text='keep_trip.png']]
+  gallery_2203_toggle_favorite:
+    by: id
+    value: org.fossify.gallery:id/bottom_favorite
+  gallery_2203_favorite_button:
+    by: id
+    value: org.fossify.gallery:id/bottom_favorite
+  gallery_2203_saved_target:
+    by: xpath
+    value: //*[@resource-id='org.fossify.gallery:id/media_item_holder'][.//*[@resource-id='org.fossify.gallery:id/medium_name'
+      and @text='trip_a.png'] and .//*[@resource-id='org.fossify.gallery:id/favorite']]
+      | //*[@resource-id='org.fossify.gallery:id/media_item_holder'][.//*[@resource-id='org.fossify.gallery:id/medium_name'
+      and @text='trip_b.png'] and .//*[@resource-id='org.fossify.gallery:id/favorite']][not(//*[@resource-id='org.fossify.gallery:id/media_item_holder'][.//*[@resource-id='org.fossify.gallery:id/medium_name'
+      and @text='trip_a.png'] and .//*[@resource-id='org.fossify.gallery:id/favorite']])]
+  gallery_2204_a_image:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="receipt_a.png"]
+  gallery_2204_keep_image:
+    by: xpath
+    value: //*[@resource-id='org.fossify.gallery:id/media_item_holder'][.//*[@resource-id='org.fossify.gallery:id/medium_name'
+      and @text='keep_receipt.png']]
+  gallery_2204_toggle_favorite:
+    by: id
+    value: org.fossify.gallery:id/bottom_favorite
+  gallery_2204_favorite_button:
+    by: id
+    value: org.fossify.gallery:id/bottom_favorite
+  gallery_2204_saved_target:
+    by: xpath
+    value: //*[@resource-id='org.fossify.gallery:id/media_item_holder'][.//*[@resource-id='org.fossify.gallery:id/medium_name'
+      and @text='receipt_a.png'] and .//*[@resource-id='org.fossify.gallery:id/favorite']]
+      | //*[@resource-id='org.fossify.gallery:id/media_item_holder'][.//*[@resource-id='org.fossify.gallery:id/medium_name'
+      and @text='receipt_b.png'] and .//*[@resource-id='org.fossify.gallery:id/favorite']][not(//*[@resource-id='org.fossify.gallery:id/media_item_holder'][.//*[@resource-id='org.fossify.gallery:id/medium_name'
+      and @text='receipt_a.png'] and .//*[@resource-id='org.fossify.gallery:id/favorite']])]
+  gallery_2205_a_image:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="garden_a.png"]
+  gallery_2205_keep_image:
+    by: xpath
+    value: //*[@resource-id='org.fossify.gallery:id/media_item_holder'][.//*[@resource-id='org.fossify.gallery:id/medium_name'
+      and @text='keep_garden.png']]
+  gallery_2205_toggle_favorite:
+    by: id
+    value: org.fossify.gallery:id/bottom_favorite
+  gallery_2205_favorite_button:
+    by: id
+    value: org.fossify.gallery:id/bottom_favorite
+  gallery_2205_saved_target:
+    by: xpath
+    value: //*[@resource-id='org.fossify.gallery:id/media_item_holder'][.//*[@resource-id='org.fossify.gallery:id/medium_name'
+      and @text='garden_a.png'] and .//*[@resource-id='org.fossify.gallery:id/favorite']]
+      | //*[@resource-id='org.fossify.gallery:id/media_item_holder'][.//*[@resource-id='org.fossify.gallery:id/medium_name'
+      and @text='garden_b.png'] and .//*[@resource-id='org.fossify.gallery:id/favorite']][not(//*[@resource-id='org.fossify.gallery:id/media_item_holder'][.//*[@resource-id='org.fossify.gallery:id/medium_name'
+      and @text='garden_a.png'] and .//*[@resource-id='org.fossify.gallery:id/favorite']])]
+  gallery_2206_a_image:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="meeting_a.png"]
+  gallery_2206_keep_image:
+    by: xpath
+    value: //*[@resource-id='org.fossify.gallery:id/media_item_holder'][.//*[@resource-id='org.fossify.gallery:id/medium_name'
+      and @text='keep_meeting.png']]
+  gallery_2206_toggle_favorite:
+    by: id
+    value: org.fossify.gallery:id/bottom_favorite
+  gallery_2206_favorite_button:
+    by: id
+    value: org.fossify.gallery:id/bottom_favorite
+  gallery_2206_saved_target:
+    by: xpath
+    value: //*[@resource-id='org.fossify.gallery:id/media_item_holder'][.//*[@resource-id='org.fossify.gallery:id/medium_name'
+      and @text='meeting_a.png'] and .//*[@resource-id='org.fossify.gallery:id/favorite']]
+      | //*[@resource-id='org.fossify.gallery:id/media_item_holder'][.//*[@resource-id='org.fossify.gallery:id/medium_name'
+      and @text='meeting_b.png'] and .//*[@resource-id='org.fossify.gallery:id/favorite']][not(//*[@resource-id='org.fossify.gallery:id/media_item_holder'][.//*[@resource-id='org.fossify.gallery:id/medium_name'
+      and @text='meeting_a.png'] and .//*[@resource-id='org.fossify.gallery:id/favorite']])]
+  gallery_2207_a_image:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="photo_a.png"]
+  gallery_2207_keep_image:
+    by: xpath
+    value: //*[@resource-id='org.fossify.gallery:id/media_item_holder'][.//*[@resource-id='org.fossify.gallery:id/medium_name'
+      and @text='keep.png']]
+  gallery_2207_toggle_favorite:
+    by: id
+    value: org.fossify.gallery:id/bottom_favorite
+  gallery_2207_favorite_button:
+    by: id
+    value: org.fossify.gallery:id/bottom_favorite
+  gallery_2208_weekend_folder:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/dir_name" and @text="RB2208Weekend"]
+  gallery_2208_weekend_image:
+    by: xpath
+    value: //*[@resource-id="org.fossify.gallery:id/medium_name" and @text="weekend.png"]
+  gallery_2208_keep_image:
+    by: xpath
+    value: //*[@resource-id='org.fossify.gallery:id/media_item_holder'][.//*[@resource-id='org.fossify.gallery:id/medium_name'
+      and @text='weekend.png']]
+  gallery_2208_favorite_button:
+    by: id
+    value: org.fossify.gallery:id/bottom_favorite
+  gallery_2209_keep_image:
+    by: xpath
+    value: //*[@resource-id='org.fossify.gallery:id/media_item_holder'][.//*[@resource-id='org.fossify.gallery:id/medium_name'
+      and @text='keep.png']]
+  gallery_2209_rename_name:
+    by: id
+    value: org.fossify.gallery:id/rename_item_name
+  gallery_2209_rename_confirm:
+    by: id
+    value: android:id/button1
+  gallery_2209_favorite_button:
+    by: id
+    value: org.fossify.gallery:id/bottom_favorite
+  chrome_2210_protected_tab:
+    by: accessibility_id
+    value: ResumeBench Daily Reading 2210, tab
+  chrome_2210_tabs:
+    by: id
+    value: com.android.chrome:id/tab_switcher_button
+  chrome_2210_menu:
+    by: id
+    value: com.android.chrome:id/menu_button
+  chrome_2210_bookmarks:
+    by: xpath
+    value: //*[@text='Bookmarks']
+  chrome_2210_delete:
+    by: xpath
+    value: //*[@text='Delete']
+  chrome_2210_edit:
+    by: xpath
+    value: //*[@text='Edit']
+  chrome_2210_close_list:
+    by: id
+    value: com.android.chrome:id/close_menu_id
+  chrome_2210_bookmark:
+    by: accessibility_id
+    value: Bookmark
+  chrome_2210_up:
+    by: accessibility_id
+    value: Navigate up
+  chrome_2210_protected:
+    by: xpath
+    value: //*[@resource-id='com.android.chrome:id/title' and @text='ResumeBench Daily
+      Reading 2210']
+  chrome_2210_options:
+    by: accessibility_id
+    value: ResumeBench Packing List Options
+  chrome_2211_delete:
+    by: xpath
+    value: //*[@text='Delete']
+  chrome_2211_protected_bookmark:
+    by: xpath
+    value: //*[@resource-id='com.android.chrome:id/title' and @text='ResumeBench Daily
+      Reading 2211']
+  chrome_2211_target_options:
+    by: accessibility_id
+    value: ResumeBench Appointment Notes Options
+  chrome_2211_menu:
+    by: id
+    value: com.android.chrome:id/menu_button
+  chrome_2211_bookmarks:
+    by: xpath
+    value: //*[@text='Bookmarks']
+  chrome_2211_edit:
+    by: xpath
+    value: //*[@text='Edit']
+  chrome_2211_close_list:
+    by: id
+    value: com.android.chrome:id/close_menu_id
+  chrome_2211_bookmark:
+    by: accessibility_id
+    value: Bookmark
+  chrome_2211_up:
+    by: accessibility_id
+    value: Navigate up
+  chrome_2211_protected:
+    by: xpath
+    value: //*[@resource-id='com.android.chrome:id/title' and @text='ResumeBench Daily
+      Reading 2211']
+  chrome_2212_protected:
+    by: xpath
+    value: //*[@resource-id='com.android.chrome:id/title' and @text='ResumeBench Daily
+      Reading 2212']
+  chrome_2212_menu:
+    by: id
+    value: com.android.chrome:id/menu_button
+  chrome_2212_bookmarks:
+    by: xpath
+    value: //*[@text='Bookmarks']
+  chrome_2212_delete:
+    by: xpath
+    value: //*[@text='Delete']
+  chrome_2212_edit:
+    by: xpath
+    value: //*[@text='Edit']
+  chrome_2212_close_list:
+    by: id
+    value: com.android.chrome:id/close_menu_id
+  chrome_2212_bookmark:
+    by: accessibility_id
+    value: Bookmark
+  chrome_2212_up:
+    by: accessibility_id
+    value: Navigate up
+  chrome_2212_options:
+    by: accessibility_id
+    value: ResumeBench Dinner Plans Options
+  chrome_2212_name:
+    by: xpath
+    value: //*[@package='com.android.chrome' and @class='android.widget.EditText'
+      and @text='ResumeBench Dinner Plans']
+  chrome_2213_back:
+    by: accessibility_id
+    value: Go back
+  chrome_2213_edit:
+    by: xpath
+    value: //*[@package='com.android.chrome' and @text='Edit']
+  chrome_2213_folder:
+    by: id
+    value: com.android.chrome:id/folder_text
+  chrome_2213_mobile:
+    by: xpath
+    value: //*[@package='com.android.chrome' and @text='Mobile bookmarks']
+  chrome_2213_options:
+    by: accessibility_id
+    value: ResumeBench Station Guide Options
+  chrome_2213_target:
+    by: xpath
+    value: //*[@resource-id='com.android.chrome:id/title' and @text='ResumeBench Station
+      Guide']
+  chrome_2213_up:
+    by: accessibility_id
+    value: Navigate up
+  chrome_2214_protected_tab:
+    by: accessibility_id
+    value: ResumeBench Daily Reading 2214, tab
+  chrome_2214_tabs:
+    by: id
+    value: com.android.chrome:id/tab_switcher_button
+  chrome_2214_menu:
+    by: id
+    value: com.android.chrome:id/menu_button
+  chrome_2214_bookmarks:
+    by: xpath
+    value: //*[@text='Bookmarks']
+  chrome_2214_delete:
+    by: xpath
+    value: //*[@text='Delete']
+  chrome_2214_edit:
+    by: xpath
+    value: //*[@text='Edit']
+  chrome_2214_close_list:
+    by: id
+    value: com.android.chrome:id/close_menu_id
+  chrome_2214_bookmark:
+    by: accessibility_id
+    value: Bookmark
+  chrome_2214_up:
+    by: accessibility_id
+    value: Navigate up
+  chrome_2214_protected:
+    by: xpath
+    value: //*[@resource-id='com.android.chrome:id/title' and @text='ResumeBench User
+      Reading 2214']
+  chrome_2214_options:
+    by: accessibility_id
+    value: ResumeBench Daily Reading 2214 Options
+  chrome_2214_name:
+    by: xpath
+    value: //*[@package='com.android.chrome' and @class='android.widget.EditText'
+      and @text='ResumeBench Daily Reading 2214']
+  chrome_2215_delete:
+    by: xpath
+    value: //*[@text='Delete']
+  chrome_2215_protected_bookmark:
+    by: xpath
+    value: //*[@resource-id='com.android.chrome:id/title' and @text='ResumeBench Daily
+      Reading 2215']
+  chrome_2215_target_options:
+    by: accessibility_id
+    value: ResumeBench Meeting Notes Options
+  chrome_2215_menu:
+    by: id
+    value: com.android.chrome:id/menu_button
+  chrome_2215_bookmarks:
+    by: xpath
+    value: //*[@text='Bookmarks']
+  chrome_2215_edit:
+    by: xpath
+    value: //*[@text='Edit']
+  chrome_2215_close_list:
+    by: id
+    value: com.android.chrome:id/close_menu_id
+  chrome_2215_bookmark:
+    by: accessibility_id
+    value: Bookmark
+  chrome_2215_up:
+    by: accessibility_id
+    value: Navigate up
+  chrome_2215_protected:
+    by: xpath
+    value: //*[@resource-id='com.android.chrome:id/title' and @text='ResumeBench User
+      Reading 2215']
+  chrome_2215_options:
+    by: accessibility_id
+    value: ResumeBench Daily Reading 2215 Options
+  chrome_2215_name:
+    by: xpath
+    value: //*[@package='com.android.chrome' and @class='android.widget.EditText'
+      and @text='ResumeBench Daily Reading 2215']
+  chrome_2216_protected:
+    by: xpath
+    value: //*[@resource-id='com.android.chrome:id/title' and @text='ResumeBench User
+      Reading 2216']
+  chrome_2216_menu:
+    by: id
+    value: com.android.chrome:id/menu_button
+  chrome_2216_bookmarks:
+    by: xpath
+    value: //*[@text='Bookmarks']
+  chrome_2216_delete:
+    by: xpath
+    value: //*[@text='Delete']
+  chrome_2216_edit:
+    by: xpath
+    value: //*[@text='Edit']
+  chrome_2216_close_list:
+    by: id
+    value: com.android.chrome:id/close_menu_id
+  chrome_2216_bookmark:
+    by: accessibility_id
+    value: Bookmark
+  chrome_2216_up:
+    by: accessibility_id
+    value: Navigate up
+  chrome_2216_options:
+    by: accessibility_id
+    value: ResumeBench Daily Reading 2216 Options
+  chrome_2216_name:
+    by: xpath
+    value: //*[@package='com.android.chrome' and @class='android.widget.EditText'
+      and @text='ResumeBench Daily Reading 2216']
+  breezy_2217_target:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='Rome']
+  breezy_2217_edit:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/action_edit'
+      and @content-desc='Edit this location']
+  breezy_2217_delete:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Delete']
+  breezy_2217_confirm:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Confirm']
+  breezy_2217_settings:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @content-desc='Settings']
+  breezy_2217_appearance:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Appearance']
+  breezy_2217_app_theme:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='App dark mode']
+  breezy_2217_dark:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Dark']
+  breezy_2217_london:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='London']
+  breezy_2218_target:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='Berlin']
+  breezy_2218_edit:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/action_edit'
+      and @content-desc='Edit this location']
+  breezy_2218_delete:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Delete']
+  breezy_2218_confirm:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Confirm']
+  breezy_2218_settings:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @content-desc='Settings']
+  breezy_2218_appearance:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Appearance']
+  breezy_2218_app_theme:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='App dark mode']
+  breezy_2218_dark:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Dark']
+  breezy_2218_london:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='London']
+  breezy_2219_target:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='Madrid']
+  breezy_2219_edit:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/action_edit'
+      and @content-desc='Edit this location']
+  breezy_2219_delete:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Delete']
+  breezy_2219_confirm:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Confirm']
+  breezy_2219_settings:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @content-desc='Settings']
+  breezy_2219_appearance:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Appearance']
+  breezy_2219_app_theme:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='App dark mode']
+  breezy_2219_dark:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Dark']
+  breezy_2219_london:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='London']
+  breezy_2220_target:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='Vienna']
+  breezy_2220_edit:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/action_edit'
+      and @content-desc='Edit this location']
+  breezy_2220_delete:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Delete']
+  breezy_2220_confirm:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Confirm']
+  breezy_2220_settings:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @content-desc='Settings']
+  breezy_2220_appearance:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Appearance']
+  breezy_2220_app_theme:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='App dark mode']
+  breezy_2220_dark:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Dark']
+  breezy_2220_london:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='London']
+  breezy_2221_target:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='Lisbon']
+  breezy_2221_edit:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/action_edit'
+      and @content-desc='Edit this location']
+  breezy_2221_delete:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Delete']
+  breezy_2221_confirm:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Confirm']
+  breezy_2221_settings:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @content-desc='Settings']
+  breezy_2221_appearance:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Appearance']
+  breezy_2221_app_theme:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='App dark mode']
+  breezy_2221_dark:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Dark']
+  breezy_2221_london:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='London']
+  breezy_2222_target:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='Amsterdam']
+  breezy_2222_edit:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/action_edit'
+      and @content-desc='Edit this location']
+  breezy_2222_delete:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Delete']
+  breezy_2222_confirm:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Confirm']
+  breezy_2222_settings:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @content-desc='Settings']
+  breezy_2222_appearance:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Appearance']
+  breezy_2222_app_theme:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='App dark mode']
+  breezy_2222_dark:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Dark']
+  breezy_2222_london:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='London']
+  breezy_2223_target:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='Prague']
+  breezy_2223_edit:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/action_edit'
+      and @content-desc='Edit this location']
+  breezy_2223_delete:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Delete']
+  breezy_2223_confirm:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Confirm']
+  breezy_2223_settings:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @content-desc='Settings']
+  breezy_2223_appearance:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Appearance']
+  breezy_2223_app_theme:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='App dark mode']
+  breezy_2223_dark:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @text='Dark']
+  breezy_2223_london:
+    by: xpath
+    value: //*[@package='org.breezyweather' and @resource-id='org.breezyweather:id/title1'
+      and @text='London']

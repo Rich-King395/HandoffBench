@@ -109,7 +109,7 @@ class MultiPlanTests(unittest.TestCase):
         self.assertEqual(len({t["scenario_id"] for t in takeover}), 52)
         self.assertEqual(len({t["app"] for t in normal}), 10)
         for trial in plan["trials"]:
-            self.assertEqual(trial["budgets"]["task"], 20)
+            self.assertEqual(trial["budgets"]["task"], 30)
             self.assertEqual(trial["prepare_state"], "baseline")
             self.assertEqual(trial["stages"]["prepare"]["lifecycle"]["state"], "baseline")
         self.assertFalse((self.root / "batch").exists())
@@ -118,7 +118,7 @@ class MultiPlanTests(unittest.TestCase):
         self.base = self.base[:2]  # Exercise the default location with --all.
         plan, _ = self.snapshot_plan("--all", "--scenario-policy", "all", "--repetitions", "2")
         self.assertEqual(Path(plan["directory"]), ROOT / "results" /
-                         f'qwen_no_takeover+takeover_48tasks_{plan["batch_id"]}')
+                         f'qwen_no_takeover+takeover_48tasks_30steps_{plan["batch_id"]}')
         self.assertEqual(len(plan["task_ids"]), 48)
         self.assertEqual(len(plan["trials"]), 200)
         self.assertEqual(sum(t["mode"] == "no_takeover" for t in plan["trials"]), 96)
@@ -131,7 +131,7 @@ class MultiPlanTests(unittest.TestCase):
             "--modes", "replay", "takeover", "no_takeover", "--repetitions", "3", "--scenario-policy", "all"])
         with patch.object(Path, "mkdir", side_effect=AssertionError("Planning created a directory")):
             plan, _ = batch.build_plan(args)
-        directory = ROOT / "results" / f'deepseek_no_takeover+takeover+replay_2tasks_{plan["batch_id"]}'
+        directory = ROOT / "results" / f'deepseek_no_takeover+takeover+replay_2tasks_30steps_{plan["batch_id"]}'
         self.assertEqual(Path(plan["directory"]), directory)
         self.assertEqual(plan["task_ids"], [2004, 2006])
         self.assertEqual(len(plan["trials"]), 30)
@@ -151,7 +151,7 @@ class MultiPlanTests(unittest.TestCase):
                 value = json.loads(output.getvalue())
                 if flag == "--dry-run":
                     self.assertEqual(Path(value["directory"]).parent, ROOT / "results")
-                    self.assertTrue(Path(value["directory"]).name.startswith("qwen_no_takeover+takeover_2tasks_"))
+                    self.assertTrue(Path(value["directory"]).name.startswith("qwen_no_takeover+takeover_2tasks_30steps_"))
 
     def test_first_scene_and_repetitions_do_not_multiply_normal_by_scene(self):
         plan, _ = self.plan("--tasks", "2004", "2006", "--repetitions", "2")
@@ -168,7 +168,7 @@ class MultiPlanTests(unittest.TestCase):
     def test_replay_prepares_entries_and_filters_explicit_rollback(self):
         self.base = self.base[:2]
         plan, _ = self.plan("--tasks", "2004", "--scenarios", "contacts_2004_discard_update", "--modes", "replay")
-        self.assertEqual(Path(plan["directory"]), ROOT / "results" / f'no_model_replay_1tasks_{plan["batch_id"]}')
+        self.assertEqual(Path(plan["directory"]), ROOT / "results" / f'no_model_replay_1tasks_0steps_{plan["batch_id"]}')
         trial = plan["trials"][0]
         self.assertEqual(trial["prepare_state"], "entry")
         self.assertIn("--replay-takeover", trial["stages"]["run"]["argv"])

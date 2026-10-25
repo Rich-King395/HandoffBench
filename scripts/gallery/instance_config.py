@@ -100,4 +100,7 @@ def build(base, records):
                     result[kind][transform(key)] = transform(value)
         update_checks(result["checks"], tid, params, source)
         result["recipes"].append(transform(next(r for r in base["recipes"]["recipes"] if r["task_id"] == source)))
+        if params.get('takeover_variant') in {'rollback_favorite','additional_favorite'}:
+            from scripts.gallery.takeover_instances import extend
+            extend(result, record)
     return result

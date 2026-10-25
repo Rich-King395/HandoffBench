@@ -77,7 +77,7 @@ class GUIOwlCliTests(unittest.TestCase):
                 self.assertIs(forwarded["agent"], model)
                 self.assertIs(forwarded["device"], device)
                 self.assertEqual(forwarded["mode"], mode)
-                self.assertEqual(forwarded["max_decisions"], 20)
+                self.assertEqual(forwarded["max_decisions"], 30)
                 self.assertEqual(forwarded["scenario"], scenario)
                 self.assertEqual(forwarded["metadata"]["agent"]["name"], "gui_owl")
                 self.assertFalse(forwarded["preflight_only"])

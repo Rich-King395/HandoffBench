@@ -103,7 +103,8 @@ def validate_configuration():
         max_tokens=tokens, prompt_path=path.resolve())
 
 
-def build_messages(image_path, goal, history, *, prompt_path=DEFAULT_PROMPT_PATH):
+def build_messages(image_path, goal, history, *, prompt_path=DEFAULT_PROMPT_PATH,
+                   response_format_extension=""):
     """Released layout: empty system; tool prompt, one JPEG, instruction/history.
 
     ``history`` consists solely of the adapter's own validated native outputs;
@@ -126,8 +127,10 @@ def build_messages(image_path, goal, history, *, prompt_path=DEFAULT_PROMPT_PATH
         buffer = io.BytesIO()
         image.convert("RGB").save(buffer, format="JPEG", quality=90)
     url = "data:image/jpeg;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")
+    if not isinstance(response_format_extension, str):
+        raise TypeError("response_format_extension must be text")
     return [{"role": "system", "content": ""}, {"role": "user", "content": [
-        {"type": "text", "text": system_prompt(prompt_path)},
+        {"type": "text", "text": system_prompt(prompt_path) + response_format_extension},
         {"type": "image_url", "image_url": {"url": url}},
         {"type": "text", "text": instruction},
     ]}]
@@ -155,8 +158,9 @@ def _response_text(message):
     return content
 
 
-def request_action(image_path, goal, *, configuration, history=None):
-    messages = build_messages(image_path, goal, history, prompt_path=configuration.prompt_path)
+def request_action(image_path, goal, *, configuration, history=None, response_format_extension=""):
+    messages = build_messages(image_path, goal, history, prompt_path=configuration.prompt_path,
+                              response_format_extension=response_format_extension)
     OpenAI = _openai_class()
     try:
         with OpenAI(api_key=configuration.api_key, base_url=configuration.base_url,

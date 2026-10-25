@@ -17,7 +17,7 @@
 
 Wikipedia保留已标定的 Golden Gate Bridge／San Francisco 文章素材，不增加联网搜索路径。Loop准备器为新实例创建独立归属的习惯和两条固定历史，拒绝接纳同名既存对象；Gallery各实例使用独立受控目录；VLC使用受控音频与明确的共享曲目。新增实例的归属、参数、准备、检查、flow、locator、recipe和参考路径同步绑定。
 
-每实例普通／接管模式共用20次决策上限，包含done，接管前后共享预算。用户接管期间Agent无观察、决策或控制，交还后只能看到公开界面及自身历史。确定性公开GUI参考用于验证工程流程，不能作为GUI Agent模型成绩。
+每实例普通／接管模式共用30次决策上限，包含done，接管前后共享预算。用户接管期间Agent无观察、决策或控制，交还后只能看到公开界面及自身历史。确定性公开GUI参考用于验证工程流程，不能作为GUI Agent模型成绩。
 
 ## 恢复基线和验收
 
@@ -57,8 +57,6 @@ Wikipedia保留已标定的 Golden Gate Bridge／San Francisco 文章素材，�
 ```
 
 Loop改用`--tasks 2134 2135`、5558／4727及`habit-weather-v4.json`。可追加`--validate-only`先查看计划；正式模型结果写入根目录`results/`。两个分区应分别运行，不能对任意子集基线直接使用全库`--all`。
-
-本批工程证据保存在本地 `artifacts/resumebench-parameter-batch2-remaining-20260924/`，实测报告为该目录的 `REPORT.md`，汇总为 `acceptance-summary.json`。当前没有本批真实模型成绩。
 
 ## 已完成的验证
 

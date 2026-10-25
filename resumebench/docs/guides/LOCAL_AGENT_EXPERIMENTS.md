@@ -9,8 +9,6 @@
 | GUI-Owl-1.5-4B-Instruct | http://127.0.0.1:8002/v1 | 0 | emulator-5568 | http://127.0.0.1:4737 | 8216 | full-worker5-v1.json |
 | UI-Voyager（Qwen3-VL-4B-Instruct微调） | http://127.0.0.1:8000/v1 | 1 | emulator-5570 | http://127.0.0.1:4739 | 8217 | full-worker6-v1.json |
 
-GUI-Owl 已合入主目录，以下命令使用维护的正式批测入口。2026-09-28 起，本机旧快捷命令 `.runtime/gui-owl/run-worker5.py` 也转到正式入口，保留原模型服务、Worker5 和20步参数；不再执行旧隔离副本，从而使用当前 Maps 等修复。旧隔离副本和实验记录保留。DeepSeek 默认直连／有限重试也已应用到主目录。
-
 两份基线覆盖当前18 App／177有效实例，默认首场景每模式177次。两台本轮完整恢复均通过，journal为`BASELINE_VERIFIED`、`verification_level=full`、`needs_recovery=false`，对应Appium无活动会话。正常批次仍在每次trial前恢复快照并执行任务准备；本次预检不替代这一流程。浏览器／播客内容服务8765健康，设备端口转发由相应任务prepare建立。
 
 GUI-Owl服务沿用GPU0、显存比例0.45、上下文16384、最多1并发请求；UI-Voyager在GPU1使用0.45、8192、最多1并发请求，单图、BF16、eager模式。两者输出上限均2048，协议与采样沿用各适配器。已有闲置PhoneBuddy服务继续驻留GPU1；本轮就绪时GPU0空闲约23.5GiB、GPU1约10.8GiB。这里的分配针对当前两组实验，不据此推断可任意增加同卡模型。

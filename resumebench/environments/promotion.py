@@ -4,6 +4,7 @@ Promotion establishes a public environment contract, not engineering acceptance
 of the newly admitted tasks. Task preparation, references and takeover replay
 must still be validated independently against the new manifest.
 """
+from copy import deepcopy
 from datetime import datetime, timezone
 import hashlib
 from pathlib import Path
@@ -26,6 +27,11 @@ def promote_baseline(*, source, device, profile, baseline_id, output, adb_path,
     source = Path(source).absolute()
     original = load_baseline(source, device=device)
     if (original.get("profile"), profile) not in {
+            ("full_suite_v5", "full_suite_v6"),
+            ("full_suite_v4", "full_suite_v5"), ("habit_weather_v7", "habit_weather_v8"),
+            ("full_suite_v3", "full_suite_v4"), ("browser_podcast_v4", "browser_podcast_v5"),
+            ("full_suite_v1", "full_suite_v2"), ("full_suite_v1", "full_suite_v3"),
+            ("full_suite_v2", "full_suite_v3"), ("catalog_v14", "catalog_v15"), ("catalog_v13", "catalog_v14"),
             ("online_v1", "online_v2"), ("online_v2", "online_v3"),
             ("catalog_v4", "catalog_v5"), ("catalog_v5", "catalog_v6"), ("catalog_v6", "catalog_v7"), ("catalog_v7", "catalog_v8"), ("catalog_v8", "catalog_v9"), ("catalog_v9", "catalog_v10"), ("catalog_v10", "catalog_v11"), ("catalog_v11", "catalog_v12"), ("catalog_v12", "catalog_v13"), ("browser_podcast_v1", "browser_podcast_v2"),
             ("browser_podcast_v2", "browser_podcast_v3"), ("browser_podcast_v3", "browser_podcast_v4"),
@@ -34,13 +40,35 @@ def promote_baseline(*, source, device, profile, baseline_id, output, adb_path,
             ("reading_translation_offline_v3", "reading_translation_offline_v4"),
             ("habit_weather_v1", "habit_weather_v2"),
             ("habit_weather_v2", "habit_weather_v3"), ("habit_weather_v3", "habit_weather_v4"), ("habit_weather_v4", "habit_weather_v5"), ("habit_weather_v5", "habit_weather_v6"), ("habit_weather_v6", "habit_weather_v7")}:
-        raise BaselineError("Only online_v1 to v2, online_v2 to v3, catalog_v4 to v5, catalog_v5 to v6, catalog_v6 to v7, catalog_v7 to v8, catalog_v8 to v9, catalog_v9 to v10, catalog_v10 to v11, catalog_v11 to v12, catalog_v12 to v13, "
+        raise BaselineError("Only full_suite_v5 to v6, full_suite_v4 to v5, habit_weather_v7 to v8, full_suite_v3 to v4, browser_podcast_v4 to v5, full_suite_v1 to v2/v3, full_suite_v2 to v3, catalog_v14 to v15, catalog_v13 to v14, online_v1 to v2, online_v2 to v3, catalog_v4 to v5, catalog_v5 to v6, catalog_v6 to v7, catalog_v7 to v8, catalog_v8 to v9, catalog_v9 to v10, catalog_v10 to v11, catalog_v11 to v12, catalog_v12 to v13, "
                             "browser_podcast_v1 to v2, browser_podcast_v2 to v3, browser_podcast_v3 to v4, reading_translation_offline_v1 to v2, reading_translation_offline_v2 to v3, reading_translation_offline_v3 to v4, habit_weather_v1 to v2, or habit_weather_v2 to v3, habit_weather_v3 to v4, habit_weather_v4 to v5, habit_weather_v5 to v6, habit_weather_v6 to v7 promotion is supported")
     _name(baseline_id, "baseline ID")
     if baseline_id == original["baseline_id"]:
         raise BaselineError("Promotion requires a new immutable baseline ID")
     contract = profile_contract(profile)
-    if any(contract[key] != original[key] for key in ("environment", "app_versions", "verification")):
+    comparable = deepcopy(contract)
+    if profile == "full_suite_v6":
+        comparable["verification"].pop("online_catalog_clock")
+    if profile == "full_suite_v5":
+        components = comparable["verification"]["components"]
+        component = components.pop("habit_weather_v8")
+        component.update(profile="habit_weather_v7", allowed_task_ids=original["verification"]["components"]["habit_weather_v7"]["allowed_task_ids"])
+        components["habit_weather_v7"] = component
+    if profile == "full_suite_v4":
+        components = comparable['verification']['components']
+        component = components.pop('browser_podcast_v5')
+        component.update(profile='browser_podcast_v4', allowed_task_ids=original['verification']['components']['browser_podcast_v4']['allowed_task_ids'])
+        components['browser_podcast_v4'] = component
+    if profile in {"full_suite_v2", "full_suite_v3"}:
+        # Only component identity and task admission change; public state must
+        # still match the old full contract exactly before reusing its payloads.
+        verification = comparable["verification"]
+        source_component = original["verification"]["default_component"]
+        component = verification["components"].pop(verification["default_component"])
+        component.update(profile=source_component, allowed_task_ids=original["verification"]["components"][source_component]["allowed_task_ids"])
+        verification["components"][source_component] = component
+        verification["default_component"] = source_component
+    if any(comparable[key] != original[key] for key in ("environment", "app_versions", "verification")):
         raise BaselineError("Promotion cannot change the public snapshot state contract")
     source_bytes = source.read_bytes()
     if load_baseline(source, device=device) != original:

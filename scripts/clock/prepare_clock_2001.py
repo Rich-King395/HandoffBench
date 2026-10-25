@@ -54,6 +54,17 @@ def _clock_foreground(state):
     return any(value.startswith(PACKAGE + "/") for value in state.get("activity", []))
 
 
+def _alarm_list_ready(state):
+    """Wait for the Clock RecyclerView to contain the baseline rows."""
+    if not _clock_foreground(state):
+        return False
+    try:
+        listing = _one(_tree(state), PREFIX + "alarm_recycler_view")
+    except (ET.ParseError, PreparationError):
+        return False
+    return len(list(listing)) >= 2
+
+
 def _no_dialog(state):
     root = _tree(state)
     if _nodes(root, "android:id/parentPanel") or _nodes(root, "android:id/timePicker"):
@@ -162,14 +173,14 @@ class ClockPreparer:
             _no_dialog(state)
         else:
             self.act({"op": "activate_app", "package": PACKAGE})
-            state = self.wait("clock_foreground", _clock_foreground)
+            state = self.wait("alarm_list_ready", _alarm_list_ready)
             _no_dialog(state)
         tabs = [n for n in _tree(state).iter() if n.get("content-desc") == "Alarm"]
         if len(tabs) != 1:
             raise PreparationError("Cannot identify the Alarm tab; dismiss overlays manually")
         if tabs[0].get("selected") != "true":
             self.act({"op": "click", "target": {"by": "accessibility_id", "value": "Alarm"}})
-            state = self.wait("alarm_list", lambda s: bool(_nodes(_tree(s), PREFIX + "alarm_recycler_view")))
+            state = self.wait("alarm_list_ready", _alarm_list_ready)
         inventory = inspect_alarm_list(state)
         self.report["initial_inventory"] = inventory
         guard_initial(2001, inventory)

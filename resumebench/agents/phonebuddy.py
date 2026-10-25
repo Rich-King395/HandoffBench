@@ -34,19 +34,21 @@ APP_PACKAGES = {
 _PACKAGE = re.compile(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)+")
 
 
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Tool-call JSON contains duplicate keys")
+        result[key] = value
+    return result
+
+
+def _nonfinite_constant(_value):
+    raise ValueError("Tool-call JSON contains a nonfinite number")
+
+
 def _json(text):
-    def unique(pairs):
-        result = {}
-        for key, value in pairs:
-            if key in result:
-                raise ValueError("Tool-call JSON contains duplicate keys")
-            result[key] = value
-        return result
-
-    def nonfinite(_value):
-        raise ValueError("Tool-call JSON contains a nonfinite number")
-
-    return json.loads(text, object_pairs_hook=unique, parse_constant=nonfinite)
+    return json.loads(text, object_pairs_hook=_unique_object, parse_constant=_nonfinite_constant)
 
 
 def parse_tool_call(raw_text):

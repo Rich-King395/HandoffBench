@@ -67,6 +67,7 @@ def verify_online_baseline(controller, output):
     from resumebench.evaluation.apps.amazon_evidence import classify_amazon, PACKAGE as AMAZON
     from scripts.youtube.ui import rules as youtube_rules
     from resumebench.evaluation.checks import Checker
+    from scripts.amazon.startup import guest_welcome, SKIP_TARGET
 
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
@@ -114,6 +115,12 @@ def verify_online_baseline(controller, output):
         report["device_epoch"] = int(observed)
 
         device.execute_control({"op": "activate_app", "package": AMAZON}, deadline=time.monotonic() + 30)
+        def home_or_welcome(state):
+            return guest_welcome(state) or classify_amazon(state)["page"] == "home"
+        state = wait_capture("amazon-startup", home_or_welcome)
+        if guest_welcome(state):
+            device.execute_control({"op": "click", "target": dict(SKIP_TARGET)}, deadline=time.monotonic() + 30)
+            report["amazon_welcome"] = "skip_sign_in_once"
         wait_capture("amazon-home", lambda s: classify_amazon(s)["page"] == "home")
         device.execute_control({"op": "click", "target": {"by": "xpath",
             "value": "//androidx.appcompat.app.ActionBar.Tab[.//*[@content-desc='Your Amazon.com Tab 2 of 4']]"}},

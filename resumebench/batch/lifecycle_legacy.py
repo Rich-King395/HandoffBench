@@ -19,7 +19,7 @@ from resumebench.core.instances import instances_for_source, source_task_id, get
 from resumebench.batch.diagnostics import compact_error, failure_message
 
 ROOT = Path(__file__).resolve().parents[2]
-INSTANCE_IDS = frozenset(row["task_id"] for source in (157, 2001, 2002, 2003, 2004, 2005, 2006, 2008, 2009, 2010)
+INSTANCE_IDS = frozenset(row["task_id"] for source in (157, 2001, 2002, 2003, 2004, 2005, 2006, 2008, 2009, 2010, 2011)
                         for row in instances_for_source(source))
 TASK_IDS = frozenset((157, *range(2001, 2012))) | INSTANCE_IDS
 SCOPE = "batch_legacy_fixture_not_agent_evaluation"
@@ -163,7 +163,7 @@ def helper_arguments(args, owner, output):
             if _read(native) != owner["helper_report"].get("fixture_manifest"):
                 raise LifecycleError("Calendar 2010 original event-ID manifest changed")
             argv += ["--remove-test-events", "--fixture-manifest", str(native)]
-    elif task_id == 2011 and reused:
+    elif operation == 2011 and (reused or task_id in INSTANCE_IDS):
         argv += ["--reset-distance-units"]
     return argv
 

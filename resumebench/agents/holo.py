@@ -265,7 +265,7 @@ class HoloAgent:
                 "execution": "bounded Android primitives; tool results confirm control return, never task success",
                 "text": "shared device supports printable ASCII and rejects literal %s; preserve model text exactly",
                 "retries": "SDK retries disabled; no local action or API retry budget",
-                "decision_budget": "shared ResumeBench 20-decision task budget",
+                "decision_budget": "shared ResumeBench configured task budget",
             },
         }
 

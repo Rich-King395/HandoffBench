@@ -49,14 +49,28 @@ def validate_record(record):
     if not isinstance(record, dict) or set(record) != fields:
         raise ChromeSpecError('invalid_chrome_instance_record')
     tid, source = record['task_id'], record['source_task_id']
+    params = record.get('parameters')
+    variant = params.get('takeover_variant') if isinstance(params, dict) else None
+    if type(source) is not int or (variant is not None and not isinstance(variant, str)):
+        raise ChromeSpecError('invalid_chrome_instance_identity')
+    variants = {'rollback_save': {2082}, 'rollback_delete': {2083},
+                'rollback_rename': {2090}, 'rollback_move': {2091},
+                'additional_title': {2082, 2083, 2090}}
+    scenario = (f'chrome_{tid}_{variant}' if variant in variants else
+                SCENARIOS.get(source, '').replace(str(source), str(tid)))
     if (type(tid) is not int or tid <= 2085 or tid in SEED_TEMPLATE_IDS or tid in INSTANCE_TEMPLATES or type(source) is not int or source not in (*TASKS,*EXTENSIONS)
             or record['app'] != PACKAGE or record['template_id'] != TEMPLATES[source]
             or record['source_scenario_id'] != SCENARIOS[source]
-            or record['scenario_id'] != SCENARIOS[source].replace(str(source), str(tid))
+            or record['scenario_id'] != scenario
             or not isinstance(record['description'], str) or not record['description'].strip()):
         raise ChromeSpecError('invalid_chrome_instance_identity')
-    params = record['parameters']
     fields = {'target', 'protected', 'environment', 'proposed_scenario_id'}
+    if variant is not None:
+        if variant not in variants or source not in variants[variant]:
+            raise ChromeSpecError('invalid_chrome_takeover_variant')
+        fields.add('takeover_variant')
+        if variant == 'additional_title':
+            fields.add('protected_new_name')
     extra = 'new_name' if source == 2090 else ('folder_name' if source == 2091 else None)
     if extra:
         fields.add(extra)
@@ -79,6 +93,11 @@ def validate_record(record):
             or re.fullmatch(r'ResumeBench [A-Za-z0-9][A-Za-z0-9 -]{2,62}', params[extra]) is None
             or params[extra] in {params['target']['name'],params['protected']['name']}):
         raise ChromeSpecError('invalid_chrome_instance_operation_parameter')
+    if variant == 'additional_title':
+        value = params['protected_new_name']
+        if (not isinstance(value, str) or re.fullmatch(r'ResumeBench [A-Za-z0-9][A-Za-z0-9 -]{2,62}', value) is None
+                or value in {params['target']['name'], params['protected']['name'], params.get('new_name')}):
+            raise ChromeSpecError('invalid_chrome_protected_user_title')
     return deepcopy(params)
 
 
@@ -91,7 +110,8 @@ def spec_from_record(record):
     return {'task_id': record['task_id'], 'source_task_id': source,
             'template_id': record['template_id'], 'scenario_id': record['scenario_id'],
             'parameters_sha256': semantic_digest(params), 'instance': True,
-            **{key: params[key] for key in ('target', 'protected', 'environment')}, **extension}
+            **{key: params[key] for key in ('target', 'protected', 'environment')}, **extension,
+            **{key: params[key] for key in ('takeover_variant', 'protected_new_name') if key in params}}
 
 
 def task_spec(task_id):

@@ -213,14 +213,14 @@ class RegistryContractTests(unittest.TestCase):
                                    self.directory / "suite_bindings.json"})
         self.assertEqual(set(map(Path, suite["config_paths"])), expected_paths)
 
-    def test_scenario_phase_budgets_cannot_exceed_twenty(self):
+    def test_scenario_phase_budgets_cannot_exceed_configured_ceiling(self):
         path = self.directory / "scenarios.yaml"
         original = path.read_text()
         for key in ("prefix_max_decisions", "resume_max_decisions"):
             with self.subTest(key=key):
                 path.write_text(original)
-                self.mutate("scenarios.yaml", lambda config: config["scenarios"][0].update({key: 21}))
-                with self.assertRaisesRegex(ConfigError, "cannot exceed 20 decisions"):
+                self.mutate("scenarios.yaml", lambda config: config["scenarios"][0].update({key: 201}))
+                with self.assertRaisesRegex(ConfigError, "cannot exceed 200 decisions"):
                     self.load()
 
     def test_provider_checks_remain_supported_for_initial_goal_and_recovery(self):

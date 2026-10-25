@@ -354,6 +354,31 @@ class AppiumDevice(AndroidDevice):
             raise DeviceError("drag elements must be fully visible within the current screen")
         return (x, y, x + width, y + height)
 
+    def _execute_append_text(self, action, deadline):
+        if not action["input_text"]:
+            return
+        self._connect(deadline)
+        element = self._rpc("active_element", lambda: self._driver.switch_to.active_element, deadline)
+        self._rpc("append_active_text", lambda: element.send_keys(action["input_text"]), deadline)
+
+    def _execute_type_and_enter(self, action, deadline):
+        if not action["input_text"]:
+            return
+        self._connect(deadline)
+        element = self._rpc("active_element", lambda: self._driver.switch_to.active_element, deadline)
+        # AndroidWorld treats every newline, and the final submit, as Enter.
+        for line in action["input_text"].split("\n"):
+            if line:
+                self._rpc("append_active_text", lambda: element.send_keys(line), deadline)
+            self._rpc("submit_active_text", lambda: self._driver.press_keycode(66), deadline)
+
+    def _execute_replace_text(self, action, deadline):
+        self._connect(deadline)
+        element = self._rpc("active_element", lambda: self._driver.switch_to.active_element, deadline)
+        self._rpc("clear_active_text", element.clear, deadline)
+        if action["input_text"]:
+            self._rpc("replace_active_text", lambda: element.send_keys(action["input_text"]), deadline)
+
     def _execute_double_tap(self, action, deadline):
         """Keep both taps in one timed W3C sequence and one Agent decision."""
         required = (action["interval_ms"] + 100) / 1000

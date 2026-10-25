@@ -15,7 +15,7 @@
 - 整数坐标0–1000映射到当前原始截图，合法1000端点落在最后一个像素。非法坐标、多动作和不完整调用拒绝执行，不猜测或修补。
 - 只有 `answer(content)` 表示模型结束；其内容不决定成功率，由现有任务检查器独立评分。无工具的完整正文、空回复或闭合思考回复都是非终止no-op，仍消耗一次决策，宿主当前将返回None记录为`invalid_decision`；适配器审计另标`nonterminal_noop`。
 
-官方公开资料没有完整的Holo3.1-4B Android评测runner与提示词。本项目依其通用函数调用约定编写Android提示词和工具桥接，**不声称复现官方AndroidWorld设置**。核心工具为click/type/scroll/answer；Android扩展为long_press/swipe/drag/back/home/press_key/open_app/wait。`type(text)`不隐含Enter，Enter需单独调用；共享输入器只支持非空可打印ASCII且不含literal `%s`，不会擅自改写模型文本。
+官方公开资料没有完整的Holo3.1-4B Android评测runner与提示词。本项目依其通用函数调用约定编写Android提示词和工具桥接，**不声称复现官方AndroidWorld设置**。核心工具为click/type/scroll/answer；Android扩展为long_press/swipe/drag/back/path/to/project`type(text)`不隐含Enter，Enter需单独调用；共享输入器只支持非空可打印ASCII且不含literal `%s`，不会擅自改写模型文本。
 
 原生Qwen XML中的参数格式换行只剥除一层，保留用户空格与内部内容；同时接受结构化工具调用。服务返回原始XML时由适配器解析，不向提示词添加竞争性输出格式。上下文16384、输出最多2048、图像预处理面积65536–1048576像素均为本机资源设置；不支持`tool_choice=required`，这项差异明确记录。超过上下文预算会报错，不静默截断文字历史。来源及差异见[来源清单](../../models/prompts/holo_source.json)。
 
@@ -32,7 +32,7 @@
 | `HOLO_MAX_TOKENS` | 2048 |
 | `HOLO_DEPLOYMENT_ROOT` | 本机独立部署目录；供启动器选择venv与权重 |
 
-每个服务仅监听本机127.0.0.1，同一时刻1个请求；忙时429。默认端口8003；第二实例支持8004并要求独立`--runtime-root`隔离缓存与日志。单次API请求，不自动重试或重复GUI动作。整个任务仍最多20次决策，`done`和无动作回复均计步，接管不重置额度。
+每个服务仅监听本机127.0.0.1，同一时刻1个请求；忙时429。默认端口8003；第二实例支持8004并要求独立`--runtime-root`隔离缓存与日志。单次API请求，不自动重试或重复GUI动作。整个任务仍最多30次决策，`done`和无动作回复均计步，接管不重置额度。
 
 服务默认GPU0、BF16、SDPA，PyTorch分配器上限为整卡显存40%。这不是所有CUDA开销的硬限额；生成期限180秒在解码步之间检查。服务依赖Python3.11.16、Torch2.6.0+cu124、Transformers5.15.1，完整锁定在独立目录`requirements.lock.txt`。部署目录和权重不随源码发布；新机器需要另行建立该环境，启动器不会替用户安装依赖。
 

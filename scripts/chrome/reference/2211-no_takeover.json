@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "task_id": 2211,
+  "mode": "no_takeover",
+  "description": "Public GUI engineering reference; no models or private observations inform decisions.",
+  "steps": [
+    {
+      "name": "0_open_browser_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "resource-id": "com.android.chrome:id/menu_button"
+        }
+      }
+    },
+    {
+      "name": "1_inspect_bookmark_list",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "text": "Bookmarks"
+        }
+      }
+    },
+    {
+      "name": "2_open_target_bookmark_options",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "content-desc": "ResumeBench Appointment Notes Options"
+        }
+      }
+    },
+    {
+      "name": "3_delete_target_bookmark",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 5
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "text": "Delete"
+        }
+      }
+    },
+    {
+      "name": "4_verify_public_inventory_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.chrome:id/title",
+              "text": "ResumeBench Appointment Notes"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.chrome:id/title",
+              "text": "ResumeBench Daily Reading 2211"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

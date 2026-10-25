@@ -149,7 +149,7 @@ def encode_screenshot(path, expected_size=None):
                       str(path), original_size, request_size, hashlib.sha256(encoded).hexdigest())
 
 
-def build_messages(current_image, goal, history=None, *, today=None):
+def build_messages(current_image, goal, history=None, *, today=None, response_format_extension=""):
     """Pinned mobile history: four own image/output pairs, older Action prose.
 
     Convert native file-image references to OpenAI image_url blocks. Dates
@@ -189,7 +189,9 @@ def build_messages(current_image, goal, history=None, *, today=None):
                    "instruction and previous actions.\n\n"
                    f"Instruction: {instruction_goal}\n\n"
                    f"Previous actions:\n{previous_text}")
-    messages = [{"role": "system", "content": [{"type": "text", "text": system_prompt()}]}]
+    if not isinstance(response_format_extension, str):
+        raise TypeError("response_format_extension must be text")
+    messages = [{"role": "system", "content": [{"type": "text", "text": system_prompt() + response_format_extension}]}]
     for index, item in enumerate(history[start:]):
         if item["image"] is None:
             raise ValueError("GUI-Owl recent own history is missing its screenshot")
@@ -216,9 +218,10 @@ def sanitize_evidence(value, configuration):
     return value
 
 
-def request_action(image_path, goal, *, configuration, history=None, current_image=None):
+def request_action(image_path, goal, *, configuration, history=None, current_image=None,
+                   response_format_extension=""):
     current_image = current_image or encode_screenshot(image_path)
-    messages = build_messages(current_image, goal, history)
+    messages = build_messages(current_image, goal, history, response_format_extension=response_format_extension)
     OpenAI = _openai_class()
     try:
         with OpenAI(api_key=configuration.api_key, base_url=configuration.base_url,

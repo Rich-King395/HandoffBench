@@ -6,7 +6,8 @@ from pathlib import Path
 
 from .cloud_common import (CloudAPIError, CloudModelOutputError, DEFAULT_PROXY_MODE, DEFAULT_TIMEOUT_SECONDS,
     DEFAULT_TOTAL_TIMEOUT_SECONDS, MAX_CONNECTION_RETRIES, TRANSPORT_POLICY_VERSION,
-    action_prompt, request_text, screenshot_base64, validate_environment, validate_values)
+    request_text, screenshot_base64, validate_environment, validate_values)
+from .openai_model import action_prompt
 
 ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 DEFAULT_MODEL = "gpt-5.6-luna"
@@ -21,7 +22,7 @@ class OpenAIConfiguration:
     timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS
     total_timeout_seconds: float = DEFAULT_TOTAL_TIMEOUT_SECONDS
     proxy_mode: str = DEFAULT_PROXY_MODE
-    max_output_tokens: int = 2048
+    max_output_tokens: int = 4096
 
 
 def validate_configuration() -> OpenAIConfiguration:
@@ -73,11 +74,14 @@ def _extract_text(body):
 
 
 def request_action(image_path, task_goal, screen_width, screen_height, *, configuration: OpenAIConfiguration,
-                   history=None, allow_long_press=True, allow_drag=True, transport_stats=None) -> str | None:
+                   history=None, allow_long_press=True, allow_drag=True, transport_stats=None,
+                   completion_conditions=None, constraints=None, recovery_scope=None) -> str | None:
     validate_values(configuration, "OPENAI")
     encoded = screenshot_base64(image_path, screen_width, screen_height)
     prompt = action_prompt(task_goal, screen_width, screen_height, history,
-                           allow_long_press=allow_long_press, allow_drag=allow_drag)
+                           allow_long_press=allow_long_press, allow_drag=allow_drag,
+                           completion_conditions=completion_conditions, constraints=constraints,
+                           recovery_scope=recovery_scope)
     payload = {"model": configuration.model, "store": False, "stream": False,
         "reasoning": {"effort": "none"}, "max_output_tokens": configuration.max_output_tokens,
         "input": [{"role": "user", "content": [

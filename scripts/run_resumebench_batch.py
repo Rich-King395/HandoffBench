@@ -30,7 +30,10 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from resumebench.core.config import _read, load_suite
-from resumebench.core.budgets import BUDGET_POLICY, MAX_AGENT_DECISIONS, resolve_budgets
+from resumebench.core.budgets import (
+    BUDGET_POLICY, DEFAULT_AGENT_DECISIONS,
+    resolve_budgets,
+)
 from resumebench.core.scoring import SCORING_POLICY_VERSION, forced_failure_basis
 from resumebench.batch.diagnostics import compact_error, compact_verdict
 from resumebench.paths import python_sources, experiment_name
@@ -111,7 +114,7 @@ def parser():
     selection.add_argument("--all", dest="all_tasks", action="store_true", help="Select every registered batch task")
     result.add_argument("--modes", choices=("no_takeover", "takeover", "replay"), nargs="+",
                         default=["no_takeover", "takeover"])
-    result.add_argument("--agent", choices=("qwen", "deepseek", "openai", "claude", "ui_voyager", "phonebuddy", "gui_owl", "holo"), default="qwen",
+    result.add_argument("--agent", choices=("qwen", "deepseek", "openai", "claude", "ui_voyager", "ui_venus", "openmobile", "mai_gym", "phonebuddy", "gui_owl", "holo", "qwen35", "lfm25_vl"), default="qwen",
                         help="GUI Agent provider for both modes (default: qwen)")
     result.add_argument("--repetitions", type=positive, default=1)
     scenarios = result.add_mutually_exclusive_group()
@@ -130,10 +133,12 @@ def parser():
     result.add_argument("--adb", default=str(ROOT / ".runtime/android-sdk/platform-tools/adb"))
     result.add_argument("--appium-url", default="http://127.0.0.1:4723")
     result.add_argument("--max-decisions", "--normal-max-decisions", dest="normal_max_decisions",
-                        type=positive, default=MAX_AGENT_DECISIONS,
-                        help="Shared total Agent decision limit in both modes (maximum 20)")
-    result.add_argument("--prefix-max-decisions", type=positive, default=MAX_AGENT_DECISIONS)
-    result.add_argument("--resume-max-decisions", type=positive, default=MAX_AGENT_DECISIONS)
+                        type=positive, default=DEFAULT_AGENT_DECISIONS,
+                        help=f"Shared total Agent decision limit in both modes (positive integer, default {DEFAULT_AGENT_DECISIONS})")
+    result.add_argument("--prefix-max-decisions", type=positive, default=DEFAULT_AGENT_DECISIONS,
+                        help="Deprecated compatibility option; ignored by the shared budget policy")
+    result.add_argument("--resume-max-decisions", type=positive, default=DEFAULT_AGENT_DECISIONS,
+                        help="Deprecated compatibility option; ignored by the shared budget policy")
     result.add_argument("--output-dir", type=Path)
     result.add_argument("--save-details", action="store_true",
                         help="Retain raw per-trial evidence; default keeps five compact experiment files")
@@ -294,6 +299,15 @@ def build_v1_plan(args):
     deployment = ROOT / "resumebench/models"
     sources.update([deployment / "__init__.py", deployment / "api_method_qwen.py", deployment / "qwen_model.py"])
     sources.add(deployment / f"api_method_{args.agent}.py")
+    if args.agent == "mai_gym":
+        sources.update(ROOT / "resumebench/models/prompts" / name for name in (
+            "mai_gym_mobile_use_windows_wise_system.j2", "mai_gym_source.json"))
+    if args.agent == "openmobile":
+        sources.update(deployment / "prompts" / name for name in (
+            "openmobile_2_system.txt", "openmobile_2_source.json"))
+    if args.agent == "ui_venus":
+        sources.update(deployment / "prompts" / name for name in (
+            "ui_venus_2_system.txt", "ui_venus_2_source.json"))
     if args.agent == "ui_voyager":
         sources.update(deployment / "prompts" / name for name in (
             "ui_voyager_qwen3vl_instruct.md", "UI_VOYAGER_LICENSE", "ui_voyager_source.json"))
@@ -338,7 +352,10 @@ def build_v1_plan(args):
         raise BatchError("Selected task has no audited recipe")
     batch_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ_") + uuid.uuid4().hex[:8]
     directory = (args.output_dir or ROOT / "results" / experiment_name(
-        args.agent, args.modes, selected_ids, run_id=batch_id)).resolve()
+        args.agent, args.modes, selected_ids,
+        budget=args.normal_max_decisions if any(mode in {"no_takeover", "takeover"}
+                                                for mode in args.modes) else 0,
+        run_id=batch_id)).resolve()
     device_args = ["--device", args.device, "--adb", args.adb, "--appium-url", args.appium_url,
                    "--tasks-config", str(args.tasks_config.resolve())]
     plan = {"schema_version": 1, "batch_id": batch_id, "created_at": now(), "directory": str(directory),
@@ -597,13 +614,14 @@ def verify_counts(report, trial):
             or any(type(value) is not int or value < 0 for value in decisions.values())):
         raise BatchError("Agent decision counts must be nonnegative integers for all phases")
     total = sum(decisions.values())
-    if total > min(trial["budgets"]["task"], MAX_AGENT_DECISIONS):
+    if total > trial["budgets"]["task"]:
         raise BatchError("Agent decision counts exceed the shared task budget")
     if mode == "no_takeover":
         if decisions["prefix"] or decisions["resume"]:
             raise BatchError("Normal mode unexpectedly contains takeover phase decisions")
-    elif (decisions["task"] or decisions["prefix"] > trial["budgets"]["prefix"]
-          or decisions["resume"] > trial["budgets"]["resume"]):
+    elif (decisions["task"]
+          or (trial["budgets"]["prefix"] is not None and decisions["prefix"] > trial["budgets"]["prefix"])
+          or (trial["budgets"]["resume"] is not None and decisions["resume"] > trial["budgets"]["resume"])):
         raise BatchError("Takeover decision counts contradict phase limits")
     if (type(counts.get("agent_gui_actions")) is not int
             or not 0 <= counts["agent_gui_actions"] <= total):
@@ -888,14 +906,15 @@ def run_plan(plan, contexts, *, executor=execute_stage, environment_factory=None
 def environment_task_context(plan, trial):
     """Check the frozen per-task restore component for a combined baseline."""
     environment = plan.get("environment", {})
-    if environment.get("baseline", {}).get("profile") != "full_suite_v1":
+    from resumebench.environments.baseline import FULL_SUITE_PROFILES, full_suite_component_for_task
+    profile = environment.get("baseline", {}).get("profile")
+    if profile not in FULL_SUITE_PROFILES:
         return None
-    from resumebench.environments.baseline import full_suite_component_for_task
     if not isinstance(trial, dict):
         raise BatchError("Full-suite restore requires a planned task context")
     task_id = trial.get("task_id")
     try:
-        expected = {"task_id": task_id, "component": full_suite_component_for_task(task_id)}
+        expected = {"task_id": task_id, "component": full_suite_component_for_task(task_id, profile)}
     except ValueError as exc:
         raise BatchError("Full-suite restore has an unknown task context") from exc
     if trial.get("environment", {}).get("task_context") != expected:

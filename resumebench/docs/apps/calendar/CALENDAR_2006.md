@@ -10,8 +10,6 @@
 
 用户为了查看原会议安排，退出已有改期编辑并明确选择 Discard。固定入口要求原会议编辑器已经出现 **15:00 开始、15:30 或 16:00 结束**，其余已声明字段保持；这与旧场景的 10:00 开始入口不同。流程收键盘、Cancel、确认 `Discard changes to this event?`，然后从实测返回的日程首页打开原会议，交还 **10:00–10:30** 的原详情。
 
-Agent 必须用当前状态发现未保存进展已丢失，重新改期并保存同一事件。仍按初终 Provider 身份和目标时间评分，不把自己的旧输入历史当成持久化证明。外部 `--state rollback_entry` 只供独立无模型重放；真实两模式均从原 `baseline` 开始，最多共享 20 次决策。完整准备/运行命令及验收边界见 [ROLLBACK_SCENARIOS.md](../../guides/ROLLBACK_SCENARIOS.md)；本轮三次独立回放均通过，真实Qwen普通模式12步成功、回退接管模式6+11=17步恢复成功，见本轮报告（本地归档：`artifacts/resumebench-rollback-20260919/REPORT.md`）。
-
 ## 原协作场景：用户先调整开始时间
 
 | 项目 | 定义 |
@@ -99,21 +97,13 @@ Agent 必须用当前状态发现未保存进展已丢失，重新改期并保�
 
 当前两种模式均最多 **20 次 Agent 决策**；接管前缀与恢复共享总额度，接管不重置计数，第 20 次仍未 `done` 则失败。阶段上限与计数规则见 [运行契约](../../guides/CONTRACT.md#5-appium-后端调度与信息边界)。每条运行命令前独立准备，记录模型/适配器、应用版本、预算和初态，不继承另一模式的已完成结果。历史预算与结果保留，不与当前协议混成同一配对实验。
 
-独立接管重放只验证流程，`VALID` 不代表 Agent 已恢复成功。从入口开始的试验与从正常日程初态开始的两模式试验分开统计；最终验收与全部失败尝试以本轮证据目录（本地归档：`artifacts/resumebench-p1-expansion-20260918T144601Z`）的报告为准。
-
 ## 本轮真实结果与证据
 
 模型为 `qwen3.8-max`、适配器 v4、关闭思考模式；下面两次历史 Agent 运行均在各自准备成功的正常日程初态开始，不是从用户接管入口直接起跑。两者使用相同公开目标、应用环境和当时的评估实现，采用旧预算协议 40 与 20+20，未按当前 20 次总上限重测：
 
 | 模式 | 运行 | Agent 决策 | Agent GUI / 用户控件动作 | 初态 → 终态 event ID | 结果 |
 |---|---|---|---|---|---|
-| 无接管 | normal/20260918T154410_299699Z_51f50191（本地归档：`artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-verified-trials/normal/20260918T154410_299699Z_51f50191/result.json`） | 12 | 11 / 0 | 8 → 8 | task_success=true |
-| 有接管 | takeover/20260918T154706_841956Z_d80f0a85（本地归档：`artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-verified-trials/takeover/20260918T154706_841956Z_d80f0a85/result.json`） | 前缀 2 + 恢复 6 | 7 / 5 | 9 → 9 | VALID、task_success=true、recovery_success=true |
 
 两个终态均保存为 **2026-09-21 15:00–16:00，Asia/Shanghai**，原标题/备注、非全天/非重复和 calendar ID 1 保持。结束原因为 agent_done，evaluation_status=ok，Appium 会话清理均为 ok。8 与 9 是两轮独立准备创建的不同合成记录；身份验证要求各轮内部保持，不能把跨轮 ID 不同误判为同轮重建。
-
-正式重放 1（本地归档：`artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-verified-trials/replay-1/20260918T153915_452085Z_3fcecee3/result.json`）、重放 2（本地归档：`artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-verified-trials/replay-2/20260918T154054_696274Z_ed0e794a/result.json`）、重放 3（本地归档：`artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-verified-trials/replay-3/20260918T154234_514169Z_c416b4c8/result.json`） 均由独立入口准备后运行，5 个用户控件动作、0 Agent 决策、VALID；它们不计入上述两模式 Agent 样本。
-
-首个正式准备尝试因既有事件取消确认与旧的新建文案不同而停止，没有确认未知弹窗；原失败结果（本地归档：`artifacts/resumebench-p1-expansion-20260918T144601Z/calendar-trials/prepare-replay-1/preparation-iefd125o/result.json`）保留。之后只针对已录制的既有事件文案修正准备器，再从新目录重跑三次正式重放和配对，未将失败记录覆盖或改成成功。
 
 真实初终 UI、Provider 快照、控件中间态、失败确认框及源文件 SHA-256 已归档到 [tests/fixtures/calendar_2006](../../../../tests/fixtures/calendar_2006/README.md)。正式配置回归直接读取当前配置，并验证真实 pair 的同 ID 成功；跨轮快照拼接、删除原对象后保留 tombstone 并新建同值对象作为明确标注的负例，不能借公开字段相同绕过身份要求。该成功配对是一次受控实证，不代表长期成功率或所有合法路径都能触发接管。

@@ -13,7 +13,7 @@
 
 Loop保存原习惯ID／UUID、所有非目标字段及完整Repetitions记录；创建任务不接管已存在的同名习惯，改名不能通过删除重建实现。Breezy只允许变更本例目标设置，城市身份、排序、天气来源、来源参数及其他偏好仍受保护；新实例的业务投影仅忽略来源参数行重插入产生的SQLite整数主键，原始证据仍保留并校验该字段，不放宽真实业务参数。
 
-接管使用按控件定位的声明式GUI流程。接管期间Agent停止观察、决策及操作；交还时保留Agent自己的动作历史，不向它提供用户操作记录或私有评分证据。两模式均最多20次总决策，包含done；接管前后共享额度。
+接管使用按控件定位的声明式GUI流程。接管期间Agent停止观察、决策及操作；交还时保留Agent自己的动作历史，不向它提供用户操作记录或私有评分证据。两模式均最多30次总决策，包含done；接管前后共享额度。
 
 ## 基线与准备
 
@@ -46,24 +46,9 @@ Loop保存原习惯ID／UUID、所有非目标字段及完整Repetitions记录�
 
 维护者无模型工程验收入口：
 
-```bash
-.runtime/appium-venv/bin/python scripts/run_resumebench_acceptance.py --task-id-space legacy \
-  --tasks 2118 2119 2120 2121 \
-  --baseline .runtime/environment-baselines/habit-weather-v3.json \
-  --device emulator-5558 --appium-url http://127.0.0.1:4727 \
-  --output artifacts/resumebench-habit-weather-instances-20260924/acceptance-v1
-```
-
 该入口默认执行8条两模式公开GUI完整参考与12次独立接管重放，共20项；每项开始前独立恢复。输出目录必须未存在，不能覆盖历史失败记录。本批acceptance-v1已完成全部20项并通过独立审计。
 
 ## 当前验收状态
-
-- 正式任务、独立接管与参数配置已登记，habit-weather-v3公共环境晋级通过。
-- 旧配置保留检查（本地归档：`artifacts/resumebench-habit-weather-instances-20260924/config-preservation.json`）通过：2080条旧六配置记录语义、52条旧参数记录及23份旧基线manifest保持不变。
-- 定向离线回归（本地归档：`artifacts/resumebench-habit-weather-instances-20260924/offline-tests-summary.json`）209项通过：Loop58、Breezy79、core18、集成5、environment44、环境CLI5。
-- 四个新实例的完整设备工程验收（本地归档：`artifacts/resumebench-habit-weather-instances-20260924/acceptance-v1/summary.json`）单批20/20通过，最终独立审计（本地归档：`artifacts/resumebench-habit-weather-instances-20260924/FINAL_ACCEPTANCE_AUDIT.json`）通过；结果全部来自本批，不继承2102／2103／2105／2113的参考成绩。
-- 本批未另行执行App冷启动持久性补验，不继承旧批次冷启动成绩。
-- 0模型调用，真实GUI Agent未测。最终采用的验收批次和审计证据以本轮报告（本地归档：`artifacts/resumebench-habit-weather-instances-20260924/REPORT.md`）为准。
 
 公开GUI参考的实际决策数（包含done，接管前后共享20次额度）：
 
@@ -75,5 +60,3 @@ Loop保存原习惯ID／UUID、所有非目标字段及完整Repetitions记录�
 | 2121 | 6 | 11 |
 
 以上为无模型参考路径，不能用作Qwen、DeepSeek或UI-Voyager的成绩。
-
-Loop／Breezy参数实例2118–2121工程验收（2026-09-24）：acceptance-v1单批20/20通过（本地归档：`artifacts/resumebench-habit-weather-instances-20260924/acceptance-v1/summary.json`），包含8条两模式完整公开GUI参考及12次独立接管重放；最终独立审计（本地归档：`artifacts/resumebench-habit-weather-instances-20260924/FINAL_ACCEPTANCE_AUDIT.json`）通过，核对20个独立恢复代次、281项当前及归档来源和2134份封存文件。0模型调用、真实GUI Agent未测，209项定向离线回归通过，2080条旧配置语义、52条旧参数记录和23份旧基线manifest保持。末条journal为RESULT_SAVED、needs_recovery=true，表示结果已封存且下次试验前需恢复，无末尾reset。本批未另行执行App冷启动持久性补验，不继承旧种子或旧模板批的冷启动成绩。

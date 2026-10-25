@@ -202,10 +202,15 @@ def validate_chrome_rule(rule):
     if (not isinstance(rule, dict) or not required <= set(rule) or set(rule) - (required | {'ui_check'})
             or rule['source'] != SOURCE or rule['package'] != PACKAGE
             or type(rule['task_id']) is not int
-            or rule['kind'] not in ('initial', 'goal', 'preserved', 'archived_checkpoint')
+            or rule['kind'] not in ('initial', 'goal', 'preserved', 'archived_checkpoint',
+                                    'rollback_checkpoint', 'rollback_handoff', 'user_title_handoff', 'user_title_resume')
             or ('ui_check' in rule and (not isinstance(rule['ui_check'], str) or not rule['ui_check']))):
         raise ChromeEvidenceError('invalid_chrome_rule')
     spec = _spec(rule['task_id'])
+    if rule['kind'].startswith('rollback_') and spec.get('takeover_variant') not in {'rollback_save','rollback_delete','rollback_rename'}:
+        raise ChromeEvidenceError('rollback_boundary_requires_registered_chrome_variant')
+    if rule['kind'].startswith('user_title_') and spec.get('takeover_variant') != 'additional_title':
+        raise ChromeEvidenceError('title_boundary_requires_registered_chrome_variant')
     if rule['kind'] == 'archived_checkpoint' and spec.get('operation') != 'move':
         raise ChromeEvidenceError('checkpoint_only_for_chrome_move')
 
@@ -218,6 +223,14 @@ def evaluate_chrome(rule, state):
     target_obj = spec['target']
     rows = validate_chrome_snapshot(snapshot)
     if snapshot['task_id'] != task_id: raise ChromeEvidenceError('chrome_snapshot_task_mismatch')
+    if spec.get('takeover_variant'):
+        from resumebench.evaluation.apps.chrome_takeover import KINDS, evaluate_boundary, normalize_title
+        if rule['kind'] in KINDS:
+            return evaluate_boundary(rule,state,spec,rows)
+        if rule['kind']=='goal' and spec['takeover_variant']=='additional_title':
+            state,valid=normalize_title(state,spec)
+            if not valid:return {'source':SOURCE,'status':'false'}
+            rows=state['chrome_snapshot']['rows']
     if spec.get('extension'):
         return evaluate_extension(rule, state, spec, rows)
     if rule['kind'] == 'initial':

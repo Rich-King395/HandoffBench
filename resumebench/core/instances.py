@@ -15,6 +15,7 @@ from resumebench.core.numbering import retired_instances
 
 INSTANCE_PATH = CONFIG_DIR / "instances.json"
 TEMPLATES = {
+    2011: ("task_2011.v1", "com.google.android.apps.maps"),
     2110: ('loop.archive_habit.v1', 'org.isoron.uhabits'),
     2111: ('loop.delete_habit.v1', 'org.isoron.uhabits'),
     2018: ('task_2018.v1', 'org.fossify.gallery'),
@@ -33,6 +34,7 @@ TEMPLATES = {
     2012: ("task_2012.v1", "net.gsantner.markor"),
     2102: ("loop.create_habit.v1", "org.isoron.uhabits"),
     2103: ("loop.rename_habit.v1", "org.isoron.uhabits"),
+    2104: ("breezy.add_city.v1", "org.breezyweather"),
     2105: ("breezy.temperature_unit.v1", "org.breezyweather"),
     2113: ("breezy.app_dark_mode.v1", "org.breezyweather"),
     2098: ("readera.favorite_document.v1", "org.readera"),
@@ -71,6 +73,7 @@ TEMPLATES = {
     2093: ("antennapod.remove_queue_episode.v1", "de.danoeh.antennapod"),
 }
 TEMPLATE_SCENARIOS = {
+    2011: "maps_2011_set_kilometers",
     2110: 'loop_2110_complete_archive',
     2111: 'loop_2111_cancel_delete',
     2018: 'gallery_2018_browse_weekend',
@@ -89,6 +92,7 @@ TEMPLATE_SCENARIOS = {
     2012: "markor_2012_write_first_item",
     2102: "loop_2102_complete_creation",
     2103: "loop_2103_discard_rename",
+    2104: "breezy_2104_view_london",
     2105: "breezy_2105_revert_fahrenheit",
     2113: "breezy_2113_revert_light",
     2098: "readera_2098_view_weekend",

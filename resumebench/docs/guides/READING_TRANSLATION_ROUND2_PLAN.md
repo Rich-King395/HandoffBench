@@ -2,8 +2,6 @@
 
 2026-09-24。**2106–2109已注册，设备工程验收单批20/20通过，真实 GUI Agent 未测。** 本轮在两个已有 App 上各增加两个独立操作模板，每模板一个种子及一个专属接管；不是修改参数形成的实例。正式规模为 **18 App／62模板／110任务实例／114接管场景**，参数记录保持48条；ReadEra和Translate各为4模板／4实例／4场景。
 
-本轮进度与实际证据见实现报告（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/REPORT.md`）。首批2098–2101的20/20设备工程验收属于原四个任务，不自动继承给新增任务；见[首批实施指南](READING_TRANSLATION_SEEDS.md)。本页替代原R3／R4／T3／T4候选方案，命令行使用正式ID 2106–2109。
-
 ## 任务与用户接管
 
 | Task | 独立模板 | 公开目标 | 固定入口、用户动机与接管 | 恢复要求 |
@@ -69,11 +67,9 @@ prepare显式部署有摘要绑定的剪贴板助手，并只写固定合成初�
   --max-decisions 20
 ```
 
-该选择产生8次模型trial；只跑普通模式可使用 `--modes no_takeover`。每trial开始前恢复一次快照，prepare重建当前任务归属并核验初态，执行后评分封存留现场；没有末尾reset。两模式含done均最多20次总Agent决策，接管前后共享预算，接管不追加额度。
+该选择产生8次模型trial；只跑普通模式可使用 `--modes no_takeover`。每trial开始前恢复一次快照，prepare重建当前任务归属并核验初态，执行后评分封存留现场；没有末尾reset。两模式含done均最多30次总Agent决策，接管前后共享预算，接管不追加额度。
 
 ## 验收范围与当前状态
-
-**当前为已注册、设备工程验收单批20/20通过、真实模型未测，模型调用0。** 准备器、私有成功与保护判据、控件接管及两模式参考已接入。以下验收已完成并在报告（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/REPORT.md`）留证：
 
 1. 8条完整两模式参考及每场景3次独立重放，共20条；每条重新恢复与准备。
 2. ReadEra两项、历史删除的持久目标在完成后重启App验证；复制任务同轮独立重读剪贴板，冷启动只检验应保留业务状态，不把跨重启保持剪贴板设为额外目标。
@@ -82,7 +78,4 @@ prepare显式部署有摘要绑定的剪贴板助手，并只写固定合成初�
 
 配置注册、设备工程验收和真实模型成绩分别报告。本页当前数量表示注册规模，不表示110个实例均有新的模型成绩。
 
-
 新2108／2109的外部prepare使用已标定的稳定导航：只点击唯一、当前可见且可交互的Recent语言文字行，校验语言选择器角色及返回后的源／目标语言，不点击下载／卸载图标。准备会话显式开启 `include_system_windows=True`，以SystemUI完整通知行及准确标题“Update Google Play services”、正文“Update Google Play services to use Translate.”识别实测heads-up横幅；遇到横幅只等待并保存每次观察，不点击通知，不改变系统设置。仅状态栏图标不算横幅。启动空帧或未知页面只等待，不盲目Back；在确认为本App已知页面且返回控件准确可见时才有界导航。旧2100／2101沿用原分支；Agent、接管和正式参考会话仍保持 `include_system_windows=False`，外部准备观察和私有证据不传给Agent。
-
-ReadEra／Translate第二轮完成验收（2026-09-24）：2106–2109四个独立操作模板、四种子及四个任务专属接管正式完成设备工程验收。acceptance-v6：20/20（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/acceptance-v6/summary.json`）（8条两模式完整参考＋12次独立接管重放）、保护历史缺失补验2/2（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/missing-history-probe-v4/summary.json`）、冷启动补验4/4（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/cold-persistence-v2/summary.json`）及最终独立审计（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/FINAL_ACCEPTANCE_AUDIT.json`）均通过，缺失历史审计（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/MISSING_HISTORY_AUDIT.json`）与冷启动审计（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/COLD_PERSISTENCE_AUDIT.json`）通过，0模型调用、真实GUI Agent未测。最终审计核对275项冻结来源与归档、20个独立恢复代次、3602份封存文件、118条判据重算、37份公开观察及17份真实剪贴板证据；旧20份基线和旧配置对象保持，早期失败批次原样保留。318项主回归（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/offline-tests-release.json`）与77项旧检查器回归（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/toast-readiness-regression.json`）通过。2108仅要求本次任务的真实剪贴板值正确；App重启后检查Saved／History及离线资源等保护状态，不要求剪贴板长期保留。早期辅助探针v1（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/missing-history-probe-v1/summary.json`）、v2（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/missing-history-probe-v2/summary.json`）、v3（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/missing-history-probe-v3/summary.json`）及冷启动v1（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/cold-persistence-v1/summary.json`）失败证据保留：v1探针在GUI操作前因driver尚未连接停止；后续补验暴露新任务准备导航问题，修复后按最终冻结代码重新独立执行完整验收与补验。此前v5的20/20历史审计（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/ACCEPTANCE_V5_AUDIT.json`）仍原样保留，最终结果只采用acceptance-v6、missing-history-probe-v4及cold-persistence-v2，不拼接早期已通过条目。两模式共享最多20次总决策；每trial开始前独立加载快照并prepare，结束封存留现场，无末尾reset。使用 `reading-translation-v2.json`，仍准入2098–2101及2106–2109；旧v1只准入原四例。当前18 App／62模板／110实例／114场景，48条参数记录不变。

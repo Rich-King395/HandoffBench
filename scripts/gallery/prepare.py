@@ -178,7 +178,7 @@ class GalleryPreparer:
             rules["favorites_empty"] = favorites_album_rule(
                 {Path(path).name: 0 for path in PATHS[task_id].values()}, task_id)
             rules["favorites_checkpoint"] = favorites_album_rule(
-                {Path(path).name: int(role == "target_a") for role, path in PATHS[task_id].items()}, task_id)
+                {Path(path).name: int(role in FAVORITE_SPECS[task_id].get('replay_favorites',['target_a'])) for role, path in PATHS[task_id].items()}, task_id)
             rules["checkpoint_media"] = file_rule(task_id, checkpoint=True)
         elif task_id in RENAME_TASK_IDS:
             rules["rename_menu"] = rename_menu_rule()
@@ -284,14 +284,10 @@ class GalleryPreparer:
             elif self.task_id == 2019:
                 captured = self.open_album("RB2019Rotate")
             elif self.task_id in FAVORITE_TASK_IDS:
-                name = Path(PATHS[self.task_id]["target_a"]).name
-                viewer = "viewer_" + name
-                self.open_album(FAVORITE_SPECS[self.task_id]["album"])
-                self.action({"op": "click", "target": image_selector(name)},
-                            before="favorites_empty", after=viewer)
-                self.action({"op": "click", "target": {"by": "id", "value": PREFIX + "bottom_favorite"}},
-                            before=viewer, after=viewer)
-                captured = self.action({"op": "back"}, before=viewer, after="favorites_checkpoint")
+                if FAVORITE_SPECS[self.task_id].get('takeover_variant') == 'additional_favorite':
+                    captured = self.open_album(FAVORITE_SPECS[self.task_id]['album'])
+                else:
+                    captured = self.prepare_favorite_checkpoint()
             elif self.task_id in TRASH_TASK_IDS:
                 album, name = "RB2145Trash", "travel.png"
                 self.open_album(album)
@@ -302,23 +298,42 @@ class GalleryPreparer:
             elif self.task_id in RENAME_TASK_IDS:
                 spec = RENAME_SPECS[self.task_id]
                 album, name = spec["album"], Path(spec["source_path"]).name
-                self.open_album(album)
-                self.action({"op": "click", "target": image_selector(name)},
-                            before="album_" + album + "_visible", after="viewer_" + name)
-                self.action({"op": "click", "target": {"by": "accessibility_id", "value": "More options"}},
-                            before="viewer_" + name, after="rename_menu")
-                captured = self.action({"op": "click", "target": {"by": "xpath",
-                    "value": "//*[@resource-id='" + PREFIX + "title' and @text='Rename']"}},
-                    before="rename_menu", after="rename_original")
+                captured = self.open_album(album)
+                if spec.get('takeover_variant') != 'additional_favorite':
+                    self.action({"op": "click", "target": image_selector(name)},
+                                before="album_" + album + "_visible", after="viewer_" + name)
+                    self.action({"op": "click", "target": {"by": "accessibility_id", "value": "More options"}},
+                                before="viewer_" + name, after="rename_menu")
+                    captured = self.action({"op": "click", "target": {"by": "xpath",
+                        "value": "//*[@resource-id='" + PREFIX + "title' and @text='Rename']"}},
+                        before="rename_menu", after="rename_original")
         else:
             captured = self.wait_page("baseline")
-        is_checkpoint = self.task_id in FAVORITE_TASK_IDS and state == "entry"
+        is_checkpoint = self.task_id in FAVORITE_TASK_IDS and state == "entry" and FAVORITE_SPECS[self.task_id].get('takeover_variant') != 'additional_favorite'
         verified = self.evidence("checkpoint_media" if is_checkpoint else "initial_media", captured, "final_gallery_evidence")
         official_name = f"gallery_{self.task_id}_" + ("replay_initial" if is_checkpoint else "initial" if state == "baseline" else "entry")
         if self.official_checker is not None and self.check(official_name, verified, checker=self.official_checker)["status"] != "true":
             raise PreparationError("Gallery prepared page failed the registered check " + official_name)
         self.report.update(final_check=official_name,
                            final_check_scope="registered_task" if self.official_checker else "pinned_preparation_guards")
+
+    def prepare_favorite_checkpoint(self):
+        roles = FAVORITE_SPECS[self.task_id].get('replay_favorites',['target_a'])
+        captured = self.open_album(FAVORITE_SPECS[self.task_id]["album"])
+        extended = FAVORITE_SPECS[self.task_id].get('takeover_variant') == 'rollback_favorite'
+        album_check = 'album_' + FAVORITE_SPECS[self.task_id]['album'] + '_visible'
+        for role in roles:
+            name = Path(PATHS[self.task_id][role]).name
+            viewer = "viewer_" + name
+            self.action({"op": "click", "target": image_selector(name)},
+                        before=album_check if extended else 'favorites_empty', after=viewer)
+            self.action({"op": "click", "target": {"by": "id", "value": PREFIX + "bottom_favorite"}},
+                        before=viewer, after=viewer)
+            captured = self.action({"op": "back"}, before=viewer,
+                                   after=album_check if extended else 'favorites_checkpoint')
+        if extended and self.check('favorites_checkpoint', captured)['status'] != 'true':
+            raise PreparationError('Favorite checkpoint was not saved')
+        return captured
 
 
 def main(task_id=None, argv=None):

@@ -203,6 +203,15 @@ def build_plan(args, registry):
     manifests = _manifests(args.fixture_manifests, set(tasks))
     if args.fixture_manifests:
         sources.add(args.fixture_manifests.resolve())
+    if args.agent == "mai_gym":
+        sources.update(ROOT / "resumebench/models/prompts" / name for name in (
+            "mai_gym_mobile_use_windows_wise_system.j2", "mai_gym_source.json"))
+    if args.agent == "openmobile":
+        sources.update(ROOT / "resumebench/models/prompts" / name for name in (
+            "openmobile_2_system.txt", "openmobile_2_source.json"))
+    if args.agent == "ui_venus":
+        sources.update(ROOT / "resumebench/models/prompts" / name for name in (
+            "ui_venus_2_system.txt", "ui_venus_2_source.json"))
     if args.agent == "ui_voyager":
         sources.update(ROOT / "resumebench/models/prompts" / name for name in (
             "ui_voyager_qwen3vl_instruct.md", "UI_VOYAGER_LICENSE", "ui_voyager_source.json"))
@@ -214,7 +223,10 @@ def build_plan(args, registry):
             "holo_mobile_system.txt", "holo_tools.json", "holo_source.json"))
     batch_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ_") + uuid.uuid4().hex[:8]
     directory = (args.output_dir or ROOT / "results" / experiment_name(
-        args.agent, args.modes, selected_ids, run_id=batch_id)).resolve()
+        args.agent, args.modes, selected_ids,
+        budget=args.normal_max_decisions if any(mode in {"no_takeover", "takeover"}
+                                                for mode in args.modes) else 0,
+        run_id=batch_id)).resolve()
     device_args = ["--device", args.device, "--adb", args.adb, "--appium-url", args.appium_url,
                    "--tasks-config", str(args.tasks_config.resolve())]
     plan = {"schema_version": 2, "batch_id": batch_id, "created_at": datetime.now(timezone.utc).isoformat(),
@@ -258,10 +270,11 @@ def build_plan(args, registry):
                         trial["environment"] = {"baseline_id": environment["baseline_id"],
                                                 "reset_policy": environment["reset_policy"],
                                                 "verification_level": environment["verification_level"]}
-                        if environment["baseline"].get("profile") == "full_suite_v1":
-                            from resumebench.environments.baseline import full_suite_component_for_task
+                        from resumebench.environments.baseline import FULL_SUITE_PROFILES, full_suite_component_for_task
+                        profile = environment["baseline"].get("profile")
+                        if profile in FULL_SUITE_PROFILES:
                             trial["environment"]["task_context"] = {
-                                "task_id": task_id, "component": full_suite_component_for_task(task_id)}
+                                "task_id": task_id, "component": full_suite_component_for_task(task_id, profile)}
                     for phase in (("prepare",) if environment else ("prepare", "cleanup")):
                         output = directory / name / phase / "results"
                         binding = {"adapter": recipe["adapter"], "task_id": task_id, "phase": phase,

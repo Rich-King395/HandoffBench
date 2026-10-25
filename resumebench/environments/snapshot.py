@@ -125,7 +125,7 @@ class _Controller:
             raise BaselineError("Requested task context is outside the accepted baseline profile")
         component = self.profile
         if self.profile in FULL_SUITE_PROFILES:
-            component = (full_suite_component_for_task(task_id) if task_id is not None
+            component = (full_suite_component_for_task(task_id, self.profile) if task_id is not None
                          else self.profile_contract["verification"]["default_component"])
         self._task_context = {"task_id": task_id, "component": component}
         return self.task_context
@@ -152,6 +152,12 @@ class _Controller:
             return {"status": "not_applicable", "profile": self.profile}
         verification = self.profile_contract["verification"]
         policy = verification["time_policy"]
+        if policy["kind"] == "host_before_trial":
+            from resumebench.environments.online_verification import normalize_online_clock
+            report = normalize_online_clock(self)
+            location = verification["maps"]["location"]
+            self.console("geo", "fix", str(location["longitude"]), str(location["latitude"]))
+            return {**report, "location": dict(location)}
         epoch = int(datetime.fromisoformat(policy["utc"].replace("Z", "+00:00")).timestamp())
         for key in ("auto_time", "auto_time_zone"):
             self.shell("settings", "put", "global", key, str(policy[key]), timeout=30)

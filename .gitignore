@@ -20,10 +20,8 @@ venv/
 node_modules/
 
 # Local evidence and experiment outputs. Curated test inputs live in tests/fixtures.
-/artifacts/*
-!/artifacts/README.md
-/results/*
-!/results/README.md
+/artifacts/
+/results/
 /LOGFINAL/
 
 # Local research documents and editor settings; maintained task assets remain included.
@@ -46,3 +44,36 @@ node_modules/
 /build/
 /dist/
 *.egg-info/
+
+# Maintainer-only assistant instructions and host inventories.
+AGENTS.md
+AGENTS.override.md
+SKILL.md
+CLAUDE.md
+GEMINI.md
+HANDOFF_CODEX*
+LOCAL_EXPERIMENT_ENVIRONMENTS.md
+.agents/
+.codex/
+.claude/
+.cursor/
+
+# Local model downloads and private key containers.
+/models/
+/local-models/
+/weights/
+/checkpoints/
+*.gguf
+*.ckpt
+*.onnx
+*.h5
+*.p12
+*.pfx
+*.keystore
+*.jks
+
+# Local editor and pre-refactor copies
+*.bak
+*.bak.*
+*.orig
+*.rej

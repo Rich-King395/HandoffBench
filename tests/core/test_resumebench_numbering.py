@@ -22,16 +22,16 @@ RETIRED_PUBLIC_IDS = {73, 74, 76, 78, 101, 102, 103, 104, 106, 107, 108, 120,
 
 
 class NumberingTests(unittest.TestCase):
-    def test_all_201_numbers_are_a_bijection_in_frozen_registry_order(self):
+    def test_all_224_numbers_are_a_bijection_in_frozen_registry_order(self):
         tasks = json.loads((CONFIG_DIR / "tasks.json").read_text())["tasks"]
         document = json.loads(numbering.NUMBERING_PATH.read_text())
         self.assertEqual(document["version"], 1)
-        self.assertEqual(len(document["instances"]), 201)
-        self.assertEqual([row["instance_id"] for row in document["instances"]], list(range(1, 202)))
-        self.assertEqual(numbering.resolve_task_ids(range(1, 202), allow_retired=True),
+        self.assertEqual(len(document["instances"]), 224)
+        self.assertEqual([row["instance_id"] for row in document["instances"]], list(range(1, 225)))
+        self.assertEqual(numbering.resolve_task_ids(range(1, 225), allow_retired=True),
                          [row["task_id"] for row in document["instances"]])
-        active_numbers = sorted(set(range(1, 202)) - RETIRED_PUBLIC_IDS)
-        self.assertEqual(len(tasks), 177)
+        active_numbers = sorted(set(range(1, 225)) - RETIRED_PUBLIC_IDS)
+        self.assertEqual(len(tasks), 200)
         self.assertEqual(numbering.resolve_task_ids(active_numbers), [task["id"] for task in tasks])
         self.assertEqual([numbering.instance_id(task["id"]) for task in tasks], active_numbers)
 
@@ -60,12 +60,12 @@ class NumberingTests(unittest.TestCase):
 
     def test_next_public_number_is_appended_after_reserved_history(self):
         document = json.loads(numbering.NUMBERING_PATH.read_text())
-        document["instances"].append({"instance_id": 202, "task_id": 2201})
+        document["instances"].append({"instance_id": 225, "task_id": 2224})
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "instance_ids.json"
             path.write_text(json.dumps(document))
             with patch.object(numbering, "NUMBERING_PATH", path):
-                self.assertEqual(numbering.resolve_task_id(202), 2201)
+                self.assertEqual(numbering.resolve_task_id(225), 2224)
                 self.assertEqual(numbering.instance_id(2136), 73)
 
     def test_malformed_retirement_registry_is_rejected(self):
@@ -98,7 +98,7 @@ class NumberingTests(unittest.TestCase):
         self.assertEqual(numbering.resolve_task_id(2001, "legacy"), 2001)
 
     def test_invalid_boundaries_types_and_spaces_are_rejected(self):
-        for value in (0, -1, 202, True, "1", 1.0, None):
+        for value in (0, -1, 225, True, "1", 1.0, None):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 numbering.resolve_task_id(value)
         with self.assertRaisesRegex(ValueError, "ID space"):
@@ -176,7 +176,7 @@ class NumberingCliTests(unittest.TestCase):
 
     def test_default_and_ranges_skip_retired_numbers_including_range_bounds(self):
         _, report = self.invoke()
-        self.assertEqual(len(report["task_ids"]), 177)
+        self.assertEqual(len(report["task_ids"]), 200)
         self.assertTrue(RETIRED_PUBLIC_IDS.isdisjoint(report["instance_ids"]))
         tasks = json.loads((CONFIG_DIR / "tasks.json").read_text())["tasks"]
         for start, end, expected in ((72, 79, [72, 75, 77, 79]),

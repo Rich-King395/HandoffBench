@@ -115,9 +115,19 @@ def request_text(messages, *, api_key, base_url=None, model=MODEL_ID,
             client = OpenAI(api_key=api_key, base_url=base_url.rstrip("/"),
                             timeout=timeout_seconds, max_retries=0)
             try:
+                request_options = {
+                    "model": model,
+                    "messages": payload,
+                    "extra_body": {"enable_thinking": enable_thinking},
+                    **options,
+                }
+                # The configured OpenAI-compatible Qwen endpoint supports
+                # strict JSON-object responses. The native DashScope route
+                # below keeps its existing request shape because support is
+                # not assumed there.
+                request_options["response_format"] = {"type": "json_object"}
                 response = client.chat.completions.create(
-                    model=model, messages=payload,
-                    extra_body={"enable_thinking": enable_thinking}, **options)
+                    **request_options)
                 choice = response.choices[0]
                 message = choice.message
                 _check_completion_status(choice, message)

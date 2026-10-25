@@ -17,6 +17,24 @@ TEMPLATES = {2055: 'amazon.search_sort.v1', 2058: 'amazon.search_brand_filter.v1
 SCENARIOS = {2055: 'revert_sort', 2058: 'compare_five_star', 2059: 'compare_black'}
 
 
+def direct_search_scope(value):
+    if isinstance(value, dict):
+        if value.get('name') in ('actual_list_layout', 'direct_card_layout',
+                                'actual_product_list_content'):
+            nested = value.pop('descendants')
+            value['children'] = [condition for condition in nested
+                                 if condition['name'] != 'unique_green_spec_link']
+            links = [condition for condition in nested
+                     if condition['name'] == 'unique_green_spec_link']
+            if links:
+                value['descendants'] = links
+        for child in value.values():
+            direct_search_scope(child)
+    elif isinstance(value, list):
+        for child in value:
+            direct_search_scope(child)
+
+
 def _record(tid, source, scenario, parameters, description):
     scenario_id = f'amazon_{tid}_{scenario}'
     return {'task_id': tid, 'source_task_id': source, 'template_id': TEMPLATES[source],
@@ -199,22 +217,6 @@ def build(base, records):
             # carousel may itself be a ListView and is not a second result list.
             for suffix in ('result_available', 'scrolled_results', 'scrolled_result_available'):
                 check = result['checks'][f'amazon_{tid}_{suffix}']
-                def direct_search_scope(value):
-                    if isinstance(value, dict):
-                        if value.get('name') in ('actual_list_layout', 'direct_card_layout',
-                                                'actual_product_list_content'):
-                            nested = value.pop('descendants')
-                            value['children'] = [condition for condition in nested
-                                                 if condition['name'] != 'unique_green_spec_link']
-                            links = [condition for condition in nested
-                                     if condition['name'] == 'unique_green_spec_link']
-                            if links:
-                                value['descendants'] = links
-                        for child in value.values():
-                            direct_search_scope(child)
-                    elif isinstance(value, list):
-                        for child in value:
-                            direct_search_scope(child)
                 direct_search_scope(check)
             document = deepcopy(result['checks'][f'amazon_{tid}_scrolled_results'])
             document['conditions'] = [condition for condition in document['conditions']

@@ -21,7 +21,7 @@
 
 私有评分器在设备端过滤媒体会话，只读取本 App 的标题、频道、播放状态和速度。`20.10.41` 已用真实 `1.00x` / `1.50x` 选中滑块与暂停媒体会话互证；此语义不推广到其他版本。`2057` 的入口和交还还要核验同一视频与暂停状态，不能仅凭倍速面板即判接管有效。
 
-`reference/` 是无模型公共 XML 工程轨迹，不是 GUI Agent 成绩。两模式使用相同最多 20 次总决策；当前参考长度分别为 `2056: 6/4`、`2057: 5/8`。搜索定位匹配固定标题、片长、频道前缀，忽略随网络变化的浏览次数；正式接管使用相同固定前缀。实际可用性及工程验收结果以本轮报告为准。
+`reference/` 是无模型公共 XML 工程轨迹，不是 GUI Agent 成绩。两模式使用相同最多 30 次总决策；当前参考长度分别为 `2056: 6/4`、`2057: 5/8`。搜索定位匹配固定标题、片长、频道前缀，忽略随网络变化的浏览次数；正式接管使用相同固定前缀。实际可用性及工程验收结果以本轮报告为准。
 
 `environment.verify_guest_player_settings(device, directory)` 供在线基线验收调用：它导航公开辅助功能页，只读核验上述两个设置并返回首页，保存每步证据；不修改开关，也不在每次准备时自动修复环境。
 
@@ -31,10 +31,8 @@
 
 2060 初态由准备器明确应用 Type=All；评分通过可逆 UI 读取真正 checked 的 Type，读取器不会选择任何选项或应用筛选。2061 准备器先启用并核验指定自动播放开关，再回 Home，并额外保留 `autoplay_enabled_evidence` 供准备阶段独立审计，避免把基线已关闭当成非平凡任务。任务完成后仍不执行局部 reset。
 
-2060／2061各两模式参考与三次独立接管重放已通过，分别保留v4／v5任务范围并核验当前源码兼容。全部为无模型工程验收，详见本轮报告（本地归档：`artifacts/resumebench-online-templates-20260922/REPORT.md`）。
-
 `instance_config.py` 为参数实例提供严格契约和六份配置渲染；`INSTANCE_RECORDS` 仅是本批注册输入，运行时以 `resumebench/configs/instances.json` 为参数来源。任务、场景、检查、flow、locator、recipe、参考计划和私有证据均使用实例自己的 ID。`2056/2057/2060/2061` 仍保留原目标与初态。
 
 本批实例为 `2066`（同一暂停视频从 `1.00x` 改为 `1.25x`）、`2067`（改为 `2.00x`）、`2068`（同一查询从 Type=All 改为 Playlists，接管临时应用 Channels）、`2069`（Autoplay next video 从 OFF 改为 ON，用户在 OFF 的 Playback 页直接代为开启）。新倍速快捷项曾出现在旧菜单中；选择、媒体会话实际速度和整条任务仍须逐例设备验收，不能从旧实例继承通过状态。
 
-`2069` 准备器在回 Home 前保留 `autoplay_initial_evidence`、`autoplay_initial_check`、`autoplay_initial_enabled=false` 及独立开关检查结果。审计必须重读该 OFF 页面证明；Home 截图本身不能证明开关初态。旧 `2061` 继续准备 ON，并保留旧 `autoplay_enabled_*` 字段。倍速实例的 `--state entry` 仍是仅供独立重放的目标倍速面板，使用自身 `youtube_<id>_checkpoint`，不能替代 `1.00x` 的完整任务初态。两模式参考计划分别保存在 `reference/<id>-<mode>.json`，每条仍共享 20 次总决策预算。
+`2069` 准备器在回 Home 前保留 `autoplay_initial_evidence`、`autoplay_initial_check`、`autoplay_initial_enabled=false` 及独立开关检查结果。审计必须重读该 OFF 页面证明；Home 截图本身不能证明开关初态。旧 `2061` 继续准备 ON，并保留旧 `autoplay_enabled_*` 字段。倍速实例的 `--state entry` 仍是仅供独立重放的目标倍速面板，使用自身 `youtube_<id>_checkpoint`，不能替代 `1.00x` 的完整任务初态。两模式参考计划分别保存在 `reference/<id>-<mode>.json`，每条仍共享 30 次总决策预算。

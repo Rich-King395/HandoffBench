@@ -1,5 +1,7 @@
 # GUI-Owl 4B v3 重测启动
 
+> 2026-10-01 更新：v3 已合入正式仓库，下文保留当时的设备分配与验收记录；新实验命令已改为从正式仓库执行。旧副本归档仅用于追溯，不再作为新实验入口。启动前重新确认设备、端口和模型服务空闲／可用。
+
 配置完成于2026-09-30。4B使用与9月29日8B批次相同的v3副本、GPU1、推理预算及Worker3／4独立环境，普通和接管模式各177次；正式实验由用户手动启动。本次没有合并主目录适配器，执行入口明确指向已验收v3副本。
 
 4B本地服务已在 `http://127.0.0.1:8002/v1` 启动，模型名 `GUI-Owl-1.5-4B-Instruct`，服务tmux为 `rb-gui-owl-4b-v3-server`。此前GPU1上的闲置8B服务已正常停止，权重、启动脚本与结果保留；2B及Holo服务保持。两组4B实验共用一个服务，max_num_seqs=1，请求排队，不重复加载权重。
@@ -27,7 +29,8 @@ Clock既有准备／评分问题保持相同代码，本轮没有调整判据。
 
 ```bash
 RB_MAIN="$PWD"
-cd ../D-GARA-gui-owl-answer-20260929
+# 保持在正式仓库；清除旧副本可能遗留的导入路径
+export PYTHONPATH="$RB_MAIN"
 
 GUI_OWL_MODEL=GUI-Owl-1.5-4B-Instruct \
 GUI_OWL_BASE_URL=http://127.0.0.1:8002/v1 \
@@ -49,7 +52,8 @@ PYTHONPATH="$PWD" PYTHONUNBUFFERED=1 \
 
 ```bash
 RB_MAIN="$PWD"
-cd ../D-GARA-gui-owl-answer-20260929
+# 保持在正式仓库；清除旧副本可能遗留的导入路径
+export PYTHONPATH="$RB_MAIN"
 
 GUI_OWL_MODEL=GUI-Owl-1.5-4B-Instruct \
 GUI_OWL_BASE_URL=http://127.0.0.1:8002/v1 \

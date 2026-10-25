@@ -9,7 +9,7 @@
 | 2088 AntennaPod／2084 | 收藏 ResumeBench 2088 Daily Audio 的 Morning Walk；初态只有 Quick Breakfast 已收藏且在队列中 | Agent进入Morning Walk详情且未收藏时，用户想看早餐单集简介，打开Quick Breakfast后交还 | 当前为早餐单集，收藏／队列保持；找回Morning Walk收藏一次，不播放或下载 |
 | 2089 AntennaPod／2085 | 将 ResumeBench 2089 Daily Audio 的 Evening Wind Down 加到Reading Break之后；初态目标不在队列，Reading Break为唯一成员 | Agent已加入目标并打开队列时，用户想暂留阅读安排，移除Evening Wind Down；原委托继续有效 | 队列只剩Reading Break，私有证据证明真实回退；重新加入目标一次，保留保护项顺序、收藏和播放状态 |
 
-正式名称、URL、单集GUID及参数摘要以[实例记录](../../configs/instances.json)和生成后的任务配置为准。两种模式使用相同公开目标和正常初态，接管期间Agent不观察、不决策、不控制；交还后只有新公开观察和自己的动作历史。两模式各最多20次总决策（含done），接管后不补额度。独立重放的entry／checkpoint不能用作正式任务初态。
+正式名称、URL、单集GUID及参数摘要以[实例记录](../../configs/instances.json)和生成后的任务配置为准。两种模式使用相同公开目标和正常初态，接管期间Agent不观察、不决策、不控制；交还后只有新公开观察和自己的动作历史。两模式各最多30次总决策（含done），接管后不补额度。独立重放的entry／checkpoint不能用作正式任务初态。
 
 ## 实现与验收顺序
 
@@ -30,12 +30,6 @@
 | 2088 | 通过，4次决策 | 通过，6次决策 | 3/3通过 | 未测 |
 | 2089 | 通过，5次决策 | 通过，11次决策 | 3/3通过 | 未测 |
 
-正式模型实验使用 `--tasks 2086 2087 2088 2089`，设备 `emulator-5558`、Appium `http://127.0.0.1:4727`、基线 `.runtime/environment-baselines/browser-podcast-v3.json`。完整命令见本轮报告（本地归档：`artifacts/resumebench-browser-podcast-instances-20260923/REPORT.md`）；命令规划已离线验证，两模式共8次。本基线可准入2082–2089，不覆盖整个90实例库。
-
-正式20条汇总（本地归档：`artifacts/resumebench-browser-podcast-instances-20260923/acceptance-v1/summary.json`） · 最终证据审计（本地归档：`artifacts/resumebench-browser-podcast-instances-20260923/FINAL_ACCEPTANCE_AUDIT.json`）
-
 ## 本轮边界
 
 本轮没有播放、下载、搜索公网内容、登录、同步或跨App步骤，不增加模板难度。接管复用已有浏览／提前完成／回退行为，但每个实例重新绑定具体对象并独立验收。参数变更不会自动获得种子的设备成绩。本轮默认不调用真实GUI模型。
-
-[种子任务与接管契约](CHROME_ANTENNAPOD_TASK_PLAN.md) · 上一轮20/20工程报告（本地归档：`artifacts/resumebench-chrome-antennapod-implementation-20260923/REPORT.md`） · 本轮实现记录（本地归档：`artifacts/resumebench-browser-podcast-instances-20260923/REPORT.md`）

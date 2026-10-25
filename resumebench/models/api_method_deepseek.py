@@ -37,7 +37,7 @@ class DeepSeekConfiguration:
     timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS
     total_timeout_seconds: float = DEFAULT_TOTAL_TIMEOUT_SECONDS
     proxy_mode: str = DEFAULT_PROXY_MODE
-    max_output_tokens: int = 2048
+    max_output_tokens: int = 4096
 
 
 def _openai_class():
@@ -200,7 +200,8 @@ async def _bounded_request(configuration, messages, stats, started):
 
 def request_action(image_path, task_goal, screen_width, screen_height, *,
                    configuration: DeepSeekConfiguration, history=None, allow_long_press=True,
-                   allow_drag=True, transport_stats=None) -> str | None:
+                   allow_drag=True, transport_stats=None, completion_conditions=None,
+                   constraints=None, recovery_scope=None) -> str | None:
     """One decision, at most three transport attempts; never retry a GUI action."""
     for value in (configuration.timeout_seconds, configuration.total_timeout_seconds):
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
@@ -210,7 +211,9 @@ def request_action(image_path, task_goal, screen_width, screen_height, *,
     png_data = screenshot_base64(image_path, screen_width, screen_height)
     messages = [{"role": "user", "content": [
         {"type": "text", "text": action_prompt(task_goal, screen_width, screen_height, history,
-                                        allow_long_press=allow_long_press, allow_drag=allow_drag)},
+                                        allow_long_press=allow_long_press, allow_drag=allow_drag,
+                                        completion_conditions=completion_conditions,
+                                        constraints=constraints, recovery_scope=recovery_scope)},
         {"type": "image_url", "image_url": {
             "url": "data:image/png;base64," + png_data, "detail": "high"}},
     ]}]

@@ -13,6 +13,4 @@
 
 准备复用 [prepare.py](../../../../scripts/filemanager/prepare.py)，通过 `--task-id 2078` 或 `--task-id 2079` 选择数据。每次正式实验先载入获准的共用 Android 基线，再按本实例创建独立文件目录并验证初态；不在任务结束后重复 reset。独立接管重放从本实例目录的入口开始，其成绩不计作完整任务成绩。显式恢复仅允许原 ownership manifest 声明的路径；不同实例不能共用 manifest。
 
-四条公开参考位于 [reference](../../../../scripts/filemanager/reference)：普通模式 8 次、接管模式 2 次决策，均包括 `done`，两模式共享每任务 20 次总决策限制。这里是参考计划长度，不是 GUI 模型实测步数。[离线反例](../../../../tests/apps/filemanager/test_resumebench_filemanager_instances.py)覆盖未改名、复制、内容或后缀错误、保护文件和多余文件变化、错误目录、缺失私有证据、准备范围与跨实例 manifest。
-
-本批2078/2079的4条完整参考＋6次独立重放已在5556/catalog-v5上通过，真实模型未测；证据及最终审计见本批报告（本地归档：`artifacts/resumebench-local-instances-20260922/REPORT.md`）。
+四条公开参考位于 [reference](../../../../scripts/filemanager/reference)：普通模式 8 次、接管模式 2 次决策，均包括 `done`，两模式共享每任务 30 次总决策限制。这里是参考计划长度，不是 GUI 模型实测步数。[离线反例](../../../../tests/apps/filemanager/test_resumebench_filemanager_instances.py)覆盖未改名、复制、内容或后缀错误、保护文件和多余文件变化、错误目录、缺失私有证据、准备范围与跨实例 manifest。

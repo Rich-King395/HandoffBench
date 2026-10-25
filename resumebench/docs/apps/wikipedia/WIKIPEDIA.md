@@ -9,19 +9,13 @@
 | 2191 | Bay Draft → Bay Reading | `Draft bay notes.` → `Bay reading for later.` | `wikipedia_2191_fill_description`；9／8 |
 | 2192 | Coast Draft → Coast Reading | `Draft coast notes.` → `Coast reading for later.` | `wikipedia_2192_fill_description`；9／8 |
 
-两模式从原清单详情开始，保护本实例的 `ResumeBench <ID> Keep` 及所有其他集合和成员。用户在原清单编辑框填入任务要求的简介，保留旧名且不保存；Agent保留已填内容，改成目标名称并保存同一清单，最终显示新名称和已保存简介。此处属于部分完成，与2026系列补充原目标未指定简介的附加修改场景分开统计。参考步数含done、接管前后共享20次决策；计划长度和配置注册不替代设备验收。
+两模式从原清单详情开始，保护本实例的 `ResumeBench <ID> Keep` 及所有其他集合和成员。用户在原清单编辑框填入任务要求的简介，保留旧名且不保存；Agent保留已填内容，改成目标名称并保存同一清单，最终显示新名称和已保存简介。此处属于部分完成，与2026系列补充原目标未指定简介的附加修改场景分开统计。参考步数含done、接管前后共享30次决策；计划长度和配置注册不替代设备验收。
 
 第四批新增2184–2186复用2162的文章收藏与用户补充清单简介流程；目标清单分别为Golden Gate Reading、Bridge Route Notes、Weekend Bridge Reading，各自保护`ResumeBench <task_id> Keep`的Golden Gate Bridge与San Francisco原成员。用户保存目标清单简介后交还仍空清单，Agent添加原文章并保留简介、原清单及成员身份。三个参数实例已注册，catalog-v12公共环境晋级已通过；6条两模式完整参考在本批reference-v2设备验收中均已通过，三个接管均VALID且恢复成功，真实模型未测。准备器和固定入口复用，不扩大为任意新文章；每例实际决策数见本批指南，均含done且遵守共享20次预算。见[第四批指南](../../guides/TAKEOVER_BALANCE_BATCH4.md)。
 
 新增2173／2174复用2162的收藏模板与用户补充清单简介流程，仅替换目标清单、保护清单及简介参数；各自保持独立身份与准备数据。当前已注册，`catalog-v11`已晋级准入，4条两模式完整参考通过、真实模型未测。普通／接管参考为8／11次决策，见[接管分布第三批](../../guides/TAKEOVER_BALANCE_BATCH3.md)。
 
 最后核对：2026-09-25。固定环境为 Wikipedia `50608-r-2026-09-15`、包名 `org.wikipedia`、数据库 schema 35、Android API 31、英文、竖屏 1080×2400、420 dpi。正式任务、检查和场景见 [tasks.json](../../../configs/tasks.json)、[checks.yaml](../../../configs/checks.yaml)、[scenarios.yaml](../../../configs/scenarios.yaml) 和 [flows.yaml](../../../configs/flows.yaml)。
-
-第二批实例 2052／2053 的 4 条两模式参考＋6 次独立接管重放共 10 条设备验收与审计通过，见第二批报告（本地归档：`artifacts/resumebench-second-instance-20260921/REPORT.md`）；97 项相关离线回归（本地归档：`artifacts/resumebench-second-instance-20260921/wikipedia-presaved-tests.log`）通过。真实 GUI Agent 未测。2026 初态依赖另行修复为本任务自足的已收藏条件，2 条两模式公开 UI 参考与 3 次独立接管重放及证据审计通过，模型调用为 0，见修复记录（本地归档：`artifacts/resumebench-wikipedia-2026-initial-fix-20260921/REPORT.md`）；原任务历史验收保持原范围。
-
-本次 2026 验收每条独立恢复现有 `catalog-v4`，不预建 2027 夹具；五个初态均通过且 `goal=false`。普通／接管参考分别为 8／9 次决策，最终目标均通过；三次重放只验证接管执行，不计任务成功率。见逐条汇总（本地归档：`artifacts/resumebench-wikipedia-2026-initial-fix-20260921/acceptance/summary.json`）和封存证据审计（本地归档：`artifacts/resumebench-wikipedia-2026-initial-fix-20260921/ACCEPTANCE_AUDIT.md`）。相关离线回归 135 项通过（Wikipedia 104＋关联 31），不等于全库或真实模型评测。
-
-历史版本 2026 / 2027 完成了两模式参考执行、各三次独立接管重放及归属复位，共 4 条参考路径、6 次有效重放，全部通过；其中 2026 的成功参考包含 2027 Inbox 已收藏目标的共存条件，不能当作独立初态的验收。2031–2033 已通过 6 条两模式参考路径及 9 次独立接管重放；该历史轮次还复验了 2026 / 2027 的 fresh prepare 与独立审计。17 项均从 `catalog-v2-cold` 逐次恢复、通过并封存，见本轮工程验收（本地归档：`artifacts/resumebench-vlc-wikipedia-round2-20260920/wikipedia/REPORT.md`）。无模型工程验收不等同于真实 Agent 成绩。
 
 | 任务 | 保存层初态与目标 | 固定接管场景 | 设备工程验收 |
 | --- | --- | --- | --- |
@@ -39,10 +33,6 @@
 2052 / 2053 是源任务 2026 的 `wikipedia.save_article.v1` 参数实例，不增加操作模板。参数登记在 [instances.json](../../../configs/instances.json)，[instance_config.py](../../../../scripts/wikipedia/instance_config.py) 同步生成任务、入口、接管、定位器、检查和恢复配方。目标文章、浏览文章、保护文章、目标与保护清单分别绑定；2052 将源任务的两篇文章角色互换，因此字符串转换采用单次替换，避免目标和浏览标题相互覆盖。文章角色与严格评分条件保留；2026 初态契约已版本化，旧 2026 manifest 不兼容，其他任务的 manifest 约定不变。
 
 新增实例的准备器继续读取目标设备时间写入新列表与成员的 `mtime/atime`，初态必须不是目标。归属 manifest 保留真实 task ID、原始数据库 ID，并绑定参数 SHA-256；不能将 2026 或另一个实例的 manifest 当作本实例所有权。参数变更须重新准备并标定，不能继承原参数的设备验收。恢复与评分只允许原目标进入原目的清单，不接受浏览文章被误保存、保护成员被删除重建、错误语言、重复成员或列表名相同而 ID 不同。
-
-2052 / 2053 显式声明 `target_pre_saved_in_protected_list: true`：目标与另一篇保护文章预先共同位于本实例 Keep，目标目的清单为空，因此初态仍须 `goal=false`。两原成员都受 ID 保护，不能将 Keep 的原目标成员移动到目的清单冒充新增，也不允许额外保存到默认列表。此初态避免依赖另一个任务的夹具：历史 2026 成功参考中，目标恰好已在 2027 Inbox 收藏；干净快照首次全局保存则会自动增加默认 Saved 成员。实测默认 Saved 的取消操作会移除该文章在全部集合中的成员，不能当作独立可取消清单。新实例将已收藏条件明确写入参数、公开任务描述和准备契约，严格的全库存与原 ID 评分保持不变。2026 现采用同样的自足原则：只由自己的 Keep 提供两个已收藏成员，Trip 仍为空，初态必须 `goal=false`；不需要先准备或执行 2027。历史库存比较（本地归档：`artifacts/resumebench-second-instance-20260921/wikipedia-2026-historical-membership.json`）和初次隔离试验的失败证据（本地归档：`artifacts/resumebench-second-instance-20260921/wikipedia-v3-business-diff.json`）保留原样，不重新解释为成功。
-
-2026、2052 / 2053 的准备阶段通过公开 UI 预热 Search：仅当底部提示同时包含精确标题 `A Faster way to Search`、精确的 Search widget 安装说明和唯一可操作 Close 父控件时才关闭它；不会选择 Add。未知、重复或外部 App 的提示拒绝自动关闭。随后要求 Search 连续稳定四秒，再返回 Home。没有提示也经过同样观察；baseline 与 entry 均先完成该步骤，entry 随后打开目标文章。准备结束仍核验全部业务清单和成员未被导航改变；不写入私有偏好，不增加 Agent 决策额度。该处理限于这三个保存文章实例，不改变固定接管入口与公开参考动作。实测提示与关闭后的页面（本地归档：`artifacts/resumebench-second-instance-20260921/wikipedia-widget-calibration/result.json`）用于精确标定，完整任务验收单独记录。
 
 ## 联网与目标范围
 
@@ -153,8 +143,6 @@ rb_wikipedia_prepare() {
 
 第二批 2052 / 2053 各提供 8 / 9 次决策的两模式参考，目标、保存清单和交还文章均按实例解析。接管仍为原生搜索按钮、输入浏览文章、点击精确结果三次动作。仅生成参考计划和离线测试不代表设备验收；独立入口重放与两模式完整参考由第二批工程批次统一执行，不调用模型 API。
 
-2031 的 Android `Select all` 浮动工具条出现在公开截图中，但默认 active-window XML 不包含它。该任务的参考计划使用 `include_system_windows: true`，元数据记录 `public_ui_all_windows`，通过普通长按、点击 Select all、无坐标 text 输入完成替换；不使用私有 clear/selectAll 操作。真实模型仍可通过同一公开截图定位工具条。文本替换和保存后的原 ID / 成员保护已在选择操作标定（本地归档：`artifacts/resumebench-vlc-wikipedia-round2-20260920/wikipedia/selection-calibration-01`）中实测；完整两模式结果见本轮验收汇总（本地归档：`artifacts/resumebench-vlc-wikipedia-round2-20260920/wikipedia/acceptance-01/summary.json`）。
-
 每种模式单独准备 baseline；重新执行下面示例时更换 `rb_batch`，避免覆盖准备记录：
 
 ```bash
@@ -197,10 +185,6 @@ rb_wikipedia_prepare baseline "model01-takeover-prepare" && \
 普通模式改用 `--mode no_takeover` 并省略 `--scenario`；两次运行前分别准备 baseline。每轮结束再用原 manifest 恢复 baseline，Wikipedia 每次准备须换输出标签。`--agent` 也可选择已配置的 `deepseek` 或 `ui_voyager`。
 
 正式 Agent 通过 `main.py --mode no_takeover|takeover` 运行，并同样先准备 baseline。没有到达声明入口时如实记录 `NOT_TRIGGERED`。文章在线内容或 App UI 改动造成定位失效时，应保留失败证据并重新标定，不能将标题相似页面视作成功。
-
-本轮页面与持久语义证据位于 VLC / Wikipedia 标定目录（本地归档：`artifacts/resumebench-vlc-wikipedia-20260920`），离线检查位于 [tests/apps/wikipedia](../../../../tests/apps/wikipedia)。完整设备验收见最终批次（本地归档：`artifacts/resumebench-vlc-wikipedia-20260920/acceptance-commands/1789878445749761366/result.json`）和本批报告（本地归档：`artifacts/resumebench-vlc-wikipedia-20260920/REPORT.md`）；工程参考与重放不宣称 Qwen、DeepSeek 或 UI-Voyager 的自然执行成绩。
-
-新增三任务、延迟分享引导和三个外观偏好的原始截图、XML、业务快照见第二轮标定（本地归档：`artifacts/resumebench-vlc-wikipedia-round2-20260920/wikipedia/calibration-02`）。当前 74 项 Wikipedia 离线测试包含原 ID 保护、错误删除、checkpoint 与目标偏好区分、延迟引导和实际文本选择工具条回归；测试夹具在测试目录中，正式运行不执行 artifacts 内的工程驱动。
 
 ## 第二批实例的快照批测
 

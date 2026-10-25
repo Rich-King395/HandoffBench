@@ -186,8 +186,9 @@ def file_rule(task_id, *, goal=False, checkpoint=False, ui_check=None):
         if not (task_id == 2019 and goal and role == "arrow"):
             media[path]["sha256"] = metadata["sha256"]
         if task_id in FAVORITE_TASK_IDS | RENAME_TASK_IDS | TRASH_TASK_IDS | (RESTORE_TASK_IDS - {2018}):
+            selected = FAVORITE_SPECS.get(task_id, {}).get('replay_favorites', ['target_a'])
             media[path]["favorite"] = int(task_id in FAVORITE_TASK_IDS and (
-                (goal and role in ("target_a", "target_b")) or (checkpoint and role == "target_a")))
+                (goal and role in ("target_a", "target_b")) or (checkpoint and role in selected)))
     rule = {"source": SOURCE, "package": PACKAGE, "root": f"/sdcard/ResumeBench/{task_id}",
             "expectation": "media_set", "directories": deepcopy(DIRECTORIES[task_id]), "media": media}
     if goal:
@@ -197,6 +198,11 @@ def file_rule(task_id, *, goal=False, checkpoint=False, ui_check=None):
             rule["preserve_media_from"] = {spec["destination_path"]: spec["source_path"]}
     if ui_check is not None:
         rule["ui_check"] = ui_check
+    if goal:
+        from resumebench.core.instances import get_instance
+        record = get_instance(task_id)
+        if record and record['parameters'].get('takeover_variant') == 'additional_favorite':
+            rule['user_favorite'] = record['parameters']['protected_path']
     return rule
 
 

@@ -49,6 +49,23 @@ class OnlinePromotionTests(unittest.TestCase):
     def receipt(self):
         return json.loads((self.root / "online-v2.promotion/result.json").read_text())
 
+    def test_full_v6_reuses_v5_payloads_with_only_declared_runtime_clock_change(self):
+        self.source = baseline_file(self.root, profile="full_suite_v5")
+        self.original = baseline.load_baseline(self.source)
+        self.backend.identity.return_value = self.original["identity"]
+        self.backend.restore.return_value.update(baseline_id=self.original["baseline_id"])
+        self.payloads.return_value = self.original["snapshot_files"]
+        before = self.source.read_bytes()
+        value = self.promote(profile="full_suite_v6", baseline_id="full-v6")
+        self.assertEqual(value, baseline.load_baseline(self.output, task_ids=[2007,2033]))
+        self.assertEqual(value["allowed_task_ids"], self.original["allowed_task_ids"])
+        for key in ("snapshot_name", "snapshot_files", "identity", "app_versions", "environment"):
+            self.assertEqual(value[key], self.original[key])
+        self.assertEqual(self.source.read_bytes(), before)
+        self.assertFalse(self.receipt()["snapshot_saved"])
+        self.assertEqual(self.receipt()["new_task_ids"], [])
+        self.backend.restore.assert_called_once()
+
     def test_reuses_verified_snapshot_preserves_source_and_marks_scope_honestly(self):
         before = self.source.read_bytes()
         value = self.promote()
@@ -157,6 +174,98 @@ class OnlinePromotionTests(unittest.TestCase):
                 self.promote(**kwargs)
         self.backend.restore.assert_not_called()
         self.assertFalse((self.root / "online-v2.promotion").exists())
+
+    def test_full_suite_v1_to_v2_reuses_snapshot_with_new_component_admission(self):
+        directory=self.root/"source-full";directory.mkdir()
+        self.source=baseline_file(directory,profile="full_suite_v1")
+        self.original=baseline.load_baseline(self.source)
+        self.backend.identity.return_value=self.original["identity"]
+        self.backend.restore.return_value["baseline_id"]=self.original["baseline_id"]
+        self.payloads.return_value=self.original["snapshot_files"]
+        before=self.source.read_bytes()
+        value=self.promote(profile="full_suite_v2",baseline_id="full-v2",output=self.root/"full-v2.json")
+        self.assertEqual(set(value["allowed_task_ids"])-set(self.original["allowed_task_ids"]),{2201,2202})
+        for key in ("snapshot_name","snapshot_files","identity","app_versions","environment"):
+            self.assertEqual(value[key],self.original[key])
+        self.assertEqual(self.source.read_bytes(),before)
+        self.backend.restore.assert_called_once()
+        self.backend.console.assert_not_called()
+        self.assertEqual(value["verification"],baseline.profile_contract("full_suite_v2")["verification"])
+
+    def test_full_suite_v1_or_v2_to_v3_reuses_only_verified_unchanged_payload(self):
+        for source in ("full_suite_v1", "full_suite_v2"):
+            with self.subTest(source=source):
+                directory=self.root/source;directory.mkdir()
+                self.source=baseline_file(directory,device="emulator-5996" if source=="full_suite_v2" else "emulator-5998",profile=source)
+                self.original=baseline.load_baseline(self.source)
+                self.backend.identity.return_value=self.original["identity"]
+                self.backend.restore.return_value["baseline_id"]=self.original["baseline_id"]
+                self.backend.restore.return_value["device_serial"]=self.original["device_serial"]
+                self.payloads.return_value=self.original["snapshot_files"]
+                value=self.promote(profile="full_suite_v3",baseline_id=source+"-v3",output=self.root/(source+"-v3.json"))
+                self.assertEqual(set(value["allowed_task_ids"])-set(self.original["allowed_task_ids"]),
+                                 set(range(2201 if source=="full_suite_v1" else 2203,2210)))
+                self.assertEqual(value["snapshot_files"],self.original["snapshot_files"])
+                contract=baseline.profile_contract("full_suite_v3")
+                contract["verification"]["components"]["catalog_v15"]["verification"]["maps"]["distance_units"]="kilometers"
+                with patch.object(promotion,"profile_contract",return_value=contract):
+                    with self.assertRaisesRegex(baseline.BaselineError,"public snapshot state"):
+                        self.promote(profile="full_suite_v3",baseline_id="bad-v3",output=self.root/(source+"-bad.json"))
+
+    def test_full_suite_v3_to_v4_changes_only_browser_component_admission(self):
+        directory=self.root/'source-full-v3';directory.mkdir()
+        self.source=baseline_file(directory,profile='full_suite_v3');self.original=baseline.load_baseline(self.source)
+        self.backend.identity.return_value=self.original['identity']
+        self.backend.restore.return_value['baseline_id']=self.original['baseline_id']
+        self.payloads.return_value=self.original['snapshot_files']
+        before=self.source.read_bytes()
+        value=self.promote(profile='full_suite_v4',baseline_id='full-v4',output=self.root/'full-v4.json')
+        self.assertEqual(set(value['allowed_task_ids'])-set(self.original['allowed_task_ids']),set(range(2210,2217)))
+        self.assertEqual(value['snapshot_files'],self.original['snapshot_files']);self.assertEqual(self.source.read_bytes(),before)
+        contract=baseline.profile_contract('full_suite_v4')
+        contract['verification']['components']['browser_podcast_v5']['verification']['scope']='changed'
+        self.backend.restore.reset_mock()
+        with patch.object(promotion,'profile_contract',return_value=contract):
+            with self.assertRaisesRegex(baseline.BaselineError,'public snapshot state'):
+                self.promote(profile='full_suite_v4',baseline_id='bad-v4',output=self.root/'bad-v4.json')
+        self.backend.restore.assert_not_called()
+
+    def test_full_suite_promotion_cannot_hide_changed_business_contract(self):
+        directory=self.root/"source-full";directory.mkdir()
+        self.source=baseline_file(directory,profile="full_suite_v1")
+        self.original=baseline.load_baseline(self.source)
+        contract=baseline.profile_contract("full_suite_v2")
+        contract["verification"]["components"]["catalog_v14"]["verification"]["maps"]["distance_units"]="kilometers"
+        with patch.object(promotion,"profile_contract",return_value=contract):
+            with self.assertRaisesRegex(baseline.BaselineError,"public snapshot state"):
+                self.promote(profile="full_suite_v2",baseline_id="full-v2",output=self.root/"full-v2.json")
+        self.backend.restore.assert_not_called()
+
+    def test_breezy_full_v4_to_v5_promotes_without_resaving_or_mutating_old_contract(self):
+        (self.root/'source-full-v4').mkdir()
+        self.source = baseline_file(self.root/'source-full-v4', profile='full_suite_v4')
+        self.original = baseline.load_baseline(self.source)
+        self.backend.identity.return_value = self.original['identity']
+        self.backend.restore.return_value['baseline_id'] = self.original['baseline_id']
+        self.payloads.return_value = self.original['snapshot_files']
+        before = self.source.read_bytes()
+        value = self.promote(profile='full_suite_v5', baseline_id='full-v5', output=self.root/'full-v5.json')
+        self.assertEqual(self.source.read_bytes(), before)
+        self.assertEqual(set(value['allowed_task_ids'])-set(self.original['allowed_task_ids']), set(range(2217,2224)))
+        self.assertEqual(value['snapshot_files'], self.original['snapshot_files'])
+        self.backend.restore.assert_called_once()
+        self.backend.console.assert_not_called()
+
+    def test_breezy_promotion_rejects_business_contract_change_before_restore(self):
+        (self.root/'source-full-v4').mkdir()
+        self.source = baseline_file(self.root/'source-full-v4', profile='full_suite_v4')
+        self.original = baseline.load_baseline(self.source)
+        changed = baseline.profile_contract('full_suite_v5')
+        changed['verification']['components']['habit_weather_v8']['verification']['network']['wifi_on']='0'
+        with patch.object(promotion,'profile_contract',return_value=changed):
+            with self.assertRaisesRegex(baseline.BaselineError,'public snapshot state'):
+                self.promote(profile='full_suite_v5',baseline_id='full-v5',output=self.root/'full-v5.json')
+        self.backend.restore.assert_not_called()
 
     def test_v2_to_v3_reuses_payloads_and_keeps_old_allowlist_immutable(self):
         directory = self.root / "source-v2"

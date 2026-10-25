@@ -153,7 +153,7 @@ def _observation(image):
         {"type": "text", "text": "</observation>"}]}
 
 
-def build_messages(current_image, goal, history=None):
+def build_messages(current_image, goal, history=None, *, response_format_extension=""):
     """Native conversation with all own text and at most three images.
 
     Tool results are added only when a subsequent decision is requested after
@@ -167,7 +167,9 @@ def build_messages(current_image, goal, history=None):
     history = [] if history is None else history
     if not isinstance(history, list):
         raise ValueError("Holo history must be a list")
-    messages = [{"role": "system", "content": system_prompt()}, {"role": "user", "content": goal}]
+    if not isinstance(response_format_extension, str):
+        raise TypeError("response_format_extension must be text")
+    messages = [{"role": "system", "content": system_prompt() + response_format_extension}, {"role": "user", "content": goal}]
     for index, item in enumerate(history):
         if (not isinstance(item, dict) or set(item) != {"assistant", "image"}
                 or not isinstance(item["assistant"], dict)
@@ -210,9 +212,10 @@ def sanitize_evidence(value, configuration):
     return value
 
 
-def request_action(image_path, goal, *, configuration, history=None, current_image=None):
+def request_action(image_path, goal, *, configuration, history=None, current_image=None,
+                   response_format_extension=""):
     current_image = current_image or encode_screenshot(image_path)
-    messages = build_messages(current_image, goal, history)
+    messages = build_messages(current_image, goal, history, response_format_extension=response_format_extension)
     schema = tools_schema()
     OpenAI = _openai_class()
     try:

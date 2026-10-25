@@ -1,6 +1,7 @@
 """Externally prepare the calibrated Maps distance-unit fixture.
 
-This explicit fixture tool may select Miles; the private evaluator cannot.
+This fixture tool may select Miles, or an instance's declared unit; the private
+evaluator cannot.
 Only the four recorded Maps pages are supported. Unknown pages, overlays and
 failed actions stop, without app-data reset or a coordinate fallback.
 """
@@ -28,8 +29,10 @@ MILES={'by':'xpath','value':'//*[@package="'+PACKAGE+'" and @resource-id="androi
 class PreparationError(ValueError): pass
 
 class MapsUnitsPreparer:
-    def __init__(self,device,directory,report,*,timeout=180):
+    def __init__(self,device,directory,report,*,timeout=180,instance=None):
         self.device=device;self.directory=Path(directory);self.report=report
+        from scripts.maps.units_instance_config import contract
+        self.instance=contract(instance) if instance is not None else None
         self.deadline=time.monotonic()+timeout;self.count=0
         report.update(actions=[],captures=[],checks=[])
 
@@ -97,6 +100,8 @@ class MapsUnitsPreparer:
         return value
 
     def run(self,desired,*,reset_distance_units=False):
+        if self.instance is not None:
+            return self.run_instance(desired,reset_distance_units=reset_distance_units)
         if desired not in {'baseline','entry','clean'}:raise PreparationError('Unknown preparation state')
         self.action({'op':'activate_app','package':PACKAGE});state=self.wait()
         initial=self.evidence('initial_preferences');self.report['original_units']=initial['distance_units']
@@ -117,7 +122,39 @@ class MapsUnitsPreparer:
         self.report.update(final_state=desired,final_check='maps_2011_'+('entry' if desired=='entry' else 'home'),
                            final_units='miles',final_page=expected)
 
-def main(argv=None):
+    def run_instance(self,desired,*,reset_distance_units=False):
+        from scripts.maps.units_instance_config import unit_selector
+        if desired not in {'baseline','entry','clean'}:raise PreparationError('Unknown preparation state')
+        spec=self.instance;tid=spec['task_id']
+        self.action({'op':'activate_app','package':PACKAGE});state=self.wait()
+        initial=self.evidence('initial_preferences');self.report['original_units']=initial['distance_units']
+        guard_initial(tid,initial)
+        expected_units=spec['goal_units'] if desired=='entry' else spec['initial_units']
+        if initial['distance_units']!=expected_units:
+            if not reset_distance_units:
+                raise PreparationError('Resetting the test preference requires --reset-distance-units')
+            state=self.units(self.capture('before_reset'))
+            self.action({'op':'click','target':unit_selector(expected_units)});state=self.wait('settings')
+        if desired=='entry':
+            if self.classify(state)['page']=='units':
+                self.action({'op':'back'});state=self.wait('settings')
+            elif self.classify(state)['page']!='settings':
+                state=self.units(state)
+                self.action({'op':'back'});state=self.wait('settings')
+        else:
+            state=self.home(state)
+        final=self.evidence('final_preferences')
+        expected_page='settings' if desired=='entry' else 'home'
+        observed=self.classify(self.capture('final'))
+        if final['distance_units']!=expected_units or observed['page']!=expected_page:
+            raise PreparationError('Final independent unit/page verification failed')
+        self.report.update(final_state=desired,final_check=f'maps_{tid}_'+('entry' if desired=='entry' else 'home'),
+                           final_units=expected_units,final_page=expected_page)
+
+def main(argv=None,*,instance=None):
+    from scripts.maps.units_instance_config import contract
+    spec=contract(instance) if instance is not None else None
+    task_id=spec['task_id'] if spec else 2011
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--state',choices=('baseline','entry','clean'),default='baseline')
     parser.add_argument('--reset-distance-units',action='store_true')
@@ -128,19 +165,19 @@ def main(argv=None):
     parser.add_argument('--output-dir',type=Path,default=ROOT/'artifacts/maps-2011-preparation')
     args=parser.parse_args(argv);args.output_dir.mkdir(parents=True,exist_ok=True)
     out=Path(tempfile.mkdtemp(prefix='preparation-',dir=args.output_dir.resolve()))
-    report={'scope':'external_maps_2011_preparation','task_id':2011,'model_calls':0,'passed':False,
+    report={'scope':f'external_maps_{task_id}_preparation','task_id':task_id,'model_calls':0,'passed':False,
             'requested_state':args.state,'reset_distance_units_authorized':args.reset_distance_units,
             'started_at':datetime.now(timezone.utc).isoformat()};device=None
     def event(value):
         with (out/'events.jsonl').open('a') as f:f.write(json.dumps(value,ensure_ascii=False)+'\n')
     try:
         from resumebench.devices.appium import AppiumDevice
-        items=json.loads(args.tasks_config.read_text())['tasks'];task=next((t for t in items if t['id']==2011),None)
-        if task is None:task={'id':2011,'app':PACKAGE,'environment':ENVIRONMENT}
+        items=json.loads(args.tasks_config.read_text())['tasks'];task=next((t for t in items if t['id']==task_id),None)
+        if task is None:task={'id':task_id,'app':PACKAGE,'environment':ENVIRONMENT}
         elif task['app']!=PACKAGE or task['environment']!=ENVIRONMENT:
             raise PreparationError('Registered task differs from the calibrated Maps environment')
         device=AppiumDevice(args.device,adb_path=args.adb,appium_url=args.appium_url,event_callback=event)
-        helper=MapsUnitsPreparer(device,out,report)
+        helper=MapsUnitsPreparer(device,out,report,instance=instance)
         report['environment']=device.preflight(task,deadline=helper.deadline)
         helper.run(args.state,reset_distance_units=args.reset_distance_units);report['passed']=True
     except Exception as exc:report['error']={'type':type(exc).__name__,'message':str(exc)}

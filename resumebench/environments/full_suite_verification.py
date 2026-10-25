@@ -6,14 +6,14 @@ verifiers, never repaired.
 """
 from __future__ import annotations
 
-from copy import copy
+from copy import copy, deepcopy
 from pathlib import Path
 import re
 import time
 import xml.etree.ElementTree as ET
 
 from resumebench.environments.baseline import (
-    CATALOG_PROFILES, FULL_SUITE_COMPONENT_PROFILES, FULL_SUITE_PROFILES,
+    CATALOG_PROFILES, FULL_SUITE_PROFILES, full_suite_components,
     READING_TRANSLATION_PROFILES, profile_contract,
 )
 
@@ -22,12 +22,17 @@ def component_view(controller, component=None):
     """Share transport and operation evidence without changing manifest identity."""
     if controller.profile not in FULL_SUITE_PROFILES:
         raise ValueError("Full-suite verification requires a full-suite controller")
+    selected = component is None
     component = component or controller.task_context["component"]
-    if component not in FULL_SUITE_COMPONENT_PROFILES:
+    if component not in full_suite_components(controller.profile):
         raise ValueError("Unknown full-suite component")
     view = copy(controller)
     view.profile = component
     view.profile_contract = controller.profile_contract["verification"]["components"][component]
+    online_clock = controller.profile_contract["verification"].get("online_catalog_clock", {})
+    if selected and controller.task_context["task_id"] in online_clock.get("task_ids", []):
+        view.profile_contract = deepcopy(view.profile_contract)
+        view.profile_contract["verification"]["time_policy"] = deepcopy(online_clock["time_policy"])
     return view
 
 
@@ -305,7 +310,7 @@ def verify_full_suite_baseline(controller, output):
     report = {"passed": False, "scope": "full_suite_public_baseline", "model_calls": 0,
               "profile": controller.profile, "task_context": controller.task_context, "components": {}}
     try:
-        for component in FULL_SUITE_COMPONENT_PROFILES:
+        for component in full_suite_components(controller.profile):
             entry = report["components"][component] = {}
             entry["normalization"] = normalize_component(controller, component)
             if component in READING_TRANSLATION_PROFILES:

@@ -72,10 +72,6 @@ prepare 通过 GUI 将 App dark mode 明确设为 Light，再返回 London 首�
 
 ## 工程验收范围与状态
 
-acceptance-v3（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/acceptance-v3/summary.json`）已完整20/20通过：8条两模式公开参考＋每场景3次独立接管重放共12条；0模型调用，真实模型未测。4项完成后的单次目标 App 重启持久性检查（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/cold-persistence-v1/summary.json`）均通过，完整验收独立审计（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/final-audit-acceptance-v3.json`）与冷启动独立审计（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/COLD_PERSISTENCE_AUDIT.json`）通过。新基线的三次独立full恢复（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/baseline-restores-v2/summary.json`）已3/3通过。各类证据分开报告，不从旧任务或早期失败批次拼接成绩。
-
-v1在2112新城市刷新期间未能打开编辑页，修复为准备阶段的有界公开就绪核验；v2已删除准确Paris，但London参数行仅整数主键`_id`变化引发误判。v1／v2均保留FAILED状态及原始证据，277份最终运行来源见v3源码冻结（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/source-freeze-v3.json`）。参数投影修复证据（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/parameter-projection-proof/README.md`）解释固定版本的重插入语义和反例检查；诊断重算不是新的设备成绩。必要离线回归已通过，包括Loop47项、Breezy66项及全局接线回归，不把重复测试数量累加为新的设备验收。
-
 | Task | 普通／接管参考预算（含done） | 验收关注点 |
 | --- | --- | --- |
 | 2110 | 8／6 | 精确单选、归档后保留原对象与完整历史，公开 Unarchive 复核 |
@@ -84,5 +80,3 @@ v1在2112新城市刷新期间未能打开编辑页，修复为准备阶段的�
 | 2113 | 6／11 | 明确 Light→Dark→Light→Dark、非目标偏好与城市保持 |
 
 表中是本批已验收的维护参考轨迹长度，不是自然模型步数或模型成绩。必要离线反例覆盖错对象、同名替换、归档当删除、保护记录损坏、取消未提交、错误城市、主题仍System／Light、其他偏好改变和证据读取失败。只读证据错误不冒充对象不存在。
-
-本地实现：[Loop准备与合同](../../../scripts/loop/README.md)、[Breezy准备与合同](../../../scripts/breezy/README.md)。标定与验收资料保存在本轮 artifacts（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924`）；正式运行不导入其中的一次性脚本。最后能力与统计见[CAPABILITIES](../../../CAPABILITIES.md)，注册、设备工程验收与真实模型成绩始终分别报告。

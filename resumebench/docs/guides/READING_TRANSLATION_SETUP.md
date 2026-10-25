@@ -2,7 +2,6 @@
 
 > 历史安装阶段记录：以下规模和限制描述对应任务注册前。当前2098–2101已注册并通过20/20设备工程验收，最新配置、独立离线基线和命令见[实施指南](READING_TRANSLATION_SEEDS.md)。
 
-
 核对日期：2026-09-23。两款 App 已安装在 **emulator-5558 / ResumeBench_Online_API31 / Android 12（API31）**，均未登录帐号。ReadEra 本地阅读与收藏通过；Google Translate 原生 x86_64 版的离线文字翻译和本地短语收藏通过，**在线翻译仍返回 HTTP 400，尚未解决**。
 
 **后续方向已确定：** Translate只围绕离线功能扩展；ReadEra和Translate各两个种子候选及用户接管见[首批任务计划](READING_TRANSLATION_TASK_PLAN.md)。在线问题保留为安装阶段限制，不作为这批离线任务的前置修复目标。
@@ -68,6 +67,4 @@ Translate 最初下载到 ARM64 包，界面可启动、语言包能下载，但
   -n com.google.android.apps.translate/com.google.android.apps.translate.TranslateActivity
 ```
 
-后续进入任务扩展时，沿用声明式控件流程、任务专属接管、共享 20 次决策预算；另行补齐 prepare、初态／成功判据、恢复配方及工程验收。这两款 App 暂无可传入 `--tasks` 的正式任务 ID。
-
-原始安装包核验、截图/XML、原创文件生成器、动作日志、失败尝试及快照恢复记录见本轮报告（本地归档：`artifacts/resumebench-readera-translate-setup-20260923/REPORT.md`）。这些 artifact 是准备证据，不是正式任务运行依赖。
+后续进入任务扩展时，沿用声明式控件流程、任务专属接管、共享 30 次决策预算；另行补齐 prepare、初态／成功判据、恢复配方及工程验收。这两款 App 暂无可传入 `--tasks` 的正式任务 ID。

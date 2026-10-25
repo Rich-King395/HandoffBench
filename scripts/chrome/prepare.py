@@ -371,6 +371,12 @@ class ChromePreparer:
             self.click('close_menu_id')
 
     def run(self, state, *, manifest_path, seed_owned_bookmarks=False):
+        if self.spec.get('takeover_variant'):
+            from scripts.chrome.takeover_prepare import run
+            return run(self, state, manifest_path=manifest_path, seed_owned_bookmarks=seed_owned_bookmarks)
+        return self._run_original(state, manifest_path=manifest_path, seed_owned_bookmarks=seed_owned_bookmarks)
+
+    def _run_original(self, state, *, manifest_path, seed_owned_bookmarks=False):
         if self.spec.get('extension'):
             from scripts.chrome.extension_prepare import run
             return run(self, state, manifest_path=manifest_path, seed_owned_bookmarks=seed_owned_bookmarks)

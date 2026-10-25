@@ -106,7 +106,7 @@ class GUIOwlProtocolTests(unittest.TestCase):
                 map_mobile_use_action(call("open", text=name), (1080, 2400))
 
     def test_unsupported_tools_and_wrong_parameters_fail_explicitly(self):
-        for action in (call("key", text="power"), call("answer", text="Done"), call("interact", text="Help"),
+        for action in (call("key", text="not_an_android_key"), call("interact", text="Help"),
                        call("drag", coordinate=[1, 2], coordinate2=[3, 4]),
                        {"name": "mobile_drag", "arguments": {"coordinate": [1, 2], "coordinate2": [3, 4]}},
                        call("click", coordinate=[1, 2], text="extra"), call("wait"),
@@ -115,6 +115,17 @@ class GUIOwlProtocolTests(unittest.TestCase):
                        call("type", text="literal %s")):
             with self.subTest(action=action), self.assertRaises(ValueError):
                 map_mobile_use_action(action, (1080, 2400))
+
+    def test_native_keys_preserve_android_meaning_without_shell_or_macros(self):
+        for value, key in (("clear", "CLEAR"), ("KEYCODE_DEL", "DEL"), ("67", "DEL"),
+                           ("volume_up", "VOLUME_UP"), ("power", "POWER"),
+                           ("camera", "CAMERA"), ("KEYCODE_0", "KEYCODE_0")):
+            with self.subTest(value=value):
+                self.assertEqual(map_mobile_use_action(call("key", text=value), (1080, 2400)),
+                                 {"action": "keyevent", "coords": [], "key": key})
+        for value in ("clear;id", "--longpress DEL", "CTRL+A", "67 67", "289", "-1", True, ""):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                map_mobile_use_action(call("key", text=value), (1080, 2400))
 
     def test_pinned_prompt_provenance_is_exact_and_contains_no_local_drag(self):
         prompt = api.system_prompt()
@@ -303,7 +314,7 @@ assert GUIOwlAgent().descriptor["configuration_validated"] is False
         self.assertIs(agent._configuration, configuration)
 
     def test_unsupported_calls_are_logged_without_extra_request(self):
-        for kind in ("interact", "answer", "key"):
+        for kind in ("interact", "key"):
             with self.subTest(kind=kind):
                 self.reply(completion(kind, text="Unsupported"))
                 count = self.client.chat.completions.create.call_count

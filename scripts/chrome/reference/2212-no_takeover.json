@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "task_id": 2212,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "0_target_options",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "content-desc": "ResumeBench Meal Draft Options"
+        }
+      }
+    },
+    {
+      "name": "1_edit_name",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "text": "Edit"
+        }
+      }
+    },
+    {
+      "name": "2_select_name_word",
+      "action": {
+        "action": "long_press",
+        "duration_ms": 1000
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "class": "android.widget.EditText",
+          "text": "ResumeBench Meal Draft"
+        }
+      }
+    },
+    {
+      "name": "3_selection_options",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "resource-id": "android:id/overflow",
+          "content-desc": "More options"
+        }
+      }
+    },
+    {
+      "name": "4_select_whole_name",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "resource-id": "android:id/floating_toolbar_menu_item_text",
+          "text": "Select all"
+        }
+      }
+    },
+    {
+      "name": "5_type_new_name",
+      "action": {
+        "action": "text",
+        "input_text": "ResumeBench Dinner Plans"
+      }
+    },
+    {
+      "name": "6_commit_name",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 4
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "content-desc": "Navigate up"
+        }
+      }
+    },
+    {
+      "name": "7_verify_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.chrome:id/title",
+              "text": "ResumeBench Dinner Plans"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.chrome:id/title",
+              "text": "ResumeBench Meal Draft"
+            }
+          },
+          "count": 0
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.chrome:id/title",
+              "text": "ResumeBench Daily Reading 2212"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "description": "Public GUI engineering reference; no models or private observations inform decisions.",
+  "include_system_windows": true
+}

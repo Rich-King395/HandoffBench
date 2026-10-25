@@ -1,7 +1,5 @@
 # 六个已有 App 的十二个参数实例
 
-2026-09-22：2070–2081 已正式注册，设备工程验收单批60/60通过，真实 GUI Agent 未测试。本批复用六个已有操作模板，每个 App 增加两个简单实例及相应接管场景。当前全库为 **12 个 App、42 个模板、82 个实例、86 个场景**，其中参数声明共40条。工程进度见本轮报告（本地归档：`artifacts/resumebench-local-instances-20260922/REPORT.md`）及运行汇总（本地归档：`artifacts/resumebench-local-instances-20260922/acceptance-v1/summary.json`）；注册、公共快照准入和任务工程通过分别记录。
-
 ## 目标、接管与恢复要求
 
 | ID | App／源模板 | 原任务目标 | 固定入口与用户接管 | Agent 恢复要求 |
@@ -21,7 +19,7 @@
 
 Calendar的完整事件名均带 `ResumeBench` 前缀；日期在每次准备前从目标设备读取并冻结，时区为Asia/Shanghai，保持已标定的10:00／14:00布局。文件任务仅管理 `/sdcard/ResumeBench/<本task ID>/`，目标和保护文件的原始字节由本实例声明约束。Contacts使用独立合成姓名、20255501xx号码与example.com邮箱，原始联系人身份每trial重新读取并绑定；不根据显示名认领另一实例的对象。
 
-本批覆盖完全完成、浏览切换、补充其他信息及进展回退。用户目标保持原样；不要求每个实例具备所有接管类型。接管期间Agent没有观察、决策或控制权；接管结束后获取新公开观察，保留自己的旧动作历史，不注入用户操作过程。普通与接管模式均最多20次总决策，包含 `done`，接管后不增加额度。
+本批覆盖完全完成、浏览切换、补充其他信息及进展回退。用户目标保持原样；不要求每个实例具备所有接管类型。接管期间Agent没有观察、决策或控制权；接管结束后获取新公开观察，保留自己的旧动作历史，不注入用户操作过程。普通与接管模式均最多30次总决策，包含 `done`，接管后不增加额度。
 
 ## 配置与代码复用
 
@@ -56,15 +54,6 @@ Calendar的完整事件名均带 `ResumeBench` 前缀；日期在每次准备前
   --validate-only
 ```
 
-设备空闲时，移除 `--validate-only` 开始真实模型实验，也可将agent换为deepseek或ui_voyager。模型结果默认写入根 `results/`，本轮工程证据写入 `artifacts/resumebench-local-instances-20260922/`。不得在同一设备上并发准备、模型运行或验收。
-
 选择catalog-v5的全部66例时使用 `--tasks 157 {2001..2053} {2070..2081}`；在线16例必须另选online-v3／5558。当前82例完整两模式为82普通＋86接管＝168trial，`--scenario-policy first`为164trial；任一子集基线都不能接受代表整个注册库的 `--all`。
 
 ## 验证状态
-
-- 正式配置已发布：12个新实例、12个新场景、24份公开UI参考，不增加模板数。
-- 独立静态审阅（本地归档：`artifacts/resumebench-local-instances-20260922/independent-contract-review.json`）通过：核对所有目标、保护对象、固定入口、流程、真实ID、公开动作与共享20步预算；旧28条参数记录不变。
-- 离线覆盖汇总（本地归档：`artifacts/resumebench-local-instances-20260922/offline-summary.json`）：667个不同测试ID覆盖通过，分组为245＋230＋102＋11＋31＋48；不将修复后的重复执行相加。早期旧测试桩有1次错误，修正后相关11项通过，原错误及修订日志保留。离线回归不计为设备或模型成绩。
-- 设备工程验收：每例2条完整两模式参考＋3次独立接管重放，共24参考＋36重放，acceptance-v1单批60/60通过（本地归档：`artifacts/resumebench-local-instances-20260922/acceptance-v1/summary.json`），进程退出码0，零设备失败、零重试。成绩来自本轮独立实例运行，不继承源模板。
-- 最终独立审计（本地归档：`artifacts/resumebench-local-instances-20260922/audit-acceptance-v1-final.json`）通过：220个冻结源码文件核验、60条已封存trial、60个独立恢复代次、60次任务前快照加载、0次末尾reset，未运行条目为0。
-- 真实GUI Agent未测试，本轮工程运行不调用商业模型，不产生模型成功率。

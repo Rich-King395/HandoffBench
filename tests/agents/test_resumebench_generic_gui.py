@@ -92,7 +92,7 @@ for cls in (QwenAgent, DeepSeekAgent, OpenAIAgent, ClaudeAgent):
                        "allowed_actions", "history_limit", "history_scope", "history_format", "image_overlay")
         descriptors = [cls().descriptor for cls in AGENTS]
         expected = {key: descriptors[0][key] for key in shared_keys}
-        for cls, descriptor, version in zip(AGENTS, descriptors, (6, 4, 3, 3)):
+        for cls, descriptor, version in zip(AGENTS, descriptors, (6, 4, 4, 4)):
             with self.subTest(agent=cls.name):
                 self.assertEqual({key: descriptor[key] for key in shared_keys}, expected)
                 self.assertEqual(descriptor["adapter_version"], version)

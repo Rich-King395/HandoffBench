@@ -84,6 +84,9 @@ def transform(value, record):
 
 
 def build(documents, records):
+    if records and records[0]['source_task_id'] == 2011:
+        from scripts.maps.units_instance_config import build as build_units
+        return build_units(documents, records)
     result = {'tasks': [], 'scenarios': {'entries': {}, 'scenarios': []},
               'flows': {}, 'locators': {}, 'checks': {}, 'recipes': []}
     for record in records:

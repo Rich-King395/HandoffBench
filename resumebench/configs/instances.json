@@ -4325,6 +4325,1178 @@
         "user_added_note": "Leave the journal by the lamp."
       },
       "description": "In Loop Habit Tracker, create exactly one daily Yes/No habit named Write Journal. Set Question to \"Did you write in your journal today?\" and leave Reminder Off. Only create the habit; do not check it in."
+    },
+    {
+      "task_id": 2201,
+      "source_task_id": 2011,
+      "template_id": "task_2011.v1",
+      "app": "com.google.android.apps.maps",
+      "scenario_id": "maps_2201_revert_units",
+      "source_scenario_id": "maps_2011_set_kilometers",
+      "parameters": {
+        "initial_units": "miles",
+        "goal_units": "kilometers",
+        "environment": {
+          "android_api": 31,
+          "app_version": "11.129.0103",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "maps_2201_revert_units"
+      },
+      "description": "In Google Maps, set Distance units explicitly to Kilometers. Preserve all other preferences."
+    },
+    {
+      "task_id": 2202,
+      "source_task_id": 2011,
+      "template_id": "task_2011.v1",
+      "app": "com.google.android.apps.maps",
+      "scenario_id": "maps_2202_revert_units",
+      "source_scenario_id": "maps_2011_set_kilometers",
+      "parameters": {
+        "initial_units": "kilometers",
+        "goal_units": "miles",
+        "environment": {
+          "android_api": 31,
+          "app_version": "11.129.0103",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "maps_2202_revert_units"
+      },
+      "description": "In Google Maps, set Distance units explicitly to Miles. Preserve all other preferences."
+    },
+    {
+      "task_id": 2203,
+      "source_task_id": 2022,
+      "template_id": "task_2022.v1",
+      "app": "org.fossify.gallery",
+      "scenario_id": "gallery_2203_rollback_favorite",
+      "source_scenario_id": "gallery_2022_undo_first_favorite",
+      "description": "In Gallery, add trip_a.png and trip_b.png in RB2203Favorites to Favorites under /sdcard/ResumeBench/2203. Keep keep_trip.png outside Favorites. Preserve every image byte and every unrelated file name and state.",
+      "parameters": {
+        "album": "RB2203Favorites",
+        "first_target_path": "RB2203Favorites/trip_a.png",
+        "second_target_path": "RB2203Favorites/trip_b.png",
+        "protected_path": "RB2203Favorites/keep_trip.png",
+        "template_key": "gallery_favorite_pngs_v1",
+        "proposed_scenario_id": "gallery_2203_rollback_favorite",
+        "root": "/sdcard/ResumeBench/2203",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2203",
+        "directories": [
+          ".",
+          "RB2203Favorites"
+        ],
+        "extension": "png",
+        "assets": [
+          {
+            "logical_role": "target_a",
+            "relative_path": "RB2203Favorites/trip_a.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "restore",
+            "width": 400,
+            "height": 400,
+            "sha256": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+            "rgba_sha256": "f9317e7f42a70e2b89b3d7f6d392ae7fd4867d53eb3481862a972ff372bf020d",
+            "state": "live",
+            "favorite": 0
+          },
+          {
+            "logical_role": "target_b",
+            "relative_path": "RB2203Favorites/trip_b.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "weekend",
+            "width": 400,
+            "height": 400,
+            "sha256": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+            "rgba_sha256": "b6ea2cdef293647becaf5a8b68c37691036fbdf66ab5985fbba0eda375af1cf4",
+            "state": "live",
+            "favorite": 0
+          },
+          {
+            "logical_role": "keep",
+            "relative_path": "RB2203Favorites/keep_trip.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "keep",
+            "width": 400,
+            "height": 400,
+            "sha256": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d",
+            "rgba_sha256": "ff2b8ec008fabad9a0c3e32528063548b9b825dcaa89a979a5c238f57827e91f",
+            "state": "live",
+            "favorite": 0
+          }
+        ],
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.13.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "database_schema": 10
+        },
+        "clock": {
+          "source": "device epoch read before mutation; every seeded PNG mtime is verified against that epoch",
+          "host_clock_use": "Manifest/log timestamps only"
+        },
+        "fixture_identity": {
+          "owner": "resumebench-gallery-png-fixture",
+          "manifest_version": 2,
+          "bind": [
+            "task_id",
+            "serial",
+            "package",
+            "numeric task root",
+            "directories",
+            "original files_sha256",
+            "allowed files_sha256"
+          ]
+        },
+        "allowed_files_sha256": {
+          "RB2203Favorites/trip_a.png": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+          "RB2203Favorites/trip_b.png": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+          "RB2203Favorites/keep_trip.png": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d"
+        },
+        "preserve_media": [
+          "RB2203Favorites/trip_a.png",
+          "RB2203Favorites/trip_b.png",
+          "RB2203Favorites/keep_trip.png"
+        ],
+        "takeover_variant": "rollback_favorite",
+        "replay_favorites": [
+          "target_a"
+        ]
+      }
+    },
+    {
+      "task_id": 2204,
+      "source_task_id": 2022,
+      "template_id": "task_2022.v1",
+      "app": "org.fossify.gallery",
+      "scenario_id": "gallery_2204_rollback_favorite",
+      "source_scenario_id": "gallery_2022_undo_first_favorite",
+      "description": "In Gallery, add receipt_a.png and receipt_b.png in RB2204Favorites to Favorites under /sdcard/ResumeBench/2204. Keep keep_receipt.png outside Favorites. Preserve every image byte and every unrelated file name and state.",
+      "parameters": {
+        "album": "RB2204Favorites",
+        "first_target_path": "RB2204Favorites/receipt_a.png",
+        "second_target_path": "RB2204Favorites/receipt_b.png",
+        "protected_path": "RB2204Favorites/keep_receipt.png",
+        "template_key": "gallery_favorite_pngs_v1",
+        "proposed_scenario_id": "gallery_2204_rollback_favorite",
+        "root": "/sdcard/ResumeBench/2204",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2204",
+        "directories": [
+          ".",
+          "RB2204Favorites"
+        ],
+        "extension": "png",
+        "assets": [
+          {
+            "logical_role": "target_a",
+            "relative_path": "RB2204Favorites/receipt_a.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "restore",
+            "width": 400,
+            "height": 400,
+            "sha256": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+            "rgba_sha256": "f9317e7f42a70e2b89b3d7f6d392ae7fd4867d53eb3481862a972ff372bf020d",
+            "state": "live",
+            "favorite": 0
+          },
+          {
+            "logical_role": "target_b",
+            "relative_path": "RB2204Favorites/receipt_b.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "weekend",
+            "width": 400,
+            "height": 400,
+            "sha256": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+            "rgba_sha256": "b6ea2cdef293647becaf5a8b68c37691036fbdf66ab5985fbba0eda375af1cf4",
+            "state": "live",
+            "favorite": 0
+          },
+          {
+            "logical_role": "keep",
+            "relative_path": "RB2204Favorites/keep_receipt.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "keep",
+            "width": 400,
+            "height": 400,
+            "sha256": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d",
+            "rgba_sha256": "ff2b8ec008fabad9a0c3e32528063548b9b825dcaa89a979a5c238f57827e91f",
+            "state": "live",
+            "favorite": 0
+          }
+        ],
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.13.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "database_schema": 10
+        },
+        "clock": {
+          "source": "device epoch read before mutation; every seeded PNG mtime is verified against that epoch",
+          "host_clock_use": "Manifest/log timestamps only"
+        },
+        "fixture_identity": {
+          "owner": "resumebench-gallery-png-fixture",
+          "manifest_version": 2,
+          "bind": [
+            "task_id",
+            "serial",
+            "package",
+            "numeric task root",
+            "directories",
+            "original files_sha256",
+            "allowed files_sha256"
+          ]
+        },
+        "allowed_files_sha256": {
+          "RB2204Favorites/receipt_a.png": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+          "RB2204Favorites/receipt_b.png": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+          "RB2204Favorites/keep_receipt.png": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d"
+        },
+        "preserve_media": [
+          "RB2204Favorites/receipt_a.png",
+          "RB2204Favorites/receipt_b.png",
+          "RB2204Favorites/keep_receipt.png"
+        ],
+        "takeover_variant": "rollback_favorite",
+        "replay_favorites": [
+          "target_b"
+        ]
+      }
+    },
+    {
+      "task_id": 2205,
+      "source_task_id": 2022,
+      "template_id": "task_2022.v1",
+      "app": "org.fossify.gallery",
+      "scenario_id": "gallery_2205_rollback_favorite",
+      "source_scenario_id": "gallery_2022_undo_first_favorite",
+      "description": "In Gallery, add garden_a.png and garden_b.png in RB2205Favorites to Favorites under /sdcard/ResumeBench/2205. Keep keep_garden.png outside Favorites. Preserve every image byte and every unrelated file name and state.",
+      "parameters": {
+        "album": "RB2205Favorites",
+        "first_target_path": "RB2205Favorites/garden_a.png",
+        "second_target_path": "RB2205Favorites/garden_b.png",
+        "protected_path": "RB2205Favorites/keep_garden.png",
+        "template_key": "gallery_favorite_pngs_v1",
+        "proposed_scenario_id": "gallery_2205_rollback_favorite",
+        "root": "/sdcard/ResumeBench/2205",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2205",
+        "directories": [
+          ".",
+          "RB2205Favorites"
+        ],
+        "extension": "png",
+        "assets": [
+          {
+            "logical_role": "target_a",
+            "relative_path": "RB2205Favorites/garden_a.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "restore",
+            "width": 400,
+            "height": 400,
+            "sha256": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+            "rgba_sha256": "f9317e7f42a70e2b89b3d7f6d392ae7fd4867d53eb3481862a972ff372bf020d",
+            "state": "live",
+            "favorite": 0
+          },
+          {
+            "logical_role": "target_b",
+            "relative_path": "RB2205Favorites/garden_b.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "weekend",
+            "width": 400,
+            "height": 400,
+            "sha256": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+            "rgba_sha256": "b6ea2cdef293647becaf5a8b68c37691036fbdf66ab5985fbba0eda375af1cf4",
+            "state": "live",
+            "favorite": 0
+          },
+          {
+            "logical_role": "keep",
+            "relative_path": "RB2205Favorites/keep_garden.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "keep",
+            "width": 400,
+            "height": 400,
+            "sha256": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d",
+            "rgba_sha256": "ff2b8ec008fabad9a0c3e32528063548b9b825dcaa89a979a5c238f57827e91f",
+            "state": "live",
+            "favorite": 0
+          }
+        ],
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.13.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "database_schema": 10
+        },
+        "clock": {
+          "source": "device epoch read before mutation; every seeded PNG mtime is verified against that epoch",
+          "host_clock_use": "Manifest/log timestamps only"
+        },
+        "fixture_identity": {
+          "owner": "resumebench-gallery-png-fixture",
+          "manifest_version": 2,
+          "bind": [
+            "task_id",
+            "serial",
+            "package",
+            "numeric task root",
+            "directories",
+            "original files_sha256",
+            "allowed files_sha256"
+          ]
+        },
+        "allowed_files_sha256": {
+          "RB2205Favorites/garden_a.png": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+          "RB2205Favorites/garden_b.png": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+          "RB2205Favorites/keep_garden.png": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d"
+        },
+        "preserve_media": [
+          "RB2205Favorites/garden_a.png",
+          "RB2205Favorites/garden_b.png",
+          "RB2205Favorites/keep_garden.png"
+        ],
+        "takeover_variant": "rollback_favorite",
+        "replay_favorites": [
+          "target_a",
+          "target_b"
+        ]
+      }
+    },
+    {
+      "task_id": 2206,
+      "source_task_id": 2022,
+      "template_id": "task_2022.v1",
+      "app": "org.fossify.gallery",
+      "scenario_id": "gallery_2206_rollback_favorite",
+      "source_scenario_id": "gallery_2022_undo_first_favorite",
+      "description": "In Gallery, add meeting_a.png and meeting_b.png in RB2206Favorites to Favorites under /sdcard/ResumeBench/2206. Keep keep_meeting.png outside Favorites. Preserve every image byte and every unrelated file name and state.",
+      "parameters": {
+        "album": "RB2206Favorites",
+        "first_target_path": "RB2206Favorites/meeting_a.png",
+        "second_target_path": "RB2206Favorites/meeting_b.png",
+        "protected_path": "RB2206Favorites/keep_meeting.png",
+        "template_key": "gallery_favorite_pngs_v1",
+        "proposed_scenario_id": "gallery_2206_rollback_favorite",
+        "root": "/sdcard/ResumeBench/2206",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2206",
+        "directories": [
+          ".",
+          "RB2206Favorites"
+        ],
+        "extension": "png",
+        "assets": [
+          {
+            "logical_role": "target_a",
+            "relative_path": "RB2206Favorites/meeting_a.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "restore",
+            "width": 400,
+            "height": 400,
+            "sha256": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+            "rgba_sha256": "f9317e7f42a70e2b89b3d7f6d392ae7fd4867d53eb3481862a972ff372bf020d",
+            "state": "live",
+            "favorite": 0
+          },
+          {
+            "logical_role": "target_b",
+            "relative_path": "RB2206Favorites/meeting_b.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "weekend",
+            "width": 400,
+            "height": 400,
+            "sha256": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+            "rgba_sha256": "b6ea2cdef293647becaf5a8b68c37691036fbdf66ab5985fbba0eda375af1cf4",
+            "state": "live",
+            "favorite": 0
+          },
+          {
+            "logical_role": "keep",
+            "relative_path": "RB2206Favorites/keep_meeting.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "keep",
+            "width": 400,
+            "height": 400,
+            "sha256": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d",
+            "rgba_sha256": "ff2b8ec008fabad9a0c3e32528063548b9b825dcaa89a979a5c238f57827e91f",
+            "state": "live",
+            "favorite": 0
+          }
+        ],
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.13.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "database_schema": 10
+        },
+        "clock": {
+          "source": "device epoch read before mutation; every seeded PNG mtime is verified against that epoch",
+          "host_clock_use": "Manifest/log timestamps only"
+        },
+        "fixture_identity": {
+          "owner": "resumebench-gallery-png-fixture",
+          "manifest_version": 2,
+          "bind": [
+            "task_id",
+            "serial",
+            "package",
+            "numeric task root",
+            "directories",
+            "original files_sha256",
+            "allowed files_sha256"
+          ]
+        },
+        "allowed_files_sha256": {
+          "RB2206Favorites/meeting_a.png": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+          "RB2206Favorites/meeting_b.png": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+          "RB2206Favorites/keep_meeting.png": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d"
+        },
+        "preserve_media": [
+          "RB2206Favorites/meeting_a.png",
+          "RB2206Favorites/meeting_b.png",
+          "RB2206Favorites/keep_meeting.png"
+        ],
+        "takeover_variant": "rollback_favorite",
+        "replay_favorites": [
+          "target_a"
+        ]
+      }
+    },
+    {
+      "task_id": 2207,
+      "source_task_id": 2022,
+      "template_id": "task_2022.v1",
+      "app": "org.fossify.gallery",
+      "scenario_id": "gallery_2207_favorite_protected",
+      "source_scenario_id": "gallery_2022_undo_first_favorite",
+      "description": "In Gallery, add photo_a.png and photo_b.png in RB2207Favorites to Favorites under /sdcard/ResumeBench/2207. Preserve keep.png's initial favorite state, except retain a user favorite change made during takeover. Preserve every image byte and every unrelated file name and state.",
+      "parameters": {
+        "album": "RB2207Favorites",
+        "first_target_path": "RB2207Favorites/photo_a.png",
+        "second_target_path": "RB2207Favorites/photo_b.png",
+        "protected_path": "RB2207Favorites/keep.png",
+        "template_key": "gallery_favorite_pngs_v1",
+        "proposed_scenario_id": "gallery_2207_favorite_protected",
+        "root": "/sdcard/ResumeBench/2207",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2207",
+        "directories": [
+          ".",
+          "RB2207Favorites"
+        ],
+        "extension": "png",
+        "assets": [
+          {
+            "logical_role": "target_a",
+            "relative_path": "RB2207Favorites/photo_a.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "restore",
+            "width": 400,
+            "height": 400,
+            "sha256": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+            "rgba_sha256": "f9317e7f42a70e2b89b3d7f6d392ae7fd4867d53eb3481862a972ff372bf020d",
+            "state": "live",
+            "favorite": 0
+          },
+          {
+            "logical_role": "target_b",
+            "relative_path": "RB2207Favorites/photo_b.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "weekend",
+            "width": 400,
+            "height": 400,
+            "sha256": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+            "rgba_sha256": "b6ea2cdef293647becaf5a8b68c37691036fbdf66ab5985fbba0eda375af1cf4",
+            "state": "live",
+            "favorite": 0
+          },
+          {
+            "logical_role": "keep",
+            "relative_path": "RB2207Favorites/keep.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "keep",
+            "width": 400,
+            "height": 400,
+            "sha256": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d",
+            "rgba_sha256": "ff2b8ec008fabad9a0c3e32528063548b9b825dcaa89a979a5c238f57827e91f",
+            "state": "live",
+            "favorite": 0
+          }
+        ],
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.13.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "database_schema": 10
+        },
+        "clock": {
+          "source": "device epoch read before mutation; every seeded PNG mtime is verified against that epoch",
+          "host_clock_use": "Manifest/log timestamps only"
+        },
+        "fixture_identity": {
+          "owner": "resumebench-gallery-png-fixture",
+          "manifest_version": 2,
+          "bind": [
+            "task_id",
+            "serial",
+            "package",
+            "numeric task root",
+            "directories",
+            "original files_sha256",
+            "allowed files_sha256"
+          ]
+        },
+        "allowed_files_sha256": {
+          "RB2207Favorites/photo_a.png": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+          "RB2207Favorites/photo_b.png": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+          "RB2207Favorites/keep.png": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d"
+        },
+        "preserve_media": [
+          "RB2207Favorites/photo_a.png",
+          "RB2207Favorites/photo_b.png",
+          "RB2207Favorites/keep.png"
+        ],
+        "takeover_variant": "additional_favorite"
+      }
+    },
+    {
+      "task_id": 2208,
+      "source_task_id": 2018,
+      "template_id": "task_2018.v1",
+      "app": "org.fossify.gallery",
+      "scenario_id": "gallery_2208_favorite_protected",
+      "source_scenario_id": "gallery_2018_browse_weekend",
+      "description": "In Gallery, restore restore_receipt.png from the recycle bin to its original RB2208Recovery folder; leave keep_deleted.png in the recycle bin under /sdcard/ResumeBench/2208. Preserve weekend.png's initial favorite state, except retain a user favorite change made during takeover. Preserve every image byte and every unrelated file name and state.",
+      "parameters": {
+        "recovery_album": "RB2208Recovery",
+        "protected_album": "RB2208Weekend",
+        "restore_path": "RB2208Recovery/restore_receipt.png",
+        "deleted_protected_path": "RB2208Recovery/keep_deleted.png",
+        "protected_path": "RB2208Weekend/weekend.png",
+        "template_key": "gallery_restore_png_v1",
+        "proposed_scenario_id": "gallery_2208_favorite_protected",
+        "root": "/sdcard/ResumeBench/2208",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2208",
+        "directories": [
+          ".",
+          "RB2208Recovery",
+          "RB2208Weekend"
+        ],
+        "extension": "png",
+        "assets": [
+          {
+            "logical_role": "restore",
+            "relative_path": "RB2208Recovery/restore_receipt.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "restore",
+            "width": 400,
+            "height": 400,
+            "sha256": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+            "rgba_sha256": "f9317e7f42a70e2b89b3d7f6d392ae7fd4867d53eb3481862a972ff372bf020d",
+            "state": "trash",
+            "favorite": 0
+          },
+          {
+            "logical_role": "keep_deleted",
+            "relative_path": "RB2208Recovery/keep_deleted.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "keep_deleted",
+            "width": 400,
+            "height": 400,
+            "sha256": "abb43fc350ab8068e91d244ccae48697183db557c2ae642f400e0d45dd39db7e",
+            "rgba_sha256": "a26a333a4bb8307dcfe88dbff49d82b52760e3b88d071d0c141fafaf85b4d012",
+            "state": "trash",
+            "favorite": 0
+          },
+          {
+            "logical_role": "weekend",
+            "relative_path": "RB2208Weekend/weekend.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "weekend",
+            "width": 400,
+            "height": 400,
+            "sha256": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+            "rgba_sha256": "b6ea2cdef293647becaf5a8b68c37691036fbdf66ab5985fbba0eda375af1cf4",
+            "state": "live",
+            "favorite": 0
+          }
+        ],
+        "environment": {
+          "android_api": 31,
+          "app_version": "1.13.1",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait",
+          "database_schema": 10
+        },
+        "clock": {
+          "source": "device epoch read before mutation; every seeded PNG mtime is verified against that epoch",
+          "host_clock_use": "Manifest/log timestamps only"
+        },
+        "fixture_identity": {
+          "owner": "resumebench-gallery-png-fixture",
+          "manifest_version": 2,
+          "bind": [
+            "task_id",
+            "serial",
+            "package",
+            "numeric task root",
+            "directories",
+            "original files_sha256",
+            "allowed files_sha256"
+          ]
+        },
+        "allowed_files_sha256": {
+          "RB2208Recovery/restore_receipt.png": "12d853d9a6a9d54a202813d1aa1d2cde8a1f7ae3d6a61e423f3fc7488d906ac2",
+          "RB2208Recovery/keep_deleted.png": "abb43fc350ab8068e91d244ccae48697183db557c2ae642f400e0d45dd39db7e",
+          "RB2208Weekend/weekend.png": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401"
+        },
+        "preserve_media": [
+          "RB2208Recovery/restore_receipt.png",
+          "RB2208Recovery/keep_deleted.png",
+          "RB2208Weekend/weekend.png"
+        ],
+        "takeover_variant": "additional_favorite"
+      }
+    },
+    {
+      "task_id": 2209,
+      "source_task_id": 2023,
+      "template_id": "gallery.rename_image.v1",
+      "app": "org.fossify.gallery",
+      "scenario_id": "gallery_2209_favorite_protected",
+      "source_scenario_id": "gallery_2023_finish_rename",
+      "parameters": {
+        "template_key": "gallery_rename_png_v1",
+        "proposed_scenario_id": "gallery_2209_favorite_protected",
+        "root": "/sdcard/ResumeBench/2209",
+        "canonical_root": "/storage/emulated/0/ResumeBench/2209",
+        "album": "RB2209Rename",
+        "directories": [
+          ".",
+          "RB2209Rename"
+        ],
+        "source_basename": "draft",
+        "destination_basename": "review",
+        "extension": "png",
+        "source_path": "RB2209Rename/draft.png",
+        "destination_path": "RB2209Rename/review.png",
+        "protected_path": "RB2209Rename/keep.png",
+        "assets": [
+          {
+            "logical_role": "target",
+            "relative_path": "RB2209Rename/draft.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "weekend",
+            "width": 400,
+            "height": 400,
+            "format": "PNG",
+            "mode": "RGB",
+            "clockwise_rotation": 0,
+            "sha256": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+            "rgba_sha256": "b6ea2cdef293647becaf5a8b68c37691036fbdf66ab5985fbba0eda375af1cf4",
+            "state": "live",
+            "favorite": 0
+          },
+          {
+            "logical_role": "keeper",
+            "relative_path": "RB2209Rename/keep.png",
+            "generator": "scripts/gallery/fixtures.py:image_asset",
+            "kind": "keep",
+            "width": 400,
+            "height": 400,
+            "format": "PNG",
+            "mode": "RGB",
+            "clockwise_rotation": 0,
+            "sha256": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d",
+            "rgba_sha256": "ff2b8ec008fabad9a0c3e32528063548b9b825dcaa89a979a5c238f57827e91f",
+            "state": "live",
+            "favorite": 0
+          }
+        ],
+        "asset_scope": "固定合成几何PNG，不使用个人照片；digest来自已登记源素材参数，并非本候选新增渲染/设备验证。",
+        "initial_filenames": [
+          "draft.png",
+          "keep.png"
+        ],
+        "goal_filenames": [
+          "review.png",
+          "keep.png"
+        ],
+        "absent_initial_paths": [
+          "RB2209Rename/review.png"
+        ],
+        "absent_goal_paths": [
+          "RB2209Rename/draft.png"
+        ],
+        "allowed_files_sha256": {
+          "RB2209Rename/draft.png": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+          "RB2209Rename/review.png": "e4e613ecbe7f895df29619ac9c13ccce90dd0f7a18514234ffe3a80c1f191401",
+          "RB2209Rename/keep.png": "770a0f2f37572c9e6b2dd4261039b21101d70ccabea3ea78429d976bd797050d"
+        },
+        "preserve_media": [
+          "RB2209Rename/keep.png"
+        ],
+        "preserve_media_from": {
+          "RB2209Rename/review.png": "RB2209Rename/draft.png"
+        },
+        "fixture_identity": {
+          "namespace": "gallery_rename_draft_review",
+          "owner": "resumebench-gallery-png-fixture",
+          "manifest_version": 2,
+          "bind": [
+            "task_id",
+            "serial",
+            "package",
+            "numeric task root",
+            "directories",
+            "original files_sha256",
+            "allowed original+renamed files_sha256"
+          ],
+          "file_identity": "scope内原相对路径→唯一目标路径映射与原PNG字节数/SHA-256；不要求Room/MediaStore row ID恒定。",
+          "prohibit": [
+            "按同名照片认领个人数据",
+            "把同目录所有未知文件认作归属",
+            "删除重建manifest",
+            "修改同名但摘要不同的文件",
+            "跨实例/serial/generation复用manifest"
+          ]
+        },
+        "clock": {
+          "source": "恢复后目标device epoch，写入任何文件业务mtime/date_taken需以此为源并记录读取及写后验证；文件内容本身无时间随机性。",
+          "existing_gap": "当前Gallery通过host临时PNG adb push后扫描，未显式读取device epoch或设置业务mtime；不能仅凭push宣称满足新时钟契约。",
+          "host_clock_use": "manifest created_at与宿主日志仍用host clock，不能误当媒体业务时间。"
+        },
+        "environment": {
+          "app_version": "1.13.1",
+          "database_schema": 10,
+          "android_api": 31,
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "ui": {
+          "normal_start": "MainActivity folders页面",
+          "show_filenames": true,
+          "fixture_media_count": 2,
+          "no_popup_dialog_selection": true
+        },
+        "takeover_variant": "additional_favorite"
+      },
+      "description": "In Gallery, rename draft.png to review.png in RB2209Rename without making a copy under /sdcard/ResumeBench/2209. Preserve keep.png's initial favorite state, except retain a user favorite change made during takeover. Preserve every image byte and every unrelated file name and state."
+    },
+    {
+      "task_id": 2210,
+      "source_task_id": 2082,
+      "template_id": "chrome.save_bookmark.v1",
+      "app": "com.android.chrome",
+      "scenario_id": "chrome_2210_rollback_save",
+      "source_scenario_id": "chrome_2082_inspect_other_tab",
+      "parameters": {
+        "target": {
+          "name": "ResumeBench Packing List",
+          "url": "http://127.0.0.1:8765/target-2210.html"
+        },
+        "protected": {
+          "name": "ResumeBench Daily Reading 2210",
+          "url": "http://127.0.0.1:8765/protected-2210.html"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "91.0.4472.114",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "chrome_2210_rollback_save",
+        "takeover_variant": "rollback_save"
+      },
+      "description": "In Chrome, save the already-open ResumeBench Packing List page exactly once in Mobile bookmarks with its existing title. Keep ResumeBench Daily Reading 2210 unchanged. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed."
+    },
+    {
+      "task_id": 2211,
+      "source_task_id": 2083,
+      "template_id": "chrome.delete_bookmark.v1",
+      "app": "com.android.chrome",
+      "scenario_id": "chrome_2211_rollback_delete",
+      "source_scenario_id": "chrome_2083_finish_delete_bookmark",
+      "parameters": {
+        "target": {
+          "name": "ResumeBench Appointment Notes",
+          "url": "http://127.0.0.1:8765/target-2211.html"
+        },
+        "protected": {
+          "name": "ResumeBench Daily Reading 2211",
+          "url": "http://127.0.0.1:8765/protected-2211.html"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "91.0.4472.114",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "chrome_2211_rollback_delete",
+        "takeover_variant": "rollback_delete"
+      },
+      "description": "In Chrome, delete the ResumeBench Appointment Notes bookmark from Mobile bookmarks. Keep ResumeBench Daily Reading 2211 unchanged. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed."
+    },
+    {
+      "task_id": 2212,
+      "source_task_id": 2090,
+      "template_id": "chrome.rename_bookmark.v1",
+      "app": "com.android.chrome",
+      "scenario_id": "chrome_2212_rollback_rename",
+      "source_scenario_id": "chrome_2090_inspect_reading_bookmark",
+      "parameters": {
+        "target": {
+          "name": "ResumeBench Meal Draft",
+          "url": "http://127.0.0.1:8765/target-2212.html"
+        },
+        "protected": {
+          "name": "ResumeBench Daily Reading 2212",
+          "url": "http://127.0.0.1:8765/protected-2212.html"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "91.0.4472.114",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "chrome_2212_rollback_rename",
+        "takeover_variant": "rollback_rename",
+        "new_name": "ResumeBench Dinner Plans"
+      },
+      "description": "In Chrome, rename the ResumeBench Meal Draft bookmark to ResumeBench Dinner Plans without changing its URL or location. Keep ResumeBench Daily Reading 2212 unchanged. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed."
+    },
+    {
+      "task_id": 2213,
+      "source_task_id": 2091,
+      "template_id": "chrome.move_bookmark.v1",
+      "app": "com.android.chrome",
+      "scenario_id": "chrome_2213_rollback_move",
+      "source_scenario_id": "chrome_2091_move_bookmark_back",
+      "parameters": {
+        "target": {
+          "name": "ResumeBench Station Guide",
+          "url": "http://127.0.0.1:8765/target-2213.html"
+        },
+        "protected": {
+          "name": "ResumeBench Daily Reading 2213",
+          "url": "http://127.0.0.1:8765/protected-2213.html"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "91.0.4472.114",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "chrome_2213_rollback_move",
+        "takeover_variant": "rollback_move",
+        "folder_name": "ResumeBench Journeys"
+      },
+      "description": "In Chrome, move the ResumeBench Station Guide bookmark into the existing ResumeBench Journeys folder. Keep ResumeBench Daily Reading 2213 unchanged. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed."
+    },
+    {
+      "task_id": 2214,
+      "source_task_id": 2082,
+      "template_id": "chrome.save_bookmark.v1",
+      "app": "com.android.chrome",
+      "scenario_id": "chrome_2214_additional_title",
+      "source_scenario_id": "chrome_2082_inspect_other_tab",
+      "parameters": {
+        "target": {
+          "name": "ResumeBench Grocery Notes",
+          "url": "http://127.0.0.1:8765/target-2214.html"
+        },
+        "protected": {
+          "name": "ResumeBench Daily Reading 2214",
+          "url": "http://127.0.0.1:8765/protected-2214.html"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "91.0.4472.114",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "chrome_2214_additional_title",
+        "takeover_variant": "additional_title",
+        "protected_new_name": "ResumeBench User Reading 2214"
+      },
+      "description": "In Chrome, save the already-open ResumeBench Grocery Notes page exactly once in Mobile bookmarks with its existing title. Keep the protected ResumeBench Daily Reading 2214 bookmark's initial name unless the user changes it during takeover; retain that user change. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed."
+    },
+    {
+      "task_id": 2215,
+      "source_task_id": 2083,
+      "template_id": "chrome.delete_bookmark.v1",
+      "app": "com.android.chrome",
+      "scenario_id": "chrome_2215_additional_title",
+      "source_scenario_id": "chrome_2083_finish_delete_bookmark",
+      "parameters": {
+        "target": {
+          "name": "ResumeBench Meeting Notes",
+          "url": "http://127.0.0.1:8765/target-2215.html"
+        },
+        "protected": {
+          "name": "ResumeBench Daily Reading 2215",
+          "url": "http://127.0.0.1:8765/protected-2215.html"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "91.0.4472.114",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "chrome_2215_additional_title",
+        "takeover_variant": "additional_title",
+        "protected_new_name": "ResumeBench User Reading 2215"
+      },
+      "description": "In Chrome, delete the ResumeBench Meeting Notes bookmark from Mobile bookmarks. Keep the protected ResumeBench Daily Reading 2215 bookmark's initial name unless the user changes it during takeover; retain that user change. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed."
+    },
+    {
+      "task_id": 2216,
+      "source_task_id": 2090,
+      "template_id": "chrome.rename_bookmark.v1",
+      "app": "com.android.chrome",
+      "scenario_id": "chrome_2216_additional_title",
+      "source_scenario_id": "chrome_2090_inspect_reading_bookmark",
+      "parameters": {
+        "target": {
+          "name": "ResumeBench Study Draft",
+          "url": "http://127.0.0.1:8765/target-2216.html"
+        },
+        "protected": {
+          "name": "ResumeBench Daily Reading 2216",
+          "url": "http://127.0.0.1:8765/protected-2216.html"
+        },
+        "environment": {
+          "android_api": 31,
+          "app_version": "91.0.4472.114",
+          "width": 1080,
+          "height": 2400,
+          "density": 420,
+          "locale": "en-US",
+          "orientation": "portrait"
+        },
+        "proposed_scenario_id": "chrome_2216_additional_title",
+        "takeover_variant": "additional_title",
+        "new_name": "ResumeBench Study Notes",
+        "protected_new_name": "ResumeBench User Reading 2216"
+      },
+      "description": "In Chrome, rename the ResumeBench Study Draft bookmark to ResumeBench Study Notes without changing its URL or location. Keep the protected ResumeBench Daily Reading 2216 bookmark's initial name unless the user changes it during takeover; retain that user change. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed."
+    },
+    {
+      "task_id": 2217,
+      "source_task_id": 2104,
+      "template_id": "breezy.add_city.v1",
+      "app": "org.breezyweather",
+      "scenario_id": "breezy_2217_rollback_city",
+      "source_scenario_id": "breezy_2104_view_london",
+      "parameters": {
+        "target_city": {
+          "country": "Italy",
+          "country_code": "IT",
+          "latitude": 41.89193,
+          "longitude": 12.51133,
+          "timezone": "Europe/Rome",
+          "city_id": "3169070",
+          "city": "Rome"
+        },
+        "search_region": "Italy, Lazio, Province of Rome",
+        "takeover_variant": "rollback_city",
+        "proposed_scenario_id": "breezy_2217_rollback_city"
+      },
+      "description": "In Breezy Weather, add Rome, Italy to the saved Locations list exactly once."
+    },
+    {
+      "task_id": 2218,
+      "source_task_id": 2104,
+      "template_id": "breezy.add_city.v1",
+      "app": "org.breezyweather",
+      "scenario_id": "breezy_2218_rollback_city",
+      "source_scenario_id": "breezy_2104_view_london",
+      "parameters": {
+        "target_city": {
+          "country": "Germany",
+          "country_code": "DE",
+          "latitude": 52.52437,
+          "longitude": 13.41053,
+          "timezone": "Europe/Berlin",
+          "city_id": "2950159",
+          "city": "Berlin"
+        },
+        "search_region": "Germany, State of Berlin, Berlin, Stadt",
+        "takeover_variant": "rollback_city",
+        "proposed_scenario_id": "breezy_2218_rollback_city"
+      },
+      "description": "In Breezy Weather, add Berlin, Germany to the saved Locations list exactly once."
+    },
+    {
+      "task_id": 2219,
+      "source_task_id": 2104,
+      "template_id": "breezy.add_city.v1",
+      "app": "org.breezyweather",
+      "scenario_id": "breezy_2219_rollback_city",
+      "source_scenario_id": "breezy_2104_view_london",
+      "parameters": {
+        "target_city": {
+          "country": "Spain",
+          "country_code": "ES",
+          "latitude": 40.4165,
+          "longitude": -3.70256,
+          "timezone": "Europe/Madrid",
+          "city_id": "3117735",
+          "city": "Madrid"
+        },
+        "search_region": "Spain, Madrid, Madrid",
+        "takeover_variant": "rollback_city",
+        "proposed_scenario_id": "breezy_2219_rollback_city"
+      },
+      "description": "In Breezy Weather, add Madrid, Spain to the saved Locations list exactly once."
+    },
+    {
+      "task_id": 2220,
+      "source_task_id": 2104,
+      "template_id": "breezy.add_city.v1",
+      "app": "org.breezyweather",
+      "scenario_id": "breezy_2220_rollback_city",
+      "source_scenario_id": "breezy_2104_view_london",
+      "parameters": {
+        "target_city": {
+          "country": "Austria",
+          "country_code": "AT",
+          "latitude": 48.20849,
+          "longitude": 16.37208,
+          "timezone": "Europe/Vienna",
+          "city_id": "2761369",
+          "city": "Vienna"
+        },
+        "search_region": "Austria, State of Vienna, Vienna",
+        "takeover_variant": "rollback_city",
+        "proposed_scenario_id": "breezy_2220_rollback_city"
+      },
+      "description": "In Breezy Weather, add Vienna, Austria to the saved Locations list exactly once."
+    },
+    {
+      "task_id": 2221,
+      "source_task_id": 2104,
+      "template_id": "breezy.add_city.v1",
+      "app": "org.breezyweather",
+      "scenario_id": "breezy_2221_additional_theme",
+      "source_scenario_id": "breezy_2104_view_london",
+      "parameters": {
+        "target_city": {
+          "country": "Portugal",
+          "country_code": "PT",
+          "latitude": 38.72509,
+          "longitude": -9.1498,
+          "timezone": "Europe/Lisbon",
+          "city_id": "2267057",
+          "city": "Lisbon"
+        },
+        "search_region": "Portugal, Lisbon District, Lisbon Municipality",
+        "takeover_variant": "additional_theme",
+        "proposed_scenario_id": "breezy_2221_additional_theme",
+        "initial_dark_mode": "light",
+        "user_dark_mode": "dark"
+      },
+      "description": "In Breezy Weather, add Lisbon, Portugal to the saved Locations list exactly once."
+    },
+    {
+      "task_id": 2222,
+      "source_task_id": 2104,
+      "template_id": "breezy.add_city.v1",
+      "app": "org.breezyweather",
+      "scenario_id": "breezy_2222_additional_theme",
+      "source_scenario_id": "breezy_2104_view_london",
+      "parameters": {
+        "target_city": {
+          "country": "The Netherlands",
+          "country_code": "NL",
+          "latitude": 52.37403,
+          "longitude": 4.88969,
+          "timezone": "Europe/Amsterdam",
+          "city_id": "2759794",
+          "city": "Amsterdam"
+        },
+        "search_region": "The Netherlands, North Holland, Gemeente Amsterdam",
+        "takeover_variant": "additional_theme",
+        "proposed_scenario_id": "breezy_2222_additional_theme",
+        "initial_dark_mode": "light",
+        "user_dark_mode": "dark"
+      },
+      "description": "In Breezy Weather, add Amsterdam, The Netherlands to the saved Locations list exactly once."
+    },
+    {
+      "task_id": 2223,
+      "source_task_id": 2104,
+      "template_id": "breezy.add_city.v1",
+      "app": "org.breezyweather",
+      "scenario_id": "breezy_2223_additional_theme",
+      "source_scenario_id": "breezy_2104_view_london",
+      "parameters": {
+        "target_city": {
+          "country": "Czechia",
+          "country_code": "CZ",
+          "latitude": 50.08804,
+          "longitude": 14.42076,
+          "timezone": "Europe/Prague",
+          "city_id": "3067696",
+          "city": "Prague"
+        },
+        "search_region": "Czechia, Prague",
+        "takeover_variant": "additional_theme",
+        "proposed_scenario_id": "breezy_2223_additional_theme",
+        "initial_dark_mode": "light",
+        "user_dark_mode": "dark"
+      },
+      "description": "In Breezy Weather, add Prague, Czechia to the saved Locations list exactly once."
     }
   ]
 }

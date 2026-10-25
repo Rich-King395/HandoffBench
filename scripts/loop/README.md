@@ -39,8 +39,6 @@
   --modes no_takeover takeover --repetitions 1 --max-decisions 20
 ```
 
-该命令会调用所选模型，结果写入根目录 `results/`；每次自动恢复并准备，无末尾reset。一次执行本批四项时使用 `--tasks 2102 2103 2104 2105`。本次已完成的是0模型工程验收：单批20条（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/acceptance-v3/summary.json`）、独立工程审计（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/final-audit-acceptance-v3.json`）、4项冷启动独立审计（本地归档：`artifacts/resumebench-loop-breezy-implementation-20260923/COLD_PERSISTENCE_AUDIT.json`）。Loop普通参考各7步，接管参考分别5/11步；冷启动各一次，完整习惯与历史均保持。
-
 ## 私有证据和入口身份
 
 `resumebench/evaluation/apps/loop.py` 只读采集完整 `Habits` 与 `Repetitions` 的所有真实字段；两次一致才接受。全部 ID、UUID、频率、提醒、问题、描述、顺序、颜色与每条打卡 ID/时间/value/notes 均可核验；应用诊断/同步日志 `Events` 不属于业务评分投影。读失败、错 schema、截断、重复主键或持续变化返回 error，不能冒充目标不存在。
@@ -53,7 +51,7 @@
 
 `configuration.py` 导出 `fragment()` 和 `reference()`，正式运行读取 `resumebench/configs/` 中注册项。接管只调用 Appium 控件操作，不写数据库、不按固定像素点击。创建和编辑共享 EditHabitActivity，因此入口同时匹配 `Create habit`/`Edit habit` 标题、名称、Question、Every day、Off 和可用 SAVE，再结合私有持久证据。
 
-无模型参考路径在 `reference/`，只能依据公开 UI、通过普通 Agent 动作执行，不能使用私有取证。2103 参考启用标准 `include_system_windows`，以显示真实 Android 浮动选择菜单：长按名称 → Select all → 普通文本输入直接替换，输入时不再次点击坐标，避免丢失全选状态；保存前核对完整新名称与问题。两模式共享最多20次总决策，包含 done，接管后不补额度。用户完成创建的场景和草稿丢失场景需分组解释，不能用总成功率替代恢复能力。
+无模型参考路径在 `reference/`，只能依据公开 UI、通过普通 Agent 动作执行，不能使用私有取证。2103 参考启用标准 `include_system_windows`，以显示真实 Android 浮动选择菜单：长按名称 → Select all → 普通文本输入直接替换，输入时不再次点击坐标，避免丢失全选状态；保存前核对完整新名称与问题。两模式共享最多30次总决策，包含 done，接管后不补额度。用户完成创建的场景和草稿丢失场景需分组解释，不能用总成功率替代恢复能力。
 
 本地反例测试：
 
@@ -64,8 +62,6 @@
 测试覆盖未保存、重复或错目标、删后重建、完整历史变更、保护习惯损坏、读取失败、当前编辑身份绑定与准备器归属边界。维护模块不导入 artifacts；该目录仅保存设备标定/验收证据。
 
 ## 第二轮归档与删除：2110–2111
-
-2026-09-24 两项独立操作模板已注册，包含在本轮完整20/20工程验收（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/acceptance-v3/summary.json`）中；冷启动持久性检查4/4（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/cold-persistence-v1/summary.json`）及最终独立审计（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/final-audit-acceptance-v3.json`）、冷启动独立审计（本地归档：`artifacts/resumebench-loop-breezy-round2-20260924/COLD_PERSISTENCE_AUDIT.json`）通过，0模型调用、真实模型未测。本轮不沿用旧两项成绩，详见[第二轮指南](../../resumebench/docs/guides/LOOP_BREEZY_ROUND2_PLAN.md)。
 
 | 任务 | 公开目标 | 固定入口／接管／恢复 |
 | --- | --- | --- |
@@ -80,7 +76,7 @@
 
 2110 评分仅允许同一目标 `archived: 0→1`；其余全部 Habits/Repetitions 字段严格保持。2111 实测只删 id3 及其两条 Repetitions，幸存 id1/id2 含 position0/1 逐字段不变；判据保持这一严格边界。只归档、取消未提交、误删其他对象、残留孤立历史均不能通过。
 
-新配置由 `round2_config.py` 导出并合并进 `configuration.fragment()`；公开参考普通/接管分别为2110的8/6步、2111的5/7步（含done），无私有证据、无需多窗口、无模型调用。正式接管仍为 Appium 声明式流程，两个模式共享20次决策，接管不补额度。
+新配置由 `round2_config.py` 导出并合并进 `configuration.fragment()`；公开参考普通/接管分别为2110的8/6步、2111的5/7步（含done），无私有证据、无需多窗口、无模型调用。正式接管仍为 Appium 声明式流程，两个模式共享30次决策，接管不补额度。
 
 ## 参数实例：2118–2119
 
@@ -112,9 +108,6 @@
 - 数据字段为 `Habits.description`；不是打卡记录 `Repetitions.notes`。新变体 `additional_note` 严格绑定独立参数哈希。只有有效接管才激活 `loop_2161_user_note`；最终SQLite取证必须证明目标唯一、原要求满足、Notes准确保存以及所有旧对象和历史保持。接管前／无接管不要求未知用户文字。
 - 正式参数记录在 `resumebench/configs/instances.json`；`additional_note.py`只维护该变体的派生配置。离线测试使用 `tests/fixtures/recorded_inputs/loop/additional_note_instances.json` 的维护副本，并与本批公开XML及来源记录一起归档；正式运行不读取该测试副本。`reference/2161-{no_takeover,takeover}.json`是两条维护的公开动作参考，均7次决策；参考不填用户Notes。
 
-2161已在 `habit-weather-v5`（5558／4727）完成5/5无模型设备验收：普通／接管完整参考各一次，均7次决策（接管前3、恢复4），新增流程独立重放3/3 VALID，全部首次通过；模型调用0次。原始证据：`artifacts/resumebench-takeover-balance-batch2-20260925/loop-acceptance-v1/summary.json`。该manifest由v4完整恢复核验推广，只新增2161准入且复用不可变快照；不覆盖v4。终态封存留现场，无末尾reset。测试夹具保存本次公开入口和交还XML，不依赖历史artifacts运行。全批状态以根目录CAPABILITIES与接管均衡第二批指南为准。
-
-
 ## 第三批Notes参数实例：2170–2172
 
 2026-09-25：三例已正式注册，设备工程验收6/6首次通过；复用2161的 `additional_note` 行为及2102的 `loop.create_habit.v1` 操作模板。每例普通／接管完整无模型参考各一次，共6条；独立接管重放0次，真实GUI Agent调用0次。全批范围和状态见[第三批指南](../../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH3.md)。本批已建立新准入 `habit-weather-v6`（18例，5558／4727），旧v5的15例范围保留；公共晋级与本批三例任务验收均已通过。
@@ -129,8 +122,6 @@
 
 继续复用 `prepare.py`、`instance_config.py`、`additional_note.py`、原取证与授权机制；只新增正式参数和 `reference/<task_id>-<mode>.json` 中2170–2172对应的六份参考文件。三例已通过参考均为普通7／接管7次决策（接管前3＋恢复4）。这是无模型工程验收，不代表模型成绩。
 
-本批Loop证据：`artifacts/resumebench-takeover-balance-batch3-20260925/loop-reference-v1/summary.json`。全批24条有效参考的跨版本汇总保留本组6条成功证据；另一分区2165参考可见性修复后的定向续验不影响Loop已验证路径，也未重复执行这些成功参考。失败及source复用说明见第三批指南。
-
 ## 第五批Notes参数实例：2197–2200
 
 2026-09-25：四例已注册，复用2161及2170–2172的成熟 `additional_note` 路径和2102的 `loop.create_habit.v1` 模板。新 `habit-weather-v7` 在旧v6的18例基础上准入本组四例，共22例，公共环境晋级已通过；本组两模式完整参考设备工程验收8/8通过，4次接管均VALID且恢复成功，真实模型未测，见[第五批指南](../../resumebench/docs/guides/TAKEOVER_BALANCE_BATCH5.md)。旧v6准入范围及历史证据保持。
@@ -143,5 +134,3 @@
 | 2200／`loop_2200_add_note` | Write Journal | Did you write in your journal today? | Leave the journal by the lamp. |
 
 四例均创建唯一每日Yes/No习惯、Reminder Off，不打卡。固定入口为名称已填、Question和Notes为空且未保存的创建表单；用户仅补Notes并交还同一草稿，Agent填写原请求的Question并保存一次。Notes属于习惯字段 `Habits.description`，不是打卡记录 `Repetitions.notes`；保护全部原习惯、设置和完整打卡历史。仅有效接管激活对应Notes保留判据，普通模式不要求产生脚本中的用户文字。
-
-本组只新增参数记录及八份 `reference/<task_id>-<mode>.json`，沿用既有参数器、准备器、取证和参考生成逻辑。普通／接管参考均7次决策，含done；接管前3次、恢复4次，共享20次总预算。8条完整参考均已独立恢复、准备并完成设备工程验收，4次接管均VALID且恢复成功；独立接管重放0次，模型调用0次。原始证据：`artifacts/resumebench-takeover-balance-batch5-20260925/loop-reference-v1/summary.json`；全批28条参考聚合审计：`artifacts/resumebench-takeover-balance-batch5-20260925/acceptance-summary.json`。

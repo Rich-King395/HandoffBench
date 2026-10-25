@@ -69,8 +69,6 @@ the two ReadEra targets also passed post-completion App cold-start persistence.
 No GUI model was called. Exact evidence is in the [round-two plan](../../resumebench/docs/guides/READING_TRANSLATION_ROUND2_PLAN.md).
 Do not infer new-task acceptance from the original two-task results.
 
-ReadEra／Translate第二轮完成验收（2026-09-24）：2106–2109四个独立操作模板、四种子及四个任务专属接管正式完成设备工程验收。acceptance-v6：20/20（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/acceptance-v6/summary.json`）（8条两模式完整参考＋12次独立接管重放）、保护历史缺失补验2/2（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/missing-history-probe-v4/summary.json`）、冷启动补验4/4（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/cold-persistence-v2/summary.json`）及最终独立审计（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/FINAL_ACCEPTANCE_AUDIT.json`）均通过，缺失历史审计（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/MISSING_HISTORY_AUDIT.json`）与冷启动审计（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/COLD_PERSISTENCE_AUDIT.json`）通过，0模型调用、真实GUI Agent未测。318项主回归（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/offline-tests-release.json`）与77项旧检查器回归（本地归档：`artifacts/resumebench-readera-translate-round2-20260923/toast-readiness-regression.json`）通过。2108仅要求本次任务的真实剪贴板值正确；App重启后检查Saved／History及离线资源等保护状态，不要求剪贴板长期保留。两模式共享最多20次总决策；每trial开始前独立加载快照并prepare，结束封存留现场，无末尾reset。使用 `reading-translation-v2.json`，仍准入2098–2101及2106–2109；旧v1只准入原四例。该批完成时18 App／62模板／110实例／114场景，48条参数记录不变。
-
 ## 参数实例 2114、2115
 
 - **2114**：将既有 `ResumeBench Weekend Guide` EPUB 加入 Favorites，保护 `ResumeBench Reading Sample` PDF。复用 2098 的收藏操作模板；在 Books & documents 固定入口接管，用户短暂打开保护 PDF 后交还控制，Agent 返回书库完成目标收藏。PDF 稳态入口复用 2107 已标定的 `s9/s8` 控件，不能使用 EPUB 的 `t9/t8` 检查。
@@ -78,16 +76,11 @@ ReadEra／Translate第二轮完成验收（2026-09-24）：2106–2109四个独�
 
 两个实例只交换原有两份材料的目标与保护角色，无新增文件导入、文档身份更换或账号依赖。`instances.json` 是本轮实例记录的维护副本；运行时注册以 `resumebench/configs/instances.json` 为准。`instance_config.py` 提供 `build(base, records)`、`reference_plan_from_record(record, mode)` 和 `reference_plan(task_id, mode)`；`reference/` 保存两模式无模型工程参考计划。准备与私有证据保留真实任务编号并绑定参数摘要，各实例使用独立 manifest；两书字节、完整业务库存及非目标列表状态必须保持。
 
-新实例不会继承来源任务的设备验收或模型成绩；目前新两例已注册，设备工程验收单批20/20通过，0模型调用、真实模型未测。本轮独立报告（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/REPORT.md`）记录最终范围，根目录[CAPABILITIES.md](../../CAPABILITIES.md)同步维护。
-
-本批2114–2117设备工程验收（2026-09-24）：acceptance-v1单批20/20通过（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/acceptance-v1/summary.json`），8条两模式完整公开GUI参考＋12次独立接管重放，0模型调用，真实GUI Agent未测。279项源码冻结归档（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/acceptance-v1-source-archive/source-freeze.json`）保留，独立审计通过（本地归档：`artifacts/resumebench-reading-translation-instances-20260924/FINAL_ACCEPTANCE_AUDIT.json`）。本批未另跑App冷启动持久性补验，不沿用旧种子批的冷启动成绩。
-
-
 ## 参数实例 2130、2131
 
 - **2130**：复用 2106 取消收藏模板，目标为既有 `ResumeBench Weekend Guide` EPUB，保护 `ResumeBench Reading Sample` PDF。普通初态两书均已收藏；在 Agent 已取消目标收藏、Books & documents 显示目标 `Add to Favorites` 控件时接管，用户重新收藏目标后交还。Agent 必须重新检查并再次取消。完成的接管入口不属于合法普通初态。
 - **2131**：复用 2107 Have read 模板，目标为既有 `ResumeBench Reading Sample` PDF，保护 `ResumeBench Weekend Guide` EPUB。在 Books & documents 入口接管，用户打开保护 EPUB 浏览后交还，Agent 返回书库标记目标 Have read。阅读页稳定检查复用 2098 的 EPUB `t9/t8` 控件，交还检查仍绑定保护书的完整标题。
 
-两例沿用原文件、参数生成器、准备器、判据和参考路径，不复制操作模板。2130 的准备、初态、接管入口及终态方向均按来源操作绑定；2131 的 Have read 不会以 To Read 代替。独立 manifest 和私有证据保留实例 ID 及参数摘要。维护记录见 `instances.json`，正式注册以 `resumebench/configs/instances.json` 为准；四份新参考均在20次总决策内，参考文件本身不代表设备验证通过。
+两例沿用原文件、参数生成器、准备器、判据和参考路径，不复制操作模板。2130 的准备、初态、接管入口及终态方向均按来源操作绑定；2131 的 Have read 不会以 To Read 代替。独立 manifest 和私有证据保留实例 ID 及参数摘要。维护记录见 `instances.json`，正式注册以 `resumebench/configs/instances.json` 为准；四份新参考均在30次总决策内，参考文件本身不代表设备验证通过。
 
 本批使用 `reading-translation-v4`。截至本节更新，代码与参考已注册，设备工程验收待执行，0模型调用；按[轻量验收约定](../../resumebench/docs/guides/TASK_ACCEPTANCE.md)每实例普通／接管完整无模型参考各一次，不自动继承来源种子或2114／2115的设备结论。验收状态与证据维护在[本批指南](../../resumebench/docs/guides/READING_TRANSLATION_OPERATION_INSTANCES.md)。

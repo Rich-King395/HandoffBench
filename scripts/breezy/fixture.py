@@ -40,6 +40,9 @@ def validate_restored(snapshot, task_id):
 
 def manifest_for(snapshot, task_id, previous=None):
     identity = validate_restored(snapshot, task_id)
+    if contract(task_id).get('source_task_id') == 2104:
+        from scripts.breezy.city_prepare import city_manifest
+        return city_manifest(snapshot, task_id, identity, previous)
     if 'source_task_id' in contract(task_id):
         return instance_manifest(snapshot, task_id, identity, previous)
     if task_id in (2112, 2113):
@@ -67,6 +70,9 @@ def verify_prepared(before, after, task_id, *, checkpoint=False):
     validate_breezy_snapshot(after)
     if after['task_id'] != task_id:
         raise FixtureError('breezy_fixture_task_mismatch')
+    if contract(task_id).get('source_task_id') == 2104:
+        from scripts.breezy.city_prepare import verify_city_prepared
+        return verify_city_prepared(before, after, task_id, checkpoint=checkpoint)
     if 'source_task_id' in contract(task_id):
         if (not fixture_valid(after, task_id, checkpoint=checkpoint)
                 or instance_protected_inventory(before, omit_setting=True)

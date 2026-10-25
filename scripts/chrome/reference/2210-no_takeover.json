@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "task_id": 2210,
+  "mode": "no_takeover",
+  "description": "Public GUI engineering reference; no models or private observations inform decisions.",
+  "steps": [
+    {
+      "name": "0_open_target_tab",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "resource-id": "com.android.chrome:id/tab_title",
+          "content-desc": "ResumeBench Packing List, tab"
+        }
+      }
+    },
+    {
+      "name": "1_open_target_menu",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "resource-id": "com.android.chrome:id/menu_button"
+        }
+      }
+    },
+    {
+      "name": "2_save_target_bookmark",
+      "action": {
+        "action": "tap",
+        "wait_seconds": 4
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "content-desc": "Bookmark"
+        }
+      }
+    },
+    {
+      "name": "3_open_menu_to_verify",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "resource-id": "com.android.chrome:id/menu_button"
+        }
+      }
+    },
+    {
+      "name": "4_open_bookmark_inventory",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "package": "com.android.chrome",
+          "text": "Bookmarks"
+        }
+      }
+    },
+    {
+      "name": "5_verify_public_inventory_and_finish",
+      "action": {
+        "action": "done"
+      },
+      "guards": [
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.chrome:id/title",
+              "text": "ResumeBench Packing List"
+            }
+          },
+          "count": 1
+        },
+        {
+          "selector": {
+            "equals": {
+              "resource-id": "com.android.chrome:id/title",
+              "text": "ResumeBench Daily Reading 2210"
+            }
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

@@ -149,7 +149,7 @@ class GUIOwlMessageCompatibilityTests(unittest.TestCase):
 
     def test_adapter_version_records_public_date_policy(self):
         descriptor = GUIOwlAgent().descriptor
-        self.assertEqual(descriptor["adapter_version"], 2)
+        self.assertEqual(descriptor["adapter_version"], 3)
         self.assertEqual(descriptor["date_source"], "public_goal_only_no_host_date")
         self.assertEqual(descriptor["history_image_limit"], 5)
         self.assertEqual(descriptor["coordinate_denominator"], 1000)

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "task_id": 2202,
+  "mode": "no_takeover",
+  "steps": [
+    {
+      "name": "profile",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.apps.maps:id/selected_account_disc"
+        }
+      }
+    },
+    {
+      "name": "settings",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "com.google.android.apps.maps:id/og_text_card_title",
+          "text": "Settings"
+        }
+      }
+    },
+    {
+      "name": "units",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/title",
+          "text": "Distance units"
+        }
+      }
+    },
+    {
+      "name": "save_goal",
+      "action": {
+        "action": "tap"
+      },
+      "selector": {
+        "equals": {
+          "resource-id": "android:id/text1",
+          "text": "Miles"
+        }
+      }
+    },
+    {
+      "name": "done",
+      "action": {
+        "action": "done"
+      }
+    }
+  ],
+  "description": "Public GUI reference only; no model performance claim."
+}

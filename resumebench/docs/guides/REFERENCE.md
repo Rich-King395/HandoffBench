@@ -1,6 +1,6 @@
 # 无模型参考路径验收
 
-[run_resumebench_reference.py](../../../scripts/run_resumebench_reference.py) 执行人工设计的确定性 GUI 路径，复用正式任务加载、Appium 观察、动作执行、接管调度、成功判据与 20 次总决策预算。它不导入模型适配器，不读取 API key，不自动准备或清理业务数据。
+[run_resumebench_reference.py](../../../scripts/run_resumebench_reference.py) 执行人工设计的确定性 GUI 路径，复用正式任务加载、Appium 观察、动作执行、接管调度、成功判据与 30 次总决策预算。它不导入模型适配器，不读取 API key，不自动准备或清理业务数据。
 
 这个工具用于证明已声明路径的工程可行性；不会自动录制、规划或寻找新路径，也不能预测模型的自然触发率或成功率。任务的准备器先建立正式 baseline，结束后再按原归属记录复位。固定接管入口直接重放仍使用 `main.py --replay-takeover`。
 
@@ -65,8 +65,6 @@
 早期参考路径示例包括 Tasks 2016/2017 与 Gallery 2018/2019，每任务各有 `no_takeover`、`takeover` 两个 JSON，分别位于 [scripts/tasks/reference](../../../scripts/tasks/reference) 和 [scripts/gallery/reference](../../../scripts/gallery/reference)。准备命令见 [Tasks 说明](../apps/tasks/TASKS_2016_2017.md)与 [Gallery 说明](../apps/gallery/GALLERY_2018_2019.md)。
 
 VLC 2024/2025 与 Wikipedia 2026/2027 的两模式路径分别维护在 [scripts/vlc/reference](../../../scripts/vlc/reference) 和 [scripts/wikipedia/reference](../../../scripts/wikipedia/reference)，准备说明见相应 [VLC](../apps/vlc/VLC.md) 和 [Wikipedia](../apps/wikipedia/WIKIPEDIA.md) 文档。
-
-Tasks2020/2021与Gallery2022/2023的参考路径也维护于相同App目录，第二批验收状态见扩展报告（本地归档：`artifacts/resumebench-tasks-gallery-round2-20260919/REPORT.md`）。
 
 需要定位Android浮动文字选择菜单时，计划可显式设置`"include_system_windows": true`，启用UiAutomator2的`enableMultiWindows`公开多窗口XML采集。默认仍为false；不会改变真实Agent的main.py默认观察、截图或动作协议。该选项仅扩大参考执行可读取的公开窗口范围，不能访问业务数据库，也不提供专用清空文本动作。[Appium官方文档](https://github.com/appium/appium-uiautomator2-driver/blob/master/docs/android-multiwindow.md)。
 

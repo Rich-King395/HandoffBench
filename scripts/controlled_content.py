@@ -22,7 +22,8 @@ from urllib.request import Request, build_opener, ProxyHandler
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "scripts/browser_podcast_assets"
 PORT = 8765
-FILES = {"travel.html": "text/html; charset=utf-8", "weekend.html": "text/html; charset=utf-8",
+FILES = {'target-2210.html': "text/html; charset=utf-8", 'protected-2210.html': "text/html; charset=utf-8", 'target-2211.html': "text/html; charset=utf-8", 'protected-2211.html': "text/html; charset=utf-8", 'target-2212.html': "text/html; charset=utf-8", 'protected-2212.html': "text/html; charset=utf-8", 'target-2213.html': "text/html; charset=utf-8", 'protected-2213.html': "text/html; charset=utf-8", 'target-2214.html': "text/html; charset=utf-8", 'protected-2214.html': "text/html; charset=utf-8", 'target-2215.html': "text/html; charset=utf-8", 'protected-2215.html': "text/html; charset=utf-8", 'target-2216.html': "text/html; charset=utf-8", 'protected-2216.html': "text/html; charset=utf-8",
+         "travel.html": "text/html; charset=utf-8", "weekend.html": "text/html; charset=utf-8",
          "grocery-2086.html": "text/html; charset=utf-8", "daily-2086.html": "text/html; charset=utf-8",
          "appointment-2087.html": "text/html; charset=utf-8", "daily-2087.html": "text/html; charset=utf-8",
          "meals-2090.html": "text/html; charset=utf-8", "daily-2090.html": "text/html; charset=utf-8",

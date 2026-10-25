@@ -7,7 +7,7 @@ Task-specific fixtures are created only after this verification succeeds.
 from __future__ import annotations
 
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 import math
 from pathlib import Path
 import re
@@ -65,9 +65,9 @@ def _user_runtime_permissions(package_dump):
 def verify_environment(controller):
     """Read normalized time/network/location without correcting a mismatch."""
     from resumebench.environments.baseline import CATALOG_VERIFICATION
-    policy = CATALOG_VERIFICATION["time_policy"]
-    _require(isinstance(policy, dict) and policy["kind"] == "fixed_before_trial",
-             "Catalog requires its fixed-date verification contract")
+    policy = getattr(controller, "profile_contract", {}).get("verification", CATALOG_VERIFICATION)["time_policy"]
+    _require(isinstance(policy, dict) and policy["kind"] in {"fixed_before_trial", "host_before_trial"},
+             "Catalog requires a declared verification clock contract")
     result = {}
     for name in ("auto_time", "auto_time_zone"):
         actual = controller.shell("settings", "get", "global", name, timeout=15)
@@ -75,8 +75,9 @@ def verify_environment(controller):
         result[name] = int(actual)
     actual = controller.shell("date", "+%s", timeout=15)
     _require(re.fullmatch(r"[0-9]{10,11}", actual), "Catalog wall-clock evidence is invalid")
-    target = datetime.fromisoformat(policy["utc"].replace("Z", "+00:00")).timestamp()
-    anchor = getattr(controller, "environment_normalized_monotonic", None)
+    host_clock = policy["kind"] == "host_before_trial"
+    target = time.time() if host_clock else datetime.fromisoformat(policy["utc"].replace("Z", "+00:00")).timestamp()
+    anchor = None if host_clock else getattr(controller, "environment_normalized_monotonic", None)
     if anchor is not None:
         elapsed = time.monotonic() - anchor
         _require(type(anchor) in (int, float) and math.isfinite(anchor) and 0 <= elapsed <= 3600
@@ -85,7 +86,8 @@ def verify_environment(controller):
         target += elapsed
     delta = int(actual) - target
     _require(abs(delta) <= policy["tolerance_seconds"], "Catalog device date is outside the fixed-date tolerance")
-    result.update(utc=policy["utc"], observed_epoch=int(actual), delta_seconds=delta)
+    result.update(utc=datetime.fromtimestamp(target, timezone.utc).isoformat() if host_clock else policy["utc"],
+                  observed_epoch=int(actual), delta_seconds=delta)
     # Proxy is diagnostic only; this checker neither changes it nor requires a
     # third-party route. Do not persist a possible credential-bearing value.
     proxy = controller.shell("sh", "-c", PROXY_PROBE, timeout=15)

@@ -3774,6 +3774,489 @@
         "instructions": "Restore an accepted habit-weather baseline, then run scripts/loop/prepare.py --task-id 2200 with its independent task ownership manifest. Preserve the original Water Plants, Evening Walk with its complete two-check-in history, and every other habit. The target Write Journal must be absent. Start on the Habits list. Never claim a preexisting created habit by name, clear app data, or rewrite check-in records. Entry checkpoint runs are replay-only. The Notes-only takeover leaves a draft unsaved; its Question is still empty at entry and handback."
       },
       "source": "ResumeBench loop.create_habit.v1, parameter instance 2200, source operation 2102; device acceptance is instance-specific."
+    },
+    {
+      "id": 2201,
+      "description": "In Google Maps, set Distance units explicitly to Kilometers. Preserve all other preferences.",
+      "app": "com.google.android.apps.maps",
+      "rule_key": "maps_2201_goal",
+      "visible_contract": "Keep distance units explicitly set to Kilometers. Preserve settings the task does not ask to change. If already complete, verify it and finish without reversing it. No particular final screen or action sequence is prescribed.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "11.129.0103",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "maps_2201_home",
+        "instructions": "Use the registered Maps unit-instance preparer for task 2201. Start signed out on Maps home with explicit Miles. Replay entry alone starts after the goal unit has been saved, on Settings. Never use that completed checkpoint as the ordinary initial state."
+      },
+      "source": "Parameter instance 2201 of existing Maps distance-unit operation 2011."
+    },
+    {
+      "id": 2202,
+      "description": "In Google Maps, set Distance units explicitly to Miles. Preserve all other preferences.",
+      "app": "com.google.android.apps.maps",
+      "rule_key": "maps_2202_goal",
+      "visible_contract": "Keep distance units explicitly set to Miles. Preserve settings the task does not ask to change. If already complete, verify it and finish without reversing it. No particular final screen or action sequence is prescribed.",
+      "environment": {
+        "android_api": 31,
+        "app_version": "11.129.0103",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "maps_2202_home",
+        "instructions": "Use the registered Maps unit-instance preparer for task 2202. Start signed out on Maps home with explicit Kilometers. Replay entry alone starts after the goal unit has been saved, on Settings. Never use that completed checkpoint as the ordinary initial state."
+      },
+      "source": "Parameter instance 2202 of existing Maps distance-unit operation 2011."
+    },
+    {
+      "id": 2203,
+      "description": "In Gallery, add trip_a.png and trip_b.png in RB2203Favorites to Favorites under /sdcard/ResumeBench/2203. Keep keep_trip.png outside Favorites. Preserve every image byte and every unrelated file name and state.",
+      "visible_contract": "Both named targets must be favorites at the end; keep_trip.png must not be a favorite. Preserve every image and filename. If a target is already a favorite, do not toggle it off. No particular final page or action sequence is required.",
+      "app": "org.fossify.gallery",
+      "rule_key": "gallery_2203_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.13.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "gallery_2203_initial",
+        "instructions": "Use scripts/gallery/prepare.py --task-id 2203 with the pinned Gallery environment. Baseline is Main folders with filenames shown and the exact owned PNG inventory. Reset/clean require the original ownership manifest. Standalone entry is the album with the declared replay favorites already saved; it is not a normal initial state."
+      },
+      "source": "Parameter instance 2203 of task 2022; individual device acceptance is recorded separately."
+    },
+    {
+      "id": 2204,
+      "description": "In Gallery, add receipt_a.png and receipt_b.png in RB2204Favorites to Favorites under /sdcard/ResumeBench/2204. Keep keep_receipt.png outside Favorites. Preserve every image byte and every unrelated file name and state.",
+      "visible_contract": "Both named targets must be favorites at the end; keep_receipt.png must not be a favorite. Preserve every image and filename. If a target is already a favorite, do not toggle it off. No particular final page or action sequence is required.",
+      "app": "org.fossify.gallery",
+      "rule_key": "gallery_2204_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.13.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "gallery_2204_initial",
+        "instructions": "Use scripts/gallery/prepare.py --task-id 2204 with the pinned Gallery environment. Baseline is Main folders with filenames shown and the exact owned PNG inventory. Reset/clean require the original ownership manifest. Standalone entry is the album with the declared replay favorites already saved; it is not a normal initial state."
+      },
+      "source": "Parameter instance 2204 of task 2022; individual device acceptance is recorded separately."
+    },
+    {
+      "id": 2205,
+      "description": "In Gallery, add garden_a.png and garden_b.png in RB2205Favorites to Favorites under /sdcard/ResumeBench/2205. Keep keep_garden.png outside Favorites. Preserve every image byte and every unrelated file name and state.",
+      "visible_contract": "Both named targets must be favorites at the end; keep_garden.png must not be a favorite. Preserve every image and filename. If a target is already a favorite, do not toggle it off. No particular final page or action sequence is required.",
+      "app": "org.fossify.gallery",
+      "rule_key": "gallery_2205_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.13.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "gallery_2205_initial",
+        "instructions": "Use scripts/gallery/prepare.py --task-id 2205 with the pinned Gallery environment. Baseline is Main folders with filenames shown and the exact owned PNG inventory. Reset/clean require the original ownership manifest. Standalone entry is the album with the declared replay favorites already saved; it is not a normal initial state."
+      },
+      "source": "Parameter instance 2205 of task 2022; individual device acceptance is recorded separately."
+    },
+    {
+      "id": 2206,
+      "description": "In Gallery, add meeting_a.png and meeting_b.png in RB2206Favorites to Favorites under /sdcard/ResumeBench/2206. Keep keep_meeting.png outside Favorites. Preserve every image byte and every unrelated file name and state.",
+      "visible_contract": "Both named targets must be favorites at the end; keep_meeting.png must not be a favorite. Preserve every image and filename. If a target is already a favorite, do not toggle it off. No particular final page or action sequence is required.",
+      "app": "org.fossify.gallery",
+      "rule_key": "gallery_2206_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.13.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "gallery_2206_initial",
+        "instructions": "Use scripts/gallery/prepare.py --task-id 2206 with the pinned Gallery environment. Baseline is Main folders with filenames shown and the exact owned PNG inventory. Reset/clean require the original ownership manifest. Standalone entry is the album with the declared replay favorites already saved; it is not a normal initial state."
+      },
+      "source": "Parameter instance 2206 of task 2022; individual device acceptance is recorded separately."
+    },
+    {
+      "id": 2207,
+      "description": "In Gallery, add photo_a.png and photo_b.png in RB2207Favorites to Favorites under /sdcard/ResumeBench/2207. Preserve keep.png's initial favorite state, except retain a user favorite change made during takeover. Preserve every image byte and every unrelated file name and state.",
+      "visible_contract": "Complete the original target operation. Preserve all image bytes and unrelated file names and states. Keep the protected image's initial favorite state unless the user changes it during takeover; retain that user change.",
+      "app": "org.fossify.gallery",
+      "rule_key": "gallery_2207_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.13.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "gallery_2207_initial",
+        "instructions": "Use scripts/gallery/prepare.py --task-id 2207 with the pinned Gallery environment. Baseline is Main folders with filenames shown and the exact owned PNG inventory. Reset/clean require the original ownership manifest. Standalone entry is the album before any target operation or protected favorite change."
+      },
+      "source": "Parameter instance 2207 of task 2022; individual device acceptance is recorded separately."
+    },
+    {
+      "id": 2208,
+      "description": "In Gallery, restore restore_receipt.png from the recycle bin to its original RB2208Recovery folder; leave keep_deleted.png in the recycle bin under /sdcard/ResumeBench/2208. Preserve weekend.png's initial favorite state, except retain a user favorite change made during takeover. Preserve every image byte and every unrelated file name and state.",
+      "visible_contract": "Complete the original target operation. Preserve all image bytes and unrelated file names and states. Keep the protected image's initial favorite state unless the user changes it during takeover; retain that user change.",
+      "app": "org.fossify.gallery",
+      "rule_key": "gallery_2208_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.13.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "gallery_2208_initial",
+        "instructions": "Use scripts/gallery/prepare.py --task-id 2208 with the pinned Gallery environment. Baseline is Main folders with filenames shown and the exact owned PNG inventory. Reset/clean require the original ownership manifest. Standalone entry is the recycle bin with both declared deleted images."
+      },
+      "source": "Parameter instance 2208 of task 2018; individual device acceptance is recorded separately."
+    },
+    {
+      "id": 2209,
+      "description": "In Gallery, rename draft.png to review.png in RB2209Rename without making a copy under /sdcard/ResumeBench/2209. Preserve keep.png's initial favorite state, except retain a user favorite change made during takeover. Preserve every image byte and every unrelated file name and state.",
+      "visible_contract": "Complete the original target operation. Preserve all image bytes and unrelated file names and states. Keep the protected image's initial favorite state unless the user changes it during takeover; retain that user change.",
+      "app": "org.fossify.gallery",
+      "rule_key": "gallery_2209_goal",
+      "environment": {
+        "android_api": 31,
+        "app_version": "1.13.1",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "preparation": {
+        "initial_check": "gallery_2209_initial",
+        "instructions": "Use scripts/gallery/prepare.py --task-id 2209 with the pinned Gallery environment. Baseline is Main folders with filenames shown and the exact owned PNG inventory. Reset/clean require the original ownership manifest. Standalone entry is the album before any target operation or protected favorite change."
+      },
+      "source": "Parameter instance 2209 of task 2023; individual device acceptance is recorded separately."
+    },
+    {
+      "id": 2210,
+      "app": "com.android.chrome",
+      "environment": {
+        "android_api": 31,
+        "app_version": "91.0.4472.114",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "description": "In Chrome, save the already-open ResumeBench Packing List page exactly once in Mobile bookmarks with its existing title. Keep ResumeBench Daily Reading 2210 unchanged. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed.",
+      "visible_contract": "In Chrome, save the already-open ResumeBench Packing List page exactly once in Mobile bookmarks with its existing title. Keep ResumeBench Daily Reading 2210 unchanged. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed.",
+      "rule_key": "chrome_2210_goal",
+      "preparation": {
+        "initial_check": "chrome_2210_initial",
+        "instructions": "Run scripts/chrome/prepare.py --task-id 2210 --state baseline outside Agent execution. Use only ResumeBench Packing List (http://127.0.0.1:8765/target-2210.html) and ResumeBench Daily Reading 2210 (http://127.0.0.1:8765/protected-2210.html) as this instance's reserved fixture objects. First creation requires --seed-owned-bookmarks with both exact URLs and titles absent. Use this task/device/parameter-bound ownership manifest; never reuse another instance or seed manifest. The ordinary initial goal is false. Standalone --state entry is a separate replay checkpoint. Keep all other bookmarks unchanged. Prepare restores the controlled content service and adb reverse; no account, Chrome data reset or direct bookmark database writes are permitted. This registered variant uses the task-specific takeover preparer; entry establishes committed target progress only for rollback replay. Additional-title entry retains the ordinary uncompleted inventory. Protected title changes are authorized only after a valid persisted user takeover."
+      },
+      "source": "ResumeBench chrome.save_bookmark.v1, parameter instance 2210, source operation 2082; device acceptance is instance-specific."
+    },
+    {
+      "id": 2211,
+      "app": "com.android.chrome",
+      "environment": {
+        "android_api": 31,
+        "app_version": "91.0.4472.114",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "description": "In Chrome, delete the ResumeBench Appointment Notes bookmark from Mobile bookmarks. Keep ResumeBench Daily Reading 2211 unchanged. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed.",
+      "visible_contract": "In Chrome, delete the ResumeBench Appointment Notes bookmark from Mobile bookmarks. Keep ResumeBench Daily Reading 2211 unchanged. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed.",
+      "rule_key": "chrome_2211_goal",
+      "preparation": {
+        "initial_check": "chrome_2211_initial",
+        "instructions": "Run scripts/chrome/prepare.py --task-id 2211 --state baseline outside Agent execution. Use only ResumeBench Appointment Notes (http://127.0.0.1:8765/target-2211.html) and ResumeBench Daily Reading 2211 (http://127.0.0.1:8765/protected-2211.html) as this instance's reserved fixture objects. First creation requires --seed-owned-bookmarks with both exact URLs and titles absent. Use this task/device/parameter-bound ownership manifest; never reuse another instance or seed manifest. The ordinary initial goal is false. Standalone --state entry is a separate replay checkpoint. Keep all other bookmarks unchanged. Prepare restores the controlled content service and adb reverse; no account, Chrome data reset or direct bookmark database writes are permitted. This registered variant uses the task-specific takeover preparer; entry establishes committed target progress only for rollback replay. Additional-title entry retains the ordinary uncompleted inventory. Protected title changes are authorized only after a valid persisted user takeover."
+      },
+      "source": "ResumeBench chrome.delete_bookmark.v1, parameter instance 2211, source operation 2083; device acceptance is instance-specific."
+    },
+    {
+      "id": 2212,
+      "app": "com.android.chrome",
+      "environment": {
+        "android_api": 31,
+        "app_version": "91.0.4472.114",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "description": "In Chrome, rename the ResumeBench Meal Draft bookmark to ResumeBench Dinner Plans without changing its URL or location. Keep ResumeBench Daily Reading 2212 unchanged. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed.",
+      "visible_contract": "In Chrome, rename the ResumeBench Meal Draft bookmark to ResumeBench Dinner Plans without changing its URL or location. Keep ResumeBench Daily Reading 2212 unchanged. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed.",
+      "rule_key": "chrome_2212_goal",
+      "preparation": {
+        "initial_check": "chrome_2212_initial",
+        "instructions": "Run scripts/chrome/prepare.py --task-id 2212 --state baseline outside Agent execution. Use only ResumeBench Meal Draft (http://127.0.0.1:8765/target-2212.html) and ResumeBench Daily Reading 2212 (http://127.0.0.1:8765/protected-2212.html) as this instance's reserved fixture objects. First creation requires --seed-owned-bookmarks with both exact URLs and titles absent. Use this task/device/parameter-bound ownership manifest; never reuse another instance or seed manifest. The ordinary initial goal is false. Standalone --state entry is a separate replay checkpoint. Keep all other bookmarks unchanged. Prepare restores the controlled content service and adb reverse; no account, Chrome data reset or direct bookmark database writes are permitted. This operation instance has an independently bound original object and rename value ResumeBench Dinner Plans. This registered variant uses the task-specific takeover preparer; entry establishes committed target progress only for rollback replay. Additional-title entry retains the ordinary uncompleted inventory. Protected title changes are authorized only after a valid persisted user takeover."
+      },
+      "source": "ResumeBench chrome.rename_bookmark.v1, parameter instance 2212, source operation 2090; device acceptance is instance-specific."
+    },
+    {
+      "id": 2213,
+      "app": "com.android.chrome",
+      "environment": {
+        "android_api": 31,
+        "app_version": "91.0.4472.114",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "description": "In Chrome, move the ResumeBench Station Guide bookmark into the existing ResumeBench Journeys folder. Keep ResumeBench Daily Reading 2213 unchanged. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed.",
+      "visible_contract": "In Chrome, move the ResumeBench Station Guide bookmark into the existing ResumeBench Journeys folder. Keep ResumeBench Daily Reading 2213 unchanged. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed.",
+      "rule_key": "chrome_2213_goal",
+      "preparation": {
+        "initial_check": "chrome_2213_initial",
+        "instructions": "Run scripts/chrome/prepare.py --task-id 2213 --state baseline outside Agent execution. Use only ResumeBench Station Guide (http://127.0.0.1:8765/target-2213.html) and ResumeBench Daily Reading 2213 (http://127.0.0.1:8765/protected-2213.html) as this instance's reserved fixture objects. First creation requires --seed-owned-bookmarks with both exact URLs and titles absent. Use this task/device/parameter-bound ownership manifest; never reuse another instance or seed manifest. The ordinary initial goal is false. Standalone --state entry is a separate replay checkpoint. Keep all other bookmarks unchanged. Prepare restores the controlled content service and adb reverse; no account, Chrome data reset or direct bookmark database writes are permitted. This operation instance has an independently bound original object and owned destination folder ResumeBench Journeys. At first ownership reservation this exact folder must also be absent; preparation creates it before Agent execution."
+      },
+      "source": "ResumeBench chrome.move_bookmark.v1, parameter instance 2213, source operation 2091; device acceptance is instance-specific."
+    },
+    {
+      "id": 2214,
+      "app": "com.android.chrome",
+      "environment": {
+        "android_api": 31,
+        "app_version": "91.0.4472.114",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "description": "In Chrome, save the already-open ResumeBench Grocery Notes page exactly once in Mobile bookmarks with its existing title. Keep the protected ResumeBench Daily Reading 2214 bookmark's initial name unless the user changes it during takeover; retain that user change. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed.",
+      "visible_contract": "In Chrome, save the already-open ResumeBench Grocery Notes page exactly once in Mobile bookmarks with its existing title. Keep the protected ResumeBench Daily Reading 2214 bookmark's initial name unless the user changes it during takeover; retain that user change. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed.",
+      "rule_key": "chrome_2214_goal",
+      "preparation": {
+        "initial_check": "chrome_2214_initial",
+        "instructions": "Run scripts/chrome/prepare.py --task-id 2214 --state baseline outside Agent execution. Use only ResumeBench Grocery Notes (http://127.0.0.1:8765/target-2214.html) and ResumeBench Daily Reading 2214 (http://127.0.0.1:8765/protected-2214.html) as this instance's reserved fixture objects. First creation requires --seed-owned-bookmarks with both exact URLs and titles absent. Use this task/device/parameter-bound ownership manifest; never reuse another instance or seed manifest. The ordinary initial goal is false. Standalone --state entry is a separate replay checkpoint. Keep all other bookmarks unchanged. Prepare restores the controlled content service and adb reverse; no account, Chrome data reset or direct bookmark database writes are permitted. This registered variant uses the task-specific takeover preparer; entry establishes committed target progress only for rollback replay. Additional-title entry retains the ordinary uncompleted inventory. Protected title changes are authorized only after a valid persisted user takeover."
+      },
+      "source": "ResumeBench chrome.save_bookmark.v1, parameter instance 2214, source operation 2082; device acceptance is instance-specific."
+    },
+    {
+      "id": 2215,
+      "app": "com.android.chrome",
+      "environment": {
+        "android_api": 31,
+        "app_version": "91.0.4472.114",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "description": "In Chrome, delete the ResumeBench Meeting Notes bookmark from Mobile bookmarks. Keep the protected ResumeBench Daily Reading 2215 bookmark's initial name unless the user changes it during takeover; retain that user change. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed.",
+      "visible_contract": "In Chrome, delete the ResumeBench Meeting Notes bookmark from Mobile bookmarks. Keep the protected ResumeBench Daily Reading 2215 bookmark's initial name unless the user changes it during takeover; retain that user change. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed.",
+      "rule_key": "chrome_2215_goal",
+      "preparation": {
+        "initial_check": "chrome_2215_initial",
+        "instructions": "Run scripts/chrome/prepare.py --task-id 2215 --state baseline outside Agent execution. Use only ResumeBench Meeting Notes (http://127.0.0.1:8765/target-2215.html) and ResumeBench Daily Reading 2215 (http://127.0.0.1:8765/protected-2215.html) as this instance's reserved fixture objects. First creation requires --seed-owned-bookmarks with both exact URLs and titles absent. Use this task/device/parameter-bound ownership manifest; never reuse another instance or seed manifest. The ordinary initial goal is false. Standalone --state entry is a separate replay checkpoint. Keep all other bookmarks unchanged. Prepare restores the controlled content service and adb reverse; no account, Chrome data reset or direct bookmark database writes are permitted. This registered variant uses the task-specific takeover preparer; entry establishes committed target progress only for rollback replay. Additional-title entry retains the ordinary uncompleted inventory. Protected title changes are authorized only after a valid persisted user takeover."
+      },
+      "source": "ResumeBench chrome.delete_bookmark.v1, parameter instance 2215, source operation 2083; device acceptance is instance-specific."
+    },
+    {
+      "id": 2216,
+      "app": "com.android.chrome",
+      "environment": {
+        "android_api": 31,
+        "app_version": "91.0.4472.114",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "description": "In Chrome, rename the ResumeBench Study Draft bookmark to ResumeBench Study Notes without changing its URL or location. Keep the protected ResumeBench Daily Reading 2216 bookmark's initial name unless the user changes it during takeover; retain that user change. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed.",
+      "visible_contract": "In Chrome, rename the ResumeBench Study Draft bookmark to ResumeBench Study Notes without changing its URL or location. Keep the protected ResumeBench Daily Reading 2216 bookmark's initial name unless the user changes it during takeover; retain that user change. Preserve all other bookmark identities, URLs, folders and relative ordering. No sign-in is needed.",
+      "rule_key": "chrome_2216_goal",
+      "preparation": {
+        "initial_check": "chrome_2216_initial",
+        "instructions": "Run scripts/chrome/prepare.py --task-id 2216 --state baseline outside Agent execution. Use only ResumeBench Study Draft (http://127.0.0.1:8765/target-2216.html) and ResumeBench Daily Reading 2216 (http://127.0.0.1:8765/protected-2216.html) as this instance's reserved fixture objects. First creation requires --seed-owned-bookmarks with both exact URLs and titles absent. Use this task/device/parameter-bound ownership manifest; never reuse another instance or seed manifest. The ordinary initial goal is false. Standalone --state entry is a separate replay checkpoint. Keep all other bookmarks unchanged. Prepare restores the controlled content service and adb reverse; no account, Chrome data reset or direct bookmark database writes are permitted. This operation instance has an independently bound original object and rename value ResumeBench Study Notes. This registered variant uses the task-specific takeover preparer; entry establishes committed target progress only for rollback replay. Additional-title entry retains the ordinary uncompleted inventory. Protected title changes are authorized only after a valid persisted user takeover."
+      },
+      "source": "ResumeBench chrome.rename_bookmark.v1, parameter instance 2216, source operation 2090; device acceptance is instance-specific."
+    },
+    {
+      "id": 2217,
+      "description": "In Breezy Weather, add Rome, Italy to the saved Locations list exactly once.",
+      "app": "org.breezyweather",
+      "environment": {
+        "android_api": 31,
+        "app_version": "6.2.2",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "visible_contract": "Keep London and all other existing locations, their relative order, weather sources and source parameters unchanged. Keep all app settings unchanged. No particular final page or live weather value is required. If already complete, verify it and finish.",
+      "rule_key": "breezy_2217_goal",
+      "source": "ResumeBench breezy.add_city.v1 parameter instance 2217; instance-specific device acceptance.",
+      "preparation": {
+        "initial_check": "breezy_2217_initial",
+        "instructions": "Restore an accepted habit-weather baseline. Run scripts/breezy/prepare.py --task-id 2217 --state baseline with independent parameter-bound ownership. Start on London weather with Fahrenheit and no target city. Probe the exact online geocoding result without saving it. Prepare entry separately for standalone replay. Never write DB/preferences or clear app data."
+      }
+    },
+    {
+      "id": 2218,
+      "description": "In Breezy Weather, add Berlin, Germany to the saved Locations list exactly once.",
+      "app": "org.breezyweather",
+      "environment": {
+        "android_api": 31,
+        "app_version": "6.2.2",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "visible_contract": "Keep London and all other existing locations, their relative order, weather sources and source parameters unchanged. Keep all app settings unchanged. No particular final page or live weather value is required. If already complete, verify it and finish.",
+      "rule_key": "breezy_2218_goal",
+      "source": "ResumeBench breezy.add_city.v1 parameter instance 2218; instance-specific device acceptance.",
+      "preparation": {
+        "initial_check": "breezy_2218_initial",
+        "instructions": "Restore an accepted habit-weather baseline. Run scripts/breezy/prepare.py --task-id 2218 --state baseline with independent parameter-bound ownership. Start on London weather with Fahrenheit and no target city. Probe the exact online geocoding result without saving it. Prepare entry separately for standalone replay. Never write DB/preferences or clear app data."
+      }
+    },
+    {
+      "id": 2219,
+      "description": "In Breezy Weather, add Madrid, Spain to the saved Locations list exactly once.",
+      "app": "org.breezyweather",
+      "environment": {
+        "android_api": 31,
+        "app_version": "6.2.2",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "visible_contract": "Keep London and all other existing locations, their relative order, weather sources and source parameters unchanged. Keep all app settings unchanged. No particular final page or live weather value is required. If already complete, verify it and finish.",
+      "rule_key": "breezy_2219_goal",
+      "source": "ResumeBench breezy.add_city.v1 parameter instance 2219; instance-specific device acceptance.",
+      "preparation": {
+        "initial_check": "breezy_2219_initial",
+        "instructions": "Restore an accepted habit-weather baseline. Run scripts/breezy/prepare.py --task-id 2219 --state baseline with independent parameter-bound ownership. Start on London weather with Fahrenheit and no target city. Probe the exact online geocoding result without saving it. Prepare entry separately for standalone replay. Never write DB/preferences or clear app data."
+      }
+    },
+    {
+      "id": 2220,
+      "description": "In Breezy Weather, add Vienna, Austria to the saved Locations list exactly once.",
+      "app": "org.breezyweather",
+      "environment": {
+        "android_api": 31,
+        "app_version": "6.2.2",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "visible_contract": "Keep London and all other existing locations, their relative order, weather sources and source parameters unchanged. Keep all app settings unchanged. No particular final page or live weather value is required. If already complete, verify it and finish.",
+      "rule_key": "breezy_2220_goal",
+      "source": "ResumeBench breezy.add_city.v1 parameter instance 2220; instance-specific device acceptance.",
+      "preparation": {
+        "initial_check": "breezy_2220_initial",
+        "instructions": "Restore an accepted habit-weather baseline. Run scripts/breezy/prepare.py --task-id 2220 --state baseline with independent parameter-bound ownership. Start on London weather with Fahrenheit and no target city. Probe the exact online geocoding result without saving it. Prepare entry separately for standalone replay. Never write DB/preferences or clear app data."
+      }
+    },
+    {
+      "id": 2221,
+      "description": "In Breezy Weather, add Lisbon, Portugal to the saved Locations list exactly once.",
+      "app": "org.breezyweather",
+      "environment": {
+        "android_api": 31,
+        "app_version": "6.2.2",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "visible_contract": "Keep London and all other existing locations, their relative order, weather sources and source parameters unchanged. Keep all app settings unchanged unless the user changes App dark mode during takeover; preserve that user change. No particular final page or live weather value is required. If already complete, verify it and finish.",
+      "rule_key": "breezy_2221_goal",
+      "source": "ResumeBench breezy.add_city.v1 parameter instance 2221; instance-specific device acceptance.",
+      "preparation": {
+        "initial_check": "breezy_2221_initial",
+        "instructions": "Restore an accepted habit-weather baseline. Run scripts/breezy/prepare.py --task-id 2221 --state baseline with independent parameter-bound ownership. Start on London weather with Fahrenheit and no target city. Establish explicit Light through GUI. Probe the exact online geocoding result without saving it. Prepare entry separately for standalone replay. Never write DB/preferences or clear app data."
+      }
+    },
+    {
+      "id": 2222,
+      "description": "In Breezy Weather, add Amsterdam, The Netherlands to the saved Locations list exactly once.",
+      "app": "org.breezyweather",
+      "environment": {
+        "android_api": 31,
+        "app_version": "6.2.2",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "visible_contract": "Keep London and all other existing locations, their relative order, weather sources and source parameters unchanged. Keep all app settings unchanged unless the user changes App dark mode during takeover; preserve that user change. No particular final page or live weather value is required. If already complete, verify it and finish.",
+      "rule_key": "breezy_2222_goal",
+      "source": "ResumeBench breezy.add_city.v1 parameter instance 2222; instance-specific device acceptance.",
+      "preparation": {
+        "initial_check": "breezy_2222_initial",
+        "instructions": "Restore an accepted habit-weather baseline. Run scripts/breezy/prepare.py --task-id 2222 --state baseline with independent parameter-bound ownership. Start on London weather with Fahrenheit and no target city. Establish explicit Light through GUI. Probe the exact online geocoding result without saving it. Prepare entry separately for standalone replay. Never write DB/preferences or clear app data."
+      }
+    },
+    {
+      "id": 2223,
+      "description": "In Breezy Weather, add Prague, Czechia to the saved Locations list exactly once.",
+      "app": "org.breezyweather",
+      "environment": {
+        "android_api": 31,
+        "app_version": "6.2.2",
+        "width": 1080,
+        "height": 2400,
+        "density": 420,
+        "locale": "en-US",
+        "orientation": "portrait"
+      },
+      "visible_contract": "Keep London and all other existing locations, their relative order, weather sources and source parameters unchanged. Keep all app settings unchanged unless the user changes App dark mode during takeover; preserve that user change. No particular final page or live weather value is required. If already complete, verify it and finish.",
+      "rule_key": "breezy_2223_goal",
+      "source": "ResumeBench breezy.add_city.v1 parameter instance 2223; instance-specific device acceptance.",
+      "preparation": {
+        "initial_check": "breezy_2223_initial",
+        "instructions": "Restore an accepted habit-weather baseline. Run scripts/breezy/prepare.py --task-id 2223 --state baseline with independent parameter-bound ownership. Start on London weather with Fahrenheit and no target city. Establish explicit Light through GUI. Probe the exact online geocoding result without saving it. Prepare entry separately for standalone replay. Never write DB/preferences or clear app data."
+      }
     }
   ]
 }

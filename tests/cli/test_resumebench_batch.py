@@ -85,6 +85,45 @@ class RecordedFakeExecutor:
         return code
 
 
+class DecisionCountsTests(unittest.TestCase):
+    def setUp(self):
+        self.trial = {"mode": "takeover", "budgets": {"task": 30, "prefix": None, "resume": None}}
+        self.report = {"counts": {"decisions": {"task": 0, "prefix": 2, "resume": 6},
+                                  "agent_gui_actions": 7, "takeover_actions": 2}}
+
+    def test_takeover_counts_use_shared_budget_with_no_phase_limits(self):
+        self.assertEqual(batch.verify_counts(self.report, self.trial), self.report["counts"])
+        self.report["counts"]["decisions"].update(prefix=2, resume=28)
+        self.assertEqual(batch.verify_counts(self.report, self.trial), self.report["counts"])
+
+    def test_configured_total_has_no_fixed_ceiling_and_excludes_user_actions(self):
+        self.trial["budgets"]["task"] = 250
+        self.report["counts"]["decisions"].update(prefix=7, resume=243)
+        self.report["counts"]["takeover_actions"] = 1000
+        self.assertEqual(batch.verify_counts(self.report, self.trial), self.report["counts"])
+        self.report["counts"]["decisions"]["resume"] += 1
+        with self.assertRaisesRegex(batch.BatchError, "shared task budget"):
+            batch.verify_counts(self.report, self.trial)
+
+    def test_takeover_counts_cannot_exceed_shared_budget(self):
+        self.report["counts"]["decisions"].update(prefix=2, resume=29)
+        with self.assertRaisesRegex(batch.BatchError, "shared task budget"):
+            batch.verify_counts(self.report, self.trial)
+
+    def test_takeover_counts_cannot_use_normal_task_phase(self):
+        self.report["counts"]["decisions"]["task"] = 1
+        with self.assertRaises(batch.BatchError):
+            batch.verify_counts(self.report, self.trial)
+
+    def test_explicit_legacy_phase_limits_are_still_checked(self):
+        for phase, limit in (("prefix", 1), ("resume", 5)):
+            with self.subTest(phase=phase):
+                trial = deepcopy(self.trial)
+                trial["budgets"][phase] = limit
+                with self.assertRaises(batch.BatchError):
+                    batch.verify_counts(self.report, trial)
+
+
 class BatchTests(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
@@ -155,7 +194,7 @@ class BatchTests(unittest.TestCase):
         with patch.object(Path, "mkdir", side_effect=AssertionError("Planning created a directory")):
             plan, _ = batch.build_plan(args)
         self.assertRegex(plan["batch_id"], r"^\d{8}T\d{6}_\d{6}Z_[0-9a-f]{8}$")
-        directory = ROOT / "results" / f'ui_voyager_no_takeover+takeover+replay_1tasks_{plan["batch_id"]}'
+        directory = ROOT / "results" / f'ui_voyager_no_takeover+takeover+replay_1tasks_30steps_{plan["batch_id"]}'
         self.assertEqual(Path(plan["directory"]), directory)
         self.assertEqual(len(plan["trials"]), 9)
         self.assertEqual([t["mode"] for t in plan["trials"][:3]], ["replay", "takeover", "no_takeover"])
@@ -174,24 +213,24 @@ class BatchTests(unittest.TestCase):
                 value = json.loads(output.getvalue())
                 if flag == "--dry-run":
                     self.assertEqual(Path(value["directory"]).parent, ROOT / "results")
-                    self.assertTrue(Path(value["directory"]).name.startswith("qwen_no_takeover_1tasks_"))
+                    self.assertTrue(Path(value["directory"]).name.startswith("qwen_no_takeover_1tasks_30steps_"))
 
     def test_default_replay_directory_identifies_a_model_free_experiment(self):
         args = batch.parser().parse_args(["--task-id-space", "legacy"] + self.base[:-2] + ["--agent", "deepseek", "--modes", "replay"])
         plan, _ = batch.build_plan(args)
-        self.assertEqual(Path(plan["directory"]), ROOT / "results" / f'no_model_replay_1tasks_{plan["batch_id"]}')
+        self.assertEqual(Path(plan["directory"]), ROOT / "results" / f'no_model_replay_1tasks_0steps_{plan["batch_id"]}')
         self.assertEqual(plan["agent"], "deepseek")
         self.assertFalse(Path(plan["directory"]).exists())
 
-    def test_default_both_modes_share_twenty_decisions_and_takeover_receives_total_cap(self):
+    def test_default_both_modes_share_thirty_decisions_and_takeover_receives_total_cap(self):
         plan, _ = self.plan()
         self.assertEqual(plan["agent"], "qwen")
         for trial in plan["trials"]:
-            self.assertEqual(trial["budgets"]["task"], 20)
+            self.assertEqual(trial["budgets"]["task"], 30)
             argv = trial["stages"]["run"]["argv"]
-            self.assertEqual(argv[argv.index("--max-decisions") + 1], "20")
+            self.assertEqual(argv[argv.index("--max-decisions") + 1], "30")
             self.assertEqual(argv[argv.index("--agent") + 1], "qwen")
-        self.assertEqual(plan["trials"][1]["budgets"], {"task": 20, "prefix": 20, "resume": 20})
+        self.assertEqual(plan["trials"][1]["budgets"], {"task": 30, "prefix": None, "resume": None})
 
     def test_deepseek_selection_reaches_both_modes_and_replay_without_changing_budget(self):
         plan, _ = self.plan("--agent", "deepseek", "--modes", "no_takeover", "takeover", "replay")
@@ -201,20 +240,20 @@ class BatchTests(unittest.TestCase):
         self.assertIn(str(ROOT / "resumebench/models/api_method_deepseek.py"), sources)
         for trial in plan["trials"]:
             self.assertEqual(trial["agent"], "deepseek")
-            self.assertEqual(trial["budgets"]["task"], 20)
+            self.assertEqual(trial["budgets"]["task"], 30)
             argv = trial["stages"]["run"]["argv"]
             self.assertEqual(argv[argv.index("--agent") + 1], "deepseek")
-            self.assertEqual(argv[argv.index("--max-decisions") + 1], "20")
+            self.assertEqual(argv[argv.index("--max-decisions") + 1], "30")
             self.assertNotIn("--agent", trial["stages"]["prepare"]["argv"])
             self.assertNotIn("--agent", trial["stages"]["cleanup"]["argv"])
 
-    def test_lower_shared_total_and_independent_phase_caps_do_not_need_equal_sum(self):
+    def test_lower_shared_total_ignores_legacy_phase_allocations(self):
         for option in ("--max-decisions", "--normal-max-decisions"):
             with self.subTest(option=option):
                 plan, _ = self.plan(option, "12", "--prefix-max-decisions", "7",
                                     "--resume-max-decisions", "9")
                 self.assertEqual(plan["trials"][0]["budgets"], {"task": 12, "prefix": None, "resume": None})
-                self.assertEqual(plan["trials"][1]["budgets"], {"task": 12, "prefix": 7, "resume": 9})
+                self.assertEqual(plan["trials"][1]["budgets"], {"task": 12, "prefix": None, "resume": None})
                 argv = plan["trials"][1]["stages"]["run"]["argv"]
                 self.assertEqual(argv[argv.index("--max-decisions") + 1], "12")
 
@@ -229,16 +268,28 @@ class BatchTests(unittest.TestCase):
         for trial in plan["trials"]:
             argv = trial["stages"]["run"]["argv"]
             self.assertEqual(argv[argv.index("--agent") + 1], "ui_voyager")
-            self.assertEqual(trial["budgets"]["task"], 20)
+            self.assertEqual(trial["budgets"]["task"], 30)
         code, summary, _ = self.execute("--agent", "ui_voyager", "--modes", "no_takeover", "takeover")
         self.assertEqual(code, 0)
         for trial in summary["trials"]:
             self.assertEqual(trial["run"]["agent"], {"name": "ui_voyager", "model": "offline-test-model"})
 
-    def test_any_requested_cap_above_twenty_refuses_without_execution(self):
+    def test_requested_totals_above_old_ceilings_reach_both_mode_commands(self):
+        for option in ("--max-decisions", "--normal-max-decisions"):
+            with self.subTest(option=option):
+                plan, _ = self.plan(option, "250", "--prefix-max-decisions", "201",
+                                    "--resume-max-decisions", "201")
+                for trial in plan["trials"]:
+                    self.assertEqual(trial["budgets"], {"task": 250, "prefix": None, "resume": None})
+                    argv = trial["stages"]["run"]["argv"]
+                    self.assertEqual(argv[argv.index("--max-decisions") + 1], "250")
+        self.assertFalse((self.directory / "batch").exists())
+
+    def test_nonpositive_totals_are_rejected_before_planning_or_execution(self):
         for option in ("--max-decisions", "--normal-max-decisions", "--prefix-max-decisions", "--resume-max-decisions"):
-            with self.subTest(option=option), self.assertRaises(batch.BatchError):
-                self.plan(option, "21")
+            for value in ("0", "-1", "20.5"):
+                with self.subTest(option=option, value=value), self.assertRaises(SystemExit):
+                    batch.parser().parse_args(self.base + [option, value])
         self.assertFalse((self.directory / "batch").exists())
 
     def test_unknown_task_adapter_missing_cleanup_wrong_scenario_and_duplicate_recipe_refuse(self):
@@ -301,13 +352,13 @@ class BatchTests(unittest.TestCase):
         self.assertIn("instantiated Agent", summary["error"]["message"])
         self.assertEqual([phase for _, phase in executor.calls], ["prepare", "run"])
 
-    def test_reported_counts_cannot_exceed_shared_total_or_lower_phase_cap(self):
+    def test_reported_counts_must_follow_the_shared_total_and_phase_accounting(self):
         cases = [
-            ("no_takeover", [], {"task": 21, "prefix": 0, "resume": 0}),
-            ("takeover", [], {"task": 0, "prefix": 11, "resume": 10}),
+            ("no_takeover", [], {"task": 31, "prefix": 0, "resume": 0}),
+            ("takeover", [], {"task": 0, "prefix": 11, "resume": 20}),
             ("takeover", ["--max-decisions", "12"], {"task": 0, "prefix": 7, "resume": 6}),
-            ("takeover", ["--prefix-max-decisions", "3"], {"task": 0, "prefix": 4, "resume": 1}),
-            ("takeover", ["--resume-max-decisions", "3"], {"task": 0, "prefix": 1, "resume": 4}),
+            ("takeover", ["--max-decisions", "30"], {"task": 0, "prefix": 4, "resume": 27}),
+            ("takeover", ["--max-decisions", "250"], {"task": 0, "prefix": 7, "resume": 244}),
             ("no_takeover", [], {"task": 1, "prefix": 1, "resume": 0}),
             ("takeover", [], {"task": 1, "prefix": 1, "resume": 1}),
             ("takeover", [], {"task": 0, "prefix": -1, "resume": 2}),
@@ -336,7 +387,7 @@ class BatchTests(unittest.TestCase):
                                       task_success=done, recovery_success=done if mode == "takeover" else None)
                         return 0 if done else 1
                 with self.subTest(mode=mode, done=done):
-                    code, summary, executor = self.execute("--modes", mode, change=boundary)
+                    code, summary, executor = self.execute("--modes", mode, "--max-decisions", "20", change=boundary)
                     self.assertEqual(code, 0 if done else 1)
                     self.assertEqual(summary["status"], "COMPLETE")
                     self.assertEqual(summary["trials"][0]["run"]["passed"], done)

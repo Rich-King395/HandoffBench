@@ -160,7 +160,7 @@ class AdapterEvidenceTests(unittest.TestCase):
             self.assertEqual(audit["mapped_decision"], result)
             self.assertTrue(audit["validation"]["valid"])
             self.assertNotIn("PRIVATE", json.dumps(audit))
-            self.assertEqual(audit["adapter"]["adapter_version"], 6)
+            self.assertEqual(audit["adapter"]["adapter_version"], 7)
             self.assertEqual(audit["adapter"]["coordinate_space"], "normalized_1000")
             self.assertEqual(audit["adapter"]["coordinate_denominator"], 1000)
             self.assertEqual(audit["adapter"]["image_overlay"], "none")

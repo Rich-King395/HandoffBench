@@ -13,6 +13,4 @@
 
 每次正常批处理在任务开始前恢复已验收且明确允许当前 task 的独立基线，再建立新归属 manifest；旧基线不会因为新增实例自动扩展允许范围。单独调试时，已完成任务可在未发生播放／下载或额外数据变更的条件下，用原 manifest 安全复位；超出允许变更范围就必须恢复快照。
 
-本批2086–2089设备验收汇总（本地归档：`artifacts/resumebench-browser-podcast-instances-20260923/acceptance-v1/summary.json`）为COMPLETE、单批20/20通过，包含8条完整参考和12次独立重放，每trial独立快照恢复、末尾reset为0；最终审计（本地归档：`artifacts/resumebench-browser-podcast-instances-20260923/FINAL_ACCEPTANCE_AUDIT.json`）通过。各App的两实例分别贡献其中10条，模型调用0、真实模型未测；详情见本批报告（本地归档：`artifacts/resumebench-browser-podcast-instances-20260923/REPORT.md`）。
-
 2096（Lunch Break／Evening Reading取消收藏）与2097（Weekend Review／Morning Walk移出队列）复用2092／2093模板，使用独立feed／GUID／manifest；实现与离线验证见[实例契约](../../resumebench/docs/apps/antennapod/ANTENNAPOD_2096_2097.md)，本轮设备验收待独立完成，不能继承源任务结果。

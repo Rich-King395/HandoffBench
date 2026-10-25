@@ -21,7 +21,7 @@
 | 2159 | 2016 创建待办 | 在独立列表创建 `ResumeBench submit library request`，截止日为明天、仅日期、High优先级。用户在未保存草稿中先填写截止日，Agent继续设置优先级并保存，保护原有的library-hours待办。 | 9／6（接管前3＋恢复3） |
 | 2160 | 2017 完成两条待办 | 完成return-library-books和pack-reading-glasses两条原始待办，保护library-card待办。用户在第一条编辑器补充Description并保存，再重新打开编辑器交还；两条目标此时仍未完成。Agent继续完成它们并保留说明。 | 5／5（接管前1＋恢复4） |
 
-对应参考文件：`reference/2159-no_takeover.json`、`reference/2159-takeover.json`、`reference/2160-no_takeover.json`、`reference/2160-takeover.json`。同一任务的两模式仍共享20次决策上限，`done`计步。
+对应参考文件：`reference/2159-no_takeover.json`、`reference/2159-takeover.json`、`reference/2160-no_takeover.json`、`reference/2160-takeover.json`。同一任务的两模式仍共享30次决策上限，`done`计步。
 
 ## 第三批成熟参数实例：2165–2169
 
@@ -38,9 +38,6 @@
 | 2169 | 完成return science books和pack book bag；保护keep science card | 用户说明为 `Use the front return desk.`；原身份、其余字段和保护项保持 | 5／5 |
 
 五例继续使用 `prepare_tasks.py`、`balance_instances.py`、现有日期绑定与说明授权判据；正式参数位于共享 `configs/instances.json`，两模式参考位于 `reference/<task_id>-<mode>.json`。固定入口、用户操作和恢复路径不变；部分完成两例、附加修改三例。普通模式不要求生成隐藏的用户说明。
-
-
-验收证据采纳首批已通过的2165普通参考，以及 `local-continuation-v2` 中其余9条Tasks参考。2165首次接管参考失败已封存；修复仅涉及新参考的Back可见性条件，正式任务、接管流程、判据和准备不变。全批跨版本汇总为 `artifacts/resumebench-takeover-balance-batch3-20260925/acceptance-summary.json`，旧失败未删除。
 
 ## 日期与附加说明契约
 
