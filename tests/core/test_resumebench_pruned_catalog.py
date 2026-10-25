@@ -36,10 +36,12 @@ class PrunedCatalogTests(unittest.TestCase):
         # Keep the pruned seed frozen while admitting the 23 reviewed extensions.
         extensions = set(range(2201, 2224))
         self.assertLessEqual(extensions, tasks)
-        seed_scenarios = {name for name, row in scenarios.items() if row["task_id"] not in extensions}
+        seed_scenarios = {name for name, row in scenarios.items()
+                          if entries[row["entry_id"]]["task_id"] not in extensions}
         self.assertEqual((len(tasks - extensions), len(seed_scenarios)), (177, 181))
         for task_id in extensions:
-            self.assertEqual(sum(row["task_id"] == task_id for row in scenarios.values()), 1)
+            self.assertEqual(sum(entries[row["entry_id"]]["task_id"] == task_id
+                                 for row in scenarios.values()), 1)
         self.assertEqual(tasks, set(recipes))
         self.assertEqual(tasks, {row["task_id"] for row in entries.values()})
         self.assertEqual(set(scenarios), {row["id"] for recipe in recipes.values()
