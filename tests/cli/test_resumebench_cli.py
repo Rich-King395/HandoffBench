@@ -305,13 +305,13 @@ class CliTests(unittest.TestCase):
         self.assertEqual(summary["budgets"], {"task": 7, "prefix": None, "resume": None})
 
     def test_takeover_accepts_an_extended_shared_total(self):
-        completed = self.cli("--mode", "takeover", "--scenario", "maps_157_inspect_place",
+        completed = self.cli("--mode", "takeover", "--tasks-config", self.budget_suite(), "--scenario", "synthetic",
                              "--max-decisions", "30", "--validate-only")
         self.assertEqual(completed.returncode, 0, completed.stderr)
         summary = json.loads(completed.stdout)
         self.assertEqual(summary["budgets"], {"task": 30, "prefix": None, "resume": None})
 
-    def test_both_modes_accept_totals_above_old_ceilings(self):
+    def budget_suite(self):
         from tests.integration.test_resumebench_private_apps_integration import task
         rules = {name: {"package": "org.tasks", "activity": "org.tasks/.Main",
                        "conditions": [{"name": "page", "equals": {"text": name}}]}
@@ -335,15 +335,19 @@ class CliTests(unittest.TestCase):
         # full catalog's YAML loading time and the subprocess's 20s deadline.
         for name, document in documents.items():
             (self.directory / name).write_text(json.dumps(document))
+        return self.directory / "tasks.json"
+
+    def test_both_modes_accept_totals_above_old_ceilings(self):
+        config = self.budget_suite()
         for mode in ("no_takeover", "takeover"):
             extra = ["--scenario", "synthetic", "--prefix-max-decisions", "201",
                      "--resume-max-decisions", "201"] if mode == "takeover" else []
-            completed = self.cli("--mode", mode, "--tasks-config", self.directory / "tasks.json",
+            completed = self.cli("--mode", mode, "--tasks-config", config,
                                  "--max-decisions", "250", "--validate-only", *extra)
             self.assertEqual(completed.returncode, 0, completed.stderr)
             self.assertEqual(json.loads(completed.stdout)["budgets"],
                              {"task": 250, "prefix": None, "resume": None})
-            completed = self.cli("--mode", mode, "--tasks-config", self.directory / "tasks.json",
+            completed = self.cli("--mode", mode, "--tasks-config", config,
                                  "--max-decisions", "0", "--validate-only", *extra)
             self.assertEqual(completed.returncode, 2, completed.stderr)
             self.assertIn("positive integer", completed.stderr)
